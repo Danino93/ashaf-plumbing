@@ -1,1 +1,0 @@
-self.__NEXT_FONT_MANIFEST="{\n  \"app\": {\n    \"[project]/app/plumbing/plumbing-problems/toilet-smell/page\": [\n      \"static/media/NGS6v5_NC0k9P9H0TbFhsqMA6aw-s.p.cf3c4a6c.woff2\"\n    ]\n  },\n  \"appUsingSizeAdjust\": true,\n  \"pages\": {},\n  \"pagesUsingSizeAdjust\": false\n}"
