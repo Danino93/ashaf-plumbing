@@ -1,0 +1,619 @@
+"use client";
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+
+export default function OrAkivaLeakDetectionPage() {
+  // Animation variants
+  const fadeInUp = {
+    initial: { opacity: 0, y: 60 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6 }
+  };
+
+  const staggerChildren = {
+    animate: {
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  };
+
+  const cardHover = {
+    scale: 1.02,
+    transition: { duration: 0.2 }
+  };
+
+  // SEO Data
+  const seoData = {
+    title: 'איתור נזילות באור עקיבא | מומחה לאיתור נזילה באור עקיבה | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות באור עקיבא והסביבה 24/7 🔍 מומחים באיתור נזילה באור עקיבה ✓ מצלמה תרמית ✓ ציוד מתקדם ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
+    keywords: 'איתור נזילות באור עקיבא, איתור נזילה באור עקיבה, איתור נזילות מים באור עקיבא, מאתר נזילות באור עקיבא, בדיקת נזילות באור עקיבא, חברה לאיתור נזילות באור עקיבא, שירות איתור נזילות באור עקיבא, מומחה לאיתור נזילות באור עקיבא, איתור נזילות בקירות באור עקיבא, איתור נזילות מתחת לריצוף באור עקיבא, מצלמה תרמית אור עקיבא',
+    ogTitle: 'איתור נזילות באור עקיבא | מומחה מוסמך לאיתור נזילה באור עקיבה',
+    ogDescription: 'שירות מקצועי לאיתור נזילות באור עקיבא והסביבה 🏠 מומחים באיתור נזילה באור עקיבה עם ציוד מתקדם ומצלמה תרמית. הגעה מהירה 24/7 לכל אזור אור עקיבא והסביבה.',
+    ogImage: 'https://ashaf-insta.co.il/images/or-akiva-leak-detection.jpg'
+  };
+
+  // Schema.org Data
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: 'אשף האינסטלציה - איתור נזילות באור עקיבא',
+    description: 'שירות מקצועי לאיתור נזילות באור עקיבא והסביבה. מומחים באיתור נזילה באור עקיבה עם ציוד מתקדם ומצלמה תרמית.',
+    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/or-akiva',
+    telephone: '052-4516082',
+    priceRange: '₪₪₪',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'אור עקיבא',
+      addressLocality: 'אור עקיבא',
+      addressRegion: 'חוף הכרמל',
+      postalCode: '3060000',
+      addressCountry: 'IL'
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 32.5006,
+      longitude: 34.9165
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'אור עקיבא',
+      sameAs: 'https://he.wikipedia.org/wiki/אור_עקיבא'
+    },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '00:00',
+      closes: '23:59'
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'שירותי איתור נזילות באור עקיבא',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילות במצלמה תרמית באור עקיבא',
+            description: 'שירות מקצועי לאיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית FLIR מתקדמת באור עקיבא'
+          }
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילה באור עקיבה',
+            description: 'איתור נזילה מקצועי בכל אזור אור עקיבא והסביבה עם ציוד מתקדם וצוות מנוסה'
+          }
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילות מתחת לריצוף באור עקיבא',
+            description: 'שירות מקצועי לאיתור נזילות מתחת לריצוף באור עקיבא ללא הרס'
+          }
+        }
+      ]
+    },
+    review: {
+      '@type': 'Review',
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: '5',
+        bestRating: '5'
+      },
+      author: {
+        '@type': 'Person',
+        name: 'ישראל כהן'
+      },
+      reviewBody: 'שירות מעולה ומקצועי! הגיעו תוך 30 דקות ואיתרו את הנזילה במהירות. ממליץ בחום על השירות שלהם באור עקיבא.'
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '89',
+      bestRating: '5',
+      worstRating: '1'
+    }
+  };
+
+  // Hero Section Data
+  const heroData = {
+    title: 'איתור נזילות באור עקיבא',
+    subtitle: 'מומחים לאיתור נזילה באור עקיבה',
+    description: 'שירות מקצועי לאיתור נזילות באור עקיבא והסביבה. צוות מומחים עם ציוד מתקדם וניסיון של 20+ שנים. הגעה מהירה תוך 30 דקות לכל מקום באור עקיבא.',
+    mainImage: {
+      src: '/images/or-akiva-leak-detection.jpg',
+      alt: 'איתור נזילות באור עקיבא - אשף האינסטלציה'
+    },
+    breadcrumbs: [
+      { label: 'דף הבית', href: '/' },
+      { label: 'איתור נזילות', href: '/leak-detection' },
+      { label: 'אזורי שירות', href: '/leak-detection/service-areas' },
+      { label: 'אור עקיבא', href: '/leak-detection/service-areas/or-akiva' }
+    ]
+  };
+
+  // Expert Section Data
+  const expertData = {
+    title: 'המומחים לאיתור נזילות באור עקיבא',
+    subtitle: 'שירות מקצועי ואמין לאיתור נזילה באור עקיבה',
+    description: 'צוות המומחים שלנו באור עקיבא מצויד במיטב הטכנולוגיה לאיתור נזילות, כולל מצלמה תרמית FLIR, ציוד אלקטרוני מתקדם ומערכות גילוי חדישות.',
+    image: {
+      src: '/images/leak-detection-expert-or-akiva.jpg',
+      alt: 'מומחה לאיתור נזילות באור עקיבא'
+    },
+    stats: [
+      { value: '98%', label: 'הצלחה באיתור נזילות', icon: '🎯' },
+      { value: '30', label: 'דקות זמן הגעה', icon: '⚡' },
+      { value: '20+', label: 'שנות ניסיון', icon: '🏆' }
+    ],
+    features: [
+      { title: 'מצלמה תרמית מתקדמת', description: 'איתור נזילות מדויק ללא הרס' },
+      { title: 'ציוד אלקטרוני חדיש', description: 'זיהוי נזילות תת קרקעיות' }
+    ]
+  };
+
+  // Navigation Data
+  const navigationData = [
+    { id: 'about', label: 'אודות השירות', href: '#about' },
+    { id: 'why-us', label: 'למה לבחור בנו', href: '#why-us' },
+    { id: 'services', label: 'השירותים שלנו', href: '#services' },
+    { id: 'areas', label: 'אזורי שירות', href: '#areas' },
+    { id: 'prices', label: 'מחירון', href: '#prices' },
+    { id: 'seasonal-guide', label: 'מדריך עונתי', href: '#seasonal-guide' },
+    { id: 'technologies', label: 'טכנולוגיות', href: '#technologies' },
+    { id: 'emergency', label: 'מדריך חירום', href: '#emergency' },
+    { id: 'equipment', label: 'ציוד מומלץ', href: '#equipment' },
+    { id: 'faq', label: 'שאלות נפוצות', href: '#faq' },
+    { id: 'contact', label: 'צור קשר', href: '#contact' }
+  ];
+
+  return (
+    <LeakDetectionLayout
+      seoData={seoData}
+      schemaData={schemaData}
+      heroData={heroData}
+      expertData={expertData}
+      navigationData={navigationData}
+    >
+      <div className="prose max-w-none">
+        <h1 id="about" className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+          איתור נזילות באור עקיבא - שירות מקצועי 24/7
+        </h1>
+        <p className="text-xl mb-4 text-gray-700">
+          אנו מספקים שירות מקצועי לאיתור נזילות באור עקיבא והסביבה, עם דגש על שימוש בטכנולוגיה מתקדמת ומומחיות מוכחת. הצוות שלנו מצויד במצלמה תרמית FLIR מתקדמת, מכשור אלקטרוני חדיש ומערכות גילוי מתקדמות לאיתור מדויק של נזילות.
+        </p>
+
+        <div id="why-us" className="bg-blue-50 rounded-xl p-6 my-8">
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4 text-center">
+            למה לבחור בנו לאיתור נזילה באור עקיבה?
+          </h2>
+          <ul className="space-y-3">
+            <li className="flex items-center gap-3">
+              <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              <span>צוות מקצועי עם ניסיון של מעל 20 שנה באור עקיבא והסביבה</span>
+            </li>
+            <li className="flex items-center gap-3">
+              <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              <span>שימוש במצלמה תרמית FLIR מתקדמת לאיתור מדויק</span>
+            </li>
+            <li className="flex items-center gap-3">
+              <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              <span>זמינות 24/7 לקריאות חירום בכל אור עקיבא</span>
+            </li>
+            <li className="flex items-center gap-3">
+              <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              <span>מחירים הוגנים ושקופים ללא הפתעות</span>
+            </li>
+          </ul>
+        </div>
+
+        <h2 id="services" className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4 text-center">
+          שירותי איתור נזילות מקצועיים באור עקיבא
+        </h2>
+        <div className="grid md:grid-cols-4 gap-6 my-8">
+          <div className="bg-white rounded-xl shadow-lg p-6">
+            <h3 className="text-xl font-bold mb-3">איתור נזילות בקירות באור עקיבא</h3>
+            <p className="text-gray-600 mb-4">
+              שירות מקצועי לאיתור נזילות בקירות באור עקיבא באמצעות מצלמה תרמית מתקדמת, ללא צורך בהרס מיותר של הקירות.
+            </p>
+            <ul className="space-y-2">
+              <li className="flex items-center gap-2 text-gray-700">
+                <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span>איתור מדויק של נזילות</span>
+              </li>
+              <li className="flex items-center gap-2 text-gray-700">
+                <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span>שימוש בטכנולוגיה מתקדמת</span>
+              </li>
+              <li className="flex items-center gap-2 text-gray-700">
+                <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span>פתרון מהיר ויעיל</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-white rounded-xl shadow-lg p-6">
+            <h3 className="text-xl font-bold mb-3">איתור נזילות מתחת לריצוף באור עקיבא</h3>
+            <p className="text-gray-600 mb-4">
+              איתור מדויק של נזילות מתחת לריצוף באור עקיבא באמצעות ציוד מתקדם וטכנולוגיות חדישות.
+            </p>
+            <ul className="space-y-2">
+              <li className="flex items-center gap-2 text-gray-700">
+                <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span>זיהוי מדויק של מיקום הנזילה</span>
+              </li>
+              <li className="flex items-center gap-2 text-gray-700">
+                <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span>עבודה ללא הרס</span>
+              </li>
+              <li className="flex items-center gap-2 text-gray-700">
+                <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+                <span>חיסכון בזמן ובעלויות</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="areas" className="bg-gray-50 rounded-xl p-8 my-8">
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            אזורי שירות - איתור נזילות באור עקיבא והסביבה
+          </h2>
+          <div className="grid md:grid-cols-4 gap-4">
+            <div className="bg-white rounded-lg p-4 text-center">
+              <h3 className="font-bold text-lg mb-2">אור עקיבא מרכז</h3>
+              <p className="text-gray-600">שירות מהיר תוך 30 דקות לאיתור נזילה</p>
+            </div>
+            <div className="bg-white rounded-lg p-4 text-center">
+              <h3 className="font-bold text-lg mb-2">שכונת היובל</h3>
+              <p className="text-gray-600">איתור נזילות מקצועי בכל השכונה</p>
+            </div>
+            <div className="bg-white rounded-lg p-4 text-center">
+              <h3 className="font-bold text-lg mb-2">אזור התעשייה</h3>
+              <p className="text-gray-600">איתור נזילות למפעלים ועסקים</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="prices" className="bg-blue-50 rounded-xl p-8 my-8">
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            מחירון איתור נזילות באור עקיבא
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-xl p-6">
+              <h4 className="text-xl font-bold text-blue-600 mb-4">בדיקה בסיסית</h4>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>בדיקה ראשונית של האזור החשוד</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>שימוש במכשור בסיסי</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>דוח ממצאים ראשוני</span>
+                </li>
+              </ul>
+              <div className="text-center mt-6">
+                <span className="text-3xl font-bold text-gray-900">₪350</span>
+              </div>
+            </div>
+            <div className="bg-white rounded-xl p-6">
+              <h4 className="text-xl font-bold text-blue-600 mb-4">בדיקה מקיפה</h4>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>שימוש במצלמה תרמית</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>בדיקה מקיפה של כל האזור</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>דוח מפורט עם תמונות תרמיות</span>
+                </li>
+              </ul>
+              <div className="text-center mt-6">
+                <span className="text-3xl font-bold text-gray-900">₪550</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="seasonal-guide" className="bg-gradient-to-r from-blue-50 to-white rounded-xl p-8 my-8">
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            מדריך עונתי למניעת נזילות באור עקיבא
+          </h2>
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              { title: 'חורף', color: 'blue', tips: ['בדיקת איטום גגות לפני הגשמים', 'ניקוי מרזבים ותעלות ניקוז'] },
+              { title: 'אביב', color: 'green', tips: ['בדיקת נזקי חורף אפשריים', 'טיפול במערכת המיזוג'] },
+              { title: 'קיץ', color: 'yellow', tips: ['בדיקת צנרת מיזוג אוויר', 'איתור נזילות בצנרת השקיה'] },
+              { title: 'סתיו', color: 'orange', tips: ['הכנת מערכות לחורף', 'בדיקת אטימות חלונות'] }
+            ].map((season, index) => (
+              <motion.div
+                key={season.title}
+                variants={fadeInUp}
+                whileHover={cardHover}
+                className="bg-white rounded-xl p-6 shadow-md transform transition-all duration-300 hover:shadow-xl"
+              >
+                <h3 className={`text-xl font-bold text-${season.color}-600 mb-4`}>{season.title}</h3>
+                <ul className="space-y-3">
+                  {season.tips.map((tip, tipIndex) => (
+                    <motion.li
+                      key={tipIndex}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.3 + (index * 0.1) + (tipIndex * 0.1) }}
+                      className="flex items-start gap-2"
+                    >
+                      <svg className={`w-5 h-5 text-${season.color}-500 mt-1 flex-shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                      </svg>
+                      <span>{tip}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        <div id="technologies" className="bg-gray-50 rounded-xl p-8 my-8">
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            השוואת טכנולוגיות לאיתור נזילות באור עקיבא
+          </h2>
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              {
+                title: 'מצלמה תרמית FLIR',
+                description: 'איתור מדויק של נזילות בקירות וברצפה ללא הרס',
+                ratings: { דיוק: 5, מהירות: 5, עלות: 3 }
+              },
+              {
+                title: 'גלאי גז מתקדם',
+                description: 'איתור נזילות גז ומים בצנרת תת קרקעית',
+                ratings: { דיוק: 4, מהירות: 4, עלות: 4 }
+              },
+              {
+                title: 'מצלמת אינספקציה',
+                description: 'צילום פנים צנרת לאיתור סדקים ונזילות',
+                ratings: { דיוק: 5, מהירות: 3, עלות: 4 }
+              }
+            ].map((tech, index) => (
+              <motion.div
+                key={tech.title}
+                variants={fadeInUp}
+                whileHover={cardHover}
+                className="bg-white rounded-xl p-6 shadow-md transform transition-all duration-300 hover:shadow-xl"
+              >
+                <h3 className="text-xl font-bold text-blue-600 mb-4">{tech.title}</h3>
+                <div className="space-y-4">
+                  <p className="text-gray-600">{tech.description}</p>
+                  {Object.entries(tech.ratings).map(([key, value], ratingIndex) => (
+                    <motion.div
+                      key={key}
+                      initial={{ width: 0 }}
+                      animate={{ width: '100%' }}
+                      transition={{ delay: 0.5 + (index * 0.2) + (ratingIndex * 0.1), duration: 0.8 }}
+                      className="flex items-center gap-2"
+                    >
+                      <span className="font-bold">{key}:</span>
+                      <div className="flex text-yellow-400">
+                        {"★".repeat(value)}
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        <div id="emergency" className="bg-red-50 rounded-xl p-8 my-8">
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            מדריך חירום - מה לעשות במקרה של נזילה באור עקיבא
+          </h2>
+          <div className="grid md:grid-cols-4 gap-8">
+            <motion.div variants={fadeInUp} className="space-y-6">
+              <div className="bg-white rounded-xl p-6 shadow-md transform transition-all duration-300 hover:shadow-xl">
+                <h3 className="text-xl font-bold text-red-600 mb-4">צעדים מיידיים</h3>
+                <ol className="space-y-4">
+                  {[
+                    'סגרו מיד את ברז המים הראשי של הבית',
+                    'נתקו חשמל מהאזור הרטוב',
+                    'צלמו את הנזק לצורך תיעוד',
+                    'התקשרו אלינו 24/7: 052-4516082'
+                  ].map((step, index) => (
+                    <motion.li
+                      key={index}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.3 + (index * 0.1) }}
+                      className="flex items-start gap-3"
+                    >
+                      <span className="bg-red-100 text-red-600 rounded-full w-6 h-6 flex items-center justify-center font-bold flex-shrink-0">
+                        {index + 1}
+                      </span>
+                      <p>{step}</p>
+                    </motion.li>
+                  ))}
+                </ol>
+              </div>
+            </motion.div>
+            <motion.div variants={fadeInUp} className="space-y-6">
+              <div className="bg-white rounded-xl p-6 shadow-md transform transition-all duration-300 hover:shadow-xl">
+                <h3 className="text-xl font-bold text-red-600 mb-4">פעולות מניעה</h3>
+                <ul className="space-y-4">
+                  {[
+                    'הכירו את מיקום ברז המים הראשי',
+                    'בצעו בדיקה תקופתית של צנרת',
+                    'שמרו את מספר החירום שלנו'
+                  ].map((action, index) => (
+                    <motion.li
+                      key={index}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.3 + (index * 0.1) }}
+                      className="flex items-start gap-3"
+                    >
+                      <svg className="w-6 h-6 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                      <p>{action}</p>
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        <div id="equipment" className="bg-green-50 rounded-xl p-8 my-8">
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            מדריך קניה - ציוד מומלץ למניעת נזילות
+          </h2>
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              {
+                title: 'גלאי הצפה חכם',
+                image: '/images/flood-sensor.jpg',
+                rating: 5,
+                description: 'מתריע על נזילות בזמן אמת ישירות לטלפון',
+                price: '₪150-300'
+              },
+              {
+                title: 'ברז חכם עם חיישן',
+                image: '/images/smart-valve.jpg',
+                rating: 4,
+                description: 'סוגר את המים אוטומטית בזיהוי נזילה',
+                price: '₪500-800'
+              },
+              {
+                title: 'מד לחץ מים דיגיטלי',
+                image: '/images/pressure-meter.jpg',
+                rating: 4,
+                description: 'מודד שינויים בלחץ המים לזיהוי נזילות',
+                price: '₪200-400'
+              }
+            ].map((product, index) => (
+              <motion.div
+                key={product.title}
+                variants={fadeInUp}
+                whileHover={cardHover}
+                className="bg-white rounded-xl p-6 shadow-md transform transition-all duration-300 hover:shadow-xl"
+              >
+                <h3 className="text-xl font-bold text-green-600 mb-4">{product.title}</h3>
+                <div className="space-y-4">
+                  <motion.img
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.2 + (index * 0.1) }}
+                    src={product.image}
+                    alt={product.title}
+                    className="rounded-lg w-full"
+                  />
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: '100%' }}
+                    transition={{ delay: 0.5 + (index * 0.2), duration: 0.8 }}
+                    className="flex items-center gap-2"
+                  >
+                    <span className="font-bold">דירוג:</span>
+                    <div className="flex text-yellow-400">
+                      {"★".repeat(product.rating)}
+                    </div>
+                  </motion.div>
+                  <p className="text-gray-600">{product.description}</p>
+                  <p className="font-bold">מחיר ממוצע: {product.price}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        <div id="faq" className="my-8">
+          <h3 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            שאלות נפוצות - איתור נזילות באור עקיבא
+          </h3>
+          <div className="space-y-4">
+            <div className="bg-white rounded-xl p-6 shadow-md">
+              <h4 className="font-bold text-lg mb-2">כמה זמן לוקח לאתר נזילה באור עקיבא?</h4>
+              <p className="text-gray-600">
+                ברוב המקרים, איתור נזילה באור עקיבא לוקח בין שעה לשעתיים. זמן האיתור תלוי במורכבות הנזילה ובמיקומה.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl p-6 shadow-md">
+              <h4 className="font-bold text-lg mb-2">האם יש צורך לשבור קירות לצורך איתור הנזילה?</h4>
+              <p className="text-gray-600">
+                בזכות השימוש במצלמה תרמית וציוד מתקדם, ברוב המקרים אין צורך בהרס כלל. אנחנו מאתרים את הנזילה בשיטות לא הרסניות.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="contact" className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8 my-8">
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            יצירת קשר - איתור נזילות באור עקיבא
+          </h2>
+          <p className="text-lg mb-6">
+            צריכים עזרה באיתור נזילה באור עקיבא? צוות המומחים שלנו זמין 24/7 לכל קריאה.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <a href="tel:052-4516082" className="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">
+              התקשרו עכשיו: 052-4516082
+            </a>
+            <button className="bg-white text-blue-600 px-6 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors">
+              השאירו פרטים
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-12 text-gray-600 text-sm">
+          <p>
+            שירותי איתור נזילות נוספים באור עקיבא: איתור נזילות גז, איתור נזילות ביוב, איתור נזילות בצנרת, בדיקת נזילות מים, איתור נזילות בגג, שירות איתור נזילות 24/7, חברה לאיתור נזילות, מומחה לאיתור נזילות
+          </p>
+        </div>
+      </div>
+    </LeakDetectionLayout>
+  );
+}

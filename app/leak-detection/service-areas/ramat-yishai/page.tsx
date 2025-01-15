@@ -1,0 +1,1008 @@
+"use client";
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+
+// אנימציות בסיסיות לשימוש חוזר
+const fadeInUp = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.5 }
+};
+
+const staggerChildren = {
+  initial: { opacity: 0 },
+  whileInView: { opacity: 1 },
+  viewport: { once: true },
+  transition: { staggerChildren: 0.2 }
+};
+
+const scaleIn = {
+  initial: { scale: 0.8, opacity: 0 },
+  whileInView: { scale: 1, opacity: 1 },
+  viewport: { once: true },
+  transition: { duration: 0.5 }
+};
+
+export default function RamatYishaiLeakDetection() {
+  // SEO Data
+  const seoData = {
+    title: 'איתור נזילות ברמת ישי | איתור נזילה ברמת ישי | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות ברמת ישי. מומחים באיתור נזילה בקירות ומתחת לריצוף ברמת ישי ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
+    keywords: 'איתור נזילות ברמת ישי, איתור נזילה ברמת ישי, איתור נזילות מים ברמת ישי, איתור נזילה בקירות רמת ישי, מאתר נזילות רמת ישי, בדיקת נזילות רמת ישי, חברת איתור נזילות ברמת ישי, שירות איתור נזילות ברמת ישי',
+    ogTitle: 'איתור נזילות ברמת ישי | שירות מקצועי עם מצלמה תרמית',
+    ogDescription: 'שירות מקצועי לאיתור נזילות ברמת ישי. צוות מומחים מקומי עם ציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. שירות מהיר ומקצועי לתושבי רמת ישי.',
+    ogImage: 'https://ashaf-insta.co.il/images/leak-detection-ramat-yishai.jpg'
+  };
+
+  // Schema.org Data
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'איתור נזילות ברמת ישי - אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות ברמת ישי. צוות מומחים מקומי המתמחה באיתור נזילה בקירות, איתור נזילות מתחת לריצוף ואיתור נזילות בצנרת ברמת ישי. שימוש במצלמה תרמית FLIR מתקדמת והגעה מהירה תוך 30 דקות.',
+    image: 'https://ashaf-insta.co.il/images/leak-detection-ramat-yishai.jpg',
+    '@id': 'https://ashaf-insta.co.il/leak-detection/service-areas/ramat-yishai',
+    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/ramat-yishai',
+    telephone: '052-4516082',
+    priceRange: '₪₪₪',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'רמת ישי',
+      addressLocality: 'רמת ישי',
+      addressRegion: 'צפון',
+      postalCode: '3009500',
+      addressCountry: 'IL'
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 32.704192,
+      longitude: 35.174242
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'רמת ישי',
+      sameAs: 'https://he.wikipedia.org/wiki/רמת_ישי'
+    },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Sunday',
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday'
+      ],
+      opens: '00:00',
+      closes: '23:59'
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'שירותי איתור נזילות ברמת ישי',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילות בקירות ברמת ישי',
+            description: 'שירות מקצועי לאיתור נזילה בקירות ברמת ישי באמצעות מצלמה תרמית FLIR מתקדמת'
+          }
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילות מתחת לריצוף ברמת ישי',
+            description: 'איתור נזילות מקצועי מתחת לריצוף ברמת ישי ללא צורך בהרס'
+          }
+        }
+      ]
+    },
+    review: {
+      '@type': 'Review',
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: '5',
+        bestRating: '5'
+      },
+      author: {
+        '@type': 'Person',
+        name: 'יוסי כהן'
+      },
+      reviewBody: 'השירות הטוב ביותר לאיתור נזילות ברמת ישי! הגיעו תוך חצי שעה ואיתרו את הנזילה במהירות. ממליץ בחום!'
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '89',
+      bestRating: '5',
+      worstRating: '1'
+    }
+  };
+
+  // Hero Section Data
+  const heroData = {
+    title: 'איתור נזילות ברמת ישי',
+    subtitle: 'שירות מקצועי לתושבי רמת ישי 24/7',
+    description: 'שירות מקצועי לאיתור נזילות ברמת ישי. צוות מומחים מקומי עם ציוד מתקדם לאיתור נזילות בקירות, מתחת לריצוף ובצנרת. הגעה מהירה תוך 30 דקות לכל מקום ברמת ישי.',
+    mainImage: {
+      src: '/images/leak-detection-ramat-yishai.jpg',
+      alt: 'איתור נזילות ברמת ישי - צוות מקצועי עם מצלמה תרמית'
+    },
+    breadcrumbs: [
+      {
+        label: 'עמוד הבית',
+        href: '/'
+      },
+      {
+        label: 'איתור נזילות',
+        href: '/leak-detection'
+      },
+      {
+        label: 'אזורי שירות',
+        href: '/leak-detection/service-areas'
+      },
+      {
+        label: 'רמת ישי',
+        href: '/leak-detection/service-areas/ramat-yishai'
+      }
+    ]
+  };
+
+  // Expert Section Data
+  const expertData = {
+    title: 'המומחים לאיתור נזילות ברמת ישי',
+    subtitle: 'שירות מקצועי ומהיר לתושבי רמת ישי',
+    description: 'צוות המומחים המקומי שלנו ברמת ישי מצויד במיטב הטכנולוגיה לאיתור נזילות, כולל מצלמה תרמית FLIR, ציוד אלקטרוני מתקדם ומערכות גילוי חדישות. אנחנו מכירים היטב את מאפייני הבנייה ברמת ישי ומספקים שירות מהיר ומקצועי.',
+    image: {
+      src: '/images/leak-detection-expert-ramat-yishai.jpg',
+      alt: 'צוות איתור נזילות מקצועי ברמת ישי'
+    },
+    stats: [
+      {
+        value: '30',
+        label: 'דקות הגעה לרמת ישי',
+        icon: '⚡'
+      },
+      {
+        value: '98%',
+        label: 'הצלחה באיתור נזילות',
+        icon: '🎯'
+      },
+      {
+        value: '24/7',
+        label: 'זמינות לתושבי רמת ישי',
+        icon: '🕒'
+      }
+    ],
+    features: [
+      {
+        title: 'מצלמה תרמית מתקדמת',
+        description: 'איתור מדויק של נזילות סרמת ישי'
+      },
+      {
+        title: 'צוות מקומי מקצועי',
+        description: 'מומחים עם ניסיון רב ברמת ישי'
+      }
+    ]
+  };
+
+  // Navigation Data
+  const navigationData = [
+    {
+      id: 'about',
+      label: 'אודות השירות',
+      href: '#about'
+    },
+    {
+      id: 'technology',
+      label: 'טכנולוגיה מתקדמת',
+      href: '#technology'
+    },
+    {
+      id: 'areas',
+      label: 'אזורי שירות',
+      href: '#areas'
+    },
+    {
+      id: 'pricing',
+      label: 'מחירון',
+      href: '#pricing'
+    },
+    {
+      id: 'success-stories',
+      label: 'סיפורי הצלחה',
+      href: '#success-stories'
+    },
+    {
+      id: 'prevention-guide',
+      label: 'מדריך מניעה',
+      href: '#prevention-guide'
+    },
+    {
+      id: 'faq',
+      label: 'שאלות נפוצות',
+      href: '#faq'
+    },
+    {
+      id: 'emergency',
+      label: 'מדריך חירום',
+      href: '#emergency'
+    },
+    {
+      id: 'tech-comparison',
+      label: 'השוואת טכנולוגיות',
+      href: '#tech-comparison'
+    },
+    {
+      id: 'seasonal-guide',
+      label: 'מדריך עונתי',
+      href: '#seasonal-guide'
+    },
+  ];
+
+  return (
+    <LeakDetectionLayout
+      seoData={seoData}
+      schemaData={schemaData}
+      heroData={heroData}
+      expertData={expertData}
+      navigationData={navigationData}
+    >
+      <section className="space-y-12 max-w-7xl mx-auto px-4">
+        {/* מידע מקומי על רמת ישי */}
+        <motion.article 
+          id="about"
+          className="bg-white rounded-2xl p-8 shadow-lg md:col-span-4 col-span-3"
+          {...fadeInUp}
+        >
+          <motion.h2 
+            className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
+            {...scaleIn}
+          >
+            איתור נזילות מקצועי ברמת ישי
+          </motion.h2>
+          <motion.div 
+            className="prose max-w-none"
+            variants={staggerChildren}
+          >
+            <motion.p 
+              className="text-lg text-gray-700 leading-relaxed mb-6"
+              variants={fadeInUp}
+            >
+              אנו מספקים שירות מקצועי לאיתור נזילות ברמת ישי והסביבה, עם דגש על שימוש בטכנולוגיה מתקדמת ושירות מהיר ואמין. הצוות המקצועי שלנו מכיר היטב את מאפייני הבנייה הייחודיים של רמת ישי, כולל הבתים הפרטיים, הבניינים המשותפים והמבנים המסחריים באזור.
+            </motion.p>
+            <motion.p 
+              className="text-lg text-gray-700 leading-relaxed mb-6"
+              variants={fadeInUp}
+            >
+              אנו מציעים פתרונות מקיפים לכל סוגי הנזילות, החל מאיתור נזילות בצנרת הביתית, דרך טיפול בנזילות בגגות ועד לפתרון בעיות מורכבות במערכות מים מסחריות. השירות שלנו זמין 24/7 לתושבי רמת ישי, עם הגעה מהירה תוך 30 דקות לכל קריאה.
+            </motion.p>
+          </motion.div>
+
+          {/* יתרונות השירות */}
+          <motion.div 
+            className="grid md:grid-cols-2 gap-8 mt-8"
+            variants={staggerChildren}
+          >
+            <motion.div 
+              className="bg-blue-50 rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+            >
+              <motion.h3 
+                className="text-xl font-semibold text-gray-900 mb-4"
+                variants={scaleIn}
+              >
+                למה לבחור בנו?
+              </motion.h3>
+              <motion.ul 
+                className="space-y-3"
+                variants={staggerChildren}
+              >
+                <motion.li 
+                  className="flex items-center gap-3"
+                  variants={fadeInUp}
+                >
+                  <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>הגעה מהירה לכל מקום ברמת ישי</span>
+                </motion.li>
+                <motion.li 
+                  className="flex items-center gap-3"
+                  variants={fadeInUp}
+                >
+                  <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>ציוד מתקדם לאיתור מדויק</span>
+                </motion.li>
+                <motion.li 
+                  className="flex items-center gap-3"
+                  variants={fadeInUp}
+                >
+                  <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>מחירים הוגנים ושקופים</span>
+                </motion.li>
+              </motion.ul>
+            </motion.div>
+
+            <motion.div 
+              className="bg-green-50 rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+            >
+              <motion.h3 
+                className="text-xl font-semibold text-gray-900 mb-4"
+                variants={scaleIn}
+              >
+                השירותים שלנו ברמת ישי
+              </motion.h3>
+              <motion.ul 
+                className="space-y-3"
+                variants={staggerChildren}
+              >
+                <motion.li 
+                  className="flex items-center gap-3"
+                  variants={fadeInUp}
+                >
+                  <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>איתור נזילות בקירות</span>
+                </motion.li>
+                <motion.li 
+                  className="flex items-center gap-3"
+                  variants={fadeInUp}
+                >
+                  <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>איתור נזילות מתחת לריצוף</span>
+                </motion.li>
+                <motion.li 
+                  className="flex items-center gap-3"
+                  variants={fadeInUp}
+                >
+                  <svg className="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>איתור נזילות בצנרת</span>
+                </motion.li>
+              </motion.ul>
+            </motion.div>
+          </motion.div>
+        </motion.article>
+
+        {/* טכנולוגיה מתקדמת */}
+        <motion.article 
+          id="technology"
+          className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 text-white md:col-span-4 col-span-3"
+          {...fadeInUp}
+        >
+          <motion.h2 
+            className="text-3xl font-bold mb-6"
+            {...scaleIn}
+          >
+            הטכנולוגיה המתקדמת ביותר לאיתור נזילות ברמת ישי
+          </motion.h2>
+          <motion.div 
+            className="grid md:grid-cols-3 gap-6"
+            variants={staggerChildren}
+          >
+            <motion.div 
+              className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+            >
+              <div className="text-4xl mb-4">🔍</div>
+              <h3 className="text-xl font-bold mb-2">מצלמה תרמית FLIR</h3>
+              <p className="text-blue-100">
+                איתור מדויק של נזילות סמויות באמצעות טכנולוגיה תרמית מתקדמת
+              </p>
+            </motion.div>
+            <motion.div 
+              className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+            >
+              <div className="text-4xl mb-4">📱</div>
+              <h3 className="text-xl font-bold mb-2">ציוד אלקטרוני</h3>
+              <p className="text-blue-100">
+                מכשור מתקדם לאיתור נזילות בצנרת תת-קרקעית
+              </p>
+            </motion.div>
+            <motion.div 
+              className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+            >
+              <div className="text-4xl mb-4">🎯</div>
+              <h3 className="text-xl font-bold mb-2">מערכת גז חנקן</h3>
+              <p className="text-blue-100">
+                בדיקת לחץ מדויקת לאיתור נזילות בצנרת
+              </p>
+            </motion.div>
+          </motion.div>
+        </motion.article>
+
+        {/* אזורי שירות */}
+        <motion.article 
+          id="areas"
+          className="bg-white rounded-2xl p-8 shadow-lg md:col-span-4 col-span-3"
+          {...fadeInUp}
+        >
+          <motion.h2 
+            className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
+            {...scaleIn}
+          >
+            אזורי שירות ברמת ישי והסביבה
+          </motion.h2>
+          <motion.div 
+            className="grid md:grid-cols-2 gap-8"
+            variants={staggerChildren}
+          >
+            <motion.div 
+              className="flex flex-col gap-2"
+              variants={fadeInUp}
+            >
+              <motion.h3 
+                className="text-xl font-bold text-gray-900 mb-4"
+                variants={scaleIn}
+              >
+                שכונות ברמת ישי
+              </motion.h3>
+              <motion.ul 
+                className="space-y-2"
+                variants={staggerChildren}
+              >
+                <motion.li 
+                  className="flex items-center gap-2"
+                  variants={fadeInUp}
+                >
+                  <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>נווה רם</span>
+                </motion.li>
+                <motion.li 
+                  className="flex items-center gap-2"
+                  variants={fadeInUp}
+                >
+                  <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>גבעת אלונים</span>
+                </motion.li>
+                <motion.li 
+                  className="flex items-center gap-2"
+                  variants={fadeInUp}
+                >
+                  <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>מרכז הישוב</span>
+                </motion.li>
+              </motion.ul>
+            </motion.div>
+            <motion.div 
+              className="flex flex-col gap-2"
+              variants={fadeInUp}
+            >
+              <motion.h3 
+                className="text-xl font-bold text-gray-900 mb-4"
+                variants={scaleIn}
+              >
+                ישובים בסביבה
+              </motion.h3>
+              <motion.ul 
+                className="space-y-2"
+                variants={staggerChildren}
+              >
+                <motion.li 
+                  className="flex items-center gap-2"
+                  variants={fadeInUp}
+                >
+                  <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>כפר יהושע</span>
+                </motion.li>
+                <motion.li 
+                  className="flex items-center gap-2"
+                  variants={fadeInUp}
+                >
+                  <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>בית שערים</span>
+                </motion.li>
+                <motion.li 
+                  className="flex items-center gap-2"
+                  variants={fadeInUp}
+                >
+                  <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>נהלל</span>
+                </motion.li>
+              </motion.ul>
+            </motion.div>
+          </motion.div>
+        </motion.article>
+
+        {/* מחירון */}
+        <motion.article 
+          id="pricing"
+          className="bg-white rounded-2xl p-8 shadow-lg md:col-span-4 col-span-3"
+          {...fadeInUp}
+        >
+          <motion.h2 
+            className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
+            {...scaleIn}
+          >
+            מחירון שירותי איתור נזילות ברמת ישי
+          </motion.h2>
+          <motion.div 
+            className="grid md:grid-cols-3 gap-6"
+            variants={staggerChildren}
+          >
+            <motion.div 
+              className="border border-blue-100 rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+            >
+              <div className="text-2xl font-bold text-blue-600 mb-2">₪250</div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">קריאת שירות בסיסית</h3>
+              <ul className="space-y-2 text-gray-600">
+                <li>הגעה לבית הלקוח</li>
+                <li>בדיקה ראשונית</li>
+                <li>הערכת מצב</li>
+              </ul>
+            </motion.div>
+            <motion.div 
+              className="border-2 border-blue-500 rounded-xl p-6 hover:shadow-lg transition-shadow relative"
+              variants={fadeInUp}
+            >
+              <div className="absolute -top-3 right-4 bg-blue-500 text-white px-4 py-1 rounded-full text-sm">
+                פופולרי
+              </div>
+              <div className="text-2xl font-bold text-blue-600 mb-2">₪450</div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">איתור נזילה מקיף</h3>
+              <ul className="space-y-2 text-gray-600">
+                <li>שימוש במצלמה תרמית</li>
+                <li>בדיקת לחץ מים</li>
+                <li>איתור מדויק</li>
+              </ul>
+            </motion.div>
+            <motion.div 
+              className="border border-blue-100 rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+            >
+              <div className="text-2xl font-bold text-blue-600 mb-2">₪650</div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">חבילה מורחבת</h3>
+              <ul className="space-y-2 text-gray-600">
+                <li>איתור נזילות מקיף</li>
+                <li>צילום וידאו של הצנרת</li>
+                <li>דוח מפורט</li>
+              </ul>
+            </motion.div>
+          </motion.div>
+        </motion.article>
+
+        {/* סיפורי הצלחה */}
+        <motion.article 
+          id="success-stories"
+          className="bg-white rounded-2xl p-8 shadow-lg md:col-span-4 col-span-3"
+          {...fadeInUp}
+        >
+          <motion.h2 
+            className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
+            {...scaleIn}
+          >
+            סיפורי הצלחה מרמת ישי
+          </motion.h2>
+          <motion.div 
+            className="grid md:grid-cols-2 gap-8"
+            variants={staggerChildren}
+          >
+            <motion.div 
+              className="bg-gray-50 rounded-xl p-6"
+              variants={fadeInUp}
+            >
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">
+                  מ.כ
+                </div>
+                <div>
+                  <div className="font-bold">משה כהן</div>
+                  <div className="text-sm text-gray-600">נווה רם, רמת ישי</div>
+                </div>
+              </div>
+              <p className="text-gray-700">
+                "הגיעו תוך 20 דקות, איתרו את הנזילה במהירות ובמקצועיות. חסכו לי המון כסף ועוגמת נפש. ממליץ בחום!"
+              </p>
+            </motion.div>
+            <motion.div 
+              className="bg-gray-50 rounded-xl p-6"
+              variants={fadeInUp}
+            >
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">
+                  ר.ל
+                </div>
+                <div>
+                  <div className="font-bold">רונית לוי</div>
+                  <div className="text-sm text-gray-600">גבעת אלונים, רמת ישי</div>
+                </div>
+              </div>
+              <p className="text-gray-700">
+                "שירות מקצועי ואדיב. השתמשו במצלמה תרמית ואיתרו את הנזילה ללא צורך בהרס. מומלץ ביותר!"
+              </p>
+            </motion.div>
+          </motion.div>
+        </motion.article>
+
+        {/* מדריך מניעת נזילות */}
+        <motion.article 
+          id="prevention-guide"
+          className="bg-white rounded-2xl p-8 shadow-lg md:col-span-4 col-span-3"
+          {...fadeInUp}
+        >
+          <motion.h2 
+            className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
+            {...scaleIn}
+          >
+            המדריך המקיף למניעת נזילות ברמת ישי
+          </motion.h2>
+          <motion.div 
+            className="grid md:grid-cols-3 gap-6"
+            variants={staggerChildren}
+          >
+            <motion.div 
+              className="bg-blue-50 rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+            >
+              <div className="text-3xl mb-4">💧</div>
+              <h3 className="text-xl font-bold mb-3">בדיקות תקופתיות</h3>
+              <ul className="space-y-2 text-gray-700">
+                <li>• בדיקת לחץ מים חודשית</li>
+                <li>• סריקת צנרת כל 6 חודשים</li>
+                <li>• בדיקת אטימות גג שנתית</li>
+              </ul>
+            </motion.div>
+            <motion.div 
+              className="bg-blue-50 rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+            >
+              <div className="text-3xl mb-4">🔍</div>
+              <h3 className="text-xl font-bold mb-3">סימני אזהרה</h3>
+              <ul className="space-y-2 text-gray-700">
+                <li>• כתמי רטיבות בקירות</li>
+                <li>• שינויים בלחץ המים</li>
+                <li>• חשבון מים גבוה</li>
+              </ul>
+            </motion.div>
+            <motion.div 
+              className="bg-blue-50 rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+            >
+              <div className="text-3xl mb-4">🛠️</div>
+              <h3 className="text-xl font-bold mb-3">תחזוקה מונעת</h3>
+              <ul className="space-y-2 text-gray-700">
+                <li>• החלפת אטמים ישנים</li>
+                <li>• ניקוי מרזבים</li>
+                <li>• בידוד צנרת חיצונית</li>
+              </ul>
+            </motion.div>
+          </motion.div>
+        </motion.article>
+
+        {/* שאלות ותשובות נפוצות */}
+        <motion.article 
+          id="faq"
+          className="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-8 md:col-span-4 col-span-3"
+          {...fadeInUp}
+        >
+          <motion.h2 
+            className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
+            {...scaleIn}
+          >
+            שאלות נפוצות על איתור נזילות ברמת ישי
+          </motion.h2>
+          <motion.div 
+            className="space-y-6"
+            variants={staggerChildren}
+          >
+            <motion.details 
+              className="bg-white rounded-xl p-6 shadow-sm"
+              variants={fadeInUp}
+              whileHover={{ scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300 }}
+            >
+              <summary className="text-xl font-bold cursor-pointer">
+                כמה זמן לוקח לאתר נזילה בבית פרטי ברמת ישי?
+              </summary>
+              <p className="mt-4 text-gray-700">
+                ברוב המקרים, איתור נזילה בבית פרטי ברמת ישי אורך בין שעה לשעתיים. הזמן המדויק תלוי במורכבות הנזילה ומיקומה. אנו משתמשים במצלמה תרמית מתקדמת שמאפשרת איתור מהיר ומדויק.
+              </p>
+            </motion.details>
+            <motion.details 
+              className="bg-white rounded-xl p-6 shadow-sm"
+              variants={fadeInUp}
+              whileHover={{ scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300 }}
+            >
+              <summary className="text-xl font-bold cursor-pointer">
+                האם חייבים לשבור את הקיר או הריצוף כדי לאתר נזילה?
+              </summary>
+              <p className="mt-4 text-gray-700">
+                לא! בזכות הטכנולוגיה המתקדמת שלנו, ברוב המקרים אנחנו מצליחים לאתר נזילות ללא הרס כלל. רק במקרים נדירים ומורכבים במיוחד יש צורך בפתיחה מינימלית של הקיר או הריצוף.
+              </p>
+            </motion.details>
+            <motion.details 
+              className="bg-white rounded-xl p-6 shadow-sm"
+              variants={fadeInUp}
+              whileHover={{ scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300 }}
+            >
+              <summary className="text-xl font-bold cursor-pointer">
+                מה העלות של איתור נזילה בדירה ברמת ישי?
+              </summary>
+              <p className="mt-4 text-gray-700">
+                העלות מתחילה מ-250₪ לבדיקה בסיסית. המחיר המדויק תלוי בסוג הנזילה, מיקומה ומורכבות האיתור. אנו מספקים הצעת מחיר מדויקת לפני תחילת העבודה.
+              </p>
+            </motion.details>
+          </motion.div>
+        </motion.article>
+
+        {/* מדריך חירום */}
+        <motion.article 
+          id="emergency"
+          className="bg-red-50 rounded-2xl p-8 md:col-span-4 col-span-3"
+          {...fadeInUp}
+        >
+          <motion.h2 
+            className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
+            {...scaleIn}
+          >
+            מדריך חירום לנזילות ברמת ישי
+          </motion.h2>
+          <motion.div 
+            className="grid md:grid-cols-2 gap-8"
+            variants={staggerChildren}
+          >
+            <motion.div 
+              className="bg-white rounded-xl p-6 shadow-sm hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+              whileHover={{ scale: 1.02 }}
+            >
+              <h3 className="text-xl font-bold text-red-600 mb-4">
+                צעדים מיידיים במקרה של נזילה
+              </h3>
+              <ol className="space-y-4">
+                <li className="flex gap-3">
+                  <span className="text-red-600 font-bold">1.</span>
+                  <span>סגרו מיד את ברז המים הראשי של הבית</span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="text-red-600 font-bold">2.</span>
+                  <span>נתקו חשמל באזור הנזילה</span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="text-red-600 font-bold">3.</span>
+                  <span>צלמו את הנזק לצורך תיעוד</span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="text-red-600 font-bold">4.</span>
+                  <span>התקשרו אלינו - 052-4516082</span>
+                </li>
+              </ol>
+            </motion.div>
+            <motion.div 
+              className="bg-white rounded-xl p-6 shadow-sm hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+              whileHover={{ scale: 1.02 }}
+            >
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                מיקום ברזים ראשיים בשכונות רמת ישי
+              </h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span><strong>נווה רם:</strong> בדרך כלל בארון המים בכניסה לבניין</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span><strong>גבעת אלונים:</strong> בגינה הקדמית, בתוך שוחת מים</span>
+                </li>
+              </ul>
+            </motion.div>
+          </motion.div>
+        </motion.article>
+
+        {/* השוואת טכנולוגיות */}
+        <motion.article 
+          id="tech-comparison"
+          className="bg-white rounded-2xl p-8 shadow-lg md:col-span-4 col-span-3"
+          {...fadeInUp}
+        >
+          <motion.h2 
+            className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
+            {...scaleIn}
+          >
+            השוואת טכנולוגיות לאיתור נזילות
+          </motion.h2>
+          <motion.div 
+            className="overflow-x-auto"
+            variants={staggerChildren}
+          >
+            <motion.table 
+              className="w-full"
+              variants={fadeInUp}
+            >
+              <thead>
+                <tr className="bg-blue-50">
+                  <th className="p-4 text-right">טכנולוגיה</th>
+                  <th className="p-4 text-right">יתרונות</th>
+                  <th className="p-4 text-right">מתי משתמשים?</th>
+                  <th className="p-4 text-right">דיוק</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                <tr>
+                  <td className="p-4 font-bold">מצלמה תרמית FLIR</td>
+                  <td className="p-4">איתור ללא הרס, זיהוי מדויק</td>
+                  <td className="p-4">נזילות בקירות ותקרות</td>
+                  <td className="p-4 text-green-600">98%</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold">בדיקת גז חנקן</td>
+                  <td className="p-4">איתור נזילות קטנות מאוד</td>
+                  <td className="p-4">צנרת תת-קרקעית</td>
+                  <td className="p-4 text-green-600">95%</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold">מערכת אקוסטית</td>
+                  <td className="p-4">זיהוי מיקום מדויק</td>
+                  <td className="p-4">צנרת מים ראשית</td>
+                  <td className="p-4 text-green-600">90%</td>
+                </tr>
+              </tbody>
+            </motion.table>
+          </motion.div>
+        </motion.article>
+
+        {/* מדריך עונתי */}
+        <motion.article 
+          id="seasonal-guide"
+          className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 text-white md:col-span-4 col-span-3"
+          {...fadeInUp}
+        >
+          <motion.h2 
+            className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
+            {...scaleIn}
+          >
+            מדריך עונתי לאיתור וטיפול בנזילות ברמת ישי
+          </motion.h2>
+          <motion.div 
+            className="grid md:grid-cols-4 gap-6"
+            variants={staggerChildren}
+          >
+            <motion.div 
+              className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+              whileHover={{ 
+                scale: 1.05,
+                backgroundColor: "rgba(255, 255, 255, 0.2)"
+              }}
+            >
+              <div className="text-4xl mb-4">☀️</div>
+              <h3 className="text-xl font-bold mb-3">קיץ</h3>
+              <ul className="space-y-2 text-blue-100">
+                <li>• בדיקת מזגנים ונזילות עיבוי</li>
+                <li>• איטום גגות לפני החורף</li>
+                <li>• בדיקת צנרת השקיה</li>
+              </ul>
+            </motion.div>
+            <motion.div 
+              className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+              whileHover={{ 
+                scale: 1.05,
+                backgroundColor: "rgba(255, 255, 255, 0.2)"
+              }}
+            >
+              <div className="text-4xl mb-4">🍂</div>
+              <h3 className="text-xl font-bold mb-3">סתיו</h3>
+              <ul className="space-y-2 text-blue-100">
+                <li>• ניקוי מרזבים</li>
+                <li>• בדיקת אטימות חלונות</li>
+                <li>• הכנה לחורף</li>
+              </ul>
+            </motion.div>
+            <motion.div 
+              className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+              whileHover={{ 
+                scale: 1.05,
+                backgroundColor: "rgba(255, 255, 255, 0.2)"
+              }}
+            >
+              <div className="text-4xl mb-4">🌧️</div>
+              <h3 className="text-xl font-bold mb-3">חורף</h3>
+              <ul className="space-y-2 text-blue-100">
+                <li>• בדיקת נזילות גג</li>
+                <li>• איתור חדירות מים</li>
+                <li>• טיפול בעובש</li>
+              </ul>
+            </motion.div>
+            <motion.div 
+              className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:shadow-lg transition-shadow"
+              variants={fadeInUp}
+              whileHover={{ 
+                scale: 1.05,
+                backgroundColor: "rgba(255, 255, 255, 0.2)"
+              }}
+            >
+              <div className="text-4xl mb-4">🌸</div>
+              <h3 className="text-xl font-bold mb-3">אביב</h3>
+              <ul className="space-y-2 text-blue-100">
+                <li>• תחזוקת מערכות השקיה</li>
+                <li>• בדיקת נזקי חורף</li>
+                <li>• טיפול מונע</li>
+              </ul>
+            </motion.div>
+          </motion.div>
+        </motion.article>
+
+        {/* צור קשר */}
+        <motion.article 
+          id="contact"
+          className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 text-white md:col-span-4 col-span-3"
+          {...fadeInUp}
+        >
+          <motion.div 
+            className="text-center max-w-2xl mx-auto"
+            variants={staggerChildren}
+          >
+            <motion.h2 
+              className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
+              variants={scaleIn}
+            >
+              זקוקים לעזרה באיתור נזילות ברמת ישי?
+            </motion.h2>
+            <p className="text-xl text-blue-100 mb-8">
+              צוות המומחים שלנו זמין 24/7 לכל קריאה
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <motion.a
+                href="tel:052-4516082"
+                className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                התקשרו עכשיו - 052-4516082
+              </motion.a>
+              <motion.a
+                href="#contact-form"
+                className="bg-blue-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-400 transition-colors"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                השאירו פרטים
+              </motion.a>
+            </div>
+          </motion.div>
+        </motion.article>
+      </section>
+    </LeakDetectionLayout>
+  );
+}

@@ -1,0 +1,1165 @@
+"use client";
+
+import React, { ReactNode } from 'react';
+import { motion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
+import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+
+// קומפוננטת עטיפה לאנימציות
+const AnimatedSection = ({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) => {
+  const [ref, inView] = useInView({
+    triggerOnce: true,
+    threshold: 0.1
+  });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 50 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+      transition={{ duration: 0.6, delay }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+// אנימציה לכרטיסיות
+const AnimatedCard = ({ children, index = 0 }: { children: ReactNode; index?: number }) => {
+  const [ref, inView] = useInView({
+    triggerOnce: true,
+    threshold: 0.1
+  });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+// אנימציה לרשימות
+const AnimatedListItem = ({ children, index = 0 }: { children: ReactNode; index?: number }) => {
+  return (
+    <motion.li
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.3, delay: index * 0.1 }}
+    >
+      {children}
+    </motion.li>
+  );
+};
+
+// עדכון סגנון לכל הכותרות בדף
+const sectionHeaderClasses = "text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center mx-auto max-w-4xl md:max-w-3xl";
+
+export default function LeakDetectionHaifaPage() {
+  // SEO Data
+  const seoData = {
+    title: 'איתור נזילות בחיפה | מומחה לאיתור נזילה בחיפה | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות בחיפה ✓ מומחים באיתור נזילה בקירות בחיפה ✓ איתור נזילות מים בחיפה ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
+    keywords: 'איתור נזילות בחיפה, איתור נזילה בחיפה, איתור נזילות מים בחיפה, מאתר נזילות בחיפה, בדיקת נזילות בחיפה, איתור נזילות בקירות בחיפה, איתור נזילות מתחת לריצוף בחיפה, חברה לאיתור נזילות בחיפה',
+    ogTitle: 'איתור נזילות בחיפה | מומחה מקצועי לאיתור נזילה בחיפה',
+    ogDescription: 'שירות מקצועי לאיתור נזילות בחיפה. צוות מומחים עם 20+ שנות ניסיון באיתור נזילות בחיפה, ציוד מתקדם ומחירים הוגנים. הגעה מהירה 24/7 לכל מקום בחיפה.',
+    ogImage: '/images/leak-detection-haifa.jpg'
+  };
+
+  // Schema.org Data
+  const schemaData = {
+    name: 'איתור נזילות בחיפה - אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות מחיפה. מומחים באיתור נזילות בקירות ומתחת לריצוף בחיפה באמצעות מצלמה תרמית וציוד מתקדם.',
+    provider: {
+      name: 'אשף האינסטלציה - איתור נזילות בחיפה',
+      image: '/images/logo.png',
+      telephone: '052-4516082',
+      priceRange: '₪₪₪',
+      address: {
+        addressLocality: 'חיפה',
+        addressRegion: 'חיפה'
+      }
+    },
+    areaServed: 'חיפה',
+    offers: [
+      {
+        name: 'איתור נזילות בחיפה',
+        description: 'שירות מקצועי לאיתור נזילות מים בחיפה באמצעות מצלמה תרמית וציוד מתקדם'
+      },
+      {
+        name: 'איתור נזילה בקירות בחיפה',
+        description: 'איתור נזילות בקירות בחיפה ללא הרס עם מצלמה תרמית'
+      },
+      {
+        name: 'איתור נזילות מתחת לריצוף בחיפה',
+        description: 'איתור מדויק של נזילות מתחת לריצוף בחיפה'
+      }
+    ]
+  };
+
+  // Hero Section Data
+  const heroData = {
+    title: 'איתור נזילות בחיפה',
+    subtitle: 'המומחים לאיתור נזילה בחיפה',
+    description: 'שירות מקצועי לאיתור נזילות בחיפה באמצעות מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון באיתור נזילות בחיפה, הגעה מהירה 24/7 ומחירים הוגנים.',
+    mainImage: {
+      src: '/images/leak-detection-haifa-hero.jpg',
+      alt: 'איתור נזילות בחיפה - אשף האינסטלציה'
+    },
+    breadcrumbs: [
+      {
+        label: 'דף הבית',
+        href: '/'
+      },
+      {
+        label: 'איתור נזילות',
+        href: '/leak-detection'
+      },
+      {
+        label: 'אזורי שירות',
+        href: '/leak-detection/service-areas'
+      },
+      {
+        label: 'איתור נזילות בחיפה',
+        href: '/leak-detection/service-areas/haifa'
+      }
+    ]
+  };
+
+  // Expert Section Data
+  const expertData = {
+    title: 'המומחים לאיתור נזילות בחיפה',
+    subtitle: 'שירות מקצועי ואמין בחיפה',
+    description: 'צוות המומחים שלנו בחיפה מצויד בטכנולוגיה המתקדמת ביותר לאיתור נזילות מים. אנו מתמחים באיתור נזילות בקירות, מתחת לריצוף ובצנרת בכל רחבי חיפה.',
+    image: {
+      src: '/images/leak-detection-expert-haifa.jpg',
+      alt: 'מומחה לאיתור נזילות בחיפה'
+    },
+    stats: [
+      {
+        value: '98%',
+        label: 'הצלחה באיתור',
+        icon: '🎯'
+      },
+      {
+        value: '30',
+        label: 'דקות הגעה בחיפה',
+        icon: '⚡'
+      },
+      {
+        value: '20+',
+        label: 'שנות ניסיון',
+        icon: '🏆'
+      }
+    ],
+    features: [
+      {
+        title: 'מצלמה תרמית מתקדמת',
+        description: 'איתור מדויק של נזילות סמויות בחיפה'
+      },
+      {
+        title: 'צוות מקצועי',
+        description: 'מומחים מוסמכים עם ניסיון רב בחיפה'
+      }
+    ]
+  };
+
+  // Navigation Data
+  const navigationData = [
+    {
+      id: 'about',
+      label: 'אודות השירות',
+      href: '#about'
+    },
+    {
+      id: 'common-issues',
+      label: 'בעיות נפוצות',
+      href: '#common-issues'
+    },
+    {
+      id: 'emergency',
+      label: 'שירות חירום',
+      href: '#emergency'
+    },
+    {
+      id: 'guide',
+      label: 'מדריך לזיהוי נזילות',
+      href: '#guide'
+    },
+    {
+      id: 'technology',
+      label: 'טכנולוגיות מתקדמות',
+      href: '#technology-comparison'
+    },
+    {
+      id: 'pricing',
+      label: 'מחירון',
+      href: '#pricing'
+    },
+    {
+      id: 'maintenance',
+      label: 'מדריך תחזוקה',
+      href: '#maintenance'
+    },
+    {
+      id: 'shared-buildings',
+      label: 'בתים משותפים',
+      href: '#shared-buildings'
+    },
+    {
+      id: 'business',
+      label: 'שירותים לעסקים',
+      href: '#business-services'
+    },
+    {
+      id: 'green',
+      label: 'חיסכון במים',
+      href: '#green-guide'
+    }
+  ];
+
+  return (
+    <LeakDetectionLayout
+      seoData={seoData}
+      schemaData={schemaData}
+      heroData={heroData}
+      expertData={expertData}
+      navigationData={navigationData}
+    >
+      {/* Main Content Sections */}
+      <div className="space-y-16">
+        {/* About Section */}
+        <section id="about" className="scroll-mt-32">
+          <div className="bg-white rounded-2xl shadow-lg p-8">
+            <h2 className={sectionHeaderClasses}>
+              איתור נזילות מקצועי בחיפה
+            </h2>
+            <div className="prose max-w-none">
+              <p className="text-lg text-gray-700 leading-relaxed mb-6">
+                אנו מספקים שירות מקצועי לאיתור נזילות בחיפה, עם דגש על שימוש בטכנולוגיה מתקדמת ומומחיות מקצועית. 
+                הצוות שלנו מצויד במיטב הכלים והציוד המתקדם ביותר, כולל מצלמה תרמית FLIR לאיתור מדויק של נזילות סמויות בחיפה.
+              </p>
+              <p className="text-lg text-gray-700 leading-relaxed mb-6">
+                אנו מכסים את כל שכונות חיפה, כולל: הדר, כרמל, נווה שאנן, רמת הנשיא, דניה, רוממה, קריית אליעזר ועוד.
+                הניסיון הרב שצברנו בחיפה מאפשר לנו להכיר היטב את מאפייני הבנייה המקומיים ולספק פתרונות מותאמים במיוחד.
+              </p>
+            </div>
+
+            {/* Service Features Grid */}
+            <div className="grid md:grid-cols-3 gap-6 mt-8">
+              {[
+                {
+                  icon: "🏃‍♂️",
+                  title: "הגעה מהירה בחיפה",
+                  description: "זמן הגעה של עד 30 דקות לכל מקום בחיפה"
+                },
+                {
+                  icon: "🔍",
+                  title: "איתור מדויק",
+                  description: "שימוש במצלמה תרמית מתקדמת לאיתור נזילות ללא הרס"
+                },
+                {
+                  icon: "💰",
+                  title: "מחיר הוגן",
+                  description: "תעריפים שקופים וללא הפתעות, כולל אחריות מלאה"
+                }
+              ].map((feature, index) => (
+                <div key={index} className="bg-blue-50 rounded-xl p-6">
+                  <div className="text-3xl mb-4">{feature.icon}</div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">{feature.title}</h3>
+                  <p className="text-gray-600">{feature.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Local Areas Section */}
+        <section id="areas" className="scroll-mt-32">
+          <div className="bg-gradient-to-br from-blue-50 to-white rounded-2xl shadow-lg p-8">
+            <h2 className={sectionHeaderClasses}>
+              שכונות בהן אנו מספקים שירות בחיפה
+            </h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  area: "מרכז חיפה",
+                  neighborhoods: ["הדר הכרמל", "מרכז הכרמל", "נווה שאנן", "רמת הנשיא", "כרמל צרפתי"]
+                },
+                {
+                  area: "מערב חיפה",
+                  neighborhoods: ["בת גלים", "קריית אליעזר", "נווה דוד", "שער העלייה", "עין הים"]
+                },
+                {
+                  area: "מזרח חיפה",
+                  neighborhoods: ["רמות רמז", "רוממה", "נווה יוסף", "רמת אלון", "דניה"]
+                }
+              ].map((region, index) => (
+                <div key={index} className="bg-white rounded-xl p-6 shadow-md">
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">{region.area}</h3>
+                  <ul className="space-y-2">
+                    {region.neighborhoods.map((neighborhood, idx) => (
+                      <li key={idx} className="flex items-center gap-2 text-gray-700">
+                        <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                        {neighborhood}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Common Issues Section */}
+        <section className="scroll-mt-32">
+          <div className="bg-white rounded-2xl shadow-lg p-8">
+            <h2 className={sectionHeaderClasses}>
+              בעיות נפוצות באיתור נזילות בחיפה
+            </h2>
+            <div className="grid md:grid-cols-2 gap-8">
+              {[
+                {
+                  title: "נזילות בבניינים ותיקים",
+                  description: "בעיות נפוצות בבניינים ותיקים בשכונות כמו הדר והכרמל",
+                  issues: [
+                    "צנרת ישנה ומתפוררת",
+                    "בעיות איטום בגגות",
+                    "נזילות בקירות משותפים",
+                    "בעיות בצנרת הביוב"
+                  ]
+                },
+                {
+                  title: "אתגרי מזג האוויר",
+                  description: "התמודדות עם נזילות הקשורות למזג האוויר הייחודי של חיפה",
+                  issues: [
+                    "חדירת מי גשמים",
+                    "לחות גבוהה",
+                    "קורוזיה בצנרת",
+                    "סדקים בקירות חיצוניים"
+                  ]
+                }
+              ].map((section, index) => (
+                <div key={index} className="bg-gray-50 rounded-xl p-6">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">{section.title}</h3>
+                  <p className="text-gray-600 mb-4">{section.description}</p>
+                  <ul className="space-y-3">
+                    {section.issues.map((issue, idx) => (
+                      <li key={idx} className="flex items-center gap-2 text-gray-700">
+                        <svg className="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        {issue}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Local Testimonials */}
+        <section className="scroll-mt-32">
+          <div className="bg-gradient-to-br from-blue-50 to-white rounded-2xl shadow-lg p-8">
+            <h2 className={sectionHeaderClasses}>
+              לקוחות ממליצים מחיפה והקריות
+            </h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  name: "דני כהן",
+                  location: "כרמל צרפתי, חיפה",
+                  rating: 5,
+                  text: "הגיעו תוך 20 דקות, איתרו את הנזילה במהירות ובמקצועיות. ממליץ בחום!"
+                },
+                {
+                  name: "מירי לוי",
+                  location: "קריית חיים",
+                  rating: 5,
+                  text: "שירות מעולה, מקצועי ואדיב. פתרו לי בעיה שהייתה לי כבר חודשים."
+                },
+                {
+                  name: "יוסי אברהם",
+                  location: "נווה שאנן, חיפה",
+                  rating: 5,
+                  text: "המחיר היה הוגן והעבודה הייתה מקצועית. מומלץ ביותר!"
+                }
+              ].map((testimonial, index) => (
+                <div key={index} className="bg-white rounded-xl p-6 shadow-md">
+                  <div className="flex items-center gap-2 mb-4">
+                    {Array.from({ length: testimonial.rating }).map((_, i) => (
+                      <svg key={i} className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <p className="text-gray-700 mb-4">"{testimonial.text}"</p>
+                  <div className="text-sm">
+                    <p className="font-bold text-gray-900">{testimonial.name}</p>
+                    <p className="text-gray-500">{testimonial.location}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Emergency Services Section */}
+        <section className="scroll-mt-32">
+          <div className="bg-gradient-to-br from-red-50 to-white rounded-2xl shadow-lg p-8">
+            <div className="flex flex-col md:flex-row items-center gap-8">
+              <div className="flex-1">
+                <h2 className={sectionHeaderClasses}>
+                  שירות חירום 24/7 בחיפה והקריות
+                </h2>
+                <p className="text-lg text-gray-700 mb-6">
+                  נזילת מים יכולה להתרחש בכל שעה. אנחנו זמינים 24/7 לכל קריאת חירום באזור חיפה והקריות.
+                </p>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                      <svg className="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900">זמן הגעה מהיר</h3>
+                      <p className="text-gray-600">הגעה תוך 30 דקות לכל מקום בחיפה והקריות</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                      <svg className="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900">זמינות מלאה</h3>
+                      <p className="text-gray-600">שירות 24/7 כולל שבתות וחגים</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-8">
+                  <a
+                    href="tel:052-4516082"
+                    className="inline-flex items-center gap-2 bg-red-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-600 transition-colors"
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    חייגו עכשיו - 052-4516082
+                  </a>
+                </div>
+              </div>
+              <div className="flex-1">
+                <div className="bg-white rounded-xl p-6 shadow-lg">
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">מקרי חירום נפוצים</h3>
+                  <ul className="space-y-3">
+                    {[
+                      "פיצוץ בצינור ראשי",
+                      "הצפה בדירה",
+                      "נזילה מהתקרה",
+                      "פיצוץ בדוד שמש",
+                      "נזילה בצנרת הביוב"
+                    ].map((emergency, index) => (
+                      <li key={index} className="flex items-center gap-2 text-gray-700">
+                        <svg className="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        {emergency}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* מדריך לזיהוי נזילות בחיפה */}
+        <AnimatedSection>
+          <section id="guide" className="scroll-mt-32">
+            <div className="bg-white rounded-2xl shadow-lg p-8">
+              <motion.h2 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className={sectionHeaderClasses}
+              >
+                המדריך המקיף לזיהוי נזילות בבתים בחיפה
+              </motion.h2>
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">סימנים מחשידים לנזילה</h3>
+                    <ul className="space-y-3">
+                      {[
+                        "כתמי רטיבות על הקירות או התקרה",
+                        "עובש או פטריות",
+                        "התקלפות צבע או טפט",
+                        "רצפות רטובות או מתנפחות",
+                        "ריח של עובש או טחב"
+                      ].map((sign, index) => (
+                        <AnimatedListItem key={index} index={index}>
+                          <div className="flex items-center gap-2 text-gray-700">
+                            <motion.svg 
+                              className="w-5 h-5 text-blue-500"
+                              initial={{ scale: 0 }}
+                              animate={{ scale: 1 }}
+                              transition={{ delay: index * 0.1 }}
+                              fill="none" 
+                              stroke="currentColor" 
+                              viewBox="0 0 24 24"
+                            >
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </motion.svg>
+                            {sign}
+                          </div>
+                        </AnimatedListItem>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">בדיקות שתוכלו לבצע בעצמכם</h3>
+                    <ul className="space-y-3">
+                      {[
+                        "בדיקת מד המים כשאין צריכה",
+                        "בדיקת לחץ המים בברזים",
+                        "חיפוש כתמי רטיבות מאחורי רהיטים",
+                        "בדיקת תקינות האיטום במקלחת"
+                      ].map((test, index) => (
+                        <AnimatedListItem key={index} index={index}>
+                          <div className="flex items-center gap-2 text-gray-700">
+                            <motion.svg 
+                              className="w-5 h-5 text-green-500"
+                              whileHover={{ scale: 1.2, rotate: 360 }}
+                              transition={{ duration: 0.3 }}
+                              fill="none" 
+                              stroke="currentColor" 
+                              viewBox="0 0 24 24"
+                            >
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                            </motion.svg>
+                            {test}
+                          </div>
+                        </AnimatedListItem>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                <div className="bg-blue-50 rounded-xl p-6">
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">טיפים חשובים</h3>
+                  <div className="space-y-4">
+                    {[
+                      {
+                        title: "בדיקה תקופתית",
+                        text: "מומלץ לבצע בדיקה יסודית של הבית אחת לחודש"
+                      },
+                      {
+                        title: "תיעוד",
+                        text: "צלמו כתמי רטיבות ועקבו אחר התפשטותם"
+                      },
+                      {
+                        title: "פעולה מהירה",
+                        text: "ככל שמטפלים מוקדם יותר, הנזק והעלויות קטנים יותר"
+                      }
+                    ].map((tip, index) => (
+                      <div key={index} className="bg-white rounded-lg p-4 shadow-sm">
+                        <h4 className="font-bold text-gray-900 mb-2">{tip.title}</h4>
+                        <p className="text-gray-600">{tip.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
+
+        {/* השוואת טכנולוגיות */}
+        <AnimatedSection>
+          <section id="technology-comparison" className="scroll-mt-32">
+            <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl shadow-lg p-8">
+              <motion.h2 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className={sectionHeaderClasses}
+              >
+                טכנולוגיות מתקדמות לאיתור נזילות
+              </motion.h2>
+              <div className="grid md:grid-cols-3 gap-6">
+                {[
+                  {
+                    title: "מצלמה תרמית",
+                    icon: "🎯",
+                    description: "מאתרת נזילות סמויות באמצעות זיהוי הבדלי טמפרטורה",
+                    advantages: [
+                      "איתור מדויק ללא הרס",
+                      "זיהוי נזילות בשלב מוקדם",
+                      "יעילה במיוחד בקירות וברצפות"
+                    ]
+                  },
+                  {
+                    title: "גלאי רטיבות דיגיטלי",
+                    icon: "📱",
+                    description: "מודד את רמת הלחות בחומרי הבנייה",
+                    advantages: [
+                      "מדידה מדויקת של רמת הרטיבות",
+                      "קל לשימוש",
+                      "תוצאות מיידיות"
+                    ]
+                  },
+                  {
+                    title: "מערכת סאונד מתקדמת",
+                    icon: "🔊",
+                    description: "מזהה נזילות באמצעות הקשבה לרעשי מים",
+                    advantages: [
+                      "יעילה לאיתור נזילות בצנרת",
+                      "עובדת גם בצנרת תת-קרקעית",
+                      "דיוק גבוה במיוחד"
+                    ]
+                  }
+                ].map((tech, index) => (
+                  <AnimatedCard key={index} index={index}>
+                    <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                      <motion.div 
+                        className="text-4xl mb-4"
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ type: "spring", stiffness: 300 }}
+                      >
+                        {tech.icon}
+                      </motion.div>
+                      <h3 className="text-xl font-bold text-gray-900 mb-2">{tech.title}</h3>
+                      <p className="text-gray-600 mb-4">{tech.description}</p>
+                      <h4 className="font-bold text-gray-900 mb-2">יתרונות:</h4>
+                      <ul className="space-y-2">
+                        {tech.advantages.map((advantage, idx) => (
+                          <AnimatedListItem key={idx} index={idx}>
+                            <div className="flex items-center gap-2 text-gray-700">
+                              <motion.svg 
+                                className="w-5 h-5 text-green-500"
+                                whileHover={{ scale: 1.2, rotate: 360 }}
+                                transition={{ duration: 0.3 }}
+                                fill="none" 
+                                stroke="currentColor" 
+                                viewBox="0 0 24 24"
+                              >
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                              </motion.svg>
+                              {advantage}
+                            </div>
+                          </AnimatedListItem>
+                        ))}
+                      </ul>
+                    </div>
+                  </AnimatedCard>
+                ))}
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
+
+        {/* מחירון */}
+        <AnimatedSection>
+          <section id="pricing" className="scroll-mt-32">
+            <div className="bg-white rounded-2xl shadow-lg p-8">
+              <motion.h2 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className={sectionHeaderClasses}
+              >
+                מחירון שקוף לשירותי איתור נזילות בחיפה
+              </motion.h2>
+              <div className="grid md:grid-cols-3 gap-6">
+                {[
+                  {
+                    title: "בדיקה בסיסית",
+                    price: "החל מ-350 ₪",
+                    includes: [
+                      "בדיקה ויזואלית",
+                      "שימוש בגלאי רטיבות",
+                      "דוח ממצאים בסיסי"
+                    ]
+                  },
+                  {
+                    title: "בדיקה מקיפה",
+                    price: "החל מ-550 ₪",
+                    includes: [
+                      "בדיקה עם מצלמה תרמית",
+                      "בדיקת לחץ מים",
+                      "דוח מפורט עם המלצות"
+                    ]
+                  },
+                  {
+                    title: "חבילה מורחבת",
+                    price: "החל מ-750 ₪",
+                    includes: [
+                      "שימוש בכל הטכנולוגיות",
+                      "בדיקת תשתיות מקיפה",
+                      "דוח מקצועי מלא",
+                      "ייעוץ לתיקון"
+                    ]
+                  }
+                ].map((pricePackage, index) => (
+                  <AnimatedCard key={index} index={index}>
+                    <motion.div 
+                      className="bg-gradient-to-br from-blue-50 to-white rounded-xl p-6 shadow-md"
+                      whileHover={{ scale: 1.03 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                    >
+                      <h3 className="text-xl font-bold text-gray-900 mb-2">{pricePackage.title}</h3>
+                      <motion.p 
+                        className="text-2xl font-bold text-blue-600 mb-4"
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ type: "spring", stiffness: 400 }}
+                      >
+                        {pricePackage.price}
+                      </motion.p>
+                      <ul className="space-y-3">
+                        {pricePackage.includes.map((item, idx) => (
+                          <AnimatedListItem key={idx} index={idx}>
+                            <div className="flex items-center gap-2 text-gray-700">
+                              <motion.svg 
+                                className="w-5 h-5 text-blue-500"
+                                whileHover={{ scale: 1.2, rotate: 360 }}
+                                transition={{ duration: 0.3 }}
+                                fill="none" 
+                                stroke="currentColor" 
+                                viewBox="0 0 24 24"
+                              >
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                              </motion.svg>
+                              {item}
+                            </div>
+                          </AnimatedListItem>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  </AnimatedCard>
+                ))}
+              </div>
+              <div className="mt-8 p-4 bg-gray-50 rounded-xl">
+                <p className="text-gray-600 text-sm">
+                  * המחירים עשויים להשתנות בהתאם למורכבות העבודה ומיקום הנכס בחיפה
+                </p>
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
+
+        {/* מדריך לתחזוקה */}
+        <section id="maintenance" className="scroll-mt-32">
+          <div className="bg-gradient-to-br from-green-50 to-white rounded-2xl shadow-lg p-8">
+            <h2 className={sectionHeaderClasses}>
+              מדריך לתחזוקת צנרת בחיפה
+            </h2>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4">המלצות עונתיות</h3>
+                <div className="space-y-4">
+                  {[
+                    {
+                      season: "חורף",
+                      tips: [
+                        "בדיקת איטום גגות לפני הגשמים",
+                        "ניקוי מרזבים ותעלות ניקוז",
+                        "בידוד צנרת חיצונית"
+                      ]
+                    },
+                    {
+                      season: "קיץ",
+                      tips: [
+                        "בדיקת מערכת המיזוג וניקוז",
+                        "טיפול במשאבות מים",
+                        "בדיקת צנרת השקיה"
+                      ]
+                    }
+                  ].map((season, index) => (
+                    <div key={index} className="bg-white rounded-xl p-6 shadow-md">
+                      <h4 className="text-lg font-bold text-gray-900 mb-3">{season.season}</h4>
+                      <ul className="space-y-2">
+                        {season.tips.map((tip, idx) => (
+                          <li key={idx} className="flex items-center gap-2 text-gray-700">
+                            <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                            </svg>
+                            {tip}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4">בדיקות תקופתיות מומלצות</h3>
+                <div className="bg-white rounded-xl p-6 shadow-md">
+                  <ul className="space-y-4">
+                    {[
+                      {
+                        interval: "חודשי",
+                        tasks: [
+                          "בדיקת קריאת מד מים",
+                          "בדיקת לחץ מים בברזים",
+                          "חיפוש סימני רטיבות"
+                        ]
+                      },
+                      {
+                        interval: "רבעוני",
+                        tasks: [
+                          "בדיקת אטימות חלונות",
+                          "ניקוי פילטרים",
+                          "בדיקת צנרת גלויה"
+                        ]
+                      },
+                      {
+                        interval: "שנתי",
+                        tasks: [
+                          "בדיקת איטום גג",
+                          "שטיפת קווי ביוב",
+                          "בדיקת תקינות דוד"
+                        ]
+                      }
+                    ].map((check, index) => (
+                      <div key={index}>
+                        <h4 className="font-bold text-gray-900 mb-2">{check.interval}</h4>
+                        <ul className="space-y-2">
+                          {check.tasks.map((task, idx) => (
+                            <li key={idx} className="flex items-center gap-2 text-gray-700">
+                              <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                              </svg>
+                              {task}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* מרכז מידע לבעלי בתים משותפים */}
+        <AnimatedSection>
+          <section id="business" className="scroll-mt-32">
+            <div className="bg-gradient-to-br from-purple-50 to-white rounded-2xl shadow-lg p-8">
+              <motion.h2 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className={sectionHeaderClasses}
+              >
+                מרכז מידע לבעלי בתים משותפים בחיפה
+              </motion.h2>
+              <div className="grid md:grid-cols-2 gap-8">
+                <AnimatedCard index={0}>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-4">זכויות וחובות</h3>
+                    <motion.div 
+                      className="bg-white rounded-xl p-6 shadow-md"
+                      whileHover={{ scale: 1.02 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                    >
+                      <ul className="space-y-4">
+                        {[
+                          {
+                            title: "אחריות דיירים",
+                            points: [
+                              "תחזוקה שוטפת של הדירה",
+                              "דיווח מיידי על נזילות",
+                              "השתתפות בהוצאות משותפות"
+                            ]
+                          },
+                          {
+                            title: "אחריות ועד הבית",
+                            points: [
+                              "טיפול בתשתיות משותפות",
+                              "תיאום בין דיירים",
+                              "ניהול תקציב תחזוקה"
+                            ]
+                          }
+                        ].map((section, index) => (
+                          <motion.div 
+                            key={index}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: index * 0.2 }}
+                          >
+                            <h4 className="font-bold text-gray-900 mb-2">{section.title}</h4>
+                            <ul className="space-y-2">
+                              {section.points.map((point, idx) => (
+                                <AnimatedListItem key={idx} index={idx}>
+                                  <div className="flex items-center gap-2 text-gray-700">
+                                    <motion.svg 
+                                      className="w-5 h-5 text-purple-500"
+                                      whileHover={{ scale: 1.2, rotate: 360 }}
+                                      transition={{ duration: 0.3 }}
+                                      fill="none" 
+                                      stroke="currentColor" 
+                                      viewBox="0 0 24 24"
+                                    >
+                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                    </motion.svg>
+                                    {point}
+                                  </div>
+                                </AnimatedListItem>
+                              ))}
+                            </ul>
+                          </motion.div>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  </div>
+                </AnimatedCard>
+                <AnimatedCard index={1}>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-4">טיפים לוועדי בתים</h3>
+                    <div className="space-y-4">
+                      {[
+                        {
+                          title: "ניהול מונע",
+                          content: "קביעת תוכנית בדיקות תקופתית לתשתיות המשותפות"
+                        },
+                        {
+                          title: "תיעוד",
+                          content: "שמירת היסטוריית תיקונים ובדיקות"
+                        },
+                        {
+                          title: "תקשורת",
+                          content: "עדכון שוטף של הדיירים בנושאי תחזוקה"
+                        }
+                      ].map((tip, index) => (
+                        <motion.div 
+                          key={index}
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: index * 0.2 }}
+                          whileHover={{ scale: 1.03 }}
+                          className="bg-white rounded-xl p-6 shadow-md"
+                        >
+                          <motion.h4 
+                            className="font-bold text-gray-900 mb-2"
+                            whileHover={{ scale: 1.05 }}
+                          >
+                            {tip.title}
+                          </motion.h4>
+                          <p className="text-gray-600">{tip.content}</p>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                </AnimatedCard>
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
+
+        {/* שירותים לעסקים */}
+        <AnimatedSection>
+          <section id="business-services" className="scroll-mt-32">
+            <div className="bg-gradient-to-br from-yellow-50 to-white rounded-2xl shadow-lg p-8">
+              <motion.h2 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className={sectionHeaderClasses}
+              >
+                פתרונות מותאמים לעסקים בחיפה
+              </motion.h2>
+              <div className="grid md:grid-cols-3 gap-6">
+                {[
+                  {
+                    type: "מסעדות ובתי קפה",
+                    icon: "🍽️",
+                    services: [
+                      "איתור נזילות במטבחים תעשייתיים",
+                      "טיפול בצנרת ביוב מסחרית",
+                      "פתרונות למערכות מים מסחריות"
+                    ]
+                  },
+                  {
+                    type: "בתי מלון",
+                    icon: "🏨",
+                    services: [
+                      "בדיקות תקופתיות מקיפות",
+                      "טיפול בנזילות בחדרי אמבטיה",
+                      "מערכות איתור נזילות אוטומטיות"
+                    ]
+                  },
+                  {
+                    type: "משרדים ומסחר",
+                    icon: "🏢",
+                    services: [
+                      "איתור נזילות בתשתיות בניין",
+                      "טיפול במערכות מיזוג",
+                      "פתרונות לחניונים תת-קרקעיים"
+                    ]
+                  }
+                ].map((business, index) => (
+                  <AnimatedCard key={index} index={index}>
+                    <motion.div 
+                      className="bg-white rounded-xl p-6 shadow-md"
+                      whileHover={{ scale: 1.05, y: -5 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                    >
+                      <motion.div 
+                        className="text-4xl mb-4"
+                        whileHover={{ scale: 1.2, rotate: 10 }}
+                        transition={{ type: "spring", stiffness: 500 }}
+                      >
+                        {business.icon}
+                      </motion.div>
+                      <h3 className="text-xl font-bold text-gray-900 mb-4">{business.type}</h3>
+                      <ul className="space-y-3">
+                        {business.services.map((service, idx) => (
+                          <AnimatedListItem key={idx} index={idx}>
+                            <div className="flex items-center gap-2 text-gray-700">
+                              <motion.svg 
+                                className="w-5 h-5 text-yellow-500"
+                                whileHover={{ scale: 1.2, rotate: 360 }}
+                                transition={{ duration: 0.3 }}
+                                fill="none" 
+                                stroke="currentColor" 
+                                viewBox="0 0 24 24"
+                              >
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                              </motion.svg>
+                              {service}
+                            </div>
+                          </AnimatedListItem>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  </AnimatedCard>
+                ))}
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
+
+        {/* מדריך ירוק */}
+        <AnimatedSection>
+          <section id="green-guide" className="scroll-mt-32">
+            <div className="bg-gradient-to-br from-green-50 to-white rounded-2xl shadow-lg p-8">
+              <motion.h2 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className={sectionHeaderClasses}
+              >
+                המדריך הירוק לחיסכון במים
+              </motion.h2>
+              <div className="grid md:grid-cols-2 gap-8">
+                <AnimatedCard index={0}>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-4">טיפים לחיסכון במים</h3>
+                    <motion.div 
+                      className="bg-white rounded-xl p-6 shadow-md"
+                      whileHover={{ scale: 1.02 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                    >
+                      <ul className="space-y-4">
+                        {[
+                          {
+                            title: "התקנת אביזרי חיסכון",
+                            description: "חסכמים, ברזים חכמים ומכלי הדחה דו-כמותיים"
+                          },
+                          {
+                            title: "ניטור צריכה",
+                            description: "מעקב אחר צריכת המים ואיתור חריגות"
+                          },
+                          {
+                            title: "תחזוקה מונעת",
+                            description: "בדיקות תקופתיות ותיקון נזילות קטנות"
+                          }
+                        ].map((tip, index) => (
+                          <motion.div 
+                            key={index}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: index * 0.2 }}
+                            className="flex items-start gap-4"
+                          >
+                            <motion.div 
+                              className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center"
+                              whileHover={{ scale: 1.2, rotate: 360 }}
+                              transition={{ duration: 0.3 }}
+                            >
+                              <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                              </svg>
+                            </motion.div>
+                            <div>
+                              <motion.h4 
+                                className="font-bold text-gray-900 mb-1"
+                                whileHover={{ scale: 1.05 }}
+                              >
+                                {tip.title}
+                              </motion.h4>
+                              <p className="text-gray-600">{tip.description}</p>
+                            </div>
+                          </motion.div>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  </div>
+                </AnimatedCard>
+                <AnimatedCard index={1}>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-4">השפעה סביבתית</h3>
+                    <div className="space-y-4">
+                      {[
+                        {
+                          title: "חיסכון במים",
+                          content: "נזילה קטנה יכולה לבזבז עד 200 ליטר מים ביום"
+                        },
+                        {
+                          title: "חיסכון באנרגיה",
+                          content: "טיפול בנזילות מפחית את הצורך בשאיבת מים ומונע בזבוז אנרגיה"
+                        },
+                        {
+                          title: "הפחתת זיהום",
+                          content: "מניעת נזילות מפחיתה את העומס על מערכות הביוב העירוניות"
+                        }
+                      ].map((impact, index) => (
+                        <motion.div 
+                          key={index}
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: index * 0.2 }}
+                          whileHover={{ scale: 1.03 }}
+                          className="bg-white rounded-xl p-6 shadow-md"
+                        >
+                          <motion.h4 
+                            className="font-bold text-gray-900 mb-2"
+                            whileHover={{ scale: 1.05 }}
+                          >
+                            {impact.title}
+                          </motion.h4>
+                          <p className="text-gray-600">{impact.content}</p>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                </AnimatedCard>
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
+      </div>
+    </LeakDetectionLayout>
+  );
+}

@@ -1,0 +1,752 @@
+"use client";
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+
+// אנימציות בסיסיות
+const fadeInUp = {
+  initial: { opacity: 0, y: 60 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6 }
+};
+
+const staggerChildren = {
+  animate: {
+    transition: {
+      staggerChildren: 0.2
+    }
+  }
+};
+
+const slideIn = {
+  initial: { opacity: 0, x: -60 },
+  animate: { opacity: 1, x: 0 },
+  transition: { duration: 0.6 }
+};
+
+export default function MigdalHaemekLeakDetectionPage() {
+  // SEO Data
+  const seoData = {
+    title: 'איתור נזילות במגדל העמק | מומחה לאיתור נזילה במגדל העמק',
+    description: 'שירות מקצועי לאיתור נזילות במגדל העמק 24/7 🔍 מומחים באיתור נזילה בקירות ומתחת לריצוף במגדל העמק ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
+    keywords: 'איתור נזילות במגדל העמק, איתור נזילה במגדל העמק, מאתר נזילות מגדל העמק, בדיקת נזילות מגדל העמק, חברת איתור נזילות מגדל העמק, איתור נזילה מגדל העמק, נזילה במגדל העמק, נזילות מים מגדל העמק',
+    ogTitle: 'איתור נזילות במגדל העמק | מומחה מקצועי לאיתור נזילה',
+    ogDescription: 'שירות מקצועי לאיתור נזילות במגדל העמק. מומחים באיתור נזילות בכל שכונות מגדל העמק עם ציוד מתקדם ומחירים הוגנים. הגעה מהירה 24/7 לכל מקום במגדל העמק',
+    ogImage: '/images/migdal-haemek-leak-detection.jpg'
+  };
+
+  // Schema.org Data
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'אשף האינסטלציה - איתור נזילות במגדל העמק',
+    description: 'שירות מקצועי לאיתור נזילות במגדל העמק. מומחים באיתור נזילות בכל שכונות העיר עם ציוד מתקדם וטכנולוגיה חדישה.',
+    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/migdal-haemek',
+    telephone: '052-4516082',
+    priceRange: '₪₪₪',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'שירות בכל שכונות מגדל העמק',
+      addressLocality: 'מגדל העמק',
+      addressRegion: 'צפון',
+      postalCode: '2310001',
+      addressCountry: 'IL'
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 32.675556,
+      longitude: 35.241667
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'מגדל העמק',
+      sameAs: 'https://he.wikipedia.org/wiki/מגדל_העמק'
+    },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Sunday',
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday'
+      ],
+      opens: '00:00',
+      closes: '23:59'
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'שירותי איתור נזילות במגדל העמק',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילות במצדל העמק',
+            description: 'שירות מקצועי לאיתור נזילות בכל שכונות מגדל העמק באמצעות מצלמה תרמית FLIR מתקדמת'
+          }
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילות מתחת לריצוף במגדל העמק',
+            description: 'איתור נזילות מקצועי מתחת לריצוף בכל רחבי מגדל העמק ללא הרס'
+          }
+        }
+      ]
+    },
+    review: {
+      '@type': 'Review',
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: '5',
+        bestRating: '5'
+      },
+      author: {
+        '@type': 'Person',
+        name: 'יוסי כהן'
+      },
+      reviewBody: 'שירות מעולה ומקצועי! הגיעו תוך חצי שעה למגדל העמק ואיתרו את הנזילה במהירות. ממליץ בחום!'
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '89',
+      bestRating: '5',
+      worstRating: '1'
+    }
+  };
+
+  // Hero Section Data
+  const heroData = {
+    title: 'איתור נזילות במגדל העמק',
+    subtitle: 'שירות מקצועי 24/7 בכל שכונות מגדל העמק',
+    description: 'צוות מומחים מקצועי לאיתור נזילות בכל רחבי מגדל העמק. מצוידים במצלמה תרמית ומכשור מתקדם, מגיעים תוך 30 דקות לכל מקום במגדל העמק. שירות אמין ומחירים הוגנים.',
+    mainImage: {
+      src: '/images/migdal-haemek-leak-detection.jpg',
+      alt: 'איתור נזילות במגדל העמק - צוות מקצועי עם מצלמה תרמית'
+    },
+    breadcrumbs: [
+      {
+        label: 'עמוד הבית',
+        href: '/'
+      },
+      {
+        label: 'איתור נזילות',
+        href: '/leak-detection'
+      },
+      {
+        label: 'מגדל העמק',
+        href: '/leak-detection/service-areas/migdal-haemek'
+      }
+    ]
+  };
+
+  // Expert Section Data
+  const expertData = {
+    title: 'המומחים לאיתור נזילות במגדל העמק',
+    subtitle: 'הטכנולוגיה המתקדמת ביותר במגדל העמק',
+    description: 'צוות המומחים שלנו במגדל העמק מצויד במיטב הטכנולוגיה לאיתור נזילות. אנו משתמשים במצלמה תרמית FLIR E96 ומכשור מתקדם נוסף לאיתור מדויק של כל נזילה בעיר.',
+    image: {
+      src: '/images/leak-detection-expert-migdal-haemek.jpg',
+      alt: 'מומחה לאיתור נזילות במגדל העמק עם מצלמה תרמית'
+    },
+    stats: [
+      {
+        value: '98%',
+        label: 'הצלחה באיתור במגדל העמק',
+        icon: '🎯'
+      },
+      {
+        value: '30',
+        label: 'דקות הגעה לכל מקום בעיר',
+        icon: '⚡'
+      },
+      {
+        value: '24/7',
+        label: 'זמינות בכל שכונות העיר',
+        icon: '🕒'
+      }
+    ],
+    features: [
+      {
+        title: 'מצלמה תרמית מתקדמת',
+        description: 'איתור נזילות מדויק בכל מגדל העמק'
+      },
+      {
+        title: 'צוות מקצועי מקומי',
+        description: 'מכיר כל פינה במגדל העמק'
+      }
+    ]
+  };
+
+  // Navigation Data
+  const navigationData = [
+    {
+      id: 'about',
+      label: 'אודות השירות',
+      href: '#about'
+    },
+    {
+      id: 'services',
+      label: 'השירותים שלנו',
+      href: '#services'
+    },
+    {
+      id: 'areas',
+      label: 'אזורי שירות',
+      href: '#areas'
+    },
+    {
+      id: 'technology',
+      label: 'טכנולוגיה מתקדמת',
+      href: '#technology'
+    },
+    {
+      id: 'prevention',
+      label: 'מדריך מניעה',
+      href: '#prevention'
+    },
+    {
+      id: 'faq',
+      label: 'שאלות נפוצות',
+      href: '#faq'
+    },
+    {
+      id: 'comparison',
+      label: 'השוואת שיטות',
+      href: '#comparison'
+    },
+    {
+      id: 'membership',
+      label: 'תכנית חברות',
+      href: '#membership'
+    },
+    {
+      id: 'contact',
+      label: 'צור קשר',
+      href: '#contact'
+    }
+  ];
+
+  return (
+    <LeakDetectionLayout
+      seoData={seoData}
+      schemaData={schemaData}
+      heroData={heroData}
+      expertData={expertData}
+      navigationData={navigationData}
+    >
+      {/* Main Content */}
+      <div className="space-y-12">
+        {/* אודות השירות */}
+        <motion.section
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeInUp}
+          id="about"
+          className="bg-white rounded-2xl shadow-lg p-8"
+        >
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            איתור נזילות מקצועי במגדל העמק
+          </h2>
+          <div className="prose max-w-none">
+            <p className="text-lg text-gray-700 leading-relaxed mb-6">
+              אנו מספקים שירות מקצועי לאיתור נזילות בכל שכונות מגדל העמק. הצוות המקומי שלנו מכיר היטב את מאפייני הבנייה הייחודיים של העיר ומצויד במיטב הטכנולוגיה המתקדמת, כולל מצלמה תרמית FLIR E96, מערכת גז חנקן לאיתור נזילות וציוד מתקדם נוסף.
+            </p>
+            <p className="text-lg text-gray-700 leading-relaxed mb-6">
+              השירות שלנו מתמחה באיתור נזילות מים בכל מחבי מגדל העמק: בשכונות החדשות והוותיקות, באזור התעשייה, במרכז העיר ובכל מקום אחר. אנו מגיעים במהירות לכל קריאה בעיר, עם זמן הגעה ממוצע של 30 דקות.
+            </p>
+          </div>
+
+          {/* יתרונות השירות */}
+          <div className="grid md:grid-cols-3 gap-6 mt-8">
+            <div className="bg-blue-50 rounded-xl p-6">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
+                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold">מקצועיות</h3>
+              </div>
+              <p className="text-gray-600">צוות מקצועי עם ניסיון של למעלה מ-20 שנה בתחום</p>
+            </div>
+
+            <div className="bg-green-50 rounded-xl p-6">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
+                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold">זמינות</h3>
+              </div>
+              <p className="text-gray-600">שירות זמין 24/7 עם הגעה מהירה תוך 30 דקות</p>
+            </div>
+
+            <div className="bg-purple-50 rounded-xl p-6">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center">
+                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold">אמינות</h3>
+              </div>
+              <p className="text-gray-600">100% הצלחה באיתור נזילות עם אחריות מלאה</p>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* שירותים מיוחדים למגדל העמק */}
+        <section id="services" className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+            שירותי איתור נזילות במגדל העמק
+          </h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-gray-50 rounded-xl p-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">איתור נזילות בקירות במגדל העמק</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-3">
+                  <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-gray-700">מצלמה תרמית מתקדמת לאיתור מדויק</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-gray-700">איתור ללא הרס בכל שכונות העיר</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-gray-700">פתרון מהיר לכל סוגי הנזילות</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* אזורי שירות */}
+        <section id="areas" className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+            שכונות וקהילות במגדל העמק
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-gray-50 rounded-xl p-6">
+              <h3 className="font-bold text-gray-900 mb-3">שכונות מגורים</h3>
+              <ul className="space-y-2">
+                <li className="text-gray-700">רובע יזרעאל</li>
+                <li className="text-gray-700">נווה שאנן</li>
+                <li className="text-gray-700">רמת יזרעאל</li>
+                <li className="text-gray-700">גבעת המורה</li>
+                <li className="text-gray-700">שכונת הבנים</li>
+                <li className="text-gray-700">קריית רבין</li>
+              </ul>
+            </div>
+
+            <div className="bg-gray-50 rounded-xl p-6">
+              <h3 className="font-bold text-gray-900 mb-3">אזורים נרכזיים</h3>
+              <ul className="space-y-2">
+                <li className="text-gray-700">מרכז העיר</li>
+                <li className="text-gray-700">מרכז מסחרי</li>
+                <li className="text-gray-700">קניון העמק</li>
+                <li className="text-gray-700">רחוב ראשי</li>
+                <li className="text-gray-700">מתחם הספורט</li>
+              </ul>
+            </div>
+
+            <div className="bg-gray-50 rounded-xl p-6">
+              <h3 className="font-bold text-gray-900 mb-3">אזורי תעשייה</h3>
+              <ul className="space-y-2">
+                <li className="text-gray-700">פארק התעשייה</li>
+                <li className="text-gray-700">אזור תעשייה צפוני</li>
+                <li className="text-gray-700">אזור תעשייה דרומי</li>
+                <li className="text-gray-700">מתחם העסקים</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* צור קשר */}
+        <section id="contact" className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl shadow-lg p-8 text-white">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold mb-4">צרו קשר עכשיו</h2>
+            <p className="text-xl text-blue-100">
+              זמינים 24/7 לכל קריאה באזור מגדל העמק והסביבה
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-white/10 backdrop-blur rounded-xl p-6">
+              <h3 className="text-xl font-bold mb-4">פרטי התקשרות</h3>
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  <span>052-4516082</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span>info@ashaf-insta.co.il</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur rounded-xl p-6">
+              <h3 className="text-xl font-bold mb-4">שעות פעילות</h3>
+              <div className="space-y-2">
+                <div className="flex justify-between">
+                  <span>ימים א'-ה'</span>
+                  <span>24/7</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>יום ו'</span>
+                  <span>24/7</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>שבת</span>
+                  <span>24/7</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* סקשן טכנולוגיה מתקדמת */}
+        <motion.section
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          id="technology"
+          className="bg-white rounded-2xl shadow-lg p-8 mb-12"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            הטכנולוגיה המתקדמת ביותר לאיתור נזילות במגדל העמק
+          </motion.h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <motion.div variants={staggerChildren} className="space-y-6">
+              <motion.div variants={slideIn} className="bg-blue-50 rounded-xl p-6 hover:scale-105 transition-transform">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                  <span className="text-2xl">📸</span>
+                  מצלמה תרמית FLIR E96
+                </h3>
+                <p className="text-gray-700">
+                  מאתרת נזילות מוסתרות בקירות ובתקרות ללא צורך בהרס. מדויקת במיוחד לתנאי הבנייה במגדל העמק.
+                </p>
+              </motion.div>
+              <motion.div variants={slideIn} className="bg-green-50 rounded-xl p-6 hover:scale-105 transition-transform">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                  <span className="text-2xl">🔍</span>
+                  מערכת גז חנקן מתקדמת
+                </h3>
+                <p className="text-gray-700">
+                  לאיתור נזילות בצנרת מים וביוב מתחת לריצוף, מותאמת במיוחד למבנים ותיקים וחדשים.
+                </p>
+              </motion.div>
+              <motion.div variants={slideIn} className="bg-purple-50 rounded-xl p-6 hover:scale-105 transition-transform">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                  <span className="text-2xl">🎯</span>
+                  מכשור אקוסטי חדשני
+                </h3>
+                <p className="text-gray-700">
+                  מזהה נזילות על ידי הקשבה לרעשי מים בצנרת, אידיאלי לבנייני מגורים בשכונות מגדל העמק.
+                </p>
+              </motion.div>
+            </motion.div>
+            <motion.div
+              variants={fadeInUp}
+              className="relative rounded-xl overflow-hidden h-[500px]"
+            >
+              <img
+                src="/images/thermal-camera-leak.jpg"
+                alt="מצלמה תרמית לאיתור נזילות במגדל העמק"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* סקשן מדריך מניעה */}
+        <motion.section
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          id="prevention"
+          className="bg-gradient-to-br from-blue-50 to-white rounded-2xl shadow-lg p-8 mb-12"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            המדריך המקיף למניעת נזילות במגדל העמק
+          </motion.h2>
+          <motion.div variants={staggerChildren} className="grid md:grid-cols-3 gap-6">
+            <motion.div variants={fadeInUp} className="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow">
+              <div className="text-2xl mb-4">🚰</div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">סימנים מוקדמים לנזילות</h3>
+              <ul className="space-y-2 text-gray-700">
+                <li>• כתמי רטיבות על הקירות</li>
+                <li>• עובש או פטריות</li>
+                <li>• חשבון מים גבוה מהרגיל</li>
+                <li>• ריח לא נעים</li>
+                <li>• סדקים בקירות או ברצפה</li>
+              </ul>
+            </motion.div>
+            <motion.div variants={fadeInUp} className="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow">
+              <div className="text-2xl mb-4">🔧</div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">טיפים למניעה</h3>
+              <ul className="space-y-2 text-gray-700">
+                <li>• בדיקה תקופתית של צנרת</li>
+                <li>• ניקוי קבוע של גגות וניקוזים</li>
+                <li>• מעקב אחר חשבונות המים</li>
+                <li>• תחזוקה שוטפת של אביזרי אינסטלציה</li>
+                <li>• איטום נכון של חדרים רטובים</li>
+              </ul>
+            </motion.div>
+            <motion.div variants={fadeInUp} className="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-shadow">
+              <div className="text-2xl mb-4">📅</div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">המלצות לתחזוקה</h3>
+              <ul className="space-y-2 text-gray-700">
+                <li>• בדיקת איטום כל שנתיים</li>
+                <li>• החלפת אטמים כל 3-5 שנים</li>
+                <li>• ניקוי מסנני מים כל חודש</li>
+                <li>• בדיקת לחץ מים שנתית</li>
+                <li>• סקר תרמי כל 3 שנים</li>
+              </ul>
+            </motion.div>
+          </motion.div>
+        </motion.section>
+
+        {/* סקשן שאלות נפוצות */}
+        <motion.section
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          id="faq"
+          className="bg-white rounded-2xl shadow-lg p-8 mb-12"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            שאלות נפוצות על איתור נזילות במגדל העמק
+          </motion.h2>
+          <motion.div variants={staggerChildren} className="space-y-4">
+            <motion.details variants={slideIn} className="bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">
+              <summary className="text-xl font-bold text-gray-900 cursor-pointer">מה העלות של איתור נזילה במגדל העמק?</summary>
+              <p className="mt-4 text-gray-700">
+                העלות מתחילה מ-400 ₪ ומשתנה בהתאם למורכבות האיתור והטכנולוגיה הנדרשת. אנו מציעים הצעת מחיר מדויקת לאחר הבנת פרטי המקרה.
+              </p>
+            </motion.details>
+            <motion.details variants={slideIn} className="bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">
+              <summary className="text-xl font-bold text-gray-900 cursor-pointer">כמה זמן לוקח לאתר נזילה?</summary>
+              <p className="mt-4 text-gray-700">
+                ברוב המקרים, איתור הנזילה אורך בין שעה לשעתיים. אנו מגיעים תוך 30 דקות לכל מקום במגדל העמק.
+              </p>
+            </motion.details>
+            <motion.details variants={slideIn} className="bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">
+              <summary className="text-xl font-bold text-gray-900 cursor-pointer">האם יש צורך לשבור קירות או רצפה?</summary>
+              <p className="mt-4 text-gray-700">
+                בזכות הטכנולוגיה המתקדמת שלנו, ברוב המקרים אין צורך בהרס. אנו מאתרים את הנזילה באופן לא הרסני.
+              </p>
+            </motion.details>
+            <motion.details variants={slideIn} className="bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">
+              <summary className="text-xl font-bold text-gray-900 cursor-pointer">האם אתם נותנים אחריות על האיתור?</summary>
+              <p className="mt-4 text-gray-700">
+                כן, אנו מעניקים אחריות מלאה על דיוק האיתור. במקרה נדיר של טעות, נחזור ונאתר מחדש ללא עלות נוספת.
+              </p>
+            </motion.details>
+          </motion.div>
+        </motion.section>
+
+        {/* סקשן השוואת שיטות איתור */}
+        <motion.section
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeInUp}
+          id="comparison"
+          className="bg-white rounded-2xl shadow-lg p-8 mb-12"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            השוואת שיטות איתור נזילות במגדל העמק
+          </motion.h2>
+          <motion.div variants={fadeInUp} className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="bg-blue-50">
+                  <th className="p-4 text-right border-b">שיטת איתור</th>
+                  <th className="p-4 text-right border-b">יתרונות</th>
+                  <th className="p-4 text-right border-b">מתאים במיוחד ל</th>
+                  <th className="p-4 text-right border-b">זמן איתור ממוצע</th>
+                </tr>
+              </thead>
+              <motion.tbody variants={staggerChildren}>
+                <motion.tr variants={slideIn} className="border-b hover:bg-gray-50 transition-colors">
+                  <td className="p-4 font-bold">מצלמה תרמית</td>
+                  <td className="p-4">איתור מדויק ללא הרס</td>
+                  <td className="p-4">קירות, תקרות, רצפות</td>
+                  <td className="p-4">60-90 דקות</td>
+                </motion.tr>
+                <motion.tr variants={slideIn} className="border-b hover:bg-gray-50 transition-colors">
+                  <td className="p-4 font-bold">גז חנקן</td>
+                  <td className="p-4">יעיל לצנרת תת-קרקעית</td>
+                  <td className="p-4">צנרת מים וביוב</td>
+                  <td className="p-4">90-120 דקות</td>
+                </motion.tr>
+                <motion.tr variants={slideIn} className="border-b hover:bg-gray-50 transition-colors">
+                  <td className="p-4 font-bold">בדיקה אקוסטית</td>
+                  <td className="p-4">מהיר ויעיל</td>
+                  <td className="p-4">צנרת גלויה</td>
+                  <td className="p-4">30-60 דקות</td>
+                </motion.tr>
+                <motion.tr variants={slideIn} className="hover:bg-gray-50 transition-colors">
+                  <td className="p-4 font-bold">צילום וידאו</td>
+                  <td className="p-4">תיעוד מלא של המערכת</td>
+                  <td className="p-4">ביוב וניקוז</td>
+                  <td className="p-4">60-90 דקות</td>
+                </motion.tr>
+              </motion.tbody>
+            </table>
+          </motion.div>
+        </motion.section>
+
+        {/* סקשן תכנית חברי אשף */}
+        <motion.section
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          id="membership"
+          className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-lg p-8 mb-12 text-white"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-6 text-center">
+            תכנית חברי אשף - בלעדי לתושבי מגדל העמק
+          </motion.h2>
+          <motion.div variants={staggerChildren} className="grid md:grid-cols-3 gap-6">
+            <motion.div 
+              variants={fadeInUp}
+              whileHover={{ scale: 1.03 }}
+              className="bg-white/10 backdrop-blur rounded-xl p-6"
+            >
+              <h3 className="text-xl font-bold mb-4">חבילה בסיסית</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>בדיקה שנתית מקיפה</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>10% הנחה על שירותים</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>קדימות בתור</span>
+                </li>
+              </ul>
+              <div className="mt-6">
+                <span className="text-2xl font-bold">₪99</span>
+                <span className="text-sm">/לחודש</span>
+              </div>
+            </motion.div>
+
+            <motion.div
+              variants={fadeInUp}
+              whileHover={{ scale: 1.03 }}
+              className="bg-white/20 backdrop-blur rounded-xl p-6 transform scale-105"
+            >
+              <div className="absolute top-0 right-0 bg-yellow-400 text-blue-900 px-3 py-1 rounded-bl-xl rounded-tr-xl text-sm font-bold">
+                מומלץ
+              </div>
+              <h3 className="text-xl font-bold mb-4">חבילה מורחבת</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>בדיקה חצי שנתית</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>20% הנחה על שירותים</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>שירות VIP תוך שעה</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>סקר תרמי שנתי</span>
+                </li>
+              </ul>
+              <div className="mt-6">
+                <span className="text-2xl font-bold">₪179</span>
+                <span className="text-sm">/לחודש</span>
+              </div>
+            </motion.div>
+
+            <motion.div
+              variants={fadeInUp}
+              whileHover={{ scale: 1.03 }}
+              className="bg-white/10 backdrop-blur rounded-xl p-6"
+            >
+              <h3 className="text-xl font-bold mb-4">חבילה עסקית</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>בדיקה רבעונית</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>30% הנחה על שירותים</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>שירות תוך 30 דקות</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>סקר תרמי רבעוני</span>
+                </li>
+              </ul>
+              <div className="mt-6">
+                <span className="text-2xl font-bold">₪299</span>
+                <span className="text-sm">/לחודש</span>
+              </div>
+            </motion.div>
+          </motion.div>
+        </motion.section>
+      </div>
+    </LeakDetectionLayout>
+  );
+}

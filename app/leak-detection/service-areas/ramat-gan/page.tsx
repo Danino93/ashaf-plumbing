@@ -1,0 +1,1441 @@
+"use client";
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+
+// אנימציות בסיסיות
+const fadeInUp = {
+  initial: { opacity: 0, y: 60 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, ease: "easeOut" }
+};
+
+const staggerChildren = {
+  animate: {
+    transition: {
+      staggerChildren: 0.2
+    }
+  }
+};
+
+const fadeInScale = {
+  initial: { opacity: 0, scale: 0.9 },
+  animate: { opacity: 1, scale: 1 },
+  transition: { duration: 0.5, ease: "easeOut" }
+};
+
+export default function RamatGanLeakDetection() {
+  const seoData = {
+    title: "איתור נזילות ברמת גן | מומחים לגילוי נזילות 24/7 | אשף האינסטלציה",
+    description: "שירות מקצועי לאיתור וגילוי נזילות ברמת גן ⭐ צוות מומחים עם ציוד מתקדם 🔍 מצלמה טרמית וציוד חדשני ✅ זמינות 24/7 ✅ תגובה מהירה ✅ מחירים הוגנים",
+    keywords: "איתור נזילות ברמת גן, גילוי נזילות ברמת גן, בדיקת נזילות ברמת גן, חברת איתור נזילות ברמת גן, מומחה לאיתור נזילות ברמת גן",
+    ogTitle: "איתור נזילות ברמת גן | שירות מקצועי 24/7",
+    ogDescription: "שירות מקצועי לאיתור נזילות ברמת גן עם ציוד מתקדם ומצלמה טרמית. מומחים בגילוי נזילות בבתים, בניינים ועסקים. זמינות 24/7 ומחירים הוגנים.",
+    ogImage: "/images/leak-detection-ramat-gan.jpg"
+  };
+
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "אשף האינסטלציה - איתור נזילות ברמת גן",
+    "description": "שירות מקצועי לאיתור וגילוי נזילות ברמת גן. צוות מומחים עם ציוד מתקדם הכולל מצלמה טרמית וציוד חדשני. זמינות 24/7, תגובה מהירה ומחירים הוגנים.",
+    "url": "https://www.ashaf-inst.co.il/leak-detection/service-areas/ramat-gan",
+    "telephone": "052-4516082",
+    "priceRange": "₪₪",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "רמת גן",
+      "addressRegion": "מרכז",
+      "addressCountry": "IL"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 32.0684,
+      "longitude": 34.8248
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "רמת גן",
+      "sameAs": "https://he.wikipedia.org/wiki/רמת_גן"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "שירותי איתור נזילות ברמת גן",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "איתור נזילות מים בקירות",
+            "description": "שירות מקצועי לאיתור נזילות מים בקירות באמצעות מצלמה טרמית וציוד מתקדם"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "גילוי נזילות מים ברצפה",
+            "description": "איתור מדויק של נזילות מים ברצפה באמצעות ציוד חדשני ומתקדם"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "בדיקת נזילות בצנרת",
+            "description": "בדיקה מקיפה של מערכת הצנרת לאיתור נזילות באמצעות ציוד מתקדם"
+          }
+        }
+      ]
+    },
+    "review": {
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5",
+        "bestRating": "5"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "דני כהן"
+      },
+      "reviewBody": "שירות מעולה ומקצועי! הגיעו במהירות ואיתרו את הנזילה בדיוק רב. ממליץ בחום!"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "120",
+      "bestRating": "5",
+      "worstRating": "1"
+    }
+  };
+
+  const heroData = {
+    title: "איתור נזילות ברמת גן",
+    subtitle: "שירות מקצועי 24/7",
+    description: "צוות המומחים שלנו מספק שירות מקצועי לאיתור נזילות ברמת גן והסביבה. אנו משתמשים בטכנולוגיה המתקדמת ביותר כולל מצלמה טרמית, גלאי רטיבות דיגיטליים וציוד חדשני לאיתור מדויק של נזילות.",
+    mainImage: {
+      src: "/images/leak-detection-ramat-gan.jpg",
+      alt: "איתור נזילות ברמת גן - צוות מקצועי עם ציוד מתקדם"
+    },
+    breadcrumbs: [
+      {
+        label: "דף הבית",
+        href: "/"
+      },
+      {
+        label: "איתור נזילות",
+        href: "/leak-detection"
+      },
+      {
+        label: "אזורי שירות",
+        href: "/leak-detection/service-areas"
+      },
+      {
+        label: "רמת גן",
+        href: "/leak-detection/service-areas/ramat-gan"
+      }
+    ]
+  };
+
+  const expertData = {
+    title: "המומחים לאיתור נזילות ברמת גן",
+    subtitle: "טכנולוגיה מתקדמת ושירות מקצועי",
+    description: "אנו מתמחים באיתור נזילות בכל רחבי רמת גן, משכונת הגפן ועד תל בנימין. צוות המומחים שלנו משתמש בציוד המתקדם ביותר בשוק, כולל מצלמה טרמית, גלאי רטיבות וציוד חדשני נוסף לאיתור מדויק של נזילות.",
+    image: {
+      src: "/images/leak-detection-expert.jpg",
+      alt: "צוות מומחה לאיתור נזילות ברמת גן"
+    },
+    stats: [
+      {
+        value: "98%",
+        label: "דיוק באיתור",
+        icon: "🎯"
+      },
+      {
+        value: "30",
+        label: "דקות הגעה",
+        icon: "⚡"
+      },
+      {
+        value: "24/7",
+        label: "זמינות",
+        icon: "🕒"
+      }
+    ],
+    features: [
+      {
+        title: "מצלמה טרמית מתקדמת",
+        description: "איתור נזילות בקירות ללא הרס"
+      },
+      {
+        title: "גלאי רטיבות דיגיטליים",
+        description: "זיהוי מדויק של מקור הנזילה"
+      }
+    ]
+  };
+
+  const navigationData = [
+    {
+      id: "about",
+      label: "אודות",
+      href: "#about"
+    },
+    {
+      id: "advantages",
+      label: "יתרונות",
+      href: "#advantages"
+    },
+    {
+      id: "process",
+      label: "תהליך העבודה",
+      href: "#process"
+    },
+    {
+      id: "why-important",
+      label: "חשיבות הטיפול",
+      href: "#why-important"
+    },
+    {
+      id: "service-areas",
+      label: "אזורי שירות",
+      href: "#service-areas"
+    },
+    {
+      id: "seasonal-guide",
+      label: "מדריך עונתי",
+      href: "#seasonal-guide"
+    },
+    {
+      id: "building-guide",
+      label: "מדריך לוועדי בתים",
+      href: "#building-guide"
+    },
+    {
+      id: "technology",
+      label: "טכנולוגיה",
+      href: "#technology"
+    },
+    {
+      id: "faq",
+      label: "שאלות נפוצות",
+      href: "#faq"
+    },
+    {
+      id: "insurance",
+      label: "ביטוח נזקי מים",
+      href: "#insurance"
+    },
+    {
+      id: "buyers-guide",
+      label: "מדריך לרוכשי דירות",
+      href: "#buyers-guide"
+    },
+    {
+      id: "water-saving",
+      label: "חיסכון במים",
+      href: "#water-saving"
+    },
+    {
+      id: "maintenance",
+      label: "מדריך תחזוקה",
+      href: "#maintenance"
+    }
+  ];
+
+  return (
+    <LeakDetectionLayout
+      seoData={seoData}
+      schemaData={schemaData}
+      heroData={heroData}
+      expertData={expertData}
+      navigationData={navigationData}
+    >
+      <motion.div 
+        className="space-y-16"
+        initial="initial"
+        animate="animate"
+        variants={staggerChildren}
+      >
+        {/* אודות השירות */}
+        <motion.section 
+          id="about" 
+          className="relative overflow-hidden"
+          variants={fadeInUp}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-50 via-white to-blue-50 opacity-70"></div>
+          <div className="relative bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-blue-100">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full opacity-5 -translate-y-1/2 translate-x-1/2"></div>
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-tr from-blue-400 to-blue-600 rounded-full opacity-5 translate-y-1/2 -translate-x-1/2"></div>
+            
+            <div className="relative">
+              <div className="flex flex-col md:flex-row gap-8">
+                <div className="flex-1">
+                  <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+                    שירות איתור נזילות מקצועי ברמת גן
+                  </h2>
+                  <div className="prose prose-lg max-w-none">
+                    <p className="text-gray-700 leading-relaxed mb-6">
+                      חברת <span className="font-semibold text-blue-600">אשף האינסטלציה</span> מספקת שירות מקצועי ומהיר לאיתור נזילות ברמת גן והסביבה. 
+                      אנו מתמחים באיתור נזילות בבתים פרטיים, בנייני מגורים, מבני מסחר ותעשייה.
+                    </p>
+                    
+                    <div className="bg-blue-50 p-6 rounded-xl mb-6">
+                      <h3 className="text-xl font-bold text-blue-800 mb-4">הטכנולוגיה המתקדמת שלנו כוללת:</h3>
+                      <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <li className="flex items-center gap-3">
+                          <div className="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span className="text-2xl">🔍</span>
+                          </div>
+                          <span className="text-gray-700">מצלמה טרמית לאיתור נזילות בקירות</span>
+                        </li>
+                        <li className="flex items-center gap-3">
+                          <div className="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span className="text-2xl">📱</span>
+                          </div>
+                          <span className="text-gray-700">גלאי רטיבות דיגיטליים מתקדמים</span>
+                        </li>
+                        <li className="flex items-center gap-3">
+                          <div className="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span className="text-2xl">📹</span>
+                          </div>
+                          <span className="text-gray-700">מצלמות אינפרא-אדום לבדיקת צנרת</span>
+                        </li>
+                        <li className="flex items-center gap-3">
+                          <div className="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span className="text-2xl">🎯</span>
+                          </div>
+                          <span className="text-gray-700">ציוד אקוסטי לאיתור נזילות תת-קרקעיות</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="md:w-1/3">
+                  <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl p-6 text-white shadow-xl">
+                    <h3 className="text-xl font-bold mb-4">אזורי שירות ברמת גן</h3>
+                    <ul className="space-y-3">
+                      {[
+                        { name: "תל בנימין", icon: "🏘️" },
+                        { name: "שכונת הגפן", icon: "🌳" },
+                        { name: "קריית קריניצי", icon: "🏢" },
+                        { name: "רמת חן", icon: "🏡" },
+                        { name: "רמת אפעל", icon: "🌆" },
+                        { name: "הבורסה", icon: "🏢" }
+                      ].map((area, index) => (
+                        <li key={index} className="flex items-center gap-3 bg-white/10 rounded-lg p-2 transition-all hover:bg-white/20">
+                          <span className="text-xl">{area.icon}</span>
+                          <span>{area.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* יתרונות השירות */}
+        <motion.section 
+          id="advantages"
+          className="grid md:grid-cols-2 gap-8"
+          variants={fadeInUp}
+        >
+          <motion.div 
+            className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8"
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h3 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4 text-center">למה לבחור בנו?</h3>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <span className="text-blue-600">✓</span>
+                <div>
+                  <strong className="block text-gray-900">זמינות 24/7</strong>
+                  <p className="text-gray-600">צוות מקצועי זמין 24 שעות ביממה, 7 ימים בשבוע</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-blue-600">✓</span>
+                <div>
+                  <strong className="block text-gray-900">ציוד מתקדם</strong>
+                  <p className="text-gray-600">שימוש בטכנולוגיה החדישה ביותר לאיתור נזילות</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-blue-600">✓</span>
+                <div>
+                  <strong className="block text-gray-900">מחירים הוגנים</strong>
+                  <p className="text-gray-600">תמחור שקוף וללא הפתעות</p>
+                </div>
+              </li>
+            </ul>
+          </motion.div>
+          
+          <motion.div 
+            className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8"
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h3 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4 text-center">התמחויות מיוחדות</h3>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <span className="text-green-600">✓</span>
+                <div>
+                  <strong className="block text-gray-900">איתור נזילות בקירות</strong>
+                  <p className="text-gray-600">שימוש במצלמה טרמית לאיתור ללא הרס</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-green-600">✓</span>
+                <div>
+                  <strong className="block text-gray-900">איתור נזילות תת-קרקעיות</strong>
+                  <p className="text-gray-600">ציוד אקוסטי מתקדם לאיתור מדויק</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="text-green-600">✓</span>
+                <div>
+                  <strong className="block text-gray-900">בדיקת צנרת מקצועית</strong>
+                  <p className="text-gray-600">מצלמות מתקדמות לבדיקת מצב הצנרת</p>
+                </div>
+              </li>
+            </ul>
+          </motion.div>
+        </motion.section>
+
+        {/* תהליך העבודה */}
+        <motion.section 
+          id="process"
+          className="bg-white rounded-2xl p-8 shadow-lg"
+          variants={fadeInUp}
+        >
+          <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">תהליך איתור הנזילות שלנו</h2>
+          <motion.div 
+            className="grid md:grid-cols-4 gap-6"
+            variants={staggerChildren}
+          >
+            {[1, 2, 3, 4].map((step, index) => (
+              <motion.div 
+                key={index}
+                className="text-center"
+                variants={fadeInScale}
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.3 }}
+              >
+                <motion.div 
+                  className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
+                  whileHover={{ rotate: 360 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <span className="text-2xl">{step}</span>
+                </motion.div>
+                <h3 className="font-bold mb-2">פנייה ראשונית</h3>
+                <p className="text-gray-600">קבלת פרטים ראשוניים על הבעיה</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.section>
+
+        {/* מידע נוסף */}
+        <motion.section 
+          id="why-important"
+          className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-8 text-white"
+          variants={fadeInUp}
+        >
+          <h2 className="text-3xl font-bold mb-6 text-center">למה חשוב לטפל בנזילות מים?</h2>
+          <motion.div 
+            className="grid md:grid-cols-2 gap-8"
+            variants={staggerChildren}
+          >
+            <div>
+              <h3 className="text-xl font-bold mb-4">נזקים אפשריים מנזילות:</h3>
+              <ul className="space-y-2">
+                <li className="flex items-center gap-2">
+                  <span>⚠️</span>
+                  <span>נזק למבנה ולתשתיות</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>⚠️</span>
+                  <span>התפתחות עובש ופטריות</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>⚠️</span>
+                  <span>חשבונות מים גבוהים</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>⚠️</span>
+                  <span>פגיעה בבריאות</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-4">היתרונות באיתור מוקדם:</h3>
+              <ul className="space-y-2">
+                <li className="flex items-center gap-2">
+                  <span>✨</span>
+                  <span>חיסכון בעלויות תיקון</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>✨</span>
+                  <span>מניעת נזקים משניים</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>✨</span>
+                  <span>שמירה על בריאות הדיירים</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>✨</span>
+                  <span>חיסכון במים ובכסף</span>
+                </li>
+              </ul>
+            </div>
+          </motion.div>
+        </motion.section>
+
+        {/* אזורי שירות מפורטים */}
+        <motion.section 
+          id="service-areas"
+          className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8"
+          variants={fadeInUp}
+        >
+          <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">אזורי שירות - איתור נזילות ברמת גן</h2>
+          <motion.div 
+            className="grid md:grid-cols-2 gap-8"
+            variants={staggerChildren}
+          >
+            <div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">שכונות רמת גן</h3>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-white rounded-xl p-4 shadow-sm">
+                  <h4 className="font-bold text-gray-900 mb-2">תל בנימין</h4>
+                  <p className="text-gray-600 text-sm">שירות מהיר ומקצועי לאיתור נזילות בתל בנימין</p>
+                </div>
+                <div className="bg-white rounded-xl p-4 shadow-sm">
+                  <h4 className="font-bold text-gray-900 mb-2">שכונת הגפן</h4>
+                  <p className="text-gray-600 text-sm">מומחים לאיתור נזילות בשכונת הגפן</p>
+                </div>
+                <div className="bg-white rounded-xl p-4 shadow-sm">
+                  <h4 className="font-bold text-gray-900 mb-2">קריית קריניצי</h4>
+                  <p className="text-gray-600 text-sm">שירות איתור נזילות מקצועי בקריית קריניצי</p>
+                </div>
+                <div className="bg-white rounded-xl p-4 shadow-sm">
+                  <h4 className="font-bold text-gray-900 mb-2">רמת חן</h4>
+                  <p className="text-gray-600 text-sm">פתרונות איתור נזילות מתקדמים ברמת חן</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">אזורים נוספים</h3>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-white rounded-xl p-4 shadow-sm">
+                  <h4 className="font-bold text-gray-900 mb-2">רמת אפעל</h4>
+                  <p className="text-gray-600 text-sm">שירותי איתור נזילות מקיפים ברמת אפעל</p>
+                </div>
+                <div className="bg-white rounded-xl p-4 shadow-sm">
+                  <h4 className="font-bold text-gray-900 mb-2">הבורסה</h4>
+                  <p className="text-gray-600 text-sm">איתור נזילות מקצועי באזור הבורסה</p>
+                </div>
+                <div className="bg-white rounded-xl p-4 shadow-sm">
+                  <h4 className="font-bold text-gray-900 mb-2">מרכז העיר</h4>
+                  <p className="text-gray-600 text-sm">שירות מהיר לאיתור נזילות במרכז רמת גן</p>
+                </div>
+                <div className="bg-white rounded-xl p-4 shadow-sm">
+                  <h4 className="font-bold text-gray-900 mb-2">אזור התעשייה</h4>
+                  <p className="text-gray-600 text-sm">פתרונות איתור נזילות לעסקים ומפעלים</p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </motion.section>
+
+        {/* לוח זמנים עונתי */}
+        <motion.section 
+          id="seasonal-guide"
+          className="bg-white rounded-2xl p-8 shadow-lg overflow-hidden relative"
+          variants={fadeInUp}
+        >
+          <motion.div 
+            className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full opacity-20 -translate-y-1/2 translate-x-1/2"></motion.div>
+          <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8 text-center">המדריך העונתי לאיתור נזילות ברמת גן</h2>
+          
+          <motion.div 
+            className="grid md:grid-cols-4 gap-6"
+            variants={staggerChildren}
+          >
+            {[
+              {
+                season: "חורף",
+                icon: "❄️",
+                color: "blue",
+                checks: [
+                  "בדיקת איטום גגות",
+                  "ניקוי מרזבים",
+                  "בידוד צנרת חיצונית",
+                  "בדיקת חלונות ודלתות"
+                ]
+              },
+              {
+                season: "אביב",
+                icon: "🌱",
+                color: "green",
+                checks: [
+                  "בדיקת נזקי חורף",
+                  "תחזוקת מערכת השקיה",
+                  "ניקוי פילטרים",
+                  "בדיקת ברזי גינה"
+                ]
+              },
+              {
+                season: "קיץ",
+                icon: "☀️",
+                color: "yellow",
+                checks: [
+                  "בדיקת מזגנים",
+                  "תחזוקת בריכה",
+                  "בדיקת לחץ מים",
+                  "איטום מרפסות"
+                ]
+              },
+              {
+                season: "סתיו",
+                icon: "🍂",
+                color: "orange",
+                checks: [
+                  "הכנה לחורף",
+                  "בדיקת דוודים",
+                  "ניקוי תעלות ניקוז",
+                  "בדיקת אטמים"
+                ]
+              }
+            ].map((season, index) => (
+              <motion.div 
+                key={index} 
+                className={`bg-${season.color}-50 rounded-xl p-6`}
+                variants={fadeInScale}
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-2xl">{season.icon}</span>
+                  <h3 className="text-xl font-bold text-gray-900">{season.season}</h3>
+                </div>
+                <ul className="space-y-3">
+                  {season.checks.map((check, checkIndex) => (
+                    <li key={checkIndex} className="flex items-center gap-2">
+                      <span className={`text-${season.color}-600`}>✓</span>
+                      <span className="text-gray-600">{check}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.section>
+
+        {/* מדריך לוועדי בתים */}
+        <motion.section 
+          id="building-guide"
+          className="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-8"
+          variants={fadeInUp}
+        >
+          <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8 text-center">המדריך המקיף לוועדי בתים - איתור וטיפול בנזילות</h2>
+          
+          <motion.div 
+            className="grid md:grid-cols-2 gap-8"
+            variants={staggerChildren}
+          >
+            <div className="space-y-6">
+              <div className="bg-white rounded-xl p-6 shadow-sm">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <span className="text-blue-600">📋</span>
+                  נהלים וזכויות
+                </h3>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <span className="text-blue-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">אחריות ועד הבית</strong>
+                      <p className="text-gray-600">הגדרת תחומי אחריות בטיפול בנזילות בשטחים משותפים</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-blue-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">זכויות דיירים</strong>
+                      <p className="text-gray-600">מה מגיע לדיירים במקרה של נזילות בשטח המשותף</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-blue-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">חלוקת עלויות</strong>
+                      <p className="text-gray-600">כיצד מתחלקות העלויות בין הדיירים</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 shadow-sm">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <span className="text-green-600">✓</span>
+                  המלצות לתחזוקה מונעת
+                </h3>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <span className="text-green-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">בדיקות תקופתיות</strong>
+                      <p className="text-gray-600">לוח זמנים מומלץ לבדיקות מונעות</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-green-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">תיעוד ומעקב</strong>
+                      <p className="text-gray-600">ניהול יומן תחזוקה ותיעוד תקלות</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="bg-white rounded-xl p-6 shadow-sm">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <span className="text-red-600">⚠️</span>
+                  מצבי חירום
+                </h3>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">נוהל חירום</strong>
+                      <p className="text-gray-600">צעדים מיידיים במקרה של נזילה משמעותית</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">רשימת אנשי קשר</strong>
+                      <p className="text-gray-600">מספרי טלפון חיוניים למקרי חירום</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 shadow-sm">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <span className="text-purple-600">💡</span>
+                  טיפים מקצועיים
+                </h3>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <span className="text-purple-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">בחירת אנשי מקצוע</strong>
+                      <p className="text-gray-600">כיצד לבחור קבלן אמין ומקצועי</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-purple-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">חיסכון בעלויות</strong>
+                      <p className="text-gray-600">טיפים לניהול תקציב תחזוקה אפקטיבי</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </motion.div>
+        </motion.section>
+
+        {/* חדשנות באיתור נזילות */}
+        <motion.section 
+          id="technology"
+          className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 text-white relative overflow-hidden"
+          variants={fadeInUp}
+        >
+          <motion.div 
+            className="absolute inset-0 bg-[url('/images/circuit-pattern.png')] opacity-10"></motion.div>
+          
+          <h2 className="text-3xl font-bold mb-8 relative z-10 text-center">טכנולוגיות חדשניות באיתור נזילות</h2>
+          
+          <motion.div 
+            className="grid md:grid-cols-3 gap-8 relative z-10"
+            variants={staggerChildren}
+          >
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all">
+              <div className="w-16 h-16 bg-blue-500/20 rounded-xl flex items-center justify-center mb-4">
+                <span className="text-3xl">🔍</span>
+              </div>
+              <h3 className="text-xl font-bold mb-4">מצלמה תרמית AI</h3>
+              <p className="text-blue-100 mb-4">טכנולוגיית AI מתקדמת המזהה נזילות באמצעות ניתוח תרמי בזמן אמת</p>
+              <ul className="space-y-2 text-blue-100">
+                <li className="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>זיהוי מדויק של מיקום הנזילה</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>מיפוי תלת מימדי של האזור</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>דוחות מפורטים עם המלצות</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all">
+              <div className="w-16 h-16 bg-blue-500/20 rounded-xl flex items-center justify-center mb-4">
+                <span className="text-3xl">📡</span>
+              </div>
+              <h3 className="text-xl font-bold mb-4">חיישנים חכמים</h3>
+              <p className="text-blue-100 mb-4">מערכת חיישנים אלחוטית לניטור רציף של מערכת המים</p>
+              <ul className="space-y-2 text-blue-100">
+                <li className="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>התראות בזמן אמת</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>ניטור 24/7</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>חיבור לאפליקציה</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transition-all">
+              <div className="w-16 h-16 bg-blue-500/20 rounded-xl flex items-center justify-center mb-4">
+                <span className="text-3xl">🤖</span>
+              </div>
+              <h3 className="text-xl font-bold mb-4">רובוטים לבדיקת צנרת</h3>
+              <p className="text-blue-100 mb-4">רובוטים אוטונומיים לבדיקת צנרת וזיהוי נזילות</p>
+              <ul className="space-y-2 text-blue-100">
+                <li className="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>צילום HD תת-קרקעי</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>מיפוי מדויק של הצנרת</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span>✓</span>
+                  <span>איתור סדקים מיקרוסקופיים</span>
+                </li>
+              </ul>
+            </div>
+          </motion.div>
+
+          <motion.div 
+            className="mt-12 bg-white/10 backdrop-blur-sm rounded-xl p-6 relative z-10"
+            variants={fadeInScale}
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h3 className="text-xl font-bold mb-4">יתרונות הטכנולוגיה המתקדמת</h3>
+            <motion.div 
+              className="grid md:grid-cols-4 gap-6"
+              variants={staggerChildren}
+            >
+              <div className="text-center">
+                <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span className="text-2xl">⚡</span>
+                </div>
+                <strong className="block mb-2">מהירות</strong>
+                <p className="text-sm text-blue-100">איתור מהיר ומדויק</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span className="text-2xl">🎯</span>
+                </div>
+                <strong className="block mb-2">דיוק</strong>
+                <p className="text-sm text-blue-100">זיהוי מדויק של מיקום הנזילה</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span className="text-2xl">💰</span>
+                </div>
+                <strong className="block mb-2">חיסכון</strong>
+                <p className="text-sm text-blue-100">הפחתת עלויות תיקון</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span className="text-2xl">🌿</span>
+                </div>
+                <strong className="block mb-2">ידידותי לסביבה</strong>
+                <p className="text-sm text-blue-100">מניעת בזבוז מים</p>
+              </div>
+            </motion.div>
+          </motion.div>
+        </motion.section>
+
+        {/* שאלות נפוצות */}
+        <motion.section 
+          id="faq"
+          className="bg-white rounded-2xl p-8 shadow-lg"
+          variants={fadeInUp}
+        >
+          <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">שאלות נפוצות על איתור נזילות ברמת גן</h2>
+          <motion.div 
+            className="grid gap-6"
+            variants={staggerChildren}
+          >
+            <div className="p-6 bg-gray-50 rounded-xl">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">כמה עולה איתור נזילות ברמת גן?</h3>
+              <p className="text-gray-600">המחיר משתנה בהתאם לסוג הנזילה והטכנולוגיה הנדרשת לאיתור. אנו מציעים הצעת מחיר מדויקת לאחר הערכה ראשונית של המצב.</p>
+            </div>
+            <div className="p-6 bg-gray-50 rounded-xl">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">כמה זמן לוקח לאתר נזילה?</h3>
+              <p className="text-gray-600">ברוב המקרים, איתור הנזילה אורך בין שעה לשעתיים. במקרים מורכבים יותר, התהליך עשוי להימשך יותר זמן.</p>
+            </div>
+            <div className="p-6 bg-gray-50 rounded-xl">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">האם יש נזק לקירות בזמן האיתור?</h3>
+              <p className="text-gray-600">אנו משתמשים בטכנולוגיות לא הרסניות לאיתור נזילות. המטרה היא לאתר את הנזילה ללא גרימת נזק נוסף למבנה.</p>
+            </div>
+            <div className="p-6 bg-gray-50 rounded-xl">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">האם אתם נותנים אחריות על העבודה?</h3>
+              <p className="text-gray-600">כן, אנו מספקים אחריות מלאה על שירות איתור הנזילות. במקרה של בעיה, נחזור לטפל בה ללא עלות נוספת.</p>
+            </div>
+          </motion.div>
+        </motion.section>
+
+        {/* מדריך ביטוח נזקי מים */}
+        <motion.section 
+          id="insurance"
+          className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-8"
+          variants={fadeInUp}
+        >
+          <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8 text-center">מדריך ביטוח נזקי מים ברמת גן</h2>
+          
+          <motion.div 
+            className="grid md:grid-cols-2 gap-8"
+            variants={staggerChildren}
+          >
+            <div className="space-y-6">
+              <div className="bg-white rounded-xl p-6 shadow-sm">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <span className="text-purple-600">🛡️</span>
+                  כיסויים ביטוחיים
+                </h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <span className="text-purple-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">ביטוח דירה בסיסי</strong>
+                      <p className="text-gray-600">מה כולל הכיסוי הבסיסי לנזקי מים</p>
+      </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-purple-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">הרחבות מומלצות</strong>
+                      <p className="text-gray-600">כיסויים נוספים שכדאי לשקול</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-purple-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">נזק לצד ג'</strong>
+                      <p className="text-gray-600">כיסוי במקרה של נזק לשכנים</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 shadow-sm">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <span className="text-blue-600">📝</span>
+                  תהליך הגשת תביעה
+                </h3>
+                <ol className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <span className="text-blue-600 font-bold">1.</span>
+                    <div>
+                      <strong className="block text-gray-900">תיעוד הנזק</strong>
+                      <p className="text-gray-600">צילום והערכת היקף הנזק</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-blue-600 font-bold">2.</span>
+                    <div>
+                      <strong className="block text-gray-900">דיווח לחברת הביטוח</strong>
+                      <p className="text-gray-600">פתיחת תביעה והעברת מסמכים</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-blue-600 font-bold">3.</span>
+                    <div>
+                      <strong className="block text-gray-900">טיפול בנזק</strong>
+                      <p className="text-gray-600">תיאום עם שרברב הסדר</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="bg-gradient-to-br from-purple-600 to-blue-600 rounded-xl p-6 text-white">
+                <h3 className="text-xl font-bold mb-4">טיפים חשובים</h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <span>💡</span>
+                    <p>תמיד לקרוא את האותיות הקטנות בפוליסה</p>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span>💡</span>
+                    <p>לשמור קבלות על כל תיקון או שיפוץ</p>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span>💡</span>
+                    <p>לתעד את הנזק לפני תחילת התיקון</p>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span>💡</span>
+                    <p>להתייעץ עם מומחה לפני חתימה על הסכם</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 shadow-sm">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <span className="text-red-600">⚠️</span>
+                  נקודות חשובות לתשומת לב
+                </h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">תקופת אכשרה</strong>
+                      <p className="text-gray-600">זמן המתנה מרגע רכישת הפוליסה</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">השתתפות עצמית</strong>
+                      <p className="text-gray-600">סכומים שיש לשלם בעת תביעה</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-red-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">חריגים בפוליסה</strong>
+                      <p className="text-gray-600">מקרים שאינם מכוסים</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </motion.div>
+        </motion.section>
+
+        {/* מדריך לרוכשי דירות */}
+        <motion.section 
+          id="buyers-guide"
+          className="bg-white rounded-2xl p-8 shadow-lg"
+          variants={fadeInUp}
+        >
+          <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8 text-center">המדריך המקיף לבדיקת נזילות לפני רכישת דירה ברמת גן</h2>
+          
+          <motion.div 
+            className="grid md:grid-cols-3 gap-8"
+            variants={staggerChildren}
+          >
+            <div className="bg-blue-50 rounded-xl p-6">
+              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                <span className="text-2xl">📋</span>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">רשימת בדיקות חובה</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <span className="text-blue-600">✓</span>
+                  <span>בדיקת קירות ותקרות</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-blue-600">✓</span>
+                  <span>בדיקת מערכת אינסטלציה</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-blue-600">✓</span>
+                  <span>בדיקת חדרי רטיבות</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-blue-600">✓</span>
+                  <span>בדיקת איטום מרפסות</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-green-50 rounded-xl p-6">
+              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                <span className="text-2xl">🔍</span>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">סימנים מחשידים</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <span className="text-red-600">⚠️</span>
+                  <span>כתמי רטיבות</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-red-600">⚠️</span>
+                  <span>ריח עובש</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-red-600">⚠️</span>
+                  <span>התקלפות צבע</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-red-600">⚠️</span>
+                  <span>סדקים בקירות</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-purple-50 rounded-xl p-6">
+              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                <span className="text-2xl">💡</span>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">טיפים מקצועיים</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <span className="text-purple-600">•</span>
+                  <span>לבדוק חשבונות מים קודמים</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-purple-600">•</span>
+                  <span>להתייעץ עם דיירים שכנים</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-purple-600">•</span>
+                  <span>לבקש חוות דעת מקצועית</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-purple-600">•</span>
+                  <span>לבדוק היסטוריית תיקונים</span>
+                </li>
+              </ul>
+            </div>
+          </motion.div>
+
+          <motion.div 
+            className="mt-8 bg-gray-50 rounded-xl p-6"
+            variants={fadeInScale}
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h3 className="text-xl font-bold text-gray-900 mb-4">מסמכים נדרשים</h3>
+            <motion.div 
+              className="grid md:grid-cols-4 gap-6"
+              variants={staggerChildren}
+            >
+              <div className="text-center">
+                <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span className="text-2xl">📄</span>
+                </div>
+                <strong className="block mb-2">דוח בדיקת נזילות</strong>
+                <p className="text-sm text-gray-600">בדיקה מקצועית מתועדת</p>
+              </div>
+              <div className="text-center">
+                <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span className="text-2xl">💧</span>
+                </div>
+                <strong className="block mb-2">חשבונות מים</strong>
+                <p className="text-sm text-gray-600">היסטוריית צריכה</p>
+              </div>
+              <div className="text-center">
+                <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span className="text-2xl">🔧</span>
+                </div>
+                <strong className="block mb-2">אישורי תיקונים</strong>
+                <p className="text-sm text-gray-600">תיעוד עבודות קודמות</p>
+              </div>
+              <div className="text-center">
+                <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span className="text-2xl">📝</span>
+                </div>
+                <strong className="block mb-2">הצהרת מוכר</strong>
+                <p className="text-sm text-gray-600">מידע על בעיות ידועות</p>
+              </div>
+            </motion.div>
+          </motion.div>
+        </motion.section>
+
+        {/* מדריך חיסכון במים */}
+        <motion.section 
+          id="water-saving"
+          className="bg-gradient-to-br from-blue-50 to-green-50 rounded-2xl p-8"
+          variants={fadeInUp}
+        >
+          <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8 text-center">מדריך לחיסכון במים ואיתור דליפות</h2>
+          
+          <motion.div 
+            className="grid md:grid-cols-2 gap-8"
+            variants={staggerChildren}
+          >
+            <div>
+              <div className="bg-white rounded-xl p-6 shadow-sm mb-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <span className="text-blue-600">💧</span>
+                  טיפים לחיסכון במים
+                </h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <span className="text-blue-600 mt-1">1.</span>
+                    <div>
+                      <strong className="block text-gray-900">התקנת חסכמים</strong>
+                      <p className="text-gray-600">חיסכון של עד 30% בצריכת המים</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-blue-600 mt-1">2.</span>
+                    <div>
+                      <strong className="block text-gray-900">תיקון נזילות מיידי</strong>
+                      <p className="text-gray-600">מניעת בזבוז מים מיותר</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-blue-600 mt-1">3.</span>
+                    <div>
+                      <strong className="block text-gray-900">השקיה חכמה</strong>
+                      <p className="text-gray-600">שימוש במערכות השקיה אוטומטיות</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 shadow-sm">
+                <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                  <span className="text-green-600">📊</span>
+                  מעקב אחר צריכת מים
+                </h3>
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <span className="text-green-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">בדיקה שבועית</strong>
+                      <p className="text-gray-600">קריאת מונה מים באופן קבוע</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-green-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">השוואת חשבונות</strong>
+                      <p className="text-gray-600">מעקב אחר שינויים בצריכה</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="text-green-600 mt-1">•</span>
+                    <div>
+                      <strong className="block text-gray-900">התראות חריגה</strong>
+                      <p className="text-gray-600">זיהוי מוקדם של בעיות</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="bg-gradient-to-br from-blue-600 to-green-600 rounded-xl p-6 text-white">
+                <h3 className="text-xl font-bold mb-4">איתור דליפות נסתרות</h3>
+                <div className="space-y-4">
+                  <div className="bg-white/10 rounded-lg p-4">
+                    <strong className="block mb-2">בדיקת מונה מים</strong>
+                    <p>סגירת כל הברזים ובדיקת תזוזת המונה</p>
+                  </div>
+                  <div className="bg-white/10 rounded-lg p-4">
+                    <strong className="block mb-2">בדיקת אסלות</strong>
+                    <p>שימוש בצבע מאכל לזיהוי דליפות</p>
+                  </div>
+                  <div className="bg-white/10 rounded-lg p-4">
+                    <strong className="block mb-2">בדיקת ברזים</strong>
+                    <p>חיפוש טפטופים וסימני רטיבות</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 shadow-sm">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">חיסכון כלכלי</h3>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="text-center p-4 bg-gray-50 rounded-lg">
+                    <strong className="text-2xl block text-blue-600">30%</strong>
+                    <span className="text-sm text-gray-600">חיסכון ממוצע</span>
+                  </div>
+                  <div className="text-center p-4 bg-gray-50 rounded-lg">
+                    <strong className="text-2xl block text-green-600">₪1,200</strong>
+                    <span className="text-sm text-gray-600">חיסכון שנתי</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </motion.section>
+
+        {/* מדריך תחזוקה עונתי */}
+        <motion.section 
+          id="maintenance"
+          className="bg-white rounded-2xl p-8 shadow-lg"
+          variants={fadeInUp}
+        >
+          <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8 text-center">מדריך תחזוקה שנתי למניעת נזילות</h2>
+          
+          <motion.div 
+            className="space-y-8"
+            variants={staggerChildren}
+          >
+            <div className="grid md:grid-cols-4 gap-6">
+              {[
+                {
+                  season: "חורף",
+                  icon: "❄️",
+                  color: "blue",
+                  checks: [
+                    "בדיקת איטום גגות",
+                    "ניקוי מרזבים",
+                    "בידוד צנרת חיצונית",
+                    "בדיקת חלונות ודלתות"
+                  ]
+                },
+                {
+                  season: "אביב",
+                  icon: "🌱",
+                  color: "green",
+                  checks: [
+                    "בדיקת נזקי חורף",
+                    "תחזוקת מערכת השקיה",
+                    "ניקוי פילטרים",
+                    "בדיקת ברזי גינה"
+                  ]
+                },
+                {
+                  season: "קיץ",
+                  icon: "☀️",
+                  color: "yellow",
+                  checks: [
+                    "בדיקת מזגנים",
+                    "תחזוקת בריכה",
+                    "בדיקת לחץ מים",
+                    "איטום מרפסות"
+                  ]
+                },
+                {
+                  season: "סתיו",
+                  icon: "🍂",
+                  color: "orange",
+                  checks: [
+                    "הכנה לחורף",
+                    "בדיקת דוודים",
+                    "ניקוי תעלות ניקוז",
+                    "בדיקת אטמים"
+                  ]
+                }
+              ].map((season, index) => (
+                <motion.div 
+                  key={index} 
+                  className={`bg-${season.color}-50 rounded-xl p-6`}
+                  variants={fadeInScale}
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="text-2xl">{season.icon}</span>
+                    <h3 className="text-xl font-bold text-gray-900">{season.season}</h3>
+                  </div>
+                  <ul className="space-y-3">
+                    {season.checks.map((check, checkIndex) => (
+                      <li key={checkIndex} className="flex items-center gap-2">
+                        <span className={`text-${season.color}-600`}>✓</span>
+                        <span className="text-gray-600">{check}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="bg-gray-50 rounded-xl p-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">רשימת תיוג שנתית</h3>
+              <div className="grid md:grid-cols-3 gap-6">
+                <div>
+                  <h4 className="font-bold text-gray-900 mb-3">בדיקות חודשיות</h4>
+                  <ul className="space-y-2">
+                    <li className="flex items-center gap-2">
+                      <span className="text-blue-600">•</span>
+                      <span className="text-gray-600">קריאת מונה מים</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-blue-600">•</span>
+                      <span className="text-gray-600">בדיקת ברזים ואסלות</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-blue-600">•</span>
+                      <span className="text-gray-600">חיפוש סימני רטיבות</span>
+                    </li>
+                  </ul>
+                </div>
+                
+                <div>
+                  <h4 className="font-bold text-gray-900 mb-3">בדיקות רבעוניות</h4>
+                  <ul className="space-y-2">
+                    <li className="flex items-center gap-2">
+                      <span className="text-green-600">•</span>
+                      <span className="text-gray-600">בדיקת לחץ מים</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-green-600">•</span>
+                      <span className="text-gray-600">ניקוי פילטרים</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-green-600">•</span>
+                      <span className="text-gray-600">בדיקת מערכת חימום</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="font-bold text-gray-900 mb-3">בדיקות שנתיות</h4>
+                  <ul className="space-y-2">
+                    <li className="flex items-center gap-2">
+                      <span className="text-purple-600">•</span>
+                      <span className="text-gray-600">בדיקת איטום כללית</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-purple-600">•</span>
+                      <span className="text-gray-600">החלפת אטמים</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-purple-600">•</span>
+                      <span className="text-gray-600">בדיקת מערכת ביוב</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </motion.section>
+      </motion.div>
+    </LeakDetectionLayout>
+  );
+}

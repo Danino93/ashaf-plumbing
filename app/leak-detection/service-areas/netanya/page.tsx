@@ -1,0 +1,855 @@
+"use client";
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+
+// Animation variants
+const fadeInUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut"
+    }
+  }
+};
+
+const staggerChildren = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2
+    }
+  }
+};
+
+const scaleIn = {
+  hidden: { opacity: 0, scale: 0.9 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: {
+      duration: 0.5
+    }
+  }
+};
+
+export default function NetanyaLeakDetectionPage() {
+  // SEO Data
+  const seoData = {
+    title: 'איתור נזילות בנתניה | מומחה לאיתור נזילה בנתניה | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות בנתניה 📱 מומחה לאיתור נזילה בנתניה והסביבה ⭐ מצלמה תרמית ⭐ איתור נזילות מים בנתניה ⭐ הגעה תוך 30 דקות ⭐ מחירים הוגנים',
+    keywords: 'איתור נזילות בנתניה, איתור נזילה בנתניה, איתור נזילות מים בנתניה, מאתר נזילות בנתניה, חברה לאיתור נזילות בנתניה, בדיקת נזילות בנתניה, איתור נזילות מים בקירות נתניה, מכשיר לאיתור נזילה נתניה, איתור נזילות מים בנתניה והסביבה, שירות איתור נזילות בנתניה',
+    ogTitle: 'איתור נזילות בנתניה | שירות מקצועי 24/7 | מומחה לאיתור נזילה',
+    ogDescription: 'שירות מקצועי לאיתור נזילות בנתניה עם מצלמה תרמית מתקדמת ⭐ מומחים באיתור נזילות בקירות ומתחת לריצוף ⭐ הגעה מהירה לכל מקום בנתניה ⭐ מחירים הוגנים',
+    ogImage: '/images/netanya-leak-detection.jpg',
+  };
+
+  // Schema.org Data
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'אשף האינסטלציה - איתור נזילות בנתניה',
+    description: 'שירות מקצועי לאיתור נזילות בנתניה והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת.',
+    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/netanya',
+    telephone: '052-4516082',
+    priceRange: '₪₪₪',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'הרצל 1',
+      addressLocality: 'נתניה',
+      addressRegion: 'השרון',
+      postalCode: '4243001',
+      addressCountry: 'IL'
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 32.321457,
+      longitude: 34.853196
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'נתניה',
+      sameAs: 'https://he.wikipedia.org/wiki/נתניה'
+    },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '00:00',
+      closes: '23:59'
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'שירותי איתור נזילות בנתניה',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילות במצלמה תרמית בנתניה',
+            description: 'איתור מדויק של נזילות באמצעות מצלמה תרמית FLIR מתקדמת בנתניה והסביבה'
+          }
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילות מתחת לריצוף בנתניה',
+            description: 'איתור נזילות בצנרת תת רצפתית ללא הרס בנתניה'
+          }
+        }
+      ]
+    },
+    review: {
+      '@type': 'Review',
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: '5',
+        bestRating: '5'
+      },
+      author: {
+        '@type': 'Person',
+        name: 'דני כהן'
+      },
+      reviewBody: 'שירות מעולה ומקצועי! הגיעו תוך חצי שעה ואיתרו את הנזילה במהירות. ממליץ בחום לכל תושבי נתניה.'
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '89',
+      bestRating: '5',
+      worstRating: '1'
+    }
+  };
+
+  // Hero Section Data
+  const heroData = {
+    title: 'איתור נזילות בנתניה',
+    subtitle: 'מומחים לאיתור נזילה בנתניה',
+    description: 'שירות מקצועי לאיתור נזילות בנתניה והסביבה. צוות מומחים עם מעל 20 שנות ניסיון באיתור נזילות מים בנתניה, ציוד מתקדם ומחירים הוגנים. זמינים 24/7 לקריאות חירום בכל רחבי נתניה.',
+    mainImage: {
+      src: '/images/netanya-leak-detection.jpg',
+      alt: 'איתור נזילות בנתניה - שירות מקצועי לאיתור נזילה'
+    },
+    breadcrumbs: [
+      { label: 'דף הבית', href: '/' },
+      { label: 'איתור נזילות', href: '/leak-detection' },
+      { label: 'אזורי שירות', href: '/leak-detection/service-areas' },
+      { label: 'נתניה', href: '/leak-detection/service-areas/netanya' }
+    ]
+  };
+
+  // Expert Section Data
+  const expertData = {
+    title: 'השירות המקצועי ביותר לאיתור נזילות בנתניה',
+    subtitle: 'מומחים באיתור נזילה בנתניה',
+    description: 'אנו מספקים שירות מקצועי לאיתור נזילות בנתניה והסביבה, כולל איתור נזילות בקירות, איתור נזילות מתחת לריצוף ואיתור נזילות בצנרת. הצוות שלנו מצויד במיטב הטכנולוגיה המתקדמת ביותר לאיתור נזילות מים בנתניה.',
+    image: {
+      src: '/images/leak-detection-expert-netanya.jpg',
+      alt: 'מומחה לאיתור נזילות בנתניה - אשף האינסטלציה'
+    },
+    stats: [
+      {
+        value: '20+',
+        label: 'שנות ניסיון בנתניה',
+        icon: '🏆'
+      },
+      {
+        value: '30',
+        label: 'דקות זמן הגעה לנתניה',
+        icon: '⚡'
+      },
+      {
+        value: '100%',
+        label: 'שביעות רצון בנתניה',
+        icon: '⭐'
+      }
+    ],
+    features: [
+      {
+        title: 'מצלמה תרמית מתקדמת',
+        description: 'איתור מדויק של נזילות סמויות בנתניה'
+      },
+      {
+        title: 'צוות מקצועי מנתניה',
+        description: 'מומחים עם ניסיון רב באזור'
+      }
+    ]
+  };
+
+  // Navigation Data
+  const navigationData = [
+    { id: 'about', label: 'אודות', href: '#about' },
+    { id: 'why-us', label: 'למה אנחנו?', href: '#why-us' },
+    { id: 'areas', label: 'אזורי שירות', href: '#areas' },
+    { id: 'issues', label: 'בעיות נפוצות', href: '#issues' },
+    { id: 'faq', label: 'שאלות ותשובות', href: '#faq' },
+    { id: 'tips', label: 'טיפים מקצועיים', href: '#tips' },
+    { id: 'emergency', label: 'מדריך חירום', href: '#emergency' },
+    { id: 'comparison', label: 'השוואת שיטות', href: '#comparison' },
+    { id: 'regulations', label: 'תקנות ותקנים', href: '#regulations' },
+    { id: 'warranty', label: 'אחריות ושירות', href: '#warranty' },
+    { id: 'knowledge', label: 'מרכז ידע', href: '#knowledge' },
+    { id: 'contact', label: 'צור קשר', href: '#contact' }
+  ];
+
+  return (
+    <LeakDetectionLayout
+      seoData={seoData}
+      schemaData={schemaData}
+      heroData={heroData}
+      expertData={expertData}
+      navigationData={navigationData}
+    >
+      {/* Main Content */}
+      <div className="space-y-12">
+        {/* About Section */}
+        <motion.section
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeInUp}
+          id="about"
+          className="bg-white rounded-2xl p-8 shadow-lg"
+        >
+          <motion.h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            איתור נזילות מקצועי בנתניה
+          </motion.h2>
+          <div className="prose max-w-none">
+            <p>
+              אנו מתמחים באיתור נזילות מים בנתניה והסביבה, עם דגש מיוחד על שימוש בטכנולוגיה מתקדמת ושיטות עבודה חדשניות. הצוות המקצועי שלנו מצויד במצלמה תרמית FLIR מתקדמת, מכשור לאיתור נזילות תת קרקעי, וציוד מתקדם נוסף המאפשר איתור מדויק של נזילות ללא צורך בהרס מיותר.
+            </p>
+            <p>
+              אנו מספקים שירות מהיר ומקצועי לתושבי נתניה, כולל שכונות: קריית נורדאו, נאות גנים, קריית השרון, עיר ימים ועוד. הניסיון הרב שצברנו באזור נתניה מאפשר לנו להכיר היטב את מאפייני הבנייה המקומיים ולספק פתרונות מותאמים במיוחד.
+            </p>
+          </div>
+
+          {/* Service Features */}
+          <div className="grid md:grid-cols-3 gap-6 mt-8">
+            <div className="bg-blue-50 rounded-xl p-6">
+              <div className="text-blue-600 text-4xl mb-4">🔍</div>
+              <h3 className="font-bold text-xl mb-2">איתור מדויק</h3>
+              <p className="text-gray-600">
+                שימוש בטכנולוגיה מתקדמת לאיתור מדויק של נזילות ללא הרס מיותר
+              </p>
+            </div>
+            <div className="bg-green-50 rounded-xl p-6">
+              <div className="text-green-600 text-4xl mb-4">⚡</div>
+              <h3 className="font-bold text-xl mb-2">זמינות מיידית</h3>
+              <p className="text-gray-600">
+                הגעה מהירה תוך 30 דקות לכל מקום בנתניה והסביבה
+              </p>
+            </div>
+            <div className="bg-purple-50 rounded-xl p-6">
+              <div className="text-purple-600 text-4xl mb-4">💰</div>
+              <h3 className="font-bold text-xl mb-2">מחיר הוגן</h3>
+              <p className="text-gray-600">
+                תמחור שקוף והוגן עם אחריות מלאה על העבודה
+              </p>
+            </div>
+          </div>
+        </motion.section>
+
+        {/* Local Info Section */}
+        <motion.section
+          id="why-us"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 text-white"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            למה לבחור בנו לאיתור נזילות בנתניה?
+          </motion.h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <motion.div variants={fadeInUp}>
+              <h3 className="text-xl font-bold mb-4">מומחיות מקומית</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>היכרות מעמיקה עם מערכות המים בנתניה</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>ניסיון רב בטיפול בנזילות בבניינים ותיקים וחדשים</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>זמינות גבוהה לכל שכונות נתניה</span>
+                </li>
+              </ul>
+            </motion.div>
+            <motion.div variants={fadeInUp}>
+              <h3 className="text-xl font-bold mb-4">יתרונות השירות</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>ציוד מתקדם לאיתור נזילות</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>צוות מקצועי ומנוסה</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>אחריות מלאה על העבודה</span>
+                </li>
+              </ul>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Service Areas in Netanya */}
+        <motion.section
+          id="areas"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-white rounded-2xl p-8 shadow-lg"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            אזורי שירות בנתניה
+          </motion.h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              'קריית השרון',
+              'נאות גנים',
+              'עיר ימים',
+              'קריית נורדאו',
+              'נווה עוז',
+              'רמת פולג',
+              'נת 600',
+              'מרכז העיר',
+              'בן ציון'
+            ].map((area, index) => (
+              <motion.div
+                key={index}
+                variants={scaleIn}
+                whileHover={{ scale: 1.05 }}
+                className="bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors cursor-pointer"
+              >
+                <h3 className="font-bold text-lg mb-2">{area}</h3>
+                <p className="text-gray-600">איתור נזילות מקצועי</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.section>
+
+        {/* Common Issues Section */}
+        <motion.section
+          id="issues"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-white rounded-2xl p-8 shadow-lg"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            בעיות נפוצות באיתור נזילות בנתניה
+          </motion.h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <motion.div variants={fadeInUp}>
+              <h3 className="text-xl font-bold mb-4">נזילות בבניינים ותיקים</h3>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  <div>
+                    <span className="font-bold">צנרת ישנה</span>
+                    <p className="text-gray-600 text-sm mt-1">
+                      בעיות נפוצות בצנרת ישנה בבניינים ותיקים בנתניה
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  <div>
+                    <span className="font-bold">קורוזיה</span>
+                    <p className="text-gray-600 text-sm mt-1">
+                      בעיות קורוזיה בצנרת בגלל קרבה לים
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </motion.div>
+            <motion.div variants={fadeInUp}>
+              <h3 className="text-xl font-bold mb-4">נזילות בבנייה חדשה</h3>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  <div>
+                    <span className="font-bold">בעיות איטום</span>
+                    <p className="text-gray-600 text-sm mt-1">
+                      נזילות בגלל איטום לקוי בבנייה חדשה
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-red-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  <div>
+                    <span className="font-bold">נזקי רטיבות</span>
+                    <p className="text-gray-600 text-sm mt-1">
+                      בעיות רטיבות בדירות חדשות
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* FAQ Section */}
+        <motion.section
+          id="faq"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-white rounded-2xl p-8 shadow-lg"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            שאלות ותשובות נפוצות - איתור נזילות בנתניה
+          </motion.h2>
+          <div className="space-y-6">
+            {[
+              {
+                question: 'כמה זמן לוקח לאתר נזילה?',
+                answer: 'זמן איתור הנזילה תלוי בסוג הנזילה ומיקומה. ברוב המקרים, עם הציוד המתקדם שלנו, נוכל לאתר את הנזילה תוך 30-60 דקות.'
+              },
+              {
+                question: 'האם יש נזק לקירות בתהליך האיתור?',
+                answer: 'אנו משתמשים בטכנולוגיה מתקדמת כמו מצלמה תרמית שמאפשרת איתור ללא הרס. רק במקרים מיוחדים נדרשת פתיחה מינימלית.'
+              },
+              {
+                question: 'מה העלות של איתור נזילה?',
+                answer: 'העלות משתנה בהתאם לסוג הנזילה ומורכבות האיתור. אנו מציעים הערכת מחיר ללא עלות בטלפון.'
+              },
+              {
+                question: 'האם אתם מכסים את כל אזור נתניה?',
+                answer: 'כן, אנחנו מספקים שירות בכל שכונות נתניה כולל: קריית השרון, עיר ימים, נאות גנים ועוד.'
+              }
+            ].map((item, index) => (
+              <motion.div
+                key={index}
+                variants={fadeInUp}
+                whileHover={{ scale: 1.02 }}
+                className="bg-gray-50 rounded-xl p-6"
+              >
+                <h3 className="font-bold text-xl mb-2">{item.question}</h3>
+                <p className="text-gray-600">{item.answer}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.section>
+
+        {/* Professional Tips Section */}
+        <motion.section
+          id="tips"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-gradient-to-br from-green-600 to-green-800 rounded-2xl p-8 text-white"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            טיפים מקצועיים לזיהוי נזילות
+          </motion.h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <motion.div variants={fadeInUp}>
+              <h3 className="text-xl font-bold">סימנים לנזילה</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>כתמי רטיבות או עובש על הקירות</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>חשבון מים גבוה באופן חריג</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>ירידת לחץ מים</span>
+                </li>
+              </ul>
+            </motion.div>
+            <motion.div variants={fadeInUp}>
+              <h3 className="text-xl font-bold">פעולות מניעה</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>בדיקת צנרת תקופתית</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>מעקב אחר חשבונות המים</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>טיפול מיידי בבעיות קטנות</span>
+                </li>
+              </ul>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Emergency Guide Section */}
+        <motion.section
+          id="emergency"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-white rounded-2xl p-8 shadow-lg"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            מדריך חירום - מה עושים כשמגלים נזילה?
+          </motion.h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                color: 'red',
+                number: '1️⃣',
+                title: 'סגירת המים',
+                description: 'סגרו מיד את ברז המים הראשי למניעת נזק נוסף'
+              },
+              {
+                color: 'yellow',
+                number: '2️⃣',
+                title: 'תיעוד',
+                description: 'צלמו את הנזק ותעדו את המיקום המדויק'
+              },
+              {
+                color: 'green',
+                number: '3️⃣',
+                title: 'התקשרו למומחה',
+                description: 'צרו קשר עם מומחה לאיתור נזילות'
+              }
+            ].map((step, index) => (
+              <motion.div
+                key={index}
+                variants={scaleIn}
+                whileHover={{ scale: 1.05 }}
+                className={`bg-${step.color}-50 rounded-xl p-6 cursor-pointer`}
+              >
+                <div className={`text-${step.color}-600 text-4xl mb-4`}>{step.number}</div>
+                <h3 className="font-bold text-xl mb-2">{step.title}</h3>
+                <p className="text-gray-600">{step.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.section>
+
+        {/* Comparison Section */}
+        <motion.section
+          id="comparison"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-white rounded-2xl p-8 shadow-lg"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            השוואת שיטות לאיתור נזילות
+          </motion.h2>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="bg-gray-50">
+                  <th className="p-4 text-right">שיטה</th>
+                  <th className="p-4 text-right">יתרונות</th>
+                  <th className="p-4 text-right">חסרונות</th>
+                  <th className="p-4 text-right">מתי מומלץ?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b">
+                  <td className="p-4 font-bold">מצלמה תרמית</td>
+                  <td className="p-4">איתור מדויק, ללא הרס</td>
+                  <td className="p-4">מחיר גבוה יחסית</td>
+                  <td className="p-4">נזילות בקירות ותקרות</td>
+                </tr>
+                <tr className="border-b">
+                  <td className="p-4 font-bold">גז חנקן</td>
+                  <td className="p-4">יעיל לצנרת תת קרקעית</td>
+                  <td className="p-4">דורש זמן רב יותר</td>
+                  <td className="p-4">נזילות מתחת לריצוף</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold">מצלמת צנרת</td>
+                  <td className="p-4">זיהוי מדויק של הבעיה</td>
+                  <td className="p-4">מוגבל לצנרת נגישה</td>
+                  <td className="p-4">סתימות ונזילות בביוב</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </motion.section>
+
+        {/* Regulations Section */}
+        <motion.section
+          id="regulations"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-gray-100 rounded-2xl p-8"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            תקנות ותקנים - איתור נזילות בנתניה
+          </motion.h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <motion.div variants={fadeInUp}>
+              <h3 className="text-xl font-bold mb-4">תקנות עירוניות</h3>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-blue-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <div>
+                    <span className="font-bold">חוק העזר העירוני</span>
+                    <p className="text-gray-600 text-sm mt-1">
+                      תקנות עיריית נתניה לטיפול בנזילות מים
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-blue-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <div>
+                    <span className="font-bold">זמני תגובה נדרשים</span>
+                    <p className="text-gray-600 text-sm mt-1">
+                      הנחיות לטיפול בנזילות בבניינים משותפים
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </motion.div>
+            <motion.div variants={fadeInUp}>
+              <h3 className="text-xl font-bold mb-4">תקנים מקצועיים</h3>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-blue-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <div>
+                    <span className="font-bold">תקן ישראלי 1205</span>
+                    <p className="text-gray-600 text-sm mt-1">
+                      תקן למערכות שרברבות ואיתור נזילות
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-blue-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <div>
+                    <span className="font-bold">תקן ISO 9001</span>
+                    <p className="text-gray-600 text-sm mt-1">
+                      תקן איכות לשירותי איתור נזילות
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Warranty and Service Section */}
+        <motion.section
+          id="warranty"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-blue-50 rounded-2xl p-8"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            אחריות ושירות
+          </motion.h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <motion.div variants={fadeInUp}>
+              <h3 className="text-xl font-bold mb-4">מדיניות אחריות</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>אחריות מלאה על העבודה</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>6 חודשי אחריות על האיתור</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>ביקורת חוזרת ללא עלות</span>
+                </li>
+              </ul>
+            </motion.div>
+            <motion.div variants={fadeInUp}>
+              <h3 className="text-xl font-bold mb-4">שירות לקוחות</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>זמינות 24/7</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>מענה מהיר בווטסאפ</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>מעקב אחרי פניות</span>
+                </li>
+              </ul>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Knowledge Center Section */}
+        <motion.section
+          id="knowledge"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-white rounded-2xl p-8 shadow-lg"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            מרכז ידע - איתור נזילות
+          </motion.h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            <motion.div
+              variants={fadeInUp}
+              className="bg-gray-50 rounded-xl p-6"
+            >
+              <h3 className="font-bold text-xl mb-4">סוגי נזילות</h3>
+              <ul className="space-y-2">
+                <li>נזילות בצנרת</li>
+                <li>נזילות גג</li>
+                <li>נזילות מרצפה</li>
+                <li>נזילות ביוב</li>
+              </ul>
+            </motion.div>
+            <motion.div
+              variants={fadeInUp}
+              className="bg-gray-50 rounded-xl p-6"
+            >
+              <h3 className="font-bold text-xl mb-4">שיטות איתור</h3>
+              <ul className="space-y-2">
+                <li>מצלמה תרמית</li>
+                <li>בדיקת גז</li>
+                <li>מצלמת צנרת</li>
+                <li>בדיקת לחץ</li>
+              </ul>
+            </motion.div>
+            <motion.div
+              variants={fadeInUp}
+              className="bg-gray-50 rounded-xl p-6"
+            >
+              <h3 className="font-bold text-xl mb-4">מקרי בוחן</h3>
+              <ul className="space-y-2">
+                <li>בניין בעיר ימים</li>
+                <li>וילה בקריית השרון</li>
+                <li>מסחרי במרכז העיר</li>
+                <li>בניין בנאות גנים</li>
+              </ul>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Call to Action */}
+        <motion.section
+          id="contact"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeInUp}
+          className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 text-white text-center"
+        >
+          <motion.h2
+            variants={fadeInUp}
+            className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
+          >
+            זקוקים לעזרה באיתור נזילות בנתניה?
+          </motion.h2>
+          <motion.p
+            variants={fadeInUp}
+            className="text-xl mb-8"
+          >
+            צוות המומחים שלנו זמין 24/7 לכל קריאה
+          </motion.p>
+          <motion.div
+            variants={staggerChildren}
+            className="flex flex-wrap justify-center gap-4"
+          >
+            <motion.a
+              variants={scaleIn}
+              whileHover={{ scale: 1.05 }}
+              href="tel:052-4516082"
+              className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors"
+            >
+              התקשרו עכשיו - 052-4516082
+            </motion.a>
+            <motion.a
+              variants={scaleIn}
+              whileHover={{ scale: 1.05 }}
+              href="#contact"
+              className="bg-blue-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-400 transition-colors"
+            >
+              השאירו פרטים
+            </motion.a>
+          </motion.div>
+        </motion.section>
+      </div>
+    </LeakDetectionLayout>
+  );
+}

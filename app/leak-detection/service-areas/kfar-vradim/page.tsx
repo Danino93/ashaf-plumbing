@@ -1,0 +1,793 @@
+"use client";
+
+import React from 'react';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+
+export default function KfarVradimLeakDetection() {
+  // SEO Data
+  const seoData = {
+    title: 'איתור נזילות בכפר ורדים | מצלמה תרמית | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות בכפר ורדים והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
+    keywords: 'איתור נזילות בכפר ורדים, מאתר נזילות בכפר ורדים, חברת איתור נזילות בכפר ורדים, שירות איתור נזילות בכפר ורדים, איתור נזילות מים בכפר ורדים, בדיקת נזילות בכפר ורדים',
+    ogTitle: 'איתור נזילות בכפר ורדים | מצלמה תרמית מתקדמת | אשף האינסטלציה',
+    ogDescription: 'שירות מקצועי לאיתור נזילות בכפר ורדים. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית. הגעה מהירה 24/7 לכל אזור כפר ורדים והסביבה.',
+    ogImage: '/images/kfar-vradim-leak-detection.jpg'
+  };
+
+  // Schema.org Data
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'אשף האינסטלציה - איתור נזילות בכפר ורדים',
+    description: 'שירות מקצועי לאיתור נזילות בכפר ורדים והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם. הגעה מהירה 24/7 לכל אזור כפר ורדים.',
+    image: 'https://ashaf-insta.co.il/images/kfar-vradim-leak-detection.jpg',
+    '@id': 'https://ashaf-insta.co.il/leak-detection/service-areas/kfar-vradim',
+    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/kfar-vradim',
+    telephone: '052-4516082',
+    priceRange: '₪₪₪',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'כפר ורדים',
+      addressLocality: 'כפר ורדים',
+      addressRegion: 'צפון',
+      postalCode: '2514700',
+      addressCountry: 'IL'
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 33.0209,
+      longitude: 35.2792
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'כפר ורדים',
+      sameAs: 'https://he.wikipedia.org/wiki/כפר_ורדים'
+    },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Sunday',
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday'
+      ],
+      opens: '00:00',
+      closes: '23:59'
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'שירותי איתור נזילות בכפר ורדים',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילות במצלמה תרמית בכפר ורדים',
+            description: 'שירות איתור נזילות מקצועי באמצעות מצלמה תרמית FLIR מתקדמת בכפר ורדים והסביבה'
+          }
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילות מתחת לריצוף בכפר ורדים',
+            description: 'איתור נזילות מקצועי מתחת לריצוף ללא הרס בכפר ורדים'
+          }
+        }
+      ]
+    }
+  };
+
+  // Hero Section Data
+  const heroData = {
+    title: 'איתור נזילות בכפר ורדים',
+    subtitle: 'שירות מקצועי 24/7',
+    description: 'שירות מקצועי לאיתור נזילות בכפר ורדים והסביבה. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות בקירות, מתחת לריצוף ובצנרת.',
+    mainImage: {
+      src: '/images/kfar-vradim-leak-detection.jpg',
+      alt: 'איתור נזילות בכפר ורדים - אשף האינסטלציה'
+    },
+    breadcrumbs: [
+      {
+        label: 'דף הבית',
+        href: '/'
+      },
+      {
+        label: 'איתור נזילות',
+        href: '/leak-detection'
+      },
+      {
+        label: 'אזורי שירות',
+        href: '/leak-detection/service-areas'
+      },
+      {
+        label: 'כפר ורדים',
+        href: '/leak-detection/service-areas/kfar-vradim'
+      }
+    ]
+  };
+
+  // Expert Section Data
+  const expertData = {
+    title: 'המומחים לאיתור נזילות בכפר ורדים',
+    subtitle: 'טכנולוגיה מתקדמת ושירות מקצועי',
+    description: 'צוות המומחים שלנו בכפר ורדים מצויד במיטב הטכנולוגיה לאיתור נזילות, כולל מצלמה תרמית FLIR, ציוד אלקטרוני מתקדם ומערכות גילוי חדישות.',
+    image: {
+      src: '/images/leak-detection-expert.jpg',
+      alt: 'מומחה לאיתור נזילות בכפר ורדים'
+    },
+    stats: [
+      {
+        value: '98%',
+        label: 'הצלחה באיתור',
+        icon: '🎯'
+      },
+      {
+        value: '30',
+        label: 'דקות הגעה',
+        icon: '⚡'
+      },
+      {
+        value: '24/7',
+        label: 'זמינות',
+        icon: '🕒'
+      }
+    ],
+    features: [
+      {
+        title: 'מצלמה תרמית מתקדמת',
+        description: 'איתור מדויק של נזילות סמויות'
+      },
+      {
+        title: 'צוות מקצועי',
+        description: 'מומחים עם ניסיון רב באזור כפר ורדים'
+      }
+    ]
+  };
+
+  // Navigation Data
+  const navigationData = [
+    {
+      id: 'about',
+      label: 'אודות השירות',
+      href: '#about'
+    },
+    {
+      id: 'services',
+      label: 'השירותים שלנו',
+      href: '#services'
+    },
+    {
+      id: 'technology',
+      label: 'טכנולוגיה',
+      href: '#technology'
+    },
+    {
+      id: 'success-stories',
+      label: 'סיפורי הצלחה',
+      href: '#success-stories'
+    },
+    {
+      id: 'seasonal-guide',
+      label: 'מדריך עונתי',
+      href: '#seasonal-guide'
+    },
+    {
+      id: 'tech-comparison',
+      label: 'השוואת טכנולוגיות',
+      href: '#tech-comparison'
+    },
+    {
+      id: 'water-quality',
+      label: 'איכות המים',
+      href: '#water-quality'
+    },
+    {
+      id: 'contact',
+      label: 'צור קשר',
+      href: '#contact'
+    }
+  ];
+
+  return (
+    <LeakDetectionLayout
+      seoData={seoData}
+      schemaData={schemaData}
+      heroData={heroData}
+      expertData={expertData}
+      navigationData={navigationData}
+    >
+      {/* Local Content Sections */}
+      <section id="about" className="py-16">
+        <div className="container mx-auto px-4">
+          {/* About Kfar Vradim Section */}
+          <div className="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">
+              איתור נזילות מקצועי בכפר ורדים והסביבה
+            </h2>
+            <div className="prose max-w-none">
+              <p className="text-gray-700 leading-relaxed mb-4">
+                אנו מספקים שירות מקצועי לאיתור נזילות בכפר ורדים והסביבה, עם דגש על איכות, מקצועיות ושירות אמין. הצוות שלנו מצויד במיטב הטכנולוגיה לאיתור נזילות, כולל מצלמה תרמית FLIR מתקדמת, מכשור אלקטרוני חדיש ומערכות גילוי מתקדמות.
+              </p>
+              <p className="text-gray-700 leading-relaxed mb-4">
+                בכפר ורדים, אנו מכירים את האתגרים הייחודיים של האזור ומספקים פתרונות מותאמים לתנאי האקלים והתשתיות המקומיות. הניסיון הרב שלנו באזור מאפשר לנו לספק שירות מהיר, יעיל ומקצועי.
+              </p>
+            </div>
+
+            {/* Local Services Grid */}
+            <div id="services" className="grid md:grid-cols-2 gap-6 mt-8">
+              <div className="bg-blue-50 rounded-xl p-6">
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">השירותים שלנו בכפר ורדים:</h3>
+                <ul className="space-y-3">
+                  <li className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>איתור נזילות בקירות</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>איתור נזילות מתחת לריצוף</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>איתור נזילות בצנרת</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-green-50 rounded-xl p-6">
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">היתרונות שלנו:</h3>
+                <ul className="space-y-3">
+                  <li className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>זמינות 24/7</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>ציוד מתקדם ומקצועי</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>מחירים הוגנים</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Local Technology Section */}
+          <div id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg mb-8">
+            <h3 className="text-2xl font-bold text-gray-900 mb-6">הטכנולוגיה המתקדמת שלנו</h3>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 className="font-bold text-gray-900 mb-4">מצלמה תרמית FLIR</h4>
+                <div className="space-y-4">
+                  <div className="bg-white rounded-xl p-4 shadow">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <span className="text-blue-600 font-bold">1</span>
+                      </div>
+                      <h5 className="font-bold text-gray-900">דיוק מרבי</h5>
+                    </div>
+                    <p className="text-gray-600">איתור מדויק של נזילות סמויות ללא צורך בהרס</p>
+                  </div>
+                  <div className="bg-white rounded-xl p-4 shadow">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <span className="text-blue-600 font-bold">2</span>
+                      </div>
+                      <h5 className="font-bold text-gray-900">טכנולוגיה מתקדמת</h5>
+                    </div>
+                    <p className="text-gray-600">זיהוי הבדלי טמפרטורה מזעריים לאיתור נזילות</p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h4 className="font-bold text-gray-900 mb-4">ציוד נוסף</h4>
+                <div className="bg-white rounded-xl p-6 shadow">
+                  <ul className="space-y-4">
+                    <li className="flex items-start gap-3">
+                      <svg className="w-6 h-6 text-blue-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <div>
+                        <span className="font-bold text-gray-900">מערכת גז חנקן</span>
+                        <p className="text-gray-600 text-sm mt-1">לאיתור נזילות בצנרת תת קרקעית</p>
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <svg className="w-6 h-6 text-blue-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <div>
+                        <span className="font-bold text-gray-900">מצלמת צנרת</span>
+                        <p className="text-gray-600 text-sm mt-1">לצילום פנים הצנרת ואיתור סדקים</p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Local Success Stories */}
+          <div id="success-stories" className="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h3 className="text-2xl font-bold text-gray-900 mb-6">סיפורי הצלחה מכפר ורדים</h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-gray-50 rounded-xl p-6">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                    <span className="text-2xl">👨</span>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-gray-900">משפחת כהן, כפר ורדים</h4>
+                    <p className="text-sm text-gray-600">איתור נזילה מתחת לריצוף</p>
+                  </div>
+                </div>
+                <p className="text-gray-700">
+                  "הגיעו במהירות, איתרו את הנזילה במדויק ללא צורך בהרס מיותר. מקצועיות ושירות מעולה!"
+                </p>
+              </div>
+              <div className="bg-gray-50 rounded-xl p-6">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                    <span className="text-2xl">👩</span>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-gray-900">משפחת לוי, כפר ורדים</h4>
+                    <p className="text-sm text-gray-600">איתור נזילה בקיר</p>
+                  </div>
+                </div>
+                <p className="text-gray-700">
+                  "מקצוענים אמיתיים! איתרו את הנזילה בקיר במהירות ודייקנות מרשימה. ממליצים בחום!"
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Seasonal Prevention Guide Section */}
+          <motion.section 
+            id="seasonal-guide"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="py-16 bg-gradient-to-br from-blue-50 to-white"
+          >
+            <div className="container mx-auto px-4">
+              <motion.div 
+                initial={{ y: 50, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="text-center mb-12"
+              >
+                <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4">מדריך מניעה עונתי</h2>
+                <p className="text-xl text-gray-600">המלצות מותאמות לכל עונה בכפר ורדים</p>
+              </motion.div>
+
+              <div className="grid md:grid-cols-4 gap-6">
+                {[
+                  {
+                    season: 'חורף',
+                    icon: '❄️',
+                    title: 'הכנה לחורף',
+                    tips: [
+                      'בידוד צנרת חיצונית',
+                      'בדיקת איטום גגות',
+                      'ניקוי מרזבים',
+                      'הגנה מפני קפיאה'
+                    ],
+                    bgColor: 'bg-blue-50'
+                  },
+                  {
+                    season: 'אביב',
+                    icon: '🌸',
+                    title: 'התחדשות אביבית',
+                    tips: [
+                      'בדיקת נזקי חורף',
+                      'טיפול במערכת ההשקיה',
+                      'ניקוי פילטרים',
+                      'בדיקת אטמים'
+                    ],
+                    bgColor: 'bg-pink-50'
+                  },
+                  {
+                    season: 'קיץ',
+                    icon: '☀️',
+                    title: 'התמודדות עם החום',
+                    tips: [
+                      'בדיקת לחץ מים',
+                      'איתור סדקים בצנרת',
+                      'בקרת מערכת מיזוג',
+                      'חיסכון במים'
+                    ],
+                    bgColor: 'bg-yellow-50'
+                  },
+                  {
+                    season: 'סתיו',
+                    icon: '🍂',
+                    title: 'הכנה לגשמים',
+                    tips: [
+                      'בדיקת תעלות ניקוז',
+                      'טיפול במרזבים',
+                      'איטום חלונות',
+                      'בדיקת גג'
+                    ],
+                    bgColor: 'bg-orange-50'
+                  }
+                ].map((season, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, scale: 0.8, y: 50 }}
+                    whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.2 }}
+                    whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
+                    className={`${season.bgColor} rounded-2xl p-6 shadow-lg cursor-pointer`}
+                  >
+                    <motion.div 
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.3, delay: index * 0.2 + 0.3 }}
+                      className="text-4xl mb-4"
+                    >
+                      {season.icon}
+                    </motion.div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">{season.season}</h3>
+                    <h4 className="text-lg text-gray-700 mb-4">{season.title}</h4>
+                    <ul className="space-y-2">
+                      {season.tips.map((tip, tipIndex) => (
+                        <motion.li 
+                          key={tipIndex}
+                          initial={{ opacity: 0, x: -20 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.3, delay: index * 0.1 + tipIndex * 0.1 }}
+                          className="flex items-start gap-2 text-gray-600"
+                        >
+                          <svg className="w-5 h-5 text-blue-500 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                          </svg>
+                          <span>{tip}</span>
+                        </motion.li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </motion.section>
+
+          {/* Technology Comparison Section */}
+          <motion.section 
+            id="tech-comparison"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="py-16 bg-white"
+          >
+            <div className="container mx-auto px-4">
+              <motion.div 
+                initial={{ y: 50, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="text-center mb-12"
+              >
+                <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4">השוואת טכנולוגיות איתור נזילות</h2>
+                <p className="text-xl text-gray-600">הטכנולוגיה המתקדמת ביותר לאיתור נזילות בכפר ורדים</p>
+              </motion.div>
+
+              <div className="grid lg:grid-cols-3 gap-8">
+                {[
+                  {
+                    title: 'מצלמה תרמית FLIR',
+                    icon: '📸',
+                    features: [
+                      'דיוק של 0.05°C',
+                      'איתור ללא הרס',
+                      'זיהוי מיידי',
+                      'תיעוד ויזואלי'
+                    ],
+                    description: 'הטכנולוגיה המתקדמת ביותר לאיתור נזילות סמויות',
+                    recommended: true
+                  },
+                  {
+                    title: 'מערכת גז חנקן',
+                    icon: '🔍',
+                    features: [
+                      'איתור נזילות עמוקות',
+                      'מתאים לכל סוגי הצנרת',
+                      'ללא סכנה לתשתיות',
+                      'דיוק גבוה'
+                    ],
+                    description: 'פתרון מושלם לאיתור נזילות בצנרת תת קרקעית',
+                    recommended: true
+                  },
+                  {
+                    title: 'שיטות מסורתיות',
+                    icon: '🔧',
+                    features: [
+                      'פתיחת קירות',
+                      'זמן איתור ארוך',
+                      'נזק אפשרי למבנה',
+                      'עלות גבוהה'
+                    ],
+                    description: 'שיטות ישנות שעלולות לגרום נזק מיותר',
+                    recommended: false
+                  }
+                ].map((tech, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.2 }}
+                    whileHover={{ y: -10, transition: { duration: 0.2 } }}
+                    className={`rounded-2xl p-6 ${
+                      tech.recommended
+                        ? 'bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-200'
+                        : 'bg-gray-50'
+                    } cursor-pointer`}
+                  >
+                    <motion.div 
+                      initial={{ scale: 0, rotate: -180 }}
+                      whileInView={{ scale: 1, rotate: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: index * 0.2 }}
+                      className="text-4xl mb-4"
+                    >
+                      {tech.icon}
+                    </motion.div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-4">{tech.title}</h3>
+                    <p className="text-gray-600 mb-6">{tech.description}</p>
+                    <ul className="space-y-3">
+                      {tech.features.map((feature, featureIndex) => (
+                        <motion.li 
+                          key={featureIndex}
+                          initial={{ opacity: 0, x: -20 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.3, delay: index * 0.1 + featureIndex * 0.1 }}
+                          className="flex items-center gap-2"
+                        >
+                          <svg
+                            className={`w-5 h-5 ${
+                              tech.recommended ? 'text-blue-500' : 'text-gray-400'
+                            }`}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d={tech.recommended ? 'M5 13l4 4L19 7' : 'M6 18L18 6M6 6l12 12'}
+                            />
+                          </svg>
+                          <span className="text-gray-700">{feature}</span>
+                        </motion.li>
+                      ))}
+                    </ul>
+                    {tech.recommended && (
+                      <motion.div 
+                        initial={{ opacity: 0, scale: 0 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.3, delay: index * 0.2 + 0.5 }}
+                        className="mt-6"
+                      >
+                        <span className="inline-block bg-blue-500 text-white px-4 py-2 rounded-full text-sm">
+                          מומלץ ביותר
+                        </span>
+                      </motion.div>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </motion.section>
+
+          {/* Water Quality Index Section */}
+          <motion.section 
+            id="water-quality"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="py-16 bg-gradient-to-br from-blue-50 to-white"
+          >
+            <div className="container mx-auto px-4">
+              <motion.div 
+                initial={{ y: 50, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="text-center mb-12"
+              >
+                <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4">מדד איכות המים בכפר ורדים</h2>
+                <p className="text-xl text-gray-600">מידע חשוב על איכות המים באזורכם</p>
+              </motion.div>
+
+              <div className="grid md:grid-cols-2 gap-8 mb-12">
+                <motion.div 
+                  initial={{ x: -50, opacity: 0 }}
+                  whileInView={{ x: 0, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6 }}
+                  className="bg-white rounded-2xl p-8 shadow-lg"
+                >
+                  <h3 className="text-2xl font-bold text-gray-900 mb-6">השפעת נזילות על איכות המים</h3>
+                  <div className="space-y-4">
+                    {[
+                      {
+                        title: 'חדירת מזהמים',
+                        description: 'נזילות עלולות לאפשר חדירת מזהמים למערכת המים',
+                        severity: 'high'
+                      },
+                      {
+                        title: 'שינויי לחץ',
+                        description: 'נזילות משפיעות על לחץ המים ועלולות לפגוע באיכותם',
+                        severity: 'medium'
+                      },
+                      {
+                        title: 'היווצרות עובש',
+                        description: 'נזילות מתמשכות מובילות להיווצרות עובש ובקטריות',
+                        severity: 'high'
+                      }
+                    ].map((issue, index) => (
+                      <motion.div 
+                        key={index}
+                        initial={{ opacity: 0, x: -20 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.3, delay: index * 0.2 }}
+                        whileHover={{ x: 10, transition: { duration: 0.2 } }}
+                        className="flex items-start gap-4 cursor-pointer"
+                      >
+                        <motion.div 
+                          initial={{ scale: 0 }}
+                          whileInView={{ scale: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.3, delay: index * 0.2 }}
+                          className={`w-3 h-3 rounded-full mt-2 ${
+                            issue.severity === 'high' ? 'bg-red-500' : 'bg-yellow-500'
+                          }`} 
+                        />
+                        <div>
+                          <h4 className="font-bold text-gray-900">{issue.title}</h4>
+                          <p className="text-gray-600">{issue.description}</p>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+
+                <motion.div 
+                  initial={{ x: 50, opacity: 0 }}
+                  whileInView={{ x: 0, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6 }}
+                  className="bg-white rounded-2xl p-8 shadow-lg"
+                >
+                  <h3 className="text-2xl font-bold text-gray-900 mb-6">המלצות לשמירה על איכות המים</h3>
+                  <div className="space-y-4">
+                    {[
+                      {
+                        title: 'בדיקות תקופתיות',
+                        description: 'ביצוע בדיקות איכות מים תקופתיות',
+                        icon: '🔍'
+                      },
+                      {
+                        title: 'תחזוקה מונעת',
+                        description: 'טיפול מונע במערכת המים והצנרת',
+                        icon: '🔧'
+                      },
+                      {
+                        title: 'ניטור שוטף',
+                        description: 'מעקב אחר שינויים בלחץ ואיכות המים',
+                        icon: '📊'
+                      },
+                      {
+                        title: 'טיפול מיידי',
+                        description: 'טיפול מיידי בנזילות שמתגלות',
+                        icon: '⚡'
+                      }
+                    ].map((tip, index) => (
+                      <motion.div 
+                        key={index}
+                        initial={{ opacity: 0, x: 20 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.3, delay: index * 0.2 }}
+                        whileHover={{ x: -10, transition: { duration: 0.2 } }}
+                        className="flex items-start gap-4 cursor-pointer"
+                      >
+                        <motion.div 
+                          initial={{ scale: 0, rotate: -180 }}
+                          whileInView={{ scale: 1, rotate: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.3, delay: index * 0.2 }}
+                          className="text-2xl"
+                        >
+                          {tip.icon}
+                        </motion.div>
+                        <div>
+                          <h4 className="font-bold text-gray-900">{tip.title}</h4>
+                          <p className="text-gray-600">{tip.description}</p>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              </div>
+
+              <motion.div 
+                initial={{ y: 50, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="bg-blue-600 text-white rounded-2xl p-8"
+              >
+                <div className="text-center">
+                  <motion.h3 
+                    initial={{ scale: 0.8 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4 }}
+                    className="text-2xl font-bold mb-4"
+                  >
+                    דאגה לאיכות המים שלכם
+                  </motion.h3>
+                  <motion.p 
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: 0.2 }}
+                    className="text-xl text-blue-100 mb-8"
+                  >
+                    אנחנו כאן כדי להבטיח את איכות המים בביתכם
+                  </motion.p>
+                  <motion.a
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: 0.4 }}
+                    whileHover={{ scale: 1.05 }}
+                    href="tel:052-4516082"
+                    className="inline-flex items-center gap-2 bg-white text-blue-600 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors"
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    צרו קשר לבדיקה מקצועית
+                  </motion.a>
+                </div>
+              </motion.div>
+            </div>
+          </motion.section>
+        </div>
+      </section>
+    </LeakDetectionLayout>
+  );
+}

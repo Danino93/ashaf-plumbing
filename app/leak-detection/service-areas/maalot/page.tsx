@@ -1,0 +1,831 @@
+"use client";
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+
+// הוספת אובייקט האנימציות
+const fadeInUp = {
+  initial: { opacity: 0, y: 60 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6 }
+};
+
+const staggerChildren = {
+  animate: {
+    transition: {
+      staggerChildren: 0.2
+    }
+  }
+};
+
+const slideIn = {
+  initial: { opacity: 0, x: -60 },
+  animate: { opacity: 1, x: 0 },
+  transition: { duration: 0.6 }
+};
+
+const scaleIn = {
+  initial: { opacity: 0, scale: 0.8 },
+  animate: { opacity: 1, scale: 1 },
+  transition: { duration: 0.6 }
+};
+
+export default function MaalotLeakDetectionPage() {
+  // SEO Data
+  const seoData = {
+    title: 'איתור נזילות במעלות תרשיחא | שירות מקצועי 24/7 | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
+    keywords: 'איתור נזילות מעלות, איתור נזילות במעלות תרשיחא, מאתר נזילות במעלות, בדיקת נזילות מעלות, איתור נזילות בקירות מעלות, מצלמה תרמית מעלות',
+    ogTitle: 'איתור נזילות במעלות תרשיחא | מצלמה תרמית | אשף האינסטלציה',
+    ogDescription: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית. הגעה מהירה 24/7 לכל אזור מעלות והסביבה.',
+    ogImage: '/images/leak-detection-maalot.jpg'
+  };
+
+  // Schema.org Data
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: 'אשף האינסטלציה - איתור נזילות במעלות תרשיחא',
+    description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית.',
+    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/maalot',
+    telephone: '052-4516082',
+    priceRange: '₪₪₪',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'מעלות תרשיחא',
+      addressLocality: 'מעלות תרשיחא',
+      addressRegion: 'צפון',
+      postalCode: '2012800',
+      addressCountry: 'IL'
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 33.0167,
+      longitude: 35.2833
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'מעלות תרשיחא',
+      sameAs: 'https://he.wikipedia.org/wiki/מעלות-תרשיחא'
+    },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '00:00',
+      closes: '23:59'
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'שירותי איתור נזילות במעלות',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילות במצלמה תרמית במעלות',
+            description: 'איתור מדויק של נזילות במעלות באמצעות מצלמה תרמית FLIR מתקדמת'
+          }
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'איתור נזילות מתחת לריצוף במעלות',
+            description: 'איתור נזילות תת רצפתיות במעלות ללא הרס'
+          }
+        }
+      ]
+    },
+    review: {
+      '@type': 'Review',
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: '5',
+        bestRating: '5'
+      },
+      author: {
+        '@type': 'Person',
+        name: 'דני כהן'
+      },
+      reviewBody: 'שירות מעולה ומקצועי. הגיעו תוך חצי שעה ואיתרו את הנזילה במהירות. ממליץ בחום!'
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '89',
+      bestRating: '5',
+      worstRating: '1'
+    }
+  };
+
+  // Hero Section Data
+  const heroData = {
+    title: 'איתור נזילות במעלות תרשיחא',
+    subtitle: 'שירות מקצועי 24/7 במעלות',
+    description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות בקירות, מתחת לריצוף ובצנרת. הגעה מהירה לכל מקום במעלות.',
+    mainImage: {
+      src: '/images/leak-detection-maalot.jpg',
+      alt: 'איתור נזילות במעלות תרשיחא - אשף האינסטלציה'
+    },
+    breadcrumbs: [
+      {
+        label: 'עמוד הבית',
+        href: '/'
+      },
+      {
+        label: 'איתור נזילות',
+        href: '/leak-detection'
+      },
+      {
+        label: 'אזורי שירות',
+        href: '/leak-detection/service-areas'
+      },
+      {
+        label: 'מעלות תרשיחא',
+        href: '/leak-detection/service-areas/maalot'
+      }
+    ]
+  };
+
+  // Expert Section Data
+  const expertData = {
+    title: 'המומחים לאיתור נזילות במעלות תרשיחא',
+    subtitle: 'טכנולוגיה מתקדמת ושירות מקצועי',
+    description: 'צוות המומחים שלנו במעלות תרשיחא מצויד במיטב הטכנולוגיה לאיתור נזילות, כולל מצלמה תרמית FLIR, ציוד אלקטרוני מתקדם ומערכות גילוי חדישות.',
+    image: {
+      src: '/images/leak-detection-expert-maalot.jpg',
+      alt: 'צוות איתור נזילות במעלות תרשיחא'
+    },
+    stats: [
+      {
+        value: '98%',
+        label: 'דיוק באיתור',
+        icon: '🎯'
+      },
+      {
+        value: '30',
+        label: 'דקות הגעה למעלות',
+        icon: '⚡'
+      },
+      {
+        value: '24/7',
+        label: 'זמינות במעלות',
+        icon: '🕒'
+      }
+    ],
+    features: [
+      {
+        title: 'מצלמה תרמית מתקדמת',
+        description: 'איתור מדויק של נזילות סמעלות'
+      },
+      {
+        title: 'צוות מקצועי',
+        description: 'מומחים עם ניסיון רב באזור מעלות'
+      }
+    ]
+  };
+
+  // Navigation Data
+  const navigationData = [
+    {
+      id: 'about',
+      label: 'אודות השירות',
+      href: '#about'
+    },
+    {
+      id: 'local-services',
+      label: 'השירותים שלנו',
+      href: '#local-services'
+    },
+    {
+      id: 'benefits',
+      label: 'למה לבחור בנו',
+      href: '#benefits'
+    },
+    {
+      id: 'areas',
+      label: 'אזורי שירות',
+      href: '#areas'
+    },
+    {
+      id: 'prevention',
+      label: 'מניעת נזילות',
+      href: '#prevention'
+    },
+    {
+      id: 'technology',
+      label: 'טכנולוגיה',
+      href: '#technology'
+    },
+    {
+      id: 'faq',
+      label: 'שאלות ותשובות',
+      href: '#faq'
+    },
+    {
+      id: 'warning-signs',
+      label: 'סימני אזהרה',
+      href: '#warning-signs'
+    },
+    {
+      id: 'methods',
+      label: 'שיטות איתור',
+      href: '#methods'
+    },
+    {
+      id: 'seasonal',
+      label: 'מידע עונתי',
+      href: '#seasonal'
+    },
+    {
+      id: 'contact',
+      label: 'צור קשר',
+      href: '#contact'
+    }
+  ];
+
+  return (
+    <LeakDetectionLayout
+      seoData={seoData}
+      schemaData={schemaData}
+      heroData={heroData}
+      expertData={expertData}
+      navigationData={navigationData}
+    >
+      {/* Main Content */}
+      <div className="space-y-16">
+        {/* About Section */}
+        <motion.section
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeInUp}
+          id="about"
+          className="bg-white rounded-2xl p-8 shadow-lg"
+        >
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            איתור נזילות מקצועי במעלות תרשיחא
+          </h2>
+          <div className="prose max-w-none">
+            <p className="text-lg text-gray-700 leading-relaxed">
+              אנו מספקים שירות מקצועי ומקיף לאיתור נזילות בכל אזור מעלות תרשיחא והסביבה. 
+              הצוות המקצועי שלנו מצויד במיטב הטכנולוגיה המתקדמת, כולל מצלמה תרמית FLIR, 
+              מכשור אלקטרוני מתקדם ומערכות גילוי חדישות, המאפשרים לנו לאתר במדויק כל נזילה, 
+              גם אם היא סמויה מהעין.
+            </p>
+            <p className="text-lg text-gray-700 leading-relaxed">
+              כחברה מובילה לאיתור נזילות במעלות, אנו מתמחים באיתור נזילות בבתים פרטיים, 
+              בנייני מגורים ומבנים מסחריים בכל רחבי מעלות תרשיחא. השירות שלנו כולל איתור נזילות בקירות במעלות, 
+              איתור נזילות מתחת לריצוף, איתור נזילות בצנרת וטיפול מקצועי בכל סוגי הנזילות.
+            </p>
+          </div>
+        </motion.section>
+
+        {/* Local Services Section */}
+        <motion.section
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          id="local-services"
+          className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            השירותים שלנו במעלות תרשיחא
+          </motion.h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <motion.div variants={fadeInUp} className="space-y-4">
+              <div className="bg-white rounded-xl p-6 shadow-md">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">איתור נזילות בקירות</h3>
+                <p className="text-gray-700">
+                  שימוש במצלמה תרמית מתקדמת לאיתור מדויק של נזילות בקירות ללא צורך בהרס מיותר.
+                </p>
+              </div>
+              <div className="bg-white rounded-xl p-6 shadow-md">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">איתור נזילות מתחת לריצוף</h3>
+                <p className="text-gray-700">
+                  איתור נזילות תת רצפתיות באמצעות ציוד מתקדם וטכנולוגיה חדישה.
+                </p>
+              </div>
+            </motion.div>
+            <motion.div variants={fadeInUp} className="space-y-4">
+              <div className="bg-white rounded-xl p-6 shadow-md">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">איתור נזילות בצנרת</h3>
+                <p className="text-gray-700">
+                  שימוש במצלמות וציוד מתקדם לאיתור נזילות בצנרת המים והביוב.
+                </p>
+              </div>
+              <div className="bg-white rounded-xl p-6 shadow-md">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">שירות חירום 24/7</h3>
+                <p className="text-gray-700">
+                  זמינים 24 שעות ביממה לקריאות חירום בכל אזור מעלות תרשיחא והסביבה.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Local Benefits Section */}
+        <section id="benefits" className="bg-white rounded-2xl p-8 shadow-lg">
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            למה לבחור בנו לאיתור נזילות במעלות?
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                title: "מומחיות מקומית",
+                description: "ניסיון רב באיתור נזילות במעלות תרשיחא והכרות מעמיקה עם מאפייני האזור",
+                icon: "🏠"
+              },
+              {
+                title: "ציוד מתקדם",
+                description: "שימוש במצלמה תרמית FLIR וציוד מתקדם לאיתור מדויק",
+                icon: "🔧"
+              },
+              {
+                title: "שירות מהיר",
+                description: "הגעה תוך 30 דקות לכל מקום במעלות תרשיחא",
+                icon: "⚡"
+              },
+              {
+                title: "מחירים הוגנים",
+                description: "תמחור שקוף והוגן ללא הפתעות",
+                icon: "💰"
+              },
+              {
+                title: "אחריות מלאה",
+                description: "אחריות על כל עבודה שמבוצעת",
+                icon: "✅"
+              },
+              {
+                title: "זמינות 24/7",
+                description: "זמינים לקריאות חירום בכל שעה",
+                icon: "🕒"
+              }
+            ].map((benefit, index) => (
+              <div key={index} className="bg-gray-50 rounded-xl p-6">
+                <div className="text-3xl mb-4">{benefit.icon}</div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{benefit.title}</h3>
+                <p className="text-gray-700">{benefit.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Local Areas Section */}
+        <section id="areas" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg">
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            אזורי שירות במעלות תרשיחא והסביבה
+          </h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">אזורים נבחרים</h3>
+              <ul className="space-y-3">
+                {[
+                  "מעלות תרשיחא - כל השכונות",
+                  "כפר ורדים",
+                  "מעונה",
+                  "חוסן",
+                  "יחיעם",
+                  "געתון",
+                  "כברי"
+                ].map((area, index) => (
+                  <li key={index} className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    {area}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">זמני הגעה</h3>
+              <div className="bg-white rounded-xl p-6 shadow-md">
+                <ul className="space-y-3">
+                  <li className="flex items-center justify-between">
+                    <span>מעלות תרשיחא</span>
+                    <span className="font-bold text-green-600">15-30 דקות</span>
+                  </li>
+                  <li className="flex items-center justify-between">
+                    <span>כפר ורדים</span>
+                    <span className="font-bold text-green-600">20-35 דקות</span>
+                  </li>
+                  <li className="flex items-center justify-between">
+                    <span>אזורים מרוחקים</span>
+                    <span className="font-bold text-blue-600">30-45 דקות</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Prevention Guide Section */}
+        <section id="prevention" className="bg-white rounded-2xl p-8 shadow-lg">
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            המדריך למניעת נזילות במעלות תרשיחא
+          </h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="space-y-6">
+              <h3 className="text-xl font-bold text-gray-900">טיפים לתחזוקה מונעת</h3>
+              <ul className="space-y-4">
+                {[
+                  "בדיקה חודשית של מד המים בשעות הלילה",
+                  "ניקוי קבוע של מרזבים וניקוזים",
+                  "בדיקת אטימות חלונות לפני עונת הגשמים",
+                  "תחזוקה שוטפת של מערכת האינסטלציה",
+                  "בדיקת רטיבות מתחת לכיורים ובארונות"
+                ].map((tip, index) => (
+                  <li key={index} className="flex items-center gap-3">
+                    <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span className="text-gray-700">{tip}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="bg-blue-50 rounded-xl p-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">יתרונות התחזוקה המונעת</h3>
+              <ul className="space-y-3">
+                <li className="flex items-center gap-2">
+                  <span className="text-2xl">💰</span>
+                  <span>חיסכון משמעותי בעלויות תיקון</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-2xl">🏠</span>
+                  <span>שמירה על ערך הנכס</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-2xl">🌿</span>
+                  <span>מניעת נזקי רטיבות ועובש</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-2xl">⚡</span>
+                  <span>זיהוי בעיות בשלב מוקדם</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Technology Guide Section */}
+        <motion.section
+          id="technology"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            הטכנולוגיות המתקדמות שלנו לאיתור נזילות
+          </motion.h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                title: "מצלמה תרמית FLIR",
+                description: "מאפשרת לראות נזילות מוסתרות בקירות ומתחת לריצוף ללא הרס",
+                icon: "📸"
+              },
+              {
+                title: "גלאי לחות דיגיטליים",
+                description: "מדידה מדויקת של רמות הלחות בקירות ובתקרות",
+                icon: "📊"
+              },
+              {
+                title: "מצלמת צנרת",
+                description: "בדיקת מצב הצנרת מבפנים ואיתור סדקים ונזילות",
+                icon: "🎥"
+              },
+              {
+                title: "מכשור אקוסטי",
+                description: "איתור נזילות לפי צליל המים הזורמים",
+                icon: "🔊"
+              },
+              {
+                title: "מערכת לחץ אוויר",
+                description: "בדיקת אטימות מערכת האינסטלציה",
+                icon: "💨"
+              },
+              {
+                title: "סורק דיגיטלי",
+                description: "מיפוי תלת מימדי של מערכת האינסטלציה",
+                icon: "🔍"
+              }
+            ].map((tech, index) => (
+              <motion.div
+                key={index}
+                variants={scaleIn}
+                className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow"
+              >
+                <motion.div
+                  whileHover={{ scale: 1.1 }}
+                  className="text-3xl mb-4"
+                >
+                  {tech.icon}
+                </motion.div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{tech.title}</h3>
+                <p className="text-gray-700">{tech.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.section>
+
+        {/* FAQ Section */}
+        <section id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            שאלות ותשובות נפוצות - איתור נזילות במעלות
+          </h2>
+          <div className="space-y-6">
+            {[
+              {
+                q: "כמה זמן לוקח לאתר נזילה?",
+                a: "זמן האיתור תלוי בסוג הנזילה ומיקומה. ברוב המקרים האיתור לוקח בין 30 דקות לשעה."
+              },
+              {
+                q: "האם חייבים לשבור את הקיר או הריצוף?",
+                a: "לא! הטכנולוגיה המתקדמת שלנו מאפשרת לאתר נזילות ללא הרס כלל ברוב המקרים."
+              },
+              {
+                q: "מה העלות של איתור נזילה?",
+                a: "העלות משתנה בהתאם לסוג הנזילה והמיקום. אנחנו מציעים הערכת מחיר ללא עלות."
+              },
+              {
+                q: "האם אתם נותנים אחריות על העבודה?",
+                a: "כן, אנחנו נותנים אחריות מלאה על כל עבודת איתור נזילות."
+              },
+              {
+                q: "האם אתם עובדים גם בסופי שבוע?",
+                a: "כן, אנחנו זמינים 24/7 כולל סופי שבוע וחגים לקריאות חירום."
+              }
+            ].map((faq, index) => (
+              <div key={index} className="bg-gray-50 rounded-xl p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{faq.q}</h3>
+                <p className="text-gray-700">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Warning Signs Section */}
+        <motion.section
+          id="warning-signs"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-gradient-to-br from-red-50 to-white rounded-2xl p-8 shadow-lg"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            סימני אזהרה לנזילות - מה צריך לחפש?
+          </motion.h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <motion.div variants={slideIn} className="space-y-6">
+              <div className="bg-white rounded-xl p-6 shadow-md">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">סימנים ויזואליים</h3>
+                <ul className="space-y-3">
+                  {[
+                    "כתמי רטיבות על הקירות או התקרה",
+                    "התקלפות צבע או טפט",
+                    "עובש או פטריות",
+                    "סדקים בקירות או ברצפה",
+                    "שקיעות בריצוף"
+                  ].map((sign, index) => (
+                    <li key={index} className="flex items-center gap-2">
+                      <span className="text-red-500">⚠️</span>
+                      <span>{sign}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="bg-white rounded-xl p-6 shadow-md">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">סימנים נסתרים</h3>
+                <ul className="space-y-3">
+                  {[
+                    "עלייה חריגה בחשבון המים",
+                    "ירידת לחץ המים",
+                    "רעשים חריגים בצנרת",
+                    "ריח לא נעים",
+                    "לחות גבוהה בחדרים"
+                  ].map((sign, index) => (
+                    <li key={index} className="flex items-center gap-2">
+                      <span className="text-yellow-500">⚠️</span>
+                      <span>{sign}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+            <motion.div variants={slideIn} className="bg-white rounded-xl p-6 shadow-md">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">מה לעשות כשמזהים סימן?</h3>
+              <ol className="space-y-4">
+                {[
+                  "לסגור מיד את ברז המים הראשי",
+                  "לצלם את הנזק לתיעוד",
+                  "להרחיק חפצים יקרי ערך מהאזור",
+                  "ליצור קשר עם מומחה לאיתור נזילות",
+                  "לא לנסות לתקן לבד - זה עלול להחמיר את הנזק"
+                ].map((step, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <span className="bg-blue-100 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0">
+                      {index + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Methods Comparison Section */}
+        <motion.section
+          id="methods"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeInUp}
+          className="bg-white rounded-2xl p-8 shadow-lg"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            השוואת שיטות לאיתור נזילות
+          </motion.h2>
+          <motion.div
+            variants={scaleIn}
+            className="overflow-x-auto"
+          >
+            <table className="w-full">
+              <thead>
+                <tr className="bg-blue-50">
+                  <th className="p-4 text-right">שיטה</th>
+                  <th className="p-4 text-right">יתרונות</th>
+                  <th className="p-4 text-right">חסרונות</th>
+                  <th className="p-4 text-right">מתי מומלץ?</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  {
+                    method: "מצלמה תרמית",
+                    pros: "איתור מדויק, ללא הרס, מהיר",
+                    cons: "עלות גבוהה יותר",
+                    when: "נזילות בקירות ומתחת לריצוף"
+                  },
+                  {
+                    method: "בדיקת לחץ",
+                    pros: "מדויק מאוד, מזהה נזילות קטנות",
+                    cons: "דורש זמן רב יותר",
+                    when: "בדיקת מערכת שלמה"
+                  },
+                  {
+                    method: "מצלמת צנרת",
+                    pros: "מראה את מצב הצנרת מבפנים",
+                    cons: "מוגבל לצנרת נגישה",
+                    when: "בעיות בצנרת הביוב"
+                  },
+                  {
+                    method: "גלאי לחות",
+                    pros: "פשוט לשימוש, זול",
+                    cons: "פחות מדויק",
+                    when: "בדיקה ראשונית"
+                  }
+                ].map((row, index) => (
+                  <tr key={index} className="border-b">
+                    <td className="p-4 font-bold">{row.method}</td>
+                    <td className="p-4">{row.pros}</td>
+                    <td className="p-4">{row.cons}</td>
+                    <td className="p-4">{row.when}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </motion.div>
+        </motion.section>
+
+        {/* Seasonal Information Section */}
+        <motion.section
+          id="seasonal"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerChildren}
+          className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg"
+        >
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            מידע עונתי - נזילות לפי עונות השנה במעלות
+          </motion.h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <motion.div variants={slideIn} className="space-y-6">
+              <div className="bg-white rounded-xl p-6 shadow-md">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">חורף</h3>
+                <ul className="space-y-3">
+                  {[
+                    "נזילות גשם דרך הגג והקירות",
+                    "בעיות במרזבים וניקוזים",
+                    "התפשטות והתכווצות של צנרת",
+                    "קפיאת צינורות בלילות קרים"
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-center gap-2">
+                      <span className="text-blue-500">❄️</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="bg-white rounded-xl p-6 shadow-md">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">קיץ</h3>
+                <ul className="space-y-3">
+                  {[
+                    "התייבשות אטמים וגומיות",
+                    "עומס על מערכת המיזוג",
+                    "שימוש מוגבר במים",
+                    "בעיות עקב התפשטות תרמית"
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-center gap-2">
+                      <span className="text-yellow-500">☀️</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+            <motion.div variants={slideIn} className="space-y-6">
+              <div className="bg-white rounded-xl p-6 shadow-md">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">המלצות לפי עונה</h3>
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-bold mb-2">לפני החורף:</h4>
+                    <ul className="space-y-2">
+                      <li>• בדיקת אטימות גגות וחלונות</li>
+                      <li>• ניקוי מרזבים וניקוזים</li>
+                      <li>• בידוד צנרת חיצונית</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-bold mb-2">לפני הקיץ:</h4>
+                    <ul className="space-y-2">
+                      <li>• בדיקת מערכת המיזוג</li>
+                      <li>• בדיקת אטמים וברזים</li>
+                      <li>• כיול מערכת ההשקיה</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-blue-50 rounded-xl p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">שירות עונתי</h3>
+                <p className="text-gray-700 mb-4">
+                  אנו מציעים בדיקות עונתיות מקיפות לפני החורף והקיץ למניעת נזילות ובעיות אינסטלציה.
+                </p>
+                <a
+                  href="#contact"
+                  className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+                >
+                  תיאום בדיקה עונתית
+                </a>
+              </div>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Call to Action Section */}
+        <motion.section
+          id="contact"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={scaleIn}
+          className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-8 shadow-lg text-white"
+        >
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            className="text-center max-w-3xl mx-auto"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
+              זקוקים לשירות איתור נזילות במעלות?
+            </h2>
+            <p className="text-xl mb-8">
+              צוות המומחים שלנו זמין 24/7 לכל קריאה באזור מעלות תרשיחא והסביבה
+            </p>
+            <div className="flex flex-wrap gap-4 justify-center">
+              <a
+                href="tel:052-4516082"
+                className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors"
+              >
+                התקשרו עכשיו - 052-4516082
+              </a>
+              <a
+                href="#contact"
+                className="bg-blue-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-400 transition-colors"
+              >
+                השאירו פרטים
+              </a>
+            </div>
+          </motion.div>
+        </motion.section>
+      </div>
+    </LeakDetectionLayout>
+  );
+}
