@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { FaSearch, FaChevronDown } from 'react-icons/fa';
 
 const ProfessionalDictionary = () => {
-  const [isDictionaryOpen, setIsDictionaryOpen] = useState(true);
+  const [isDictionaryOpen, setIsDictionaryOpen] = useState(false);
   const [dictionarySearch, setDictionarySearch] = useState("");
   const [selectedDictionaryCategory, setSelectedDictionaryCategory] = useState("הכל");
 
@@ -801,122 +802,136 @@ const ProfessionalDictionary = () => {
 
   // פילטור מונחים לפי קטגוריה וחיפוש
   const filteredTerms = terms.filter(term => {
-    const matchesCategory = selectedDictionaryCategory === "הכל" || term.category === selectedDictionaryCategory;
     const matchesSearch = term.term.toLowerCase().includes(dictionarySearch.toLowerCase()) ||
                          term.definition.toLowerCase().includes(dictionarySearch.toLowerCase());
-    return matchesCategory && matchesSearch;
+    const matchesCategory = selectedDictionaryCategory === "הכל" || term.category === selectedDictionaryCategory;
+    return matchesSearch && matchesCategory;
   });
 
   return (
-    <div className={`fixed top-20 left-0 z-50 transition-all duration-500 ${isDictionaryOpen ? 'translate-x-0' : '-translate-x-[288px]'}`}>
-      <div className="relative flex items-start">
-        {/* Dictionary Content */}
-        <div className="w-72 bg-white/80 backdrop-blur-sm rounded-lg shadow-sm border border-gray-100">
-          {/* Header */}
-          <div className="p-4 border-b border-gray-100">
-            <h3 className="text-sm font-medium text-gray-900 flex items-center gap-2 mb-3">
-              <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-              </svg>
-              מילון מונחים מקצועי
-            </h3>
+    <div className="fixed top-24 right-0 z-50">
+      {/* כפתור פתיחה */}
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => setIsDictionaryOpen(!isDictionaryOpen)}
+        className="bg-gradient-to-br from-blue-600/90 to-blue-800/90 backdrop-blur-sm text-gray-100 px-4 py-2.5 rounded-l-xl border border-blue-400/30 border-l-0 flex items-center gap-2 hover:from-blue-500/90 hover:to-blue-700/90 transition-all shadow-lg hover:shadow-blue-500/20 hover:shadow-xl"
+      >
+        <span className="text-lg">📚</span>
+        <span className="font-medium text-sm">מילון מקצועי</span>
+      </motion.button>
 
-            {/* Categories */}
-            <div className="flex flex-wrap gap-1 mb-3">
-              {dictionaryCategories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => setSelectedDictionaryCategory(category)}
-                  className={`px-2 py-1 rounded-md text-xs font-medium transition-all ${
-                    selectedDictionaryCategory === category
-                      ? "bg-blue-100 text-blue-700"
-                      : "bg-gray-50 text-gray-600 hover:bg-gray-100"
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
+      {/* חלון המילון */}
+      <AnimatePresence>
+        {isDictionaryOpen && (
+          <motion.div
+            initial={{ x: 400 }}
+            animate={{ x: 0 }}
+            exit={{ x: 400 }}
+            transition={{ type: "spring", damping: 25, stiffness: 120 }}
+            className="fixed top-24 right-0 w-[320px] h-[calc(100vh-6rem)] bg-gradient-to-br from-gray-900/95 via-blue-900/90 to-gray-900/95 backdrop-blur-xl border-l border-blue-500/30 overflow-hidden flex flex-col shadow-2xl"
+          >
+            {/* כותרת וכפתור סגירה */}
+            <div className="p-3 border-b border-blue-500/20 flex items-center justify-between bg-gradient-to-r from-blue-600/10 to-blue-400/5">
+              <motion.button
+                whileHover={{ scale: 1.1, rotate: 90 }}
+                whileTap={{ scale: 0.9 }}
+                onClick={() => setIsDictionaryOpen(false)}
+                className="text-gray-400 hover:text-gray-100 transition-colors w-6 h-6 flex items-center justify-center rounded-full hover:bg-blue-500/20"
+              >
+                ✕
+              </motion.button>
+              <h2 className="text-base font-bold text-gray-100 flex items-center gap-2">
+                <span className="text-lg">📚</span>
+                מילון מקצועי
+              </h2>
             </div>
 
-            {/* Search Input */}
-            <div className="relative">
-              <input
-                type="text"
-                value={dictionarySearch}
-                onChange={(e) => setDictionarySearch(e.target.value)}
-                placeholder="חיפוש מונחים..."
-                className="w-full px-3 py-2 pr-8 text-xs rounded-lg bg-gray-50 border border-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-200 transition-all placeholder:text-gray-400"
-              />
-              <div className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
+            {/* תיבת חיפוש */}
+            <div className="p-3 border-b border-blue-500/20 bg-gradient-to-r from-blue-600/5 to-transparent">
+              <div className="relative">
+                <input
+                  type="text"
+                  value={dictionarySearch}
+                  onChange={(e) => setDictionarySearch(e.target.value)}
+                  placeholder="חיפוש מונחים..."
+                  className="w-full bg-gray-900/50 text-gray-200 placeholder-gray-500 px-4 py-2 rounded-lg border border-blue-500/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400/50 transition-all text-sm"
+                />
+                <FaSearch className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm" />
               </div>
             </div>
-          </div>
 
-          {/* Terms List */}
-          <div className="max-h-[40vh] overflow-y-auto">
-            <div className="p-2 space-y-1">
-              {filteredTerms.map((term, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: index * 0.05 }}
-                  className="group"
-                >
-                  <div className="p-2 rounded-md hover:bg-blue-50/50 transition-all">
-                    <div className="flex items-start gap-2">
-                      <div className="w-6 h-6 bg-blue-100 rounded-md flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                        <svg className="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={term.icon} />
+            {/* קטגוריות */}
+            <div className="p-3 border-b border-blue-500/20 bg-gradient-to-r from-blue-600/5 to-transparent">
+              <div className="flex flex-wrap gap-1.5">
+                {dictionaryCategories.map((category) => (
+                  <motion.button
+                    key={category}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setSelectedDictionaryCategory(category)}
+                    className={`px-2.5 py-1 rounded-lg backdrop-blur-sm transition-all text-xs ${
+                      selectedDictionaryCategory === category
+                        ? 'bg-blue-500/30 text-blue-200 border border-blue-400/50 shadow-lg shadow-blue-500/20'
+                        : 'bg-gray-800/50 text-gray-300 border border-blue-500/20 hover:bg-gray-700/50 hover:border-blue-400/30'
+                    }`}
+                  >
+                    {category}
+                  </motion.button>
+                ))}
+              </div>
+            </div>
+
+            {/* רשימת מונחים */}
+            <div className="flex-1 overflow-y-auto p-3 bg-gradient-to-br from-blue-900/5 to-transparent [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-gray-900/50 [&::-webkit-scrollbar-thumb]:bg-blue-800/50 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-blue-700/50">
+              <div className="space-y-3">
+                {filteredTerms.map((term, index) => (
+                  <motion.div
+                    key={term.term}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                    className="group bg-gray-800/40 hover:bg-gray-800/60 backdrop-blur-sm rounded-lg p-3 border border-blue-500/20 hover:border-blue-400/40 transition-all hover:shadow-lg hover:shadow-blue-500/5"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 bg-blue-500/10 rounded-lg group-hover:bg-blue-500/20 transition-colors">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          strokeWidth={1.5}
+                          stroke="currentColor"
+                          className="w-4 h-4 text-blue-400 group-hover:text-blue-300 transition-colors"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" d={term.icon} />
                         </svg>
                       </div>
-                      <div>
-                        <div className="flex items-center gap-2 mb-0.5">
-                          <h4 className="text-sm font-medium text-gray-900 group-hover:text-blue-600 transition-colors">
-                            {term.term}
-                          </h4>
-                          <span className="text-[10px] font-medium text-blue-600/75 bg-blue-50 px-1.5 py-0.5 rounded-full">
-                            {term.category}
-                          </span>
-                        </div>
-                        <p className="text-xs text-gray-500 leading-relaxed">{term.definition}</p>
+                      <div className="flex-1">
+                        <h3 className="text-sm font-semibold text-gray-100 mb-1 group-hover:text-blue-200 transition-colors">{term.term}</h3>
+                        <p className="text-gray-400 text-xs leading-relaxed group-hover:text-gray-300 transition-colors">{term.definition}</p>
+                        <span className="inline-block mt-2 text-xs text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded-full group-hover:bg-blue-500/20">
+                          {term.category}
+                        </span>
                       </div>
                     </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+                  </motion.div>
+                ))}
 
-          {/* Footer */}
-          <div className="p-2 border-t border-gray-100">
-            <div className="text-center text-[10px] text-gray-400">
-              לחצו על מונח לפרטים נוספים
+                {filteredTerms.length === 0 && (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="text-center py-8 text-gray-400"
+                  >
+                    <div className="text-2xl mb-2">🔍</div>
+                    <div className="text-sm">לא נמצאו תוצאות מתאימות לחיפוש שלך</div>
+                  </motion.div>
+                )}
+              </div>
             </div>
-          </div>
-        </div>
-
-        {/* Toggle Button */}
-        <button
-          onClick={() => setIsDictionaryOpen(!isDictionaryOpen)}
-          className="absolute right-0 top-8 translate-x-full -mr-[2px] bg-white/80 backdrop-blur-sm text-gray-600 py-2 pr-2 pl-1 rounded-r-lg shadow-sm hover:bg-white hover:text-blue-600 transition-all group border border-gray-100 border-l-0"
-        >
-          <svg 
-            className={`w-5 h-5 transition-transform duration-300 ${isDictionaryOpen ? 'rotate-180' : ''}`} 
-            fill="none" 
-            stroke="currentColor" 
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5l7 7-7 7" />
-          </svg>
-          <span className="text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap absolute right-0 top-1/2 -translate-y-1/2 translate-x-full pr-2">
-            {isDictionaryOpen ? 'סגור' : 'פתח'}
-          </span>
-        </button>
-      </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

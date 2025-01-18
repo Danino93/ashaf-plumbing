@@ -17,7 +17,7 @@ export default function Footer() {
         const footerRect = footer.getBoundingClientRect();
         const footerTop = footerRect.top;
         const footerHeight = footerRect.height;
-        const triggerPoint = footerHeight * 0.2; // 20% from top of footer
+        const triggerPoint = footerHeight * 0.2;
         
         if (footerTop <= triggerPoint && footerTop >= -footerHeight + card.offsetHeight) {
           setIsSticky(true);
@@ -384,9 +384,9 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="grid md:grid-cols-4 gap-12"
+            className="grid md:grid-cols-5 gap-4 mr-[22rem]"
           >
-            {/* יצירת קשר */}
+            {/* איתור נזילות בצפון */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -394,63 +394,82 @@ export default function Footer() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="relative group"
             >
-              <motion.div
-                className="absolute -top-2 -right-2 w-12 h-12 bg-blue-500/10 rounded-lg blur-lg"
-                whileHover={{ scale: 1.2, opacity: 0.8 }}
-                transition={{ duration: 0.3 }}
-              />
-              <h3 className="text-xl font-bold mb-6 text-blue-400 relative">
-                <motion.span
-                  className="absolute -right-4 top-1/2 w-2 h-2 bg-blue-400 rounded-full"
-                  animate={{
-                    scale: [1, 1.5, 1],
-                    opacity: [0.5, 1, 0.5],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                />
-                יצירת קשר
-              </h3>
-              <ul className="space-y-4 text-gray-300">
-                <motion.li
-                  whileHover={{ x: 10, color: "#60A5FA" }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="flex items-center gap-3 transition-all duration-300 cursor-pointer"
-                >
-                  <span className="text-blue-400">📍</span>
-                  רחוב זבולון 8, קרית אתא, ישראל
+              <h3 className="text-xl font-bold mb-5 text-blue-400">איתור נזילות בצפון</h3>
+              <ul className="space-y-2.5 text-gray-300">
+                <Link href="/leak-detection/service-areas/haifa">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בחיפה
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/krayot">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בקריות
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/nahariya">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בנהריה
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/akko">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בעכו
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/yokneam">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות ביוקנעם
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/nesher">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בנשר
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/tivon">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בטבעון
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/tirat-carmel">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בטירת הכרמל
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/karmiel">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בכרמיאל
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/maalot">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות במעלות
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/shlomi">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בשלומי
                 </motion.li>
-                <motion.li
-                  whileHover={{ x: 10, color: "#60A5FA" }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="flex items-center gap-3 transition-all duration-300 cursor-pointer"
-                >
-                  <span className="text-blue-400">📞</span>
-                  052-451-6082
+                </Link>
+                <Link href="/leak-detection/service-areas/nof-hagalil">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בנוף הגליל
                 </motion.li>
-                <motion.li
-                  whileHover={{ x: 10, color: "#60A5FA" }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="flex items-center gap-3 transition-all duration-300 cursor-pointer"
-                >
-                  <span className="text-blue-400">⏰</span>
-                  24 שעות, 5 ימים בשבוע
+                </Link>
+                <Link href="/leak-detection/service-areas/ramat-yishai">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות ברמת ישי
                 </motion.li>
-                <motion.li
-                  whileHover={{ x: 10, color: "#60A5FA" }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="flex items-center gap-3 transition-all duration-300 cursor-pointer"
-                >
-                  <span className="text-blue-400">✉️</span>
-                  danino93@gmail.com
+                </Link>
+                <Link href="/leak-detection/service-areas/atlit">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בעתלית
                 </motion.li>
+                </Link>
               </ul>
             </motion.div>
 
-            {/* שירותים */}
+            {/* איתור נזילות במרכז */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -458,42 +477,87 @@ export default function Footer() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="relative group"
             >
-              <motion.div
-                className="absolute -top-2 -right-2 w-12 h-12 bg-blue-500/10 rounded-lg blur-lg"
-                whileHover={{ scale: 1.2, opacity: 0.8 }}
-                transition={{ duration: 0.3 }}
-              />
-              <h3 className="text-xl font-bold mb-6 text-blue-400">שירותים</h3>
-              <ul className="space-y-3 text-gray-300">
-                {[
-                  "אינסטלציה",
-                  "איתור נזילות",
-                  "איטום",
-                  "הגברת לחץ מים",
-                  "תיקון והתקנת דודי שמש",
-                  "שירותי צביעה",
-                  "פתיחת סתימות",
-                  "תיקון ברזים ויאגרות",
-                  "שיפוץ חדרי אמבטיה",
-                ].map((service, index) => (
-                  <motion.li
-                    key={index}
-                    whileHover={{
-                      x: 10,
-                      color: "#60A5FA",
-                      textShadow: "0 0 8px rgba(96, 165, 250, 0.3)",
-                    }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="flex items-center gap-2 cursor-pointer"
-                  >
-                    <span className="text-blue-400">•</span>
-                    {service}
+              <h3 className="text-xl font-bold mb-5 text-blue-400">איתור נזילות במרכז</h3>
+              <ul className="space-y-2.5 text-gray-300">
+                <Link href="/leak-detection/service-areas/netanya">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בנתניה
                   </motion.li>
-                ))}
+                </Link>
+                <Link href="/leak-detection/service-areas/hadera">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בחדרה
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/caesarea">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בקיסריה
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/or-akiva">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות באור עקיבה
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/binyamina">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בבנימינה
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/herzliya">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בהרצליה
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/tel-aviv">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בתל אביב
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/bat-yam">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בבת ים
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/holon">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בחולון
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/ramat-gan">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות ברמת גן
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/givatayim">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בגבעתיים
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/bnei-brak">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בבני ברק
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/hod-hasharon">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בהוד השרון
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/kfar-saba">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בכפר סבא
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/service-areas/raanana">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות ברעננה
+                  </motion.li>
+                </Link>
               </ul>
             </motion.div>
 
-            {/* אזורי שירות */}
+            {/* איתור נזילות */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -501,93 +565,329 @@ export default function Footer() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="relative group"
             >
-              <motion.div
-                className="absolute -top-2 -right-2 w-12 h-12 bg-blue-500/10 rounded-lg blur-lg"
-                whileHover={{ scale: 1.2, opacity: 0.8 }}
-                transition={{ duration: 0.3 }}
-              />
-              <h3 className="text-xl font-bold mb-6 text-blue-400">
-                אזורי שירות
-              </h3>
-              <ul className="space-y-3 text-gray-300">
-                {[
-                  "איתור נזילות בחיפה",
-                  "איתור נזילות בקריות",
-                  "איתור נזילות בעכו",
-                  "איתור נזילות בנהריה",
-                  "איתור נזילות בקריית אתא",
-                  "איתור נזילות בטירת הכרמל",
-                  "איתור נזילות בקריית טבעון",
-                  "איתור נזילות בנשר",
-                ].map((area, index) => (
-                  <motion.li
-                    key={index}
-                    whileHover={{
-                      x: 10,
-                      color: "#60A5FA",
-                      textShadow: "0 0 8px rgba(96, 165, 250, 0.3)",
-                    }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="flex items-center gap-2 cursor-pointer"
-                  >
-                    <span className="text-blue-400">•</span>
-                    {area}
+              <h3 className="text-xl font-bold mb-5 text-blue-400">איתור נזילות</h3>
+              <ul className="space-y-2.5 text-gray-300">
+                <Link href="/leak-detection/court-report">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דו"ח בתי משפט
                   </motion.li>
-                ))}
+                </Link>
+                <Link href="/leak-detection/thermal-camera">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות במצלמה טרמית
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/fiber-optic">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות סיב אופטי
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/gas-leak">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בגז
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/non-destructive">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות ללא הרס
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/moisture">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור רטיבות
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/Leakage-price">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> מחירון איתור נזילות
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/thermographic">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> סקירה טרמוגרפית
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/underfloor-drying">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> ייבוש תת ריצפתי
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/water-pipe">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בצנרת מים
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/yard-leak">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בחצר
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/pipe-route">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור תוואי צנרות
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/sealing-leak">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות איטום
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/rain-leak">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור חדירת מי גשמים
+                  </motion.li>
+                </Link>
+                <Link href="/leak-detection/pre-purchase">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> בדיקת צנרת לפני קנייה
+                  </motion.li>
+                </Link>
               </ul>
             </motion.div>
 
-            {/* מאמרים ומידע נוסף */}
+            {/* אינסטלציה */}
+              <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="relative group"
+            >
+              <h3 className="text-xl font-bold mb-5 text-blue-400">אינסטלציה</h3>
+              <ul className="space-y-2.5 text-gray-300">
+                <Link href="/plumbing/areas/haifa">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה בחיפה
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/krayot">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה בקריות
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/nahariya">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה בנהריה
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/akko">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה בעכו
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/yokneam">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה ביוקנעם
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/nesher">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה בנשר
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/tivon">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה בטבעון
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/ramat-yishai">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה ברמת ישי
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/karmiel">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה בכרמיאל
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/tirat-carmel">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה בטירת הכרמל
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/maalot">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה במעלות
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/shlomi">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה בשלומי
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/nof-hagalil">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה בנוף הגליל
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/atlit">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> אינסטלציה בעתלית
+                  </motion.li>
+                </Link>
+              </ul>
+            </motion.div>
+
+            {/* דודי שמש וחשמל */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.4 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
               className="relative group"
             >
-              <motion.div
-                className="absolute -top-2 -right-2 w-12 h-12 bg-blue-500/10 rounded-lg blur-lg"
-                whileHover={{ scale: 1.2, opacity: 0.8 }}
-                transition={{ duration: 0.3 }}
-              />
-              <h3 className="text-xl font-bold mb-6 text-blue-400">מידע נוסף</h3>
-              <ul className="space-y-3 text-gray-300">
-                {[
-                  "נזילות לא אצלנו",
-                  "איתור נזילות ללא הריסות",
-                  "הדרך לבחור אינסטלטור",
-                  "תחזוקת מערכת הביוב",
-                  "מערכת ביוב איכותית",
-                  "צביעת דירה",
-                  "קצת עלינו",
-                  "צור קשר",
-                ].map((article, index) => (
-                  <motion.li
-                    key={index}
-                    whileHover={{
-                      x: 10,
-                      color: "#60A5FA",
-                      textShadow: "0 0 8px rgba(96, 165, 250, 0.3)",
-                    }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="flex items-center gap-2 cursor-pointer"
-                  >
-                    <span className="text-blue-400">•</span>
-                    {article}
+              <h3 className="text-xl font-bold mb-5 text-blue-400">דודי שמש וחשמל</h3>
+              <ul className="space-y-2.5 text-gray-300">
+                <Link href="/plumbing/areas/haifa">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש בחיפה
                   </motion.li>
-                ))}
+                </Link>
+                <Link href="/plumbing/areas/krayot">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש בקריות
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/nahariya">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש בנהריה
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/akko">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש בעכו
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/yokneam">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש ביוקנעם
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/nesher">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש בנשר
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/tivon">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש בטבעון
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/ramat-yishai">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש ברמת ישי
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/karmiel">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש בכרמיאל
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/tirat-carmel">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש בטירת הכרמל
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/maalot">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש במעלות
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/shlomi">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש בשלומי
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/nof-hagalil">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש בנוף הגליל
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/areas/atlit">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> דודי שמש בעתלית
+                  </motion.li>
+                </Link>
               </ul>
             </motion.div>
           </motion.div>
 
-          {/* Footer Bottom */}
+          {/* Footer Bottom - Links */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="border-t border-white/10 mt-12 pt-8 text-center"
+            className="border-t border-white/10 mt-8 pt-6 text-center mr-[22rem]"
           >
+            <div className="flex justify-center gap-4 mb-6 flex-wrap">
+              <Link href="/about">
+                <motion.span
+                  whileHover={{ color: "#60A5FA" }}
+                  className="text-gray-400 cursor-pointer mx-3"
+                >
+                  קצת עלינו
+                </motion.span>
+              </Link>
+              <Link href="/articles">
+                <motion.span
+                  whileHover={{ color: "#60A5FA" }}
+                  className="text-gray-400 cursor-pointer mx-3"
+                >
+                  מאמרים
+                </motion.span>
+              </Link>
+              <Link href="/golden-album">
+                <motion.span
+                  whileHover={{ color: "#60A5FA" }}
+                  className="text-gray-400 cursor-pointer mx-3"
+                >
+                  אלבום הזהב
+                </motion.span>
+              </Link>
+              <Link href="/pricing">
+                <motion.span
+                  whileHover={{ color: "#60A5FA" }}
+                  className="text-gray-400 cursor-pointer mx-3"
+                >
+                  כמה עולה?
+                </motion.span>
+              </Link>
+              <Link href="/sitemap">
+                <motion.span
+                  whileHover={{ color: "#60A5FA" }}
+                  className="text-gray-400 cursor-pointer mx-3"
+                >
+                  מפת אתר
+                </motion.span>
+              </Link>
+              <Link href="/terms">
+                <motion.span
+                  whileHover={{ color: "#60A5FA" }}
+                  className="text-gray-400 cursor-pointer mx-3"
+                >
+                  תנאי שימוש
+                </motion.span>
+              </Link>
+              <Link href="/privacy">
+                <motion.span
+                  whileHover={{ color: "#60A5FA" }}
+                  className="text-gray-400 cursor-pointer mx-3"
+                >
+                  מדיניות פרטיות
+                </motion.span>
+              </Link>
+              <Link href="/accessibility">
+                <motion.span
+                  whileHover={{ color: "#60A5FA" }}
+                  className="text-gray-400 cursor-pointer mx-3"
+                >
+                  הצהרת נגישות
+                </motion.span>
+              </Link>
+            </div>
+
+            {/* Social Links */}
             <div className="flex justify-center gap-6 mb-6">
               <motion.a
                 href="tel:052-4516082"
@@ -596,22 +896,10 @@ export default function Footer() {
                   backgroundColor: "rgba(59, 130, 246, 0.3)",
                 }}
                 whileTap={{ scale: 0.9 }}
-                className="bg-blue-500/10 p-3 rounded-full transition-all duration-300 relative group"
+                className="bg-blue-500/10 p-3 rounded-full transition-all duration-300"
               >
-                <motion.div
-                  className="absolute inset-0 rounded-full bg-blue-400/20"
-                  animate={{
-                    scale: [1, 1.5, 1],
-                    opacity: [0.3, 0.1, 0.3],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                />
                 <svg
-                  className="w-6 h-6 text-blue-400 relative z-10"
+                  className="w-6 h-6 text-blue-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -631,22 +919,10 @@ export default function Footer() {
                   backgroundColor: "rgba(59, 130, 246, 0.3)",
                 }}
                 whileTap={{ scale: 0.9 }}
-                className="bg-blue-500/10 p-3 rounded-full transition-all duration-300 relative group"
+                className="bg-blue-500/10 p-3 rounded-full transition-all duration-300"
               >
-                <motion.div
-                  className="absolute inset-0 rounded-full bg-blue-400/20"
-                  animate={{
-                    scale: [1, 1.5, 1],
-                    opacity: [0.3, 0.1, 0.3],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                />
                 <svg
-                  className="w-6 h-6 text-blue-400 relative z-10"
+                  className="w-6 h-6 text-blue-400"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >
@@ -654,6 +930,7 @@ export default function Footer() {
                 </svg>
               </motion.a>
             </div>
+
             <motion.p
               className="text-gray-400"
               whileHover={{ color: "#60A5FA" }}

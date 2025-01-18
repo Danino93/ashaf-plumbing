@@ -3,10 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
-import Header from "../components/Header";
 import Image from "next/image";
-import BotAndCall from "../components/BotAndCall";
-import Footer from "../components/Footer";
 import Head from "next/head";
 import CountUp from "react-countup";
 import ProfessionalDictionary from "../components/milon";
@@ -14,6 +11,7 @@ import { MapContainer, TileLayer, Marker, Popup, Circle } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Icon } from 'leaflet';
 import dynamic from 'next/dynamic';
+import DarkGradientLayout from "../components/layouts/DarkGradientLayout";
 
 const Map = dynamic(
   () => import('@/app/components/Map'),
@@ -66,10 +64,6 @@ const serviceAreas = [
 
 export default function About() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const heroRef = useRef(null);
-  const { scrollY } = useScroll();
-  const heroOpacity = useTransform(scrollY, [0, 300], [1, 0]);
-  const heroScale = useTransform(scrollY, [0, 300], [1, 0.8]);
 
   // Scroll Handler
   useEffect(() => {
@@ -103,111 +97,13 @@ export default function About() {
         <script type="application/ld+json">{JSON.stringify(aboutSchema)}</script>
       </Head>
 
-      <div className="min-h-screen bg-gradient-to-b from-white to-blue-50">
-        <Header isScrolled={isScrolled} />
-
-        {/* Hero Section */}
-        <motion.section
-          ref={heroRef}
-          style={{ opacity: heroOpacity, scale: heroScale }}
-          className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20"
-        >
-          <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-blue-500/20 to-white/0" />
-            {/* Animated Background Patterns */}
-            <div className="absolute inset-0">
-              {/* Animated Circles */}
-              {Array.from({ length: 3 }).map((_, i) => (
-                <motion.div
-                  key={`circle-${i}`}
-                  className="absolute rounded-full bg-blue-400/10 backdrop-blur-3xl"
-                  style={{
-                    width: `${300 + i * 200}px`,
-                    height: `${300 + i * 200}px`,
-                    right: `${-50 - i * 100}px`,
-                    top: `${50 + i * 50}px`,
-                  }}
-                  animate={{
-                    scale: [1, 1.2, 1],
-                    rotate: [0, 180, 360],
-                  }}
-                  transition={{
-                    duration: 20 + i * 5,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                />
-              ))}
-
-              {/* Floating Icons */}
-              {[
-                { icon: "🔧", size: "text-2xl" },
-                { icon: "💧", size: "text-3xl" },
-                { icon: "🚰", size: "text-2xl" },
-                { icon: "🏠", size: "text-3xl" },
-                { icon: "⚡", size: "text-2xl" },
-              ].map((item, i) => (
-                <motion.div
-                  key={`icon-${i}`}
-                  className={`absolute ${item.size} opacity-20`}
-                  style={{
-                    top: `${Math.random() * 100}%`,
-                    left: `${Math.random() * 100}%`,
-                  }}
-                  animate={{
-                    y: [0, -50, 0],
-                    opacity: [0.2, 0.3, 0.2],
-                  }}
-                  transition={{
-                    duration: 5 + Math.random() * 2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  {item.icon}
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          <div className="container mx-auto px-4 relative">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-center max-w-4xl mx-auto"
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="inline-block bg-gradient-to-r from-blue-600 to-blue-400 text-white px-8 py-3 rounded-full text-sm font-medium mb-8"
-              >
-                ברוכים הבאים לאשף האינסטלציה
-              </motion.div>
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="text-6xl font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600"
-              >
-                המומחים שלכם לכל בעיות האינסטלציה
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                className="text-xl text-gray-600 mb-12 leading-relaxed"
-              >
-                כבר למעלה מ-15 שנה שאנחנו מספקים שירותי אינסטלציה מקצועיים, אמינים ומהירים.
-                הניסיון והמקצועיות שלנו הם הערובה שלכם לעבודה איכותית ולשקט נפשי.
-              </motion.p>
-            </motion.div>
-          </div>
-        </motion.section>
-
+      <DarkGradientLayout
+        title="המומחים שלכם לכל בעיות האינסטלציה"
+        subtitle="ברוכים הבאים לאשף האינסטלציה"
+        description="כבר למעלה מ-15 שנה שאנחנו מספקים שירותי אינסטלציה מקצועיים, אמינים ומהירים. הניסיון והמקצועיות שלנו הם הערובה שלכם לעבודה איכותית ולשקט נפשי."
+      >
         {/* Our Story Section */}
-        <section className="py-20 bg-white relative overflow-hidden">
+        <section className="py-20 relative overflow-hidden">
           <div className="container mx-auto px-4">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -218,7 +114,7 @@ export default function About() {
               >
                 <div className="relative">
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-indigo-500 transform rotate-3 rounded-2xl" />
-                  <div className="relative bg-white p-6 rounded-2xl shadow-xl">
+                  <div className="relative bg-gray-900/50 backdrop-blur-xl p-6 rounded-2xl border border-white/10">
                     <Image
                       src="/about/team.jpg"
                       alt="הצוות שלנו"
@@ -237,31 +133,17 @@ export default function About() {
                 transition={{ duration: 0.5 }}
               >
                 <div className="space-y-6">
-                  <div className="inline-block bg-blue-500/10 text-blue-600 px-4 py-2 rounded-full text-sm font-medium">
+                  <div className="inline-block bg-blue-500/20 text-blue-300 px-4 py-2 rounded-full text-sm font-medium backdrop-blur-xl border border-blue-500/20">
                     הסיפור שלנו
                   </div>
-                  <h2 className="text-4xl font-bold mb-6">
+                  <h2 className="text-4xl font-bold mb-6 text-blue-100">
                     15 שנות מקצועיות ושירות
                   </h2>
-                  <p className="text-gray-600 leading-relaxed">
+                  <p className="text-gray-300 leading-relaxed">
                     אשף האינסטלציה נוסד מתוך אמונה פשוטה - כל אחד ראוי לקבל שירותי אינסטלציה
                     מקצועיים, אמינים ובמחיר הוגן. לאורך השנים, צברנו ניסיון עשיר בטיפול במגוון
                     רחב של בעיות אינסטלציה, החל מתיקונים פשוטים ועד לפרויקטים מורכבים.
                   </p>
-                  <div className="grid grid-cols-2 gap-6 mt-8">
-                    <div className="text-center p-4 bg-blue-50 rounded-xl">
-                      <div className="text-3xl font-bold text-blue-600 mb-2">
-                        <CountUp end={15} suffix="+" />
-                      </div>
-                      <div className="text-gray-600">שנות ניסיון</div>
-                    </div>
-                    <div className="text-center p-4 bg-blue-50 rounded-xl">
-                      <div className="text-3xl font-bold text-blue-600 mb-2">
-                        <CountUp end={10000} suffix="+" />
-                      </div>
-                      <div className="text-gray-600">לקוחות מרוצים</div>
-                    </div>
-                  </div>
                 </div>
               </motion.div>
             </div>
@@ -269,21 +151,21 @@ export default function About() {
         </section>
 
         {/* Our Values Section */}
-        <section className="py-20 bg-gradient-to-br from-blue-50 to-indigo-50 relative overflow-hidden">
+        <section className="py-20 relative overflow-hidden">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
                 initial={{ opacity: 0, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="inline-block bg-blue-500/10 text-blue-600 px-6 py-2 rounded-full text-sm font-medium mb-4"
+                className="inline-block bg-blue-500/20 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-blue-500/20"
               >
                 הערכים שלנו
               </motion.div>
-              <h2 className="text-4xl font-bold mb-6">
+              <h2 className="text-4xl font-bold mb-6 text-blue-100">
                 מה מנחה אותנו בעבודה
               </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
+              <p className="text-gray-300 max-w-2xl mx-auto">
                 הערכים שלנו הם המצפן שמוביל אותנו בכל פרויקט ובכל משימה
               </p>
             </div>
@@ -327,11 +209,11 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all"
+                  className="bg-gray-900/50 backdrop-blur-xl rounded-2xl p-8 border border-white/10 hover:border-blue-500/50 transition-all group"
                 >
-                  <div className="text-4xl mb-4">{value.icon}</div>
-                  <h3 className="text-xl font-bold mb-4">{value.title}</h3>
-                  <p className="text-gray-600">{value.description}</p>
+                  <div className="text-4xl mb-4 group-hover:scale-110 transition-transform">{value.icon}</div>
+                  <h3 className="text-xl font-bold mb-4 text-blue-100">{value.title}</h3>
+                  <p className="text-gray-300">{value.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -339,21 +221,21 @@ export default function About() {
         </section>
 
         {/* Team Section */}
-        <section className="py-20 bg-white relative overflow-hidden">
+        <section className="py-20 relative overflow-hidden">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
                 initial={{ opacity: 0, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="inline-block bg-green-500/10 text-green-600 px-6 py-2 rounded-full text-sm font-medium mb-4"
+                className="inline-block bg-green-500/20 text-green-300 px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-green-500/20"
               >
                 הצוות שלנו
               </motion.div>
-              <h2 className="text-4xl font-bold mb-6">
+              <h2 className="text-4xl font-bold mb-6 text-blue-100">
                 הכירו את המומחים שלנו
               </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
+              <p className="text-gray-300 max-w-2xl mx-auto">
                 צוות המומחים שלנו מורכב מאנשי מקצוע מנוסים ומוסמכים
               </p>
             </div>
@@ -385,7 +267,7 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white rounded-2xl shadow-lg overflow-hidden group"
+                  className="bg-gray-900/50 backdrop-blur-xl rounded-2xl overflow-hidden group border border-white/10 hover:border-blue-500/50 transition-all"
                 >
                   <div className="relative h-64">
                     <Image
@@ -396,9 +278,9 @@ export default function About() {
                     />
                   </div>
                   <div className="p-6">
-                    <h3 className="text-xl font-bold mb-2">{member.name}</h3>
-                    <div className="text-blue-600 mb-4">{member.role}</div>
-                    <p className="text-gray-600">{member.description}</p>
+                    <h3 className="text-xl font-bold mb-2 text-blue-100">{member.name}</h3>
+                    <div className="text-blue-400 mb-4">{member.role}</div>
+                    <p className="text-gray-300">{member.description}</p>
                   </div>
                 </motion.div>
               ))}
@@ -407,7 +289,7 @@ export default function About() {
         </section>
 
         {/* Testimonials Section */}
-        <section className="py-20 bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 relative overflow-hidden">
+        <section className="py-20 relative overflow-hidden">
           <div className="absolute inset-0">
             <div className="absolute inset-0 bg-blue-900/20" />
             <div
@@ -424,7 +306,7 @@ export default function About() {
                 initial={{ opacity: 0, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="inline-block bg-white/10 text-white px-6 py-2 rounded-full text-sm font-medium mb-4"
+                className="inline-block bg-white/10 text-white px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-white/10"
               >
                 המלצות
               </motion.div>
@@ -463,11 +345,11 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20"
+                  className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:border-blue-500/50 transition-all group"
                 >
                   <div className="flex items-center gap-1 text-yellow-400 mb-4">
                     {Array.from({ length: testimonial.rating }).map((_, i) => (
-                      <span key={i}>⭐</span>
+                      <span key={i} className="group-hover:scale-110 transition-transform">⭐</span>
                     ))}
                   </div>
                   <p className="text-white mb-6">{testimonial.text}</p>
@@ -488,7 +370,7 @@ export default function About() {
         </section>
 
         {/* Contact CTA Section */}
-        <section className="py-20 bg-white relative overflow-hidden">
+        <section className="py-20 relative overflow-hidden">
           <div className="container mx-auto px-4">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -496,24 +378,24 @@ export default function About() {
               viewport={{ once: true }}
               className="max-w-4xl mx-auto text-center"
             >
-              <h2 className="text-4xl font-bold mb-6">
+              <h2 className="text-4xl font-bold mb-6 text-blue-100">
                 מוכנים להתחיל? צרו איתנו קשר
               </h2>
-              <p className="text-xl text-gray-600 mb-8">
+              <p className="text-xl text-gray-300 mb-8">
                 אנחנו כאן בשבילכם 24/7 לכל שאלה או בעיה
               </p>
               <div className="flex flex-wrap gap-4 justify-center">
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold hover:shadow-lg transition-all"
+                  className="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold hover:shadow-lg transition-all border border-blue-400/20 backdrop-blur-xl"
                 >
                   צור קשר עכשיו
                 </motion.button>
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 rounded-xl bg-white text-blue-600 font-bold border-2 border-blue-100 hover:border-blue-200 hover:bg-blue-50 transition-all"
+                  className="px-8 py-4 rounded-xl bg-gray-900/50 text-blue-100 font-bold border border-blue-500/20 hover:border-blue-500/50 backdrop-blur-xl transition-all"
                 >
                   קרא עוד על השירותים שלנו
                 </motion.button>
@@ -522,22 +404,22 @@ export default function About() {
           </div>
         </section>
 
-        {/* Our Journey Section - Extended */}
-        <section className="py-20 bg-gradient-to-br from-blue-50 to-indigo-50 relative overflow-hidden">
+        {/* Our Journey Section */}
+        <section className="py-20 relative overflow-hidden">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
                 initial={{ opacity: 0, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="inline-block bg-blue-500/10 text-blue-600 px-6 py-2 rounded-full text-sm font-medium mb-4"
+                className="inline-block bg-blue-500/20 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-blue-500/20"
               >
                 הסיפור שלנו
               </motion.div>
-              <h2 className="text-4xl font-bold mb-6">
+              <h2 className="text-4xl font-bold mb-6 text-blue-100">
                 המסע שלנו לאורך השנים
               </h2>
-              <p className="text-gray-600 max-w-3xl mx-auto">
+              <p className="text-gray-300 max-w-3xl mx-auto">
                 מחברה קטנה שהתחילה בשירותי אינסטלציה בסיסיים, הפכנו למובילי שוק עם פתרונות מתקדמים וטכנולוגיים
               </p>
             </div>
@@ -594,16 +476,16 @@ export default function About() {
                       index % 2 === 0 ? "pr-12 text-right" : "pl-12 text-left"
                     }`}
                   >
-                    <div className="bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all">
-                      <div className="text-4xl mb-4">{item.icon}</div>
-                      <div className="text-2xl font-bold text-blue-600 mb-2">
+                    <div className="bg-gray-900/50 backdrop-blur-xl p-6 rounded-2xl border border-white/10 hover:border-blue-500/50 transition-all group">
+                      <div className="text-4xl mb-4 group-hover:scale-110 transition-transform">{item.icon}</div>
+                      <div className="text-2xl font-bold text-blue-400 mb-2">
                         {item.year}
                       </div>
-                      <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                      <p className="text-gray-600">{item.description}</p>
+                      <h3 className="text-xl font-bold mb-2 text-blue-100">{item.title}</h3>
+                      <p className="text-gray-300">{item.description}</p>
                     </div>
                   </div>
-                  <div className="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center text-white font-bold">
+                  <div className="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center text-white font-bold border border-white/20">
                     {index + 1}
                   </div>
                 </motion.div>
@@ -613,10 +495,9 @@ export default function About() {
         </section>
 
         {/* Statistics Section */}
-        <section className="py-20 bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 relative overflow-hidden">
+        <section className="py-20 relative overflow-hidden">
           <div className="absolute inset-0">
             <div className="absolute inset-0 bg-blue-900/20" />
-            {/* Add animated background pattern */}
           </div>
           
           <div className="container mx-auto px-4 relative">
@@ -625,7 +506,7 @@ export default function About() {
                 initial={{ opacity: 0, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="inline-block bg-white/10 text-white px-6 py-2 rounded-full text-sm font-medium mb-4"
+                className="inline-block bg-white/10 text-white px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-white/10"
               >
                 במספרים
               </motion.div>
@@ -674,7 +555,7 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center group hover:bg-white/20 transition-all"
+                  className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center group hover:border-blue-500/50 transition-all"
                 >
                   <div className="text-4xl mb-4 transform group-hover:scale-110 transition-transform">
                     {stat.icon}
@@ -695,114 +576,90 @@ export default function About() {
         </section>
 
         {/* Service Areas Section */}
-        <section className="py-20 bg-white relative overflow-hidden">
+        <section className="py-20 relative overflow-hidden">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
                 initial={{ opacity: 0, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="inline-block bg-blue-500/10 text-blue-600 px-6 py-2 rounded-full text-sm font-medium mb-4"
+                className="inline-block bg-blue-500/20 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-blue-500/20"
               >
                 אזורי שירות
               </motion.div>
-              <h2 className="text-4xl font-bold mb-6">
-                שירות מקצועי בצפון ומרכז הארץ
+              <h2 className="text-4xl font-bold mb-6 text-blue-100">
+                פריסה ארצית רחבה
               </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
-                אנחנו מספקים שירות מקצועי ומהיר באזור המרכז והצפון, כולל אזורי ההר המרכזיים
+              <p className="text-gray-300 max-w-3xl mx-auto">
+                אנחנו מספקים שירות מקצועי ומהיר במגוון רחב של אזורים ברחבי הארץ
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              {/* Interactive Map */}
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="relative"
-              >
-                <div className="aspect-square relative rounded-3xl overflow-hidden shadow-2xl border-4 border-blue-200">
-                  <Map serviceAreas={serviceAreas} />
-                </div>
-              </motion.div>
-
-              {/* Service Areas List */}
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="space-y-6"
-              >
-                {serviceAreas.map((region, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="bg-gradient-to-br from-white to-blue-50 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all"
-                    style={{ borderRight: `4px solid ${region.color}` }}
-                  >
-                    <div className="flex items-center gap-4 mb-6">
-                      <div className="text-4xl">🗺️</div>
-                      <div>
-                        <h3 className="text-2xl font-bold">{region.name}</h3>
-                        <p className="text-blue-600">זמן הגעה ממוצע: {region.response}</p>
-                      </div>
-                    </div>
-                    
-                    <div className="mb-4">
-                      <h4 className="font-bold text-lg mb-2">הרים עיקריים:</h4>
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {region.mountains.map((mountain, mountainIndex) => (
-                          <span
-                            key={mountainIndex}
-                            className="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg text-sm font-medium"
-                          >
-                            {mountain}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mb-4">
-                      <h4 className="font-bold text-lg mb-2">ערים מרכזיות:</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {region.cities.map((city, cityIndex) => (
-                          <span
-                            key={cityIndex}
-                            className="px-3 py-1 bg-white text-blue-600 rounded-full text-sm shadow-sm"
-                          >
-                            {city}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </motion.div>
+            <div className="grid md:grid-cols-3 gap-8">
+              {[
+                {
+                  region: "צפון",
+                  cities: ["חיפה", "קריות", "נהריה", "עכו", "יקנעם", "נשר", "טבעון", "רמת ישי", "כרמיאל", "טירת הכרמל", "מעלות", "שלומי", "נוף הגליל", "עתלית"],
+                  icon: "🌲",
+                },
+                {
+                  region: "מרכז",
+                  cities: ["נתניה", "חדרה", "קיסריה", "אור עקיבא", "בנימינה", "הרצליה", "תל אביב", "בת ים", "חולון", "רמת גן", "גבעתיים", "בני ברק", "הוד השרון", "כפר סבא", "רעננה"],
+                  icon: "🌆",
+                },
+                {
+                  region: "שרון",
+                  cities: ["רעננה", "כפר סבא", "הוד השרון", "רמת השרון", "הרצליה", "נתניה", "חדרה", "פרדס חנה", "זכרון יעקב"],
+                  icon: "🌅",
+                },
+              ].map((area, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="bg-gray-900/50 backdrop-blur-xl p-8 rounded-2xl border border-white/10 hover:border-blue-500/50 transition-all group"
+                >
+                  <div className="text-4xl mb-6 transform group-hover:scale-110 transition-transform">
+                    {area.icon}
+                  </div>
+                  <h3 className="text-2xl font-bold mb-4 text-blue-100">
+                    אזור {area.region}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {area.cities.map((city, cityIndex) => (
+                      <span
+                        key={cityIndex}
+                        className="bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-sm backdrop-blur-xl border border-blue-500/20"
+                      >
+                        {city}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* Certifications Section */}
-        <section className="py-20 bg-gradient-to-br from-blue-50 to-indigo-50 relative overflow-hidden">
+        <section className="py-20 relative overflow-hidden">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
                 initial={{ opacity: 0, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="inline-block bg-blue-500/10 text-blue-600 px-6 py-2 rounded-full text-sm font-medium mb-4"
+                className="inline-block bg-blue-500/20 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-blue-500/20"
               >
-                הסמכות ואישורים
+                תעודות והסמכות
               </motion.div>
-              <h2 className="text-4xl font-bold mb-6">
-                המומחיות שלנו מגובה בתעודות
+              <h2 className="text-4xl font-bold mb-6 text-blue-100">
+                הסמכות מקצועיות
               </h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">
-                כל הצוות שלנו מוסמך ומורשה לביצוע עבודות אינסטלציה מורכבות
+              <p className="text-gray-300 max-w-3xl mx-auto">
+                אנחנו מחזיקים במגוון תעודות והסמכות המעידות על המקצועיות והאיכות של השירותים שלנו
               </p>
             </div>
 
@@ -810,27 +667,23 @@ export default function About() {
               {[
                 {
                   title: "רישיון קבלן רשום",
-                  icon: "📜",
                   description: "קבלן רשום בפנקס הקבלנים",
-                  year: "2008",
+                  icon: "📜",
                 },
                 {
-                  title: "תו תקן ISO 9001",
-                  icon: "🏆",
+                  title: "הסמכת משרד העבודה",
+                  description: "מוסמך לעבודות אינסטלציה",
+                  icon: "🔧",
+                },
+                {
+                  title: "תקן ISO 9001",
                   description: "עמידה בתקני איכות בינלאומיים",
-                  year: "2015",
+                  icon: "🌟",
                 },
                 {
                   title: "הסמכת בטיחות",
+                  description: "עמידה בתקני בטיחות מחמירים",
                   icon: "🛡️",
-                  description: "אישור מכון התקנים הישראלי",
-                  year: "2018",
-                },
-                {
-                  title: "חבר באיגוד המקצועי",
-                  icon: "🤝",
-                  description: "חברות באיגוד האינסטלטורים",
-                  year: "2010",
                 },
               ].map((cert, index) => (
                 <motion.div
@@ -839,26 +692,23 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all text-center group"
+                  className="bg-gray-900/50 backdrop-blur-xl p-6 rounded-2xl border border-white/10 hover:border-blue-500/50 transition-all group text-center"
                 >
                   <div className="text-4xl mb-4 transform group-hover:scale-110 transition-transform">
                     {cert.icon}
                   </div>
-                  <h3 className="text-xl font-bold mb-2">{cert.title}</h3>
-                  <p className="text-gray-600 mb-4">{cert.description}</p>
-                  <div className="text-blue-600 font-medium">
-                    משנת {cert.year}
-                  </div>
+                  <h3 className="text-xl font-bold mb-2 text-blue-100">
+                    {cert.title}
+                  </h3>
+                  <p className="text-gray-300">
+                    {cert.description}
+                  </p>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
-
-        <BotAndCall />
-        <ProfessionalDictionary />
-        <Footer />
-      </div>
+      </DarkGradientLayout>
     </>
   );
 }

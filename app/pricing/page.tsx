@@ -1802,6 +1802,14 @@ const subCategories = [
   },
 ];
 
+const categories = [
+  { id: "all", name: "הכל" },
+  { id: "plumbing", name: "אינסטלציה" },
+  { id: "leaks", name: "איתור נזילות" },
+  { id: "renovation", name: "שיפוצים" },
+  { id: "solar", name: "דודי שמש" },
+];
+
 export default function Pricing() {
   const [isScrolled, setIsScrolled] = useState(false);
   const heroRef = useRef(null);
@@ -1810,7 +1818,7 @@ export default function Pricing() {
   const heroOpacity = useTransform(scrollY, [0, 300], [1, 0]);
   const heroScale = useTransform(scrollY, [0, 300], [1, 0.8]);
 
-  const [selectedCategory, setSelectedCategory] = useState<string | null>("all");
+  const [selectedCategory, setSelectedCategory] = useState<string | null>("plumbing");
   const [selectedSubCategory, setSelectedSubCategory] = useState<string | null>(null);
   const [selectedPriceRange, setSelectedPriceRange] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
@@ -1841,8 +1849,123 @@ export default function Pricing() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-blue-50">
-      <Header isScrolled={isScrolled} />
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 pricing-page">
+      <Header isScrolled={isScrolled} isDarkMode={true} />
+
+      {/* Marketing Banner - Left Side */}
+      <motion.div 
+        className="absolute left-8 top-32 flex flex-col space-y-6 z-50 max-w-xs"
+        style={{ opacity: heroOpacity }}
+        initial={{ opacity: 0, x: -50 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.7 }}
+      >
+        {/* Main Promotion Card */}
+        <motion.div 
+          className="relative bg-blue-900/30 backdrop-blur-sm rounded-2xl p-6 border border-blue-500/20"
+          whileHover={{ scale: 1.02 }}
+        >
+          <motion.div
+            className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur opacity-20"
+            animate={{
+              scale: [1, 1.1, 1],
+              opacity: [0.15, 0.25, 0.15],
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+          <div className="relative">
+            <div className="flex items-center justify-center mb-4">
+              <motion.div
+                className="text-4xl"
+                animate={{
+                  rotateY: [0, 360],
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                🚰
+              </motion.div>
+            </div>
+            <h3 className="text-2xl font-bold text-blue-100 text-center mb-3">
+              מבצע מיוחד!
+            </h3>
+            <div className="text-blue-200 text-center mb-4">
+              בדיקת נזילות מקצועית
+              <div className="text-3xl font-bold text-cyan-400 my-2">
+                ב-199 ₪ בלבד
+              </div>
+              <div className="text-sm text-blue-300/80">
+                *בהצגת קופון באתר
+              </div>
+            </div>
+            <motion.div
+              className="h-0.5 w-full bg-gradient-to-r from-blue-500/0 via-cyan-500 to-blue-500/0 rounded-full my-4"
+              animate={{
+                scaleX: [0.5, 1, 0.5],
+                opacity: [0.5, 1, 0.5],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+          </div>
+        </motion.div>
+
+        {/* Decorative Line */}
+        <motion.div 
+          className="absolute right-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500/0 via-blue-500/50 to-blue-500/0"
+          initial={{ height: 0 }}
+          animate={{ height: "100%" }}
+          transition={{ delay: 1, duration: 0.5 }}
+        />
+      </motion.div>
+
+      {/* Custom styles for dropdown menus in pricing page */}
+      <style jsx global>{`
+        .pricing-page .dropdown-menu,
+        .pricing-page .dropdown-menu div[class*="absolute"] {
+          background: linear-gradient(to bottom right, rgba(17, 24, 39, 0.95), rgba(30, 58, 138, 0.95)) !important;
+          backdrop-filter: blur(16px) !important;
+          border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        .pricing-page .dropdown-menu a,
+        .pricing-page .dropdown-menu button,
+        .pricing-page .dropdown-menu div[class*="absolute"] a,
+        .pricing-page .dropdown-menu div[class*="absolute"] button {
+          color: rgba(209, 213, 219) !important;
+        }
+
+        .pricing-page .dropdown-menu a:hover,
+        .pricing-page .dropdown-menu button:hover,
+        .pricing-page .dropdown-menu div[class*="absolute"] a:hover,
+        .pricing-page .dropdown-menu div[class*="absolute"] button:hover {
+          background: rgba(59, 130, 246, 0.1) !important;
+          color: rgba(147, 197, 253) !important;
+        }
+
+        .pricing-page .dropdown-menu .gradient-fade,
+        .pricing-page .dropdown-menu div[class*="absolute"] .gradient-fade {
+          background: linear-gradient(to top, rgba(17, 24, 39, 0.95), rgba(17, 24, 39, 0)) !important;
+        }
+
+        .pricing-page .dropdown-menu div[class*="absolute"] .hover\\:bg-blue-50 {
+          background: transparent !important;
+        }
+
+        .pricing-page .dropdown-menu div[class*="absolute"] .hover\\:bg-blue-50:hover {
+          background: rgba(59, 130, 246, 0.1) !important;
+        }
+      `}</style>
 
       {/* Hero Section */}
       <motion.section
@@ -1850,32 +1973,87 @@ export default function Pricing() {
         style={{ opacity: heroOpacity, scale: heroScale }}
         className="relative min-h-[80vh] flex items-center justify-center overflow-hidden pt-20"
       >
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-blue-500/20 to-white/0" />
-          {/* Animated Background Patterns */}
-          <div className="absolute inset-0">
-            {particlePositions.slice(0, 20).map((pos, i) => (
-              <motion.div
-                key={i}
-                className="absolute w-2 h-2 bg-blue-500/20 rounded-full"
-                initial={{
-                  x: `${pos.x}%`,
-                  y: `${pos.y}%`,
-                }}
+        {/* Floating Particles */}
+        {Array.from({ length: 30 }).map((_, index) => (
+          <motion.div
+            key={`particle-${index}`}
+            className="absolute w-1 h-1 rounded-full bg-blue-400/30"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              y: [0, -30, 0],
+              x: [0, Math.random() * 20 - 10, 0],
+              scale: [1, 1.5, 1],
+              opacity: [0.3, 0.6, 0.3],
+            }}
+            transition={{
+              duration: 3 + Math.random() * 2,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: Math.random() * 2,
+            }}
+          />
+        ))}
+
+        <div className="relative z-10 container mx-auto px-4">
+          {/* Title with Glow Effect */}
+          <motion.h1
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-5xl font-bold text-center mb-8"
+          >
+            <span className="relative">
+              <motion.span
+                className="absolute -inset-2 bg-gradient-to-r from-blue-600/30 to-cyan-500/30 rounded-lg blur-xl"
                 animate={{
-                  y: ["-20%", "120%"],
+                  scale: [1, 1.2, 1],
+                  opacity: [0.3, 0.6, 0.3],
                 }}
                 transition={{
-                  duration: pos.duration,
+                  duration: 3,
                   repeat: Infinity,
-                  ease: "linear",
+                  ease: "easeInOut",
                 }}
               />
+              <span className="relative bg-clip-text text-transparent bg-gradient-to-r from-blue-100 via-blue-200 to-blue-100">
+                מחירון שירותים
+              </span>
+            </span>
+          </motion.h1>
+
+          {/* Category Buttons with Enhanced Animation */}
+          <div className="flex flex-wrap justify-center gap-4 mb-8">
+            {categories.map((category) => (
+              <motion.button
+                key={category.id}
+                onClick={() => setSelectedCategory(category.id)}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className={`relative group px-6 py-3 rounded-xl transition-all duration-300 ${
+                  selectedCategory === category.id
+                    ? "bg-blue-500/20 text-blue-300"
+                    : "bg-gray-900/50 text-gray-400 hover:text-gray-300"
+                }`}
+              >
+                <motion.div
+                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-500/20 to-cyan-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  animate={selectedCategory === category.id ? {
+                    scale: [1, 1.05, 1],
+                    opacity: [0.5, 0.8, 0.5]
+                  } : {}}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                />
+                <span className="relative">{category.name}</span>
+              </motion.button>
             ))}
           </div>
-        </div>
 
-        <div className="container mx-auto px-4 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1886,7 +2064,7 @@ export default function Pricing() {
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="inline-block bg-gradient-to-r from-blue-600 to-blue-400 text-white px-6 py-2 rounded-full text-sm font-medium mb-6"
+              className="inline-block bg-gradient-to-r from-blue-500 to-blue-400 text-white px-6 py-2 rounded-full text-sm font-medium mb-6 border border-white/10 backdrop-blur-sm"
             >
               המחירים הטובים ביותר באזור
             </motion.div>
@@ -1894,15 +2072,101 @@ export default function Pricing() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600"
+              className="text-6xl font-bold mb-6 text-blue-400"
             >
               מחירון אינסטלציה
             </motion.h1>
+
+            {/* Statistics with Enhanced Glow Effect */}
+            <div className="flex flex-wrap justify-center items-center gap-8 mb-12">
+              <motion.div
+                className="relative inline-flex group"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <motion.div 
+                  className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 rounded-full blur opacity-70 group-hover:opacity-100 transition"
+                  animate={{
+                    backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+                  }}
+                  transition={{
+                    duration: 5,
+                    repeat: Infinity,
+                    ease: "linear"
+                  }}
+                  style={{
+                    backgroundSize: "200% auto",
+                  }}
+                />
+                <div className="relative px-6 py-3 bg-gray-900/90 backdrop-blur-sm rounded-full leading-none flex items-center divide-x divide-gray-600">
+                  <span className="flex items-center space-x-3 pl-2">
+                    <span className="text-2xl text-gray-100 group-hover:text-cyan-200 transition duration-200">15+</span>
+                  </span>
+                  <span className="text-blue-400 group-hover:text-cyan-300 transition duration-200 pr-4 pl-4">שנות ניסיון</span>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="relative inline-flex group"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <motion.div 
+                  className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 rounded-full blur opacity-70 group-hover:opacity-100 transition"
+                  animate={{
+                    backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+                  }}
+                  transition={{
+                    duration: 5,
+                    repeat: Infinity,
+                    ease: "linear"
+                  }}
+                  style={{
+                    backgroundSize: "200% auto",
+                  }}
+                />
+                <div className="relative px-6 py-3 bg-gray-900/90 backdrop-blur-sm rounded-full leading-none flex items-center divide-x divide-gray-600">
+                  <span className="flex items-center space-x-3 pl-2">
+                    <span className="text-2xl text-gray-100 group-hover:text-cyan-200 transition duration-200">1000+</span>
+                  </span>
+                  <span className="text-blue-400 group-hover:text-cyan-300 transition duration-200 pr-4 pl-4">לקוחות מרוצים</span>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="relative inline-flex group"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <motion.div 
+                  className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 rounded-full blur opacity-70 group-hover:opacity-100 transition"
+                  animate={{
+                    backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+                  }}
+                  transition={{
+                    duration: 5,
+                    repeat: Infinity,
+                    ease: "linear"
+                  }}
+                  style={{
+                    backgroundSize: "200% auto",
+                  }}
+                />
+                <div className="relative px-6 py-3 bg-gray-900/90 backdrop-blur-sm rounded-full leading-none flex items-center divide-x divide-gray-600">
+                  <span className="flex items-center space-x-3 pl-2">
+                    <span className="text-yellow-400 text-xl ml-2">★★★★★</span>
+                    <span className="text-2xl text-gray-100 group-hover:text-cyan-200 transition duration-200">4.9</span>
+                  </span>
+                  <span className="text-blue-400 group-hover:text-cyan-300 transition duration-200 pr-4 pl-4">דירוג בגוגל</span>
+                </div>
+              </motion.div>
+            </div>
+
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="text-xl text-gray-600 mb-12"
+              className="text-xl text-gray-300 mb-12"
             >
               המחירים כוללים מע"מ
             </motion.p>
@@ -1910,7 +2174,7 @@ export default function Pricing() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.5 }}
-              className="text-lg text-gray-600 mb-12"
+              className="text-lg text-gray-400 mb-12"
             >
               מחירון המקצוענים לשירותי אינסטלציה מציג את טווח המחירים המומלץ לעבודות הנפוצות בתחום. המחירון מתעדכן באמצעות סטטיסטיקה על אלפי עבודות אמיתיות שנאספו על ידי בקרת השירות שלנו. המחירון מייצג את מחירי השוק בתחום האינסטלציה, משלב פירוט מלא של מרכיבי העבודה וכן את האלמנטים שעשויים להשפיע על המחיר הסופי של השירות.
             </motion.p>
@@ -1923,11 +2187,11 @@ export default function Pricing() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 + index * 0.1 }}
-                  className="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg"
+                  className="bg-gradient-to-br from-gray-900/80 via-blue-900/80 to-gray-900/80 backdrop-blur-lg rounded-xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/10"
                 >
                   <span className="text-3xl mb-4 block">{benefit.icon}</span>
-                  <h3 className="text-lg font-bold mb-2">{benefit.title}</h3>
-                  <p className="text-gray-600 text-sm">{benefit.description}</p>
+                  <h3 className="text-lg font-bold mb-2 text-blue-400">{benefit.title}</h3>
+                  <p className="text-gray-400 text-sm">{benefit.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -1948,14 +2212,14 @@ export default function Pricing() {
               initial={{ opacity: 0, scale: 0.5 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="inline-block bg-blue-500/10 backdrop-blur-sm px-6 py-2 rounded-full text-blue-600 text-sm font-medium mb-6"
+              className="inline-block bg-blue-500/10 backdrop-blur-sm px-6 py-2 rounded-full text-blue-400 text-sm font-medium mb-6 border border-white/10"
             >
               התקנות וחידושים
             </motion.div>
-            <h2 className="text-4xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
+            <h2 className="text-4xl font-bold mb-6 text-blue-400">
               התקנות וחידושים
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl text-gray-400">
               מחירון המקצוענים לשירותי אינסטלציה מציג את טווח המחירים המומלץ לעבודות הנפוצות בתחום. המחירון מתעדכן באמצעות סטטיסטיקה על אלפי עבודות אמיתיות שנאספו על ידי בקרת השירות שלנו.
             </p>
           </motion.div>
@@ -1969,19 +2233,19 @@ export default function Pricing() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 whileHover={{ y: -10 }}
-                className={`relative bg-white rounded-2xl shadow-xl overflow-hidden group ${
-                  plan.recommended ? "ring-2 ring-blue-500" : ""
+                className={`relative bg-gradient-to-br from-gray-900/80 via-blue-900/80 to-gray-900/80 backdrop-blur-lg rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/10 overflow-hidden group ${
+                  plan.recommended ? "ring-2 ring-blue-400" : ""
                 }`}
               >
                 {/* Background Gradient */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${plan.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300`} />
+                <div className={`absolute inset-0 bg-gradient-to-br ${plan.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
                 
                 {plan.recommended && (
                   <div className="absolute top-4 right-4">
                     <motion.span
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
-                      className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-1 rounded-full text-sm font-medium shadow-lg"
+                      className="bg-gradient-to-r from-blue-500 to-blue-400 text-white px-4 py-1 rounded-full text-sm font-medium shadow-lg border border-white/10"
                     >
                       החבילה המומלצת
                     </motion.span>
@@ -1990,9 +2254,9 @@ export default function Pricing() {
 
                 <div className="p-8">
                   <span className="text-4xl mb-4 block">{plan.icon}</span>
-                  <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
-                  <p className="text-gray-600 mb-6">{plan.description}</p>
-                  <div className="text-3xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
+                  <h3 className="text-2xl font-bold mb-2 text-blue-400">{plan.name}</h3>
+                  <p className="text-gray-400 mb-6">{plan.description}</p>
+                  <div className="text-3xl font-bold mb-6 text-blue-400">
                     {plan.price}
                   </div>
                   <ul className="space-y-4 mb-8">
@@ -2007,7 +2271,7 @@ export default function Pricing() {
                       >
                         <motion.div
                           whileHover={{ scale: 1.2 }}
-                          className="w-5 h-5 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 flex items-center justify-center flex-shrink-0"
+                          className="w-5 h-5 rounded-full bg-gradient-to-r from-blue-500 to-blue-400 flex items-center justify-center flex-shrink-0 border border-white/10"
                         >
                           <svg
                             className="w-3 h-3 text-white"
@@ -2023,7 +2287,7 @@ export default function Pricing() {
                             />
                           </svg>
                         </motion.div>
-                        <span className="text-gray-700">{feature}</span>
+                        <span className="text-gray-300">{feature}</span>
                       </motion.li>
                     ))}
                   </ul>
@@ -2032,8 +2296,8 @@ export default function Pricing() {
                     whileTap={{ scale: 0.95 }}
                     className={`w-full py-4 rounded-xl font-bold text-lg transition-all shadow-lg ${
                       plan.recommended
-                        ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:shadow-indigo-500/25"
-                        : "bg-gray-100 text-gray-900 hover:bg-gray-200"
+                        ? "bg-gradient-to-r from-blue-500 to-blue-400 text-white hover:shadow-blue-500/25 border border-white/10"
+                        : "bg-gray-800 text-gray-300 hover:bg-gray-700 border border-white/5"
                     }`}
                   >
                     {plan.recommended ? "בחר חבילה זו" : "צור קשר עכשיו"}
@@ -2046,377 +2310,211 @@ export default function Pricing() {
       </section>
 
       {/* Full Price List Section */}
-      <section className="py-20 bg-gray-50/50">
+      <section className="py-20 bg-gradient-to-br from-gray-900/50 via-blue-900/50 to-gray-900/50 backdrop-blur-lg">
         <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center max-w-3xl mx-auto mb-16"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="inline-block bg-blue-500/10 backdrop-blur-sm px-6 py-2 rounded-full text-blue-600 text-sm font-medium mb-6"
-            >
-              תיקונים והחלפות
-            </motion.div>
-            <h2 className="text-4xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
-              תיקונים והחלפות
-            </h2>
-            <p className="text-xl text-gray-600">
-              מחירון המקצוענים לשירותי אינסטלציה מציג את טווח המחירים המומלץ לעבודות הנפוצות בתחום. המחירון מתעדכן באמצעות סטטיסטיקה על אלפי עבודות אמיתיות שנאספו על ידי בקרת השירות שלנו.
-            </p>
-          </motion.div>
-
-          {/* Search and Filters */}
-          <div className="max-w-5xl mx-auto mb-12">
-            <div className="flex flex-col md:flex-row gap-6 mb-8">
-              <div className="relative flex-1">
-                <input
-                  type="text"
-                  placeholder="חפש שירות, מחיר או תיאור..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-6 py-4 bg-white/80 backdrop-blur-xl rounded-xl shadow-lg border border-white/20 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
-                />
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                  🔍
-                </span>
-              </div>
-            </div>
-
-            {/* Category Filters */}
-            <div className="flex flex-col gap-4 mb-8">
-              {/* Main Categories */}
-              <div className="flex flex-wrap gap-3">
-                {priceCategories.map((category) => (
-                  <motion.button
-                    key={category.id}
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => setSelectedCategory(category.id)}
-                    className={`px-6 py-3 rounded-full font-medium transition-all duration-300 backdrop-blur-xl shadow-sm hover:shadow-lg ${
-                      selectedCategory === category.id
-                        ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg ring-2 ring-blue-500/20"
-                        : "bg-white/80 text-gray-600 hover:bg-white/90 border border-blue-100 hover:border-blue-200"
-                    }`}
-                  >
-                    <span className="inline-block ml-2 transition-transform duration-300 group-hover:scale-110">
-                      {category.icon}
-                    </span>
-                    {category.label}
-                  </motion.button>
-                ))}
-              </div>
-
-              {/* Sub Categories */}
-              {(selectedCategory === "renovation" || selectedCategory === "boilers" || selectedCategory === "sealing" || selectedCategory === "plumbing" || selectedCategory === "leaks") && (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
-                  <motion.button
-                    key="all"
-                    whileHover={{ scale: 1.02, y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => setSelectedSubCategory(null)}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-full transition-all duration-300 group shadow-sm hover:shadow-lg text-sm ${
-                      selectedSubCategory === null
-                        ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white ring-2 ring-blue-500/20"
-                        : "bg-white/50 hover:bg-white/80 border border-blue-100 hover:border-blue-200"
-                    }`}
-                  >
-                    <span className="text-base transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
-                      🔍
-                    </span>
-                    <span className={`font-medium ${
-                      selectedSubCategory === null
-                        ? "text-white"
-                        : "text-gray-700 group-hover:text-blue-600"
-                    }`}>
-                      הכל
-                    </span>
-                  </motion.button>
-                  {subCategories
-                    .filter(cat => {
-                      if (selectedCategory === "renovation") {
-                        return cat.id.startsWith("renovation_");
-                      }
-                      if (selectedCategory === "boilers") {
-                        return cat.id.startsWith("boilers_");
-                      }
-                      if (selectedCategory === "sealing") {
-                        return cat.id.startsWith("sealing_");
-                      }
-                      if (selectedCategory === "plumbing") {
-                        return cat.id === "blockages" || cat.id === "installations" || cat.id === "repairs" || cat.id === "advanced";
-                      }
-                      if (selectedCategory === "leaks") {
-                        return cat.id === "leaks";
-                      }
-                      return true;
-                    })
-                    .map((subCategory) => (
-                    <motion.button
-                      key={subCategory.id}
-                      whileHover={{ scale: 1.02, y: -2 }}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => setSelectedSubCategory(subCategory.id)}
-                      className={`flex items-center gap-1.5 px-3 py-2 rounded-full transition-all duration-300 group shadow-sm hover:shadow-lg text-sm ${
-                        selectedSubCategory === subCategory.id
-                          ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white ring-2 ring-blue-500/20"
-                          : "bg-white/50 hover:bg-white/80 border border-blue-100 hover:border-blue-200"
-                      }`}
-                    >
-                      <span className="text-base transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
-                        {subCategory.icon}
-                      </span>
-                      <span className={`font-medium ${
-                        selectedSubCategory === subCategory.id
-                          ? "text-white"
-                          : "text-gray-700 group-hover:text-blue-600"
-                      }`}>
-                        {subCategory.label}
-                      </span>
-                      <span className={`ml-auto text-xs ${
-                        selectedSubCategory === subCategory.id
-                          ? "text-white/70"
-                          : "text-gray-400 group-hover:text-blue-400"
-                      }`}>
-                        {subCategory.items.length}
-                      </span>
-                    </motion.button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-col gap-2 mb-8 items-end">
-              <span className="text-sm font-medium text-gray-500 mb-2">סינון לפי מחיר:</span>
-              <div className="flex flex-wrap justify-end gap-2">
-                {Object.entries(priceRanges).map(([key, range]) => (
-                  <motion.div
-                    key={key}
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/90 border border-blue-100 shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer group hover:border-blue-200"
-                  >
-                    <span className="text-base transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
-                      {range.emoji}
-                    </span>
-                    <span className="text-sm font-medium bg-gradient-to-r from-gray-700 to-gray-500 bg-clip-text text-transparent group-hover:from-blue-600 group-hover:to-indigo-600 transition-all duration-300">
-                      {range.label}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            {/* Price Table */}
-            <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-xl overflow-hidden border border-white/20">
-              <div className="max-h-[600px] overflow-y-auto overflow-x-auto scrollbar-thin scrollbar-thumb-blue-500 scrollbar-track-blue-100">
-                <table className="w-full">
-                  <thead className="sticky top-0 bg-gradient-to-r from-blue-50 to-indigo-50 z-10">
-                    <tr>
-                      <th className="px-6 py-4 text-right text-sm font-bold text-blue-900/70">שירות</th>
-                      <th className="px-6 py-4 text-right text-sm font-bold text-blue-900/70">תיאור</th>
-                      <th className="px-6 py-4 text-right text-sm font-bold text-blue-900/70">מחיר</th>
-                      <th className="px-6 py-4 text-right text-sm font-bold text-blue-900/70">זמן משוער</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100">
-                    {filteredItems.map((item) => (
-                      <motion.tr
-                        key={item.id}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="group hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-indigo-50/50 transition-all duration-300"
-                      >
-                        <td className="px-6 py-4">
-                          <div className="flex items-center gap-3">
-                            {item.isPopular && (
-                              <span className="inline-block px-3 py-1 text-xs font-medium bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-full shadow-sm ring-2 ring-blue-500/20 transition-all duration-300 hover:shadow-lg hover:scale-105">
-                                פופולרי
-                              </span>
-                            )}
-                            <span className="font-medium text-gray-900">{item.name}</span>
-                          </div>
-                        </td>
-                        <td className="px-6 py-4">
-                          <div className="text-gray-600 group-hover:text-gray-900 transition-colors">
-                            {item.description}
-                          </div>
-                        </td>
-                        <td className="px-6 py-4">
-                          <div className="flex items-center gap-2">
-                            <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-white shadow-sm border border-blue-100 group-hover:border-blue-200 transition-all duration-300 hover:shadow-lg">
-                              <span className="font-medium text-sm bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent group-hover:from-blue-700 group-hover:to-indigo-700 transition-all">
-                                {item.price}
-                              </span>
-                            </div>
-                            <span className="text-sm font-medium text-gray-500">
-                              <span className="text-base opacity-90">{priceRanges[item.priceRange].emoji}</span>
-                              {priceRanges[item.priceRange].label}
-                            </span>
-                          </div>
-                        </td>
-                        <td className="px-6 py-4">
-                          <div className="text-gray-600 group-hover:text-gray-900 transition-colors">
-                            {item.estimatedTime}
-                          </div>
-                        </td>
-                      </motion.tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Additional Services */}
-      <section className="py-20 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-transparent" />
-        </div>
-        
-        <div className="container mx-auto px-4 relative">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center max-w-3xl mx-auto mb-16"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="inline-block bg-blue-500/10 backdrop-blur-sm px-6 py-2 rounded-full text-blue-600 text-sm font-medium mb-6"
-            >
-              שירותים נוספים
-            </motion.div>
-            <h2 className="text-4xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
-              כל השירותים שלנו
-            </h2>
-            <p className="text-xl text-gray-600">
-              מגוון שירותי אינסטלציה נוספים במחירים אטרקטיביים
-            </p>
-          </motion.div>
-
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
-            {additionalServices.map((service, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{
-                  scale: 1.05,
-                  boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
-                }}
-                className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all relative overflow-hidden group"
+          {/* Categories */}
+          <div className="flex flex-wrap justify-center gap-4 mb-12">
+            {priceCategories.map((category) => (
+              <motion.button
+                key={category.id}
+                onClick={() => setSelectedCategory(category.id)}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className={`flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all ${
+                  selectedCategory === category.id
+                    ? "bg-gradient-to-r from-blue-500 to-blue-400 text-white shadow-lg border border-white/10"
+                    : "bg-gray-800/50 text-gray-300 hover:bg-gray-700/50 border border-white/5"
+                }`}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 to-indigo-600/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="relative">
-                  <div className="flex items-center gap-4 mb-4">
-                    <motion.span
-                      whileHover={{ scale: 1.2, rotate: 360 }}
-                      transition={{ duration: 0.5 }}
-                      className="text-4xl"
-                    >
-                      {service.icon}
-                    </motion.span>
-                    <div>
-                      <h3 className="text-xl font-bold mb-1">{service.name}</h3>
-                      <p className="text-blue-600 font-medium">{service.price}</p>
-                    </div>
-                  </div>
-                  <p className="text-gray-600">{service.description}</p>
-                </div>
-              </motion.div>
+                <span>{category.icon}</span>
+                <span>{category.label}</span>
+              </motion.button>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-600 to-indigo-600 relative overflow-hidden">
-        <div className="absolute inset-0">
-          {/* Animated Particles */}
-          {particlePositions.slice(20, 40).map((pos, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-white/20 rounded-full"
-              initial={{
-                x: `${pos.x}%`,
-                y: `${pos.y}%`,
-              }}
-              animate={{
-                y: ["-20%", "120%"],
-              }}
-              transition={{
-                duration: pos.duration,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            />
-          ))}
-        </div>
-        
-        <div className="container mx-auto px-4 relative">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center max-w-3xl mx-auto"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="inline-block bg-white/10 backdrop-blur-sm px-6 py-2 rounded-full text-white text-sm font-medium mb-6"
-            >
-              צריכים עזרה?
-            </motion.div>
-            <h2 className="text-4xl font-bold mb-6 text-white">
-              אנחנו כאן בשבילכם 24/7
-            </h2>
-            <p className="text-xl text-blue-100 mb-12">
-              צרו אתנו קשר לקבלת ייעוץ מקצועי והצעת מחיר ללא התחייבות
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-6">
-              <motion.a
-                href="tel:052-4516082"
-                whileHover={{ scale: 1.05, y: -2 }}
+          {/* Price Range Filters */}
+          <div className="flex flex-wrap justify-center gap-4 mb-12">
+            {Object.entries(priceRanges).map(([key, range]) => (
+              <motion.button
+                key={key}
+                onClick={() => setSelectedPriceRange(key)}
+                whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="bg-white text-blue-900 px-8 py-4 rounded-full font-bold hover:bg-blue-50 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 group"
+                className={`flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all ${
+                  selectedPriceRange === key
+                    ? "bg-gradient-to-r from-blue-500 to-blue-400 text-white shadow-lg border border-white/10"
+                    : "bg-gray-800/50 text-gray-300 hover:bg-gray-700/50 border border-white/5"
+                }`}
               >
-                <span className="text-2xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">📞</span>
-                <span>052-4516082</span>
-              </motion.a>
-              <Link href="/contact">
-                <motion.span
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="bg-blue-500/20 backdrop-blur-sm text-white px-8 py-4 rounded-full font-bold hover:bg-blue-500/30 transition-all duration-300 border border-white/20 flex items-center justify-center gap-2 group shadow-lg hover:shadow-xl"
+                <span>{range.emoji}</span>
+                <span>{range.label}</span>
+              </motion.button>
+            ))}
+          </div>
+
+          {/* Search Box with Enhanced Design */}
+          <div className="max-w-2xl mx-auto mb-12">
+            <div className="relative group">
+              <motion.div
+                className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"
+                animate={{
+                  scale: [1, 1.02, 1],
+                  opacity: [0.25, 0.35, 0.25],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
+              <div className="relative">
+                <input
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="חפש שירות..."
+                  className="w-full px-6 py-4 bg-gradient-to-br from-gray-900/90 via-blue-900/90 to-gray-900/90 backdrop-blur-xl rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/10 text-gray-300 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all duration-300"
+                />
+                <motion.div 
+                  className="absolute left-4 top-1/2 transform -translate-y-1/2"
+                  animate={{
+                    rotate: searchTerm ? [0, 360] : 0,
+                  }}
+                  transition={{
+                    duration: 0.5,
+                  }}
                 >
-                  <span className="text-2xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">✉️</span>
-                  <span>צור קשר</span>
-                </motion.span>
-              </Link>
+                  <svg
+                    className="w-6 h-6 text-blue-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                    />
+                  </svg>
+                </motion.div>
+              </div>
+            </div>
+          </div>
+
+          {/* Price List with Enhanced Design */}
+          <motion.div 
+            className="bg-gradient-to-br from-gray-900/90 via-blue-900/90 to-gray-900/90 backdrop-blur-xl rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/10 overflow-hidden"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="max-h-[600px] overflow-y-auto overflow-x-auto scrollbar-thin scrollbar-thumb-blue-500/20 scrollbar-track-blue-900/10">
+              <table className="w-full">
+                <thead className="sticky top-0 bg-gradient-to-r from-gray-900/95 to-blue-900/95 backdrop-blur-xl z-10">
+                  <tr>
+                    <th className="px-6 py-4 text-right text-sm font-bold text-blue-400">שירות</th>
+                    <th className="px-6 py-4 text-right text-sm font-bold text-blue-400">תיאור</th>
+                    <th className="px-6 py-4 text-right text-sm font-bold text-blue-400">מחיר</th>
+                    <th className="px-6 py-4 text-right text-sm font-bold text-blue-400">זמן משוער</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {filteredItems.map((item, index) => (
+                    <motion.tr
+                      key={item.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.05 }}
+                      className="group hover:bg-blue-500/10 transition-all duration-300"
+                    >
+                      <td className="px-6 py-4">
+                        <div className="flex items-center gap-3">
+                          {item.isPopular && (
+                            <motion.span 
+                              className="inline-block px-3 py-1 text-xs font-medium bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-full shadow-sm border border-white/10"
+                              animate={{
+                                scale: [1, 1.05, 1],
+                                opacity: [0.9, 1, 0.9],
+                              }}
+                              transition={{
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                              }}
+                            >
+                              פופולרי
+                            </motion.span>
+                          )}
+                          <span className="font-medium text-gray-300 group-hover:text-blue-300 transition-colors duration-300">
+                            {item.name}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
+                          {item.description}
+                        </div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="flex items-center gap-2">
+                          <motion.div 
+                            className="inline-flex items-center px-4 py-1.5 rounded-full bg-gradient-to-br from-gray-900/50 via-blue-900/50 to-gray-900/50 shadow-sm border border-white/10"
+                            whileHover={{ scale: 1.05 }}
+                          >
+                            <span className="font-medium text-sm text-blue-400 group-hover:text-blue-300 transition-all duration-300">
+                              {item.price}
+                            </span>
+                          </motion.div>
+                          <motion.span 
+                            className="text-sm font-medium text-gray-500"
+                            animate={{
+                              scale: [1, 1.1, 1],
+                            }}
+                            transition={{
+                              duration: 2,
+                              repeat: Infinity,
+                              ease: "easeInOut",
+                              delay: index * 0.1,
+                            }}
+                          >
+                            <span className="text-base opacity-90">{priceRanges[item.priceRange].emoji}</span>
+                            {priceRanges[item.priceRange].label}
+                          </motion.span>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300 flex items-center gap-2">
+                          <motion.svg 
+                            className="w-5 h-5 text-blue-400"
+                            animate={{
+                              rotate: [0, 360],
+                            }}
+                            transition={{
+                              duration: 8,
+                              repeat: Infinity,
+                              ease: "linear",
+                            }}
+                            fill="none" 
+                            stroke="currentColor" 
+                            viewBox="0 0 24 24"
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                          </motion.svg>
+                          {item.estimatedTime}
+                        </div>
+                      </td>
+                    </motion.tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Price List Content */}
-      
-      {/* Bottom CTA with Bot */}
       <BotAndCall />
-
-      {/* Add Footer at the end */}
       <Footer />
     </div>
   );

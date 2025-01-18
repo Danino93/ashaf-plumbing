@@ -6,10 +6,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '../components/logo';
 
 interface HeaderProps {
-  isScrolled?: boolean;
+  isScrolled: boolean;
+  isDarkMode?: boolean;
 }
 
-export default function Header({ isScrolled = false }: HeaderProps) {
+export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [activeNestedDropdown, setActiveNestedDropdown] = useState<string | null>(null);
   const [activeProblemsDropdown, setActiveProblemsDropdown] = useState(false);
@@ -44,7 +45,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
   const leakDetectionItems = [
     { href: "/leak-detection/court-report", text: "דו\"ח בתי משפט" },
     { href: "/leak-detection/thermal-camera", text: "איתור נזילות במצלמה טרמית" },
-    { href: "/leak-detection/sewer-inspection", text: "צילום קווי ביוב" },
+    { href: "/leak-detection/fiber-optic", text: "איתור נזילות סיב אופטי" },
     { href: "/leak-detection/gas-leak", text: "איתור נזילות בגז" },
     { href: "/leak-detection/non-destructive", text: "איתור נזילות ללא הרס" },
     { href: "/leak-detection/moisture", text: "איתור רטיבות" },
@@ -57,8 +58,8 @@ export default function Header({ isScrolled = false }: HeaderProps) {
     { href: "/leak-detection/sealing-leak", text: "איתור נזילות איטום" },
     { href: "/leak-detection/rain-leak", text: "איתור חדירת מי גשמים" },
     { href: "/leak-detection/pre-purchase", text: "בדיקת צנרת לפני קנייה" },
-    { href: "/leak-detection/fiber-optic", text: "איתור נזילות סיב אופטי" },
     { href: "/leak-detection/wall-leak", text: "מומחה איתור רטיבות בקיר" },
+    { href: "/leak-detection/sewer-inspection", text: "צילום קווי ביוב" },
     { href: "/leak-detection/Liquidity-certified", text: "מאתר נזילות מוסמך" },
     { href: "/leak-detection/Hidden-leak", text: "איתור נזילה סמויה" },
     { href: "/leak-detection/floor-leak", text: "איתור נזילות מתחת לריצוף" },
@@ -128,7 +129,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
       isDropdownToggle: true
     },
     { 
-      href: "/services/blockages",
+      href: "/plumbing/blockages",
       text: "פתיחת סתימות",
       hasNestedMenu: true,
       nestedKey: 'blockages'
@@ -149,7 +150,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
     { href: "/water-heaters/electric-timer", text: "שעון לדוד חשמל" },
     { href: "/water-heaters/quick-heater", text: "חמם מהיר לדוד" },
     { href: "/water-heaters/solar-collector", text: "קולט שמש" },
-    { href: "/water-heaters/problems", text: "בעיות דודים" }
+    { href: "/water-heaters/problems", text: "בעיות דודים נפוצות" }
   ];
 
   const plumberAreas = [
@@ -181,7 +182,15 @@ export default function Header({ isScrolled = false }: HeaderProps) {
   ];
 
   return (
-    <header className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-transparent'}`}>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? isDarkMode 
+            ? "bg-gradient-to-r from-gray-900/95 via-blue-900/95 to-gray-900/95 backdrop-blur-xl shadow-lg"
+            : "bg-white/95 backdrop-blur-xl shadow-lg"
+          : "bg-transparent"
+      }`}
+    >
       <div className="container mx-auto pr-0 py-4 relative">
         <div className="flex items-center justify-between">
           <div className="flex-grow flex items-center gap-0">
@@ -242,7 +251,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
+                      className="dropdown-menu absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
                     >
                       <div className="relative">
                         <div className="max-h-[440px] overflow-y-auto custom-scrollbar">
@@ -357,7 +366,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
                             </motion.div>
                           ))}
                         </div>
-                        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2">
+                        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2 gradient-fade">
                           <motion.div
                             animate={{ y: [0, 4, 0] }}
                             transition={{ duration: 1.5, repeat: Infinity }}
@@ -406,7 +415,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
+                      className="dropdown-menu absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
                     >
                       <div className="relative">
                         <div 
@@ -449,7 +458,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
                           ))}
                         </div>
                         {showCentralArrow && (
-                          <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2">
+                          <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2 gradient-fade">
                             <motion.div
                               animate={{ y: [0, 4, 0] }}
                               transition={{ duration: 1.5, repeat: Infinity }}
@@ -499,7 +508,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
+                      className="dropdown-menu absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
                     >
                       <div className="relative">
                         <div className="max-h-[440px] overflow-y-auto custom-scrollbar">
@@ -650,7 +659,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
                             </motion.div>
                           ))}
                         </div>
-                        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2">
+                        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2 gradient-fade">
                           <motion.div
                             animate={{ y: [0, 4, 0] }}
                             transition={{ duration: 1.5, repeat: Infinity }}
@@ -696,7 +705,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
+                      className="dropdown-menu absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
                     >
                       <div className="relative">
                         <div className="max-h-[440px] overflow-y-auto custom-scrollbar">
@@ -735,7 +744,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
                             </motion.div>
                           ))}
                         </div>
-                        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2">
+                        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2 gradient-fade">
                           <motion.div
                             animate={{ y: [0, 4, 0] }}
                             transition={{ duration: 1.5, repeat: Infinity }}
@@ -784,7 +793,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
+                      className="dropdown-menu absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
                     >
                       <div className="relative">
                         <div 
@@ -827,7 +836,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
                           ))}
                         </div>
                         {showAreasArrow && (
-                          <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2">
+                          <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2 gradient-fade">
                             <motion.div
                               animate={{ y: [0, 4, 0] }}
                               transition={{ duration: 1.5, repeat: Infinity }}
@@ -874,7 +883,7 @@ export default function Header({ isScrolled = false }: HeaderProps) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
+                      className="dropdown-menu absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
                     >
                       <div className="relative">
                         <div className="max-h-[440px] overflow-y-auto custom-scrollbar">
