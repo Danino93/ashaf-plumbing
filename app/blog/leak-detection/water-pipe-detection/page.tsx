@@ -1,0 +1,87 @@
+import fs from 'fs'
+import path from 'path'
+import matter from 'gray-matter'
+import { serialize } from 'next-mdx-remote/serialize'
+import DarkGradientLayout from '@/app/components/layouts/DarkGradientLayout'
+import MDXArticle from '@/app/components/MDXArticle'
+
+interface Frontmatter {
+  title: string
+  description: string
+  date: string
+  author: string
+  category: string
+  tags: string[]
+  image: string
+  readTime: string
+}
+
+function validateFrontmatter(data: unknown): Frontmatter {
+  if (!data || typeof data !== 'object') {
+    throw new Error('Invalid frontmatter: data is not an object')
+  }
+
+  const requiredFields: (keyof Frontmatter)[] = [
+    'title',
+    'description',
+    'date',
+    'author',
+    'category',
+    'tags',
+    'image',
+    'readTime'
+  ]
+
+  for (const field of requiredFields) {
+    if (!(field in data)) {
+      throw new Error(`Invalid frontmatter: missing required field "${field}"`)
+    }
+  }
+
+  return data as Frontmatter
+}
+
+export default async function ArticlePage() {
+  // קריאת קובץ ה-MDX
+  const mdxPath = path.join(process.cwd(), 'app/blog/leak-detection/water-pipe-detection.mdx')
+  const source = fs.readFileSync(mdxPath, 'utf-8')
+  
+  // חילוץ תוכן ומטא-דאטה
+  const { data, content } = matter(source)
+  const frontmatter = validateFrontmatter(data)
+  
+  // המרת התוכן ל-MDX
+  const mdxSource = await serialize(content)
+  
+  // קריאת כל המאמרים בקטגוריה לצורך ניווט
+  const categoryPath = path.join(process.cwd(), 'app/blog/leak-detection')
+  const files = fs.readdirSync(categoryPath)
+    .filter(file => file.endsWith('.mdx'))
+    .map(file => {
+      const source = fs.readFileSync(path.join(categoryPath, file), 'utf-8')
+      const { data } = matter(source)
+      return {
+        slug: file.replace('.mdx', ''),
+        title: data.title,
+        category: data.category
+      }
+    })
+    .sort((a, b) => a.title.localeCompare(b.title))
+
+  // מציאת המאמר הקודם והבא
+  const currentIndex = files.findIndex(file => file.slug === 'water-pipe-detection')
+  const navigation = {
+    prev: currentIndex > 0 ? files[currentIndex - 1] : undefined,
+    next: currentIndex < files.length - 1 ? files[currentIndex + 1] : undefined
+  }
+
+  return (
+    <DarkGradientLayout
+      title={frontmatter.title}
+      subtitle={frontmatter.description}
+      description="מאמרים מקצועיים בתחום האינסטלציה והשיפוצים"
+    >
+      <MDXArticle source={mdxSource} frontmatter={frontmatter} navigation={navigation} />
+    </DarkGradientLayout>
+  )
+} 

@@ -34,7 +34,7 @@ export default function DarkGradientLayout({
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled ? 'bg-gradient-to-br from-gray-900/95 via-blue-900/95 to-gray-900/95 backdrop-blur-xl shadow-lg' : 'bg-transparent'
       }`}>
-        <Header isDarkMode={true} />
+        <Header isDarkMode={true} isScrolled={isScrolled} />
       </header>
 
       {showHero && (

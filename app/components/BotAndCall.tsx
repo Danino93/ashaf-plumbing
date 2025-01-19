@@ -39,12 +39,12 @@ export default function BotAndCall() {
               key={i}
               className="absolute w-1 h-1 bg-blue-400/20 rounded-full"
               initial={{ 
-                x: Math.random() * window.innerWidth, 
+                x: typeof window !== 'undefined' ? Math.random() * window.innerWidth : 0,
                 y: -20,
                 scale: Math.random() * 0.5 + 0.5
               }}
               animate={{
-                y: window.innerHeight + 20,
+                y: typeof window !== 'undefined' ? window.innerHeight + 20 : '100vh',
                 x: `calc(${Math.random() * 100}vw)`,
                 rotate: Math.random() * 360
               }}

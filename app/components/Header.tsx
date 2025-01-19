@@ -952,7 +952,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
               />
             </button>
             <Link 
-              href="/deals" 
+              href="/hotdeals" 
               className="relative group hidden md:block"
             >
               <motion.span 

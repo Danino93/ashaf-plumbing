@@ -1975,22 +1975,22 @@ export default function Pricing() {
       >
         {/* Floating Particles */}
         {Array.from({ length: 30 }).map((_, index) => (
-          <motion.div
+              <motion.div
             key={`particle-${index}`}
             className="absolute w-1 h-1 rounded-full bg-blue-400/30"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
-            }}
-            animate={{
+                }}
+                animate={{
               y: [0, -30, 0],
               x: [0, Math.random() * 20 - 10, 0],
               scale: [1, 1.5, 1],
               opacity: [0.3, 0.6, 0.3],
-            }}
-            transition={{
+                }}
+                transition={{
               duration: 3 + Math.random() * 2,
-              repeat: Infinity,
+                  repeat: Infinity,
               ease: "easeInOut",
               delay: Math.random() * 2,
             }}
@@ -2052,7 +2052,7 @@ export default function Pricing() {
                 <span className="relative">{category.name}</span>
               </motion.button>
             ))}
-          </div>
+        </div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -2314,28 +2314,28 @@ export default function Pricing() {
         <div className="container mx-auto px-4">
           {/* Categories */}
           <div className="flex flex-wrap justify-center gap-4 mb-12">
-            {priceCategories.map((category) => (
-              <motion.button
-                key={category.id}
-                onClick={() => setSelectedCategory(category.id)}
+                {priceCategories.map((category) => (
+                  <motion.button
+                    key={category.id}
+                    onClick={() => setSelectedCategory(category.id)}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className={`flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all ${
-                  selectedCategory === category.id
+                      selectedCategory === category.id
                     ? "bg-gradient-to-r from-blue-500 to-blue-400 text-white shadow-lg border border-white/10"
                     : "bg-gray-800/50 text-gray-300 hover:bg-gray-700/50 border border-white/5"
                 }`}
               >
                 <span>{category.icon}</span>
                 <span>{category.label}</span>
-              </motion.button>
-            ))}
-          </div>
+                  </motion.button>
+                ))}
+              </div>
 
           {/* Price Range Filters */}
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             {Object.entries(priceRanges).map(([key, range]) => (
-              <motion.button
+                  <motion.button
                 key={key}
                 onClick={() => setSelectedPriceRange(key)}
                 whileHover={{ scale: 1.05 }}
@@ -2348,14 +2348,14 @@ export default function Pricing() {
               >
                 <span>{range.emoji}</span>
                 <span>{range.label}</span>
-              </motion.button>
-            ))}
-          </div>
+                    </motion.button>
+                  ))}
+            </div>
 
           {/* Search Box with Enhanced Design */}
           <div className="max-w-2xl mx-auto mb-12">
             <div className="relative group">
-              <motion.div
+                  <motion.div
                 className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"
                 animate={{
                   scale: [1, 1.02, 1],
@@ -2397,10 +2397,10 @@ export default function Pricing() {
                       d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                     />
                   </svg>
-                </motion.div>
+                  </motion.div>
+              </div>
               </div>
             </div>
-          </div>
 
           {/* Price List with Enhanced Design */}
           <motion.div 
@@ -2410,28 +2410,28 @@ export default function Pricing() {
             transition={{ duration: 0.5 }}
           >
             <div className="max-h-[600px] overflow-y-auto overflow-x-auto scrollbar-thin scrollbar-thumb-blue-500/20 scrollbar-track-blue-900/10">
-              <table className="w-full">
+                <table className="w-full">
                 <thead className="sticky top-0 bg-gradient-to-r from-gray-900/95 to-blue-900/95 backdrop-blur-xl z-10">
                   <tr>
                     <th className="px-6 py-4 text-right text-sm font-bold text-blue-400">שירות</th>
                     <th className="px-6 py-4 text-right text-sm font-bold text-blue-400">תיאור</th>
                     <th className="px-6 py-4 text-right text-sm font-bold text-blue-400">מחיר</th>
                     <th className="px-6 py-4 text-right text-sm font-bold text-blue-400">זמן משוער</th>
-                  </tr>
-                </thead>
+                    </tr>
+                  </thead>
                 <tbody className="divide-y divide-white/5">
                   {filteredItems.map((item, index) => (
-                    <motion.tr
-                      key={item.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
+                      <motion.tr
+                        key={item.id}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
                       transition={{ delay: index * 0.05 }}
                       className="group hover:bg-blue-500/10 transition-all duration-300"
-                    >
-                      <td className="px-6 py-4">
-                        <div className="flex items-center gap-3">
-                          {item.isPopular && (
+                      >
+                        <td className="px-6 py-4">
+                          <div className="flex items-center gap-3">
+                            {item.isPopular && (
                             <motion.span 
                               className="inline-block px-3 py-1 text-xs font-medium bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-full shadow-sm border border-white/10"
                               animate={{
@@ -2444,28 +2444,28 @@ export default function Pricing() {
                                 ease: "easeInOut",
                               }}
                             >
-                              פופולרי
+                                פופולרי
                             </motion.span>
-                          )}
+                            )}
                           <span className="font-medium text-gray-300 group-hover:text-blue-300 transition-colors duration-300">
                             {item.name}
                           </span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
+                          </div>
+                        </td>
+                        <td className="px-6 py-4">
                         <div className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
-                          {item.description}
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
-                        <div className="flex items-center gap-2">
+                            {item.description}
+                          </div>
+                        </td>
+                        <td className="px-6 py-4">
+                          <div className="flex items-center gap-2">
                           <motion.div 
                             className="inline-flex items-center px-4 py-1.5 rounded-full bg-gradient-to-br from-gray-900/50 via-blue-900/50 to-gray-900/50 shadow-sm border border-white/10"
                             whileHover={{ scale: 1.05 }}
                           >
                             <span className="font-medium text-sm text-blue-400 group-hover:text-blue-300 transition-all duration-300">
-                              {item.price}
-                            </span>
+                                {item.price}
+                              </span>
                           </motion.div>
                           <motion.span 
                             className="text-sm font-medium text-gray-500"
@@ -2479,12 +2479,12 @@ export default function Pricing() {
                               delay: index * 0.1,
                             }}
                           >
-                            <span className="text-base opacity-90">{priceRanges[item.priceRange].emoji}</span>
-                            {priceRanges[item.priceRange].label}
+                              <span className="text-base opacity-90">{priceRanges[item.priceRange].emoji}</span>
+                              {priceRanges[item.priceRange].label}
                           </motion.span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-4">
+                          </div>
+                        </td>
+                        <td className="px-6 py-4">
                         <div className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300 flex items-center gap-2">
                           <motion.svg 
                             className="w-5 h-5 text-blue-400"
@@ -2502,15 +2502,15 @@ export default function Pricing() {
                           >
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                           </motion.svg>
-                          {item.estimatedTime}
-                        </div>
-                      </td>
-                    </motion.tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </motion.div>
+                            {item.estimatedTime}
+                          </div>
+                        </td>
+                      </motion.tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </motion.div>
         </div>
       </section>
 
