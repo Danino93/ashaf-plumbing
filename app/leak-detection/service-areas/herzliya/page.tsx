@@ -82,7 +82,8 @@ export default function HerzliyaLeakDetectionPage() {
     keywords: 'איתור נזילות בהרצליה, איתור נזילות הרצליה פיתוח, מאתר נזילות בהרצליה, חברת איתור נזילות בהרצליה, בדיקת נזילות בהרצליה, איתור נזילות מים בהרצליה',
     ogTitle: 'איתור נזילות בהרצליה | מומחים לאיתור נזילות מים',
     ogDescription: 'שירות מקצועי לאיתור נזילות בהרצליה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם. הגעה מהירה 24/7 לכל אזור הרצליה והסביבה.',
-    ogImage: 'https://ashaf-insta.co.il/images/herzliya-leak-detection.jpg'
+    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/herzliya',
+    ogImage: 'https://ashaf-d.com/images/herzliya-leak-detection.jpg'
   };
 
   // Schema.org Data
@@ -91,7 +92,7 @@ export default function HerzliyaLeakDetectionPage() {
     '@type': 'ProfessionalService',
     name: 'אשף האינסטלציה - איתור נזילות בהרצליה',
     description: 'שירות מקצועי לאיתור נזילות בהרצליה והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/herzliya',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/herzliya',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

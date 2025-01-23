@@ -12,7 +12,7 @@ export default function WaterHeatersPage() {
     openGraph: {
       title: "שירות דודי שמש מקצועי בחיפה והקריות | אשף האינסטלציה",
       description: "התקנה, תיקון ותחזוקה של דודי שמש. צוות מקצועי, אחריות מלאה ושירות 24/7",
-      url: "https://ashaf-inst.co.il/water-heaters",
+      url: "https://ashaf-d.com/water-heaters",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

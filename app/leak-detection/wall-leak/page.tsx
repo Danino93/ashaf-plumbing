@@ -11,7 +11,8 @@ export default function WallLeakDetectionPage() {
     keywords: 'איתור נזילות בקירות, בדיקת רטיבות בקירות, איתור נזילות מים בקירות, גילוי נזילות בקירות, בדיקת עובש בקירות, מכשיר לאיתור נזילות בקירות, חברה לאיתור נזילות בקירות',
     ogTitle: 'איתור נזילות בקירות - שירות מקצועי עם מכשור מתקדם',
     ogDescription: 'שירות מקצועי לאיתור נזילות בקירות. צוות מומחים עם מכשור מתקדם לגילוי רטיבות ועובש. איתור מדויק של מקור הנזילה ללא הרס. התקשרו עכשיו!',
-    ogImage: '/images/wall-leak-detection.jpg'
+    ogImage: '/images/wall-leak-detection.jpg',
+    ogUrl: 'https://ashaf-d.com/leak-detection/wall-leak'
   };
 
   // Schema.org Data

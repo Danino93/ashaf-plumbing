@@ -19,7 +19,7 @@ export default function TivonPlumberPage() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - אינסטלטור בטבעון",
     "description": "שירותי אינסטלציה מקצועיים בטבעון והסביבה. מומחים בפתיחת סתימות, תיקון נזילות, והחלפת צנרת. זמינות 24/7 ומחירים הוגנים.",
-    "url": "https://ashaf-inst.co.il/plumbing/areas/tivon",
+    "url": "https://ashaf-d.com/plumbing/areas/tivon",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "image": "/images/plumber-tivon-hero.jpg",

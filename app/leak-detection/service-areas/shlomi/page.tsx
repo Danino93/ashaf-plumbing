@@ -36,7 +36,7 @@ export default function LeakDetectionShlomiPage() {
     '@type': 'ProfessionalService',
     name: 'איתור נזילות בשלומי - אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בשלומי. מומחים באיתור נזילה בשלומי, איתור נזילות מים בשלומי ובדיקת נזילות בשלומי עם מצלמה תרמית וציוד מתקדם.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/shlomi',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/shlomi',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     areaServed: {

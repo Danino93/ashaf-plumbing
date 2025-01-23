@@ -22,9 +22,9 @@ export default function KfarVradimLeakDetection() {
     '@type': 'LocalBusiness',
     name: 'אשף האינסטלציה - איתור נזילות בכפר ורדים',
     description: 'שירות מקצועי לאיתור נזילות בכפר ורדים והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם. הגעה מהירה 24/7 לכל אזור כפר ורדים.',
-    image: 'https://ashaf-insta.co.il/images/kfar-vradim-leak-detection.jpg',
-    '@id': 'https://ashaf-insta.co.il/leak-detection/service-areas/kfar-vradim',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/kfar-vradim',
+    image: 'https://ashaf-d.com/images/kfar-vradim-leak-detection.jpg',
+    '@id': 'https://ashaf-d.com/leak-detection/service-areas/kfar-vradim',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/kfar-vradim',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

@@ -18,7 +18,7 @@ export default function FaucetLeakPage() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - תיקון נזילות בברז",
     "description": "שירות מקצועי לתיקון נזילות בברז, זמינות 24/7, הגעה מהירה ואחריות מלאה על כל העבודות",
-    "url": "https://ashaf-inst.co.il/plumbing/plumbing-problems/faucet-leak",
+    "url": "https://ashaf-d.com/plumbing/plumbing-problems/faucet-leak",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "areaServed": [

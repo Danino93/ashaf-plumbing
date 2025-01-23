@@ -15,7 +15,7 @@ export default function ToiletBlockagePage() {
     openGraph: {
       title: "פתיחת סתימה באסלה - שירות מקצועי 24/7",
       description: "שירות מקצועי לפתיחת סתימות באסלה. הגעה מהירה, מחיר הוגן ואחריות מלאה על העבודה. התקשרו עכשיו!",
-      url: "https://ashaf-inst.co.il/plumbing/blockages/toilet",
+      url: "https://ashaf-d.com/plumbing/blockages/toilet",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

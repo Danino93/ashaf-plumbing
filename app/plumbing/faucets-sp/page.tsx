@@ -49,7 +49,7 @@ export default function SPPipePage() {
     openGraph: {
       title: "החלפת צנרת SP | המומחים לחידוש צנרת בשיטת SP",
       description: "שירות מקצועי להחלפת וחידוש צנרת בשיטת SP המתקדמת. מחירים הוגנים, אחריות מלאה וצוות מוסמך. התקשרו עכשיו!",
-      url: "https://ashaf-inst.co.il/plumbing/faucets-sp",
+      url: "https://ashaf-d.com/plumbing/faucets-sp",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

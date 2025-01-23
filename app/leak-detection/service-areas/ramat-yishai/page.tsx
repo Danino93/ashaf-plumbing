@@ -34,7 +34,8 @@ export default function RamatYishaiLeakDetection() {
     keywords: 'איתור נזילות ברמת ישי, איתור נזילה ברמת ישי, איתור נזילות מים ברמת ישי, איתור נזילה בקירות רמת ישי, מאתר נזילות רמת ישי, בדיקת נזילות רמת ישי, חברת איתור נזילות ברמת ישי, שירות איתור נזילות ברמת ישי',
     ogTitle: 'איתור נזילות ברמת ישי | שירות מקצועי עם מצלמה תרמית',
     ogDescription: 'שירות מקצועי לאיתור נזילות ברמת ישי. צוות מומחים מקומי עם ציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. שירות מהיר ומקצועי לתושבי רמת ישי.',
-    ogImage: 'https://ashaf-insta.co.il/images/leak-detection-ramat-yishai.jpg'
+    ogImage: 'https://ashaf-d.com/images/leak-detection-ramat-yishai.jpg',
+    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/ramat-yishai'
   };
 
   // Schema.org Data
@@ -43,9 +44,9 @@ export default function RamatYishaiLeakDetection() {
     '@type': 'LocalBusiness',
     name: 'איתור נזילות ברמת ישי - אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות ברמת ישי. צוות מומחים מקומי המתמחה באיתור נזילה בקירות, איתור נזילות מתחת לריצוף ואיתור נזילות בצנרת ברמת ישי. שימוש במצלמה תרמית FLIR מתקדמת והגעה מהירה תוך 30 דקות.',
-    image: 'https://ashaf-insta.co.il/images/leak-detection-ramat-yishai.jpg',
-    '@id': 'https://ashaf-insta.co.il/leak-detection/service-areas/ramat-yishai',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/ramat-yishai',
+    image: 'https://ashaf-d.com/images/leak-detection-ramat-yishai.jpg',
+    '@id': 'https://ashaf-d.com/leak-detection/service-areas/ramat-yishai',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/ramat-yishai',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

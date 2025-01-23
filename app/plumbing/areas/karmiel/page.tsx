@@ -19,7 +19,7 @@ export default function KarmielPlumberPage() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - אינסטלטור בכרמיאל",
     "description": "שירותי אינסטלציה מקצועיים בכרמיאל והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, התקנת צנרת ושירותי ביוב. זמינות 24/7.",
-    "url": "https://ashaf-inst.co.il/plumbing/areas/karmiel",
+    "url": "https://ashaf-d.com/plumbing/areas/karmiel",
     "telephone": "052-4516082",
     "priceRange": "₪₪-₪₪₪",
     "address": {

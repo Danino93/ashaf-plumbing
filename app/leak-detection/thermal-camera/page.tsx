@@ -66,7 +66,7 @@ export default function ThermalCameraLeakDetectionPage() {
       { name: 'format-detection', content: 'telephone=no' },
       { name: 'theme-color', content: '#1E40AF' },
       { property: 'og:site_name', content: 'אשף האינסטלציה' },
-      { property: 'og:image', content: 'https://ashaf-insta.co.il/images/thermal-camera-og.jpg' },
+      { property: 'og:image', content: 'https://ashaf-d.com/images/thermal-camera-og.jpg' },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
       { name: 'twitter:card', content: 'summary_large_image' },
@@ -90,7 +90,7 @@ export default function ThermalCameraLeakDetectionPage() {
       'provider': {
         '@type': 'LocalBusiness',
         'name': 'אשף האינסטלציה',
-        'image': 'https://ashaf-insta.co.il/images/logo.png',
+        'image': 'https://ashaf-d.com/images/logo.png',
         'telephone': '052-4516082',
         'priceRange': '₪₪₪',
         'address': {

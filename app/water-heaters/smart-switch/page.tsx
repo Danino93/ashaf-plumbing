@@ -15,7 +15,7 @@ export default function SmartSwitchPage() {
     openGraph: {
       title: "התקנת מפסק חכם לדוד שמש | אשף האינסטלציה",
       description: "התקנת מפסק חכם לדוד שמש מקצועית עם אחריות. שליטה מלאה דרך הנייד, חיסכון בחשמל והתראות בזמן אמת.",
-      url: "https://ashaf-inst.co.il/water-heaters/smart-switch",
+      url: "https://ashaf-d.com/water-heaters/smart-switch",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

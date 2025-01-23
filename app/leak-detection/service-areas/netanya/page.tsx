@@ -55,7 +55,7 @@ export default function NetanyaLeakDetectionPage() {
     '@type': 'LocalBusiness',
     name: 'אשף האינסטלציה - איתור נזילות בנתניה',
     description: 'שירות מקצועי לאיתור נזילות בנתניה והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/netanya',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/netanya',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

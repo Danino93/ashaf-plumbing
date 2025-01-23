@@ -20,7 +20,7 @@ export default function MaalotPlumberPage() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - אינסטלטור במעלות תרשיחא",
     "description": "שירותי אינסטלציה מקצועיים במעלות תרשיחא. מתמחים בפתיחת סתימות, איתור נזילות, תיקוני צנרת ושירותי ביוב. זמינות 24/7 ומחירים הוגנים.",
-    "url": "https://ashaf-inst.co.il/plumbing/areas/maalot",
+    "url": "https://ashaf-d.com/plumbing/areas/maalot",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "areaServed": {

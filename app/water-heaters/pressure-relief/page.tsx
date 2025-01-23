@@ -13,7 +13,7 @@ export default function PressureReliefValvePage() {
     openGraph: {
       title: "שירות החלפת פורק לחץ לדוד - מקצועיות ואמינות",
       description: "שירות מקצועי להחלפת פורק לחץ לדוד שמש ודוד חשמל. מומחים בהתקנה ותיקון של פורקי לחץ לכל סוגי הדודים.",
-      url: "https://ashaf-inst.co.il/water-heaters/pressure-relief",
+      url: "https://ashaf-d.com/water-heaters/pressure-relief",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

@@ -384,7 +384,7 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="grid md:grid-cols-5 gap-4 mr-[22rem]"
+            className="grid md:grid-cols-6 gap-4 mr-[22rem]"
           >
             {/* איתור נזילות בצפון */}
             <motion.div
@@ -645,7 +645,7 @@ export default function Footer() {
               </ul>
             </motion.div>
 
-            {/* אינסטלציה */}
+            {/* אינסטלטור */}
               <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -653,76 +653,149 @@ export default function Footer() {
               transition={{ duration: 0.5, delay: 0.6 }}
               className="relative group"
             >
-              <h3 className="text-xl font-bold mb-5 text-blue-400">אינסטלציה</h3>
+              <h3 className="text-xl font-bold mb-5 text-blue-400">אינסטלטור</h3>
               <ul className="space-y-2.5 text-gray-300">
                 <Link href="/plumbing/areas/haifa">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה בחיפה
+                    <span className="text-blue-400">•</span> אינסטלטור בחיפה
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/krayot">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה בקריות
+                    <span className="text-blue-400">•</span> אינסטלטור בקריות
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/nahariya">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה בנהריה
+                    <span className="text-blue-400">•</span> אינסטלטור בנהריה
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/akko">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה בעכו
+                    <span className="text-blue-400">•</span> אינסטלטור בעכו
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/yokneam">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה ביוקנעם
+                    <span className="text-blue-400">•</span> אינסטלטור ביוקנעם
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/nesher">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה בנשר
+                    <span className="text-blue-400">•</span> אינסטלטור בנשר
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/tivon">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה בטבעון
+                    <span className="text-blue-400">•</span> אינסטלטור בטבעון
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/ramat-yishai">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה ברמת ישי
+                    <span className="text-blue-400">•</span> אינסטלטור ברמת ישי
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/karmiel">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה בכרמיאל
+                    <span className="text-blue-400">•</span> אינסטלטור בכרמיאל
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/tirat-carmel">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה בטירת הכרמל
+                    <span className="text-blue-400">•</span> אינסטלטור בטירת הכרמל
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/maalot">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה במעלות
+                    <span className="text-blue-400">•</span> אינסטלטור במעלות
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/shlomi">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה בשלומי
+                    <span className="text-blue-400">•</span> אינסטלטור בשלומי
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/nof-hagalil">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה בנוף הגליל
+                    <span className="text-blue-400">•</span> אינסטלטור בנוף הגליל
                   </motion.li>
                 </Link>
                 <Link href="/plumbing/areas/atlit">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> אינסטלציה בעתלית
+                    <span className="text-blue-400">•</span> אינסטלטור בעתלית
+                  </motion.li>
+                </Link>
+              </ul>
+            </motion.div>
+
+            {/* שירותי אינסטלציה */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="relative group"
+            >
+              <h3 className="text-xl font-bold mb-5 text-blue-400">שירותי אינסטלציה</h3>
+              <ul className="space-y-2.5 text-gray-300">
+                <Link href="/plumbing/water-pipes">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> תיקון/חידוש צנרת מים
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/sewage-pipes">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> תיקון/חידוש צנרת ביוב
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/shower-renovation">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> שיפוץ חדר מקלחת
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/water-pressure">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> הגברת לחץ מים
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/interputz">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> התקנת אינטרפוץ
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/faucets">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> החלפת ברזים
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/faucets-sp">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> החלפת צנרת SP
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/toilet">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> התקנת אסלה
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/Water-filter">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> התקנת סנן מים
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/water-manifold">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> חנוכיית מים
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/concealed-tank">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> תיקון ניאגרה סמויה
+                  </motion.li>
+                </Link>
+                <Link href="/plumbing/roof-sealing">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איטום גגות/מרפסות
                   </motion.li>
                 </Link>
               </ul>
@@ -738,74 +811,74 @@ export default function Footer() {
             >
               <h3 className="text-xl font-bold mb-5 text-blue-400">דודי שמש וחשמל</h3>
               <ul className="space-y-2.5 text-gray-300">
-                <Link href="/plumbing/areas/haifa">
+                <Link href="/water-heaters/solar-installation">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש בחיפה
+                    <span className="text-blue-400">•</span> התקנת דוד שמש
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/krayot">
+                <Link href="/water-heaters/electric-installation">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש בקריות
+                    <span className="text-blue-400">•</span> התקנת דוד חשמל
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/nahariya">
+                <Link href="/water-heaters/repair">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש בנהריה
+                    <span className="text-blue-400">•</span> תיקון דודים
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/akko">
+                <Link href="/water-heaters/smart-switch">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש בעכו
+                    <span className="text-blue-400">•</span> מפסק חכם לדוד
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/yokneam">
+                <Link href="/water-heaters/flange-replacement">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש ביוקנעם
+                    <span className="text-blue-400">•</span> החלפת פלאנץ
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/nesher">
+                <Link href="/water-heaters/heating-element">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש בנשר
+                    <span className="text-blue-400">•</span> גוף חימום לדוד
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/tivon">
+                <Link href="/water-heaters/heat-accelerator">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש בטבעון
+                    <span className="text-blue-400">•</span> מאיץ חום לדוד
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/ramat-yishai">
+                <Link href="/water-heaters/pressure-relief">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש ברמת ישי
+                    <span className="text-blue-400">•</span> פורק לחץ בדוד
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/karmiel">
+                <Link href="/water-heaters/thermostat">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש בכרמיאל
+                    <span className="text-blue-400">•</span> טרמוסטט לדוד
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/tirat-carmel">
+                <Link href="/water-heaters/smart-solar">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש בטירת הכרמל
+                    <span className="text-blue-400">•</span> דוד שמש חכם
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/maalot">
+                <Link href="/water-heaters/electric-timer">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש במעלות
+                    <span className="text-blue-400">•</span> שעון לדוד חשמל
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/shlomi">
+                <Link href="/water-heaters/quick-heater">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש בשלומי
+                    <span className="text-blue-400">•</span> חמם מהיר לדוד
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/nof-hagalil">
+                <Link href="/water-heaters/solar-collector">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש בנוף הגליל
+                    <span className="text-blue-400">•</span> קולט שמש
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/areas/atlit">
+                <Link href="/water-heaters/problems">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
-                    <span className="text-blue-400">•</span> דודי שמש בעתלית
+                    <span className="text-blue-400">•</span> בעיות דודים נפוצות
                   </motion.li>
                 </Link>
               </ul>

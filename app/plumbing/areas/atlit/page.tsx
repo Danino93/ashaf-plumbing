@@ -20,7 +20,7 @@ export default function AtlitPlumberPage() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - אינסטלטור בעתלית",
     "description": "שירותי אינסטלציה מקצועיים בעתלית והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב. זמינות 24/7.",
-    "url": "https://www.ashaf-inst.co.il/plumbing/areas/atlit",
+    "url": "https://ashaf-d.com/plumbing/areas/atlit",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "address": {

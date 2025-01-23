@@ -19,7 +19,7 @@ export default function KfarSabaLeakDetection() {
     "@type": "ProfessionalService",
     "name": "אשף האינסטלציה - איתור נזילות בכפר סבא",
     "description": "שירות מקצועי לאיתור נזילות בכפר סבא והסביבה. צוות מומחים עם ציוד מתקדם לגילוי נזילות מים, ביוב וגז.",
-    "url": "https://www.ashaf-inst.co.il/leak-detection/service-areas/kfar-saba",
+    "url": "https://ashaf-d.com/leak-detection/service-areas/kfar-saba",
     "telephone": "052-4516082",
     "priceRange": "₪₪₪",
     "address": {

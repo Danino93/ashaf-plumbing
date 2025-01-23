@@ -22,7 +22,7 @@ export default function NahariyaPlumberPage() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - אינסטלטור בנהריה",
     "description": "שירותי אינסטלציה מקצועיים בנהריה והסביבה. זמינות 24/7, מענה מהיר ומחירים הוגנים.",
-    "url": "https://ashaf-inst.co.il/plumbing/areas/nahariya",
+    "url": "https://ashaf-d.com/plumbing/areas/nahariya",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "address": {

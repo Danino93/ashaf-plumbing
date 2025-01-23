@@ -12,7 +12,7 @@ export default function RoofSealing() {
     openGraph: {
       title: "איטום גגות ומרפסות מקצועי | מומחי איטום בחיפה והקריות",
       description: "שירותי איטום גגות ומרפסות איכותי עם אחריות. מומחים בתיקון נזילות ואיטום מקצועי. התקשרו עכשיו לייעוץ חינם!",
-      url: "https://ashaf-plumbing.co.il/plumbing/roof-sealing",
+      url: "https://ashaf-d.com/plumbing/roof-sealing",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

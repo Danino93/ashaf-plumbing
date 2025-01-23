@@ -76,13 +76,13 @@ export default function LeakDetectionPage() {
       { name: 'apple-mobile-web-app-title', content: 'אשף האינסטלציה - איתור נזילות' },
       { name: 'msapplication-TileColor', content: '#1E40AF' },
       { property: 'og:site_name', content: 'אשף האינסטלציה' },
-      { property: 'og:image', content: 'https://ashaf-insta.co.il/images/og-image.jpg' },
+      { property: 'og:image', content: 'https://ashaf-d.com/images/og-image.jpg' },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: 'איתור נזילות מקצועי בצפון והמרכז | מצלמה תרמית' },
       { name: 'twitter:description', content: 'שירות איתור נזילות מקצועי באמצעות מצלמה תרמית. מומחים עם 20 שנות ניסיון וציוד מתקדם.' },
-      { name: 'twitter:image', content: 'https://ashaf-insta.co.il/images/twitter-image.jpg' }
+      { name: 'twitter:image', content: 'https://ashaf-d.com/images/twitter-image.jpg' }
     ];
 
     metaTags.forEach(tag => {
@@ -98,9 +98,9 @@ export default function LeakDetectionPage() {
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
       'name': 'אשף האינסטלציה - איתור נזילות',
-      'image': 'https://ashaf-insta.co.il/images/logo.png',
-      '@id': 'https://ashaf-insta.co.il/leak-detection',
-      'url': 'https://ashaf-insta.co.il/leak-detection',
+      'image': 'https://ashaf-d.com/images/logo.png',
+      '@id': 'https://ashaf-d.com/leak-detection',
+      'url': 'https://ashaf-d.com/leak-detection',
       'telephone': '052-4516082',
       'priceRange': '₪₪₪',
       'address': {
@@ -130,8 +130,8 @@ export default function LeakDetectionPage() {
         'closes': '23:59'
       },
       'sameAs': [
-        'https://www.facebook.com/ashaf.insta',
-        'https://www.instagram.com/ashaf.insta'
+        'https://www.facebook.com/ashaf.danino',
+        'https://www.instagram.com/ashaf.danino'
       ],
       'description': 'שירות איתור נזילות מקצועי בצפון והמרכז. מומחים באיתור נזילות ללא הרס באמצעות מצלמה תרמית.',
       'hasOfferCatalog': {

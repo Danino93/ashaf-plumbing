@@ -12,7 +12,7 @@ export default function ElectricWaterHeaterInstallation() {
     openGraph: {
       title: "התקנת דוד חשמל מקצועית | מחיר משתלם | אשף האינסטלציה",
       description: "התקנת דודי חשמל מקצועית על ידי אינסטלטור מוסמך. התקנה מהירה, אחריות מלאה ומחירים הוגנים. זמינים 24/7 בכל הארץ.",
-      url: "https://ashaf-inst.co.il/water-heaters/electric-installation",
+      url: "https://ashaf-d.com/water-heaters/electric-installation",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

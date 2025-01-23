@@ -43,7 +43,7 @@ export default function YokneamLeakDetectionPage() {
     name: 'אשף האינסטלציה - איתור נזילות ביקנעם',
     description: 'שירות מקצועי לאיתור נזילות מים ביקנעם והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
     image: '/images/yokneam-leak-detection.jpg',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/yokneam',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/yokneam',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

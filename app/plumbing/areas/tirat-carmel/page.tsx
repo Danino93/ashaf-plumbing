@@ -20,7 +20,7 @@ export default function TiratCarmelPlumberPage() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - אינסטלטור בטירת הכרמל",
     "description": "שירותי אינסטלציה מקצועיים בטירת הכרמל והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
-    "url": "https://instalaror.co.il/plumbing/areas/tirat-carmel",
+    "url": "https://ashaf-d.com/plumbing/areas/tirat-carmel",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "address": {

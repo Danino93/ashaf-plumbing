@@ -4,17 +4,21 @@ import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Footer from "../components/Footer";
-import { FaMapMarkerAlt, FaWrench, FaSun, FaSearch, FaInfoCircle } from "react-icons/fa";
+import { FaMapMarkerAlt, FaWrench, FaSun, FaSearch, FaInfoCircle, FaBook, FaUserTie, FaExclamationTriangle } from "react-icons/fa";
 import { GiWaterDrop } from "react-icons/gi";
 
 export default function SitemapPage() {
   const sections = [
-    { id: "north", title: "איתור נזילות בצפון", icon: FaMapMarkerAlt, count: 13 },
+    { id: "north", title: "איתור נזילות בצפון", icon: FaMapMarkerAlt, count: 15 },
     { id: "center", title: "איתור נזילות במרכז", icon: FaMapMarkerAlt, count: 15 },
-    { id: "plumbing", title: "שירותי אינסטלציה", icon: FaWrench, count: 17 },
-    { id: "heaters", title: "דודי שמש וחשמל", icon: FaSun, count: 13 },
-    { id: "detection", title: "שירותי איתור נזילות", icon: GiWaterDrop, count: 15 },
-    { id: "info", title: "מידע נוסף", icon: FaInfoCircle, count: 7 },
+    { id: "plumbing", title: "שירותי אינסטלציה", icon: FaWrench, count: 20 },
+    { id: "heaters", title: "דודי שמש וחשמל", icon: FaSun, count: 14 },
+    { id: "detection", title: "שירותי איתור נזילות", icon: GiWaterDrop, count: 21 },
+    { id: "areas", title: "אזורי שירות אינסטלטור", icon: FaMapMarkerAlt, count: 14 },
+    { id: "professional", title: "אינסטלטור מקצועי", icon: FaUserTie, count: 8 },
+    { id: "problems", title: "בעיות אינסטלציה", icon: FaExclamationTriangle, count: 9 },
+    { id: "articles", title: "מאמרים מקצועיים", icon: FaBook, count: 15 },
+    { id: "info", title: "מידע נוסף", icon: FaInfoCircle, count: 12 },
   ];
 
   const scrollToSection = (id: string) => {
@@ -71,7 +75,12 @@ export default function SitemapPage() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="mb-12 p-6 bg-blue-900/20 rounded-xl border border-white/5"
           >
-            <h2 className="text-xl font-semibold text-blue-400 mb-4 text-center">ניווט מהיר</h2>
+            <h2 className="text-xl font-semibold text-blue-400 mb-4 text-center">
+              ניווט מהיר
+              <span className="text-sm text-gray-400 mr-2">
+                (סה"כ {sections.reduce((acc, section) => acc + section.count, 0)} דפים)
+              </span>
+            </h2>
             <div className="flex flex-wrap justify-center gap-3">
               {sections.map((section) => (
                 <motion.button
@@ -103,19 +112,21 @@ export default function SitemapPage() {
                 <span className="text-sm">({sections[0].count})</span>
               </h2>
               <ul className="space-y-2" role="list" aria-label="רשימת ערים בצפון">
-                <li><Link href="/leak-detection/haifa" className="hover:text-blue-400 transition-colors">איתור נזילות בחיפה</Link></li>
-                <li><Link href="/leak-detection/krayot" className="hover:text-blue-400 transition-colors">איתור נזילות בקריות</Link></li>
-                <li><Link href="/leak-detection/nahariya" className="hover:text-blue-400 transition-colors">איתור נזילות בנהריה</Link></li>
-                <li><Link href="/leak-detection/akko" className="hover:text-blue-400 transition-colors">איתור נזילות בעכו</Link></li>
-                <li><Link href="/leak-detection/yokneam" className="hover:text-blue-400 transition-colors">איתור נזילות ביקנעם</Link></li>
-                <li><Link href="/leak-detection/nesher" className="hover:text-blue-400 transition-colors">איתור נזילות בנשר</Link></li>
-                <li><Link href="/leak-detection/tirat-carmel" className="hover:text-blue-400 transition-colors">איתור נזילות בטירת כרמל</Link></li>
-                <li><Link href="/leak-detection/karmiel" className="hover:text-blue-400 transition-colors">איתור נזילות בכרמיאל</Link></li>
-                <li><Link href="/leak-detection/maalot" className="hover:text-blue-400 transition-colors">איתור נזילות במעלות</Link></li>
-                <li><Link href="/leak-detection/shlomi" className="hover:text-blue-400 transition-colors">איתור נזילות בשלומי</Link></li>
-                <li><Link href="/leak-detection/nof-hagalil" className="hover:text-blue-400 transition-colors">איתור נזילות בנוף הגליל</Link></li>
-                <li><Link href="/leak-detection/ramat-yishai" className="hover:text-blue-400 transition-colors">איתור נזילות ברמת ישי</Link></li>
-                <li><Link href="/leak-detection/atlit" className="hover:text-blue-400 transition-colors">איתור נזילות בעתלית</Link></li>
+                <li><Link href="/leak-detection/service-areas/haifa" className="hover:text-blue-400 transition-colors">איתור נזילות בחיפה</Link></li>
+                <li><Link href="/leak-detection/service-areas/krayot" className="hover:text-blue-400 transition-colors">איתור נזילות בקריות</Link></li>
+                <li><Link href="/leak-detection/service-areas/nahariya" className="hover:text-blue-400 transition-colors">איתור נזילות בנהריה</Link></li>
+                <li><Link href="/leak-detection/service-areas/akko" className="hover:text-blue-400 transition-colors">איתור נזילות בעכו</Link></li>
+                <li><Link href="/leak-detection/service-areas/yokneam" className="hover:text-blue-400 transition-colors">איתור נזילות ביקנעם</Link></li>
+                <li><Link href="/leak-detection/service-areas/nesher" className="hover:text-blue-400 transition-colors">איתור נזילות בנשר</Link></li>
+                <li><Link href="/leak-detection/service-areas/tirat-carmel" className="hover:text-blue-400 transition-colors">איתור נזילות בטירת כרמל</Link></li>
+                <li><Link href="/leak-detection/service-areas/karmiel" className="hover:text-blue-400 transition-colors">איתור נזילות בכרמיאל</Link></li>
+                <li><Link href="/leak-detection/service-areas/maalot" className="hover:text-blue-400 transition-colors">איתור נזילות במעלות</Link></li>
+                <li><Link href="/leak-detection/service-areas/shlomi" className="hover:text-blue-400 transition-colors">איתור נזילות בשלומי</Link></li>
+                <li><Link href="/leak-detection/service-areas/nof-hagalil" className="hover:text-blue-400 transition-colors">איתור נזילות בנוף הגליל</Link></li>
+                <li><Link href="/leak-detection/service-areas/ramat-yishai" className="hover:text-blue-400 transition-colors">איתור נזילות ברמת ישי</Link></li>
+                <li><Link href="/leak-detection/service-areas/atlit" className="hover:text-blue-400 transition-colors">איתור נזילות בעתלית</Link></li>
+                <li><Link href="/leak-detection/service-areas/kfar-vradim" className="hover:text-blue-400 transition-colors">איתור נזילות בכפר ורדים</Link></li>
+                <li><Link href="/leak-detection/service-areas/tiberias" className="hover:text-blue-400 transition-colors">איתור נזילות בטבריה</Link></li>
               </ul>
             </motion.div>
 
@@ -132,21 +143,21 @@ export default function SitemapPage() {
                 <span className="text-sm">({sections[1].count})</span>
               </h2>
               <ul className="space-y-2" role="list" aria-label="רשימת ערים במרכז">
-                <li><Link href="/leak-detection/netanya" className="hover:text-blue-400 transition-colors">איתור נזילות בנתניה</Link></li>
-                <li><Link href="/leak-detection/hadera" className="hover:text-blue-400 transition-colors">איתור נזילות בחדרה</Link></li>
-                <li><Link href="/leak-detection/caesarea" className="hover:text-blue-400 transition-colors">איתור נזילות בקיסריה</Link></li>
-                <li><Link href="/leak-detection/or-akiva" className="hover:text-blue-400 transition-colors">איתור נזילות באור עקיבא</Link></li>
-                <li><Link href="/leak-detection/binyamina" className="hover:text-blue-400 transition-colors">איתור נזילות בבנימינה</Link></li>
-                <li><Link href="/leak-detection/herzliya" className="hover:text-blue-400 transition-colors">איתור נזילות בהרצליה</Link></li>
-                <li><Link href="/leak-detection/tel-aviv" className="hover:text-blue-400 transition-colors">איתור נזילות בתל אביב</Link></li>
-                <li><Link href="/leak-detection/bat-yam" className="hover:text-blue-400 transition-colors">איתור נזילות בבת ים</Link></li>
-                <li><Link href="/leak-detection/holon" className="hover:text-blue-400 transition-colors">איתור נזילות בחולון</Link></li>
-                <li><Link href="/leak-detection/ramat-gan" className="hover:text-blue-400 transition-colors">איתור נזילות ברמת גן</Link></li>
-                <li><Link href="/leak-detection/givatayim" className="hover:text-blue-400 transition-colors">איתור נזילות בגבעתיים</Link></li>
-                <li><Link href="/leak-detection/bnei-brak" className="hover:text-blue-400 transition-colors">איתור נזילות בבני ברק</Link></li>
-                <li><Link href="/leak-detection/hod-hasharon" className="hover:text-blue-400 transition-colors">איתור נזילות בהוד השרון</Link></li>
-                <li><Link href="/leak-detection/kfar-saba" className="hover:text-blue-400 transition-colors">איתור נזילות בכפר סבא</Link></li>
-                <li><Link href="/leak-detection/raanana" className="hover:text-blue-400 transition-colors">איתור נזילות ברעננה</Link></li>
+                <li><Link href="/leak-detection/service-areas/netanya" className="hover:text-blue-400 transition-colors">איתור נזילות בנתניה</Link></li>
+                <li><Link href="/leak-detection/service-areas/hadera" className="hover:text-blue-400 transition-colors">איתור נזילות בחדרה</Link></li>
+                <li><Link href="/leak-detection/service-areas/caesarea" className="hover:text-blue-400 transition-colors">איתור נזילות בקיסריה</Link></li>
+                <li><Link href="/leak-detection/service-areas/or-akiva" className="hover:text-blue-400 transition-colors">איתור נזילות באור עקיבא</Link></li>
+                <li><Link href="/leak-detection/service-areas/binyamina" className="hover:text-blue-400 transition-colors">איתור נזילות בבנימינה</Link></li>
+                <li><Link href="/leak-detection/service-areas/herzliya" className="hover:text-blue-400 transition-colors">איתור נזילות בהרצליה</Link></li>
+                <li><Link href="/leak-detection/service-areas/tel-aviv" className="hover:text-blue-400 transition-colors">איתור נזילות בתל אביב</Link></li>
+                <li><Link href="/leak-detection/service-areas/bat-yam" className="hover:text-blue-400 transition-colors">איתור נזילות בבת ים</Link></li>
+                <li><Link href="/leak-detection/service-areas/holon" className="hover:text-blue-400 transition-colors">איתור נזילות בחולון</Link></li>
+                <li><Link href="/leak-detection/service-areas/ramat-gan" className="hover:text-blue-400 transition-colors">איתור נזילות ברמת גן</Link></li>
+                <li><Link href="/leak-detection/service-areas/givatayim" className="hover:text-blue-400 transition-colors">איתור נזילות בגבעתיים</Link></li>
+                <li><Link href="/leak-detection/service-areas/bnei-brak" className="hover:text-blue-400 transition-colors">איתור נזילות בבני ברק</Link></li>
+                <li><Link href="/leak-detection/service-areas/hod-hasharon" className="hover:text-blue-400 transition-colors">איתור נזילות בהוד השרון</Link></li>
+                <li><Link href="/leak-detection/service-areas/kfar-saba" className="hover:text-blue-400 transition-colors">איתור נזילות בכפר סבא</Link></li>
+                <li><Link href="/leak-detection/service-areas/raanana" className="hover:text-blue-400 transition-colors">איתור נזילות ברעננה</Link></li>
               </ul>
             </motion.div>
 
@@ -173,13 +184,16 @@ export default function SitemapPage() {
                 <li><Link href="/plumbing/toilet" className="hover:text-blue-400 transition-colors">התקנת אסלה</Link></li>
                 <li><Link href="/plumbing/water-filter" className="hover:text-blue-400 transition-colors">התקנת סנן מים</Link></li>
                 <li><Link href="/plumbing/water-manifold" className="hover:text-blue-400 transition-colors">חנוכיית מים</Link></li>
-                <li><Link href="/plumbing/hidden-flush" className="hover:text-blue-400 transition-colors">תיקון ניאגרה סמויה</Link></li>
-                <li><Link href="/plumbing/sealing" className="hover:text-blue-400 transition-colors">איטום גגות/מרפסות</Link></li>
-                <li><Link href="/plumbing/bath-clog" className="hover:text-blue-400 transition-colors">פתיחת סתימה באמבטיה</Link></li>
-                <li><Link href="/plumbing/toilet-clog" className="hover:text-blue-400 transition-colors">פתיחת סתימה בשירותים</Link></li>
-                <li><Link href="/plumbing/sink-clog" className="hover:text-blue-400 transition-colors">פתיחת סתימה בכיור</Link></li>
-                <li><Link href="/plumbing/sewage-clog" className="hover:text-blue-400 transition-colors">פתיחת סתימה בביוב</Link></li>
-                <li><Link href="/plumbing/roots-clog" className="hover:text-blue-400 transition-colors">פתיחת סתימת שורשים</Link></li>
+                <li><Link href="/plumbing/concealed-tank" className="hover:text-blue-400 transition-colors">תיקון ניאגרה סמויה</Link></li>
+                <li><Link href="/plumbing/roof-sealing" className="hover:text-blue-400 transition-colors">איטום גגות/מרפסות</Link></li>
+                <li><Link href="/plumbing/blockages/bath" className="hover:text-blue-400 transition-colors">פתיחת סתימה באמבטיה</Link></li>
+                <li><Link href="/plumbing/blockages/toilet" className="hover:text-blue-400 transition-colors">פתיחת סתימה בשירותים</Link></li>
+                <li><Link href="/plumbing/blockages/sink" className="hover:text-blue-400 transition-colors">פתיחת סתימה בכיור</Link></li>
+                <li><Link href="/plumbing/blockages/sewage" className="hover:text-blue-400 transition-colors">פתיחת סתימה בביוב</Link></li>
+                <li><Link href="/plumbing/blockages/blockage-Roots" className="hover:text-blue-400 transition-colors">פתיחת סתימת שורשים</Link></li>
+                <li><Link href="/plumbing/blockages" className="hover:text-blue-400 transition-colors">פתיחת סתימות </Link></li>
+                <li><Link href="/plumbing/blockages/shower" className="hover:text-blue-400 transition-colors">פתיחת סתימת במקלחת</Link></li>
+                <li><Link href="/plumbing/areas" className="hover:text-blue-400 transition-colors">אזורי שירות</Link></li>
               </ul>
             </motion.div>
 
@@ -199,6 +213,7 @@ export default function SitemapPage() {
                 <li><Link href="/water-heaters/solar" className="hover:text-blue-400 transition-colors">התקנת דוד שמש</Link></li>
                 <li><Link href="/water-heaters/electric" className="hover:text-blue-400 transition-colors">התקנת דוד חשמל</Link></li>
                 <li><Link href="/water-heaters/repair" className="hover:text-blue-400 transition-colors">תיקון דודים</Link></li>
+                <li><Link href="/water-heaters/problems" className="hover:text-blue-400 transition-colors">בעיות דודי שמש</Link></li>
                 <li><Link href="/water-heaters/smart-switch" className="hover:text-blue-400 transition-colors">מפסק חכם לדוד</Link></li>
                 <li><Link href="/water-heaters/flange" className="hover:text-blue-400 transition-colors">החלפת פלאנץ</Link></li>
                 <li><Link href="/water-heaters/heating-element" className="hover:text-blue-400 transition-colors">גוף חימום לדוד</Link></li>
@@ -240,6 +255,122 @@ export default function SitemapPage() {
                 <li><Link href="/leak-detection/sealing" className="hover:text-blue-400 transition-colors">איתור נזילות איטום</Link></li>
                 <li><Link href="/leak-detection/rain" className="hover:text-blue-400 transition-colors">איתור חדירת מי גשמים</Link></li>
                 <li><Link href="/leak-detection/pre-purchase" className="hover:text-blue-400 transition-colors">בדיקת צנרת לפני קנייה</Link></li>
+                <li><Link href="/leak-detection/sealing-leak" className="hover:text-blue-400 transition-colors">איתור נזילות באיטום</Link></li>
+                <li><Link href="/leak-detection/sewer-inspection" className="hover:text-blue-400 transition-colors">צילום וידאו לביוב</Link></li>
+                <li><Link href="/leak-detection/wall-leaks" className="hover:text-blue-400 transition-colors">איתור נזילות בקירות</Link></li>
+                <li><Link href="/leak-detection/Liquidity-certified" className="hover:text-blue-400 transition-colors">מאתר נזילות מוסמך</Link></li>
+                <li><Link href="/leak-detection/Hidden-leak" className="hover:text-blue-400 transition-colors">איתור נזילה סמויה</Link></li>
+                <li><Link href="/leak-detection/floor-leak" className="hover:text-blue-400 transition-colors">איתור נזילות מתחת לריצוף</Link></li>
+              </ul>
+            </motion.div>
+
+            <motion.div
+              id="areas"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              className="scroll-mt-24"
+            >
+              <h2 className="text-2xl font-semibold text-blue-400 mb-6 flex items-center gap-2">
+                <FaMapMarkerAlt />
+                <span>אזורי שירות אינסטלטור</span>
+                <span className="text-sm">({sections[5].count})</span>
+              </h2>
+              <ul className="space-y-2" role="list" aria-label="רשימת אזורי שירות">
+                <li><Link href="/plumbing/areas/haifa" className="hover:text-blue-400 transition-colors">אינסטלטור בחיפה</Link></li>
+                <li><Link href="/plumbing/areas/krayot" className="hover:text-blue-400 transition-colors">אינסטלטור בקריות</Link></li>
+                <li><Link href="/plumbing/areas/nahariya" className="hover:text-blue-400 transition-colors">אינסטלטור בנהריה</Link></li>
+                <li><Link href="/plumbing/areas/akko" className="hover:text-blue-400 transition-colors">אינסטלטור בעכו</Link></li>
+                <li><Link href="/plumbing/areas/yokneam" className="hover:text-blue-400 transition-colors">אינסטלטור ביוקנעם</Link></li>
+                <li><Link href="/plumbing/areas/nesher" className="hover:text-blue-400 transition-colors">אינסטלטור בנשר</Link></li>
+                <li><Link href="/plumbing/areas/tivon" className="hover:text-blue-400 transition-colors">אינסטלטור בטבעון</Link></li>
+                <li><Link href="/plumbing/areas/ramat-yishai" className="hover:text-blue-400 transition-colors">אינסטלטור ברמת ישי</Link></li>
+                <li><Link href="/plumbing/areas/karmiel" className="hover:text-blue-400 transition-colors">אינסטלטור בכרמיאל</Link></li>
+                <li><Link href="/plumbing/areas/tirat-carmel" className="hover:text-blue-400 transition-colors">אינסטלטור בטירת הכרמל</Link></li>
+                <li><Link href="/plumbing/areas/maalot" className="hover:text-blue-400 transition-colors">אינסטלטור במעלות</Link></li>
+                <li><Link href="/plumbing/areas/shlomi" className="hover:text-blue-400 transition-colors">אינסטלטור בשלומי</Link></li>
+                <li><Link href="/plumbing/areas/nof-hagalil" className="hover:text-blue-400 transition-colors">אינסטלטור בנוף הגליל</Link></li>
+                <li><Link href="/plumbing/areas/atlit" className="hover:text-blue-400 transition-colors">אינסטלטור בעתלית</Link></li>
+              </ul>
+            </motion.div>
+
+            <motion.div
+              id="professional"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              className="scroll-mt-24"
+            >
+              <h2 className="text-2xl font-semibold text-blue-400 mb-6 flex items-center gap-2">
+                <FaUserTie />
+                <span>אינסטלטור מקצועי</span>
+                <span className="text-sm">({sections[6].count})</span>
+              </h2>
+              <ul className="space-y-2" role="list" aria-label="רשימת שירותי אינסטלטור מקצועי">
+                <li><Link href="/about/recommended" className="hover:text-blue-400 transition-colors">אינסטלטור מומלץ</Link></li>
+                <li><Link href="/about/emergency" className="hover:text-blue-400 transition-colors">אינסטלטור חירום</Link></li>
+                <li><Link href="/about/24hours" className="hover:text-blue-400 transition-colors">אינסטלטור 24 שעות</Link></li>
+                <li><Link href="/about/expert" className="hover:text-blue-400 transition-colors">אינסטלטור מומחה</Link></li>
+                <li><Link href="/about/professionals" className="hover:text-blue-400 transition-colors">אינסטלטור המקצוענים</Link></li>
+                <li><Link href="/about/certified" className="hover:text-blue-400 transition-colors">אינסטלטור מוסמך</Link></li>
+                <li><Link href="/about/Plumbing-consultant" className="hover:text-blue-400 transition-colors">יועץ אינסטלציה</Link></li>
+                <li><Link href="/about/trusted" className="hover:text-blue-400 transition-colors">אינסטלטור יצאת צדיק</Link></li>
+              </ul>
+            </motion.div>
+
+            <motion.div
+              id="problems"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              className="scroll-mt-24"
+            >
+              <h2 className="text-2xl font-semibold text-blue-400 mb-6 flex items-center gap-2">
+                <FaExclamationTriangle />
+                <span>בעיות אינסטלציה</span>
+                <span className="text-sm">({sections[7].count})</span>
+              </h2>
+              <ul className="space-y-2" role="list" aria-label="רשימת בעיות אינסטלציה">
+                <li><Link href="/plumbing/plumbing-problems/low-water-pressure" className="hover:text-blue-400 transition-colors">לחץ מים נמוך</Link></li>
+                <li><Link href="/plumbing/plumbing-problems/dripping-faucet" className="hover:text-blue-400 transition-colors">ברז מטפטף</Link></li>
+                <li><Link href="/plumbing/plumbing-problems/toilet-smell" className="hover:text-blue-400 transition-colors">ריח רע בשירותים</Link></li>
+                <li><Link href="/plumbing/plumbing-problems/sink-smell" className="hover:text-blue-400 transition-colors">ריח רע בכיור</Link></li>
+                <li><Link href="/plumbing/plumbing-problems/high-water-bill" className="hover:text-blue-400 transition-colors">חשבון מים גבוהה</Link></li>
+                <li><Link href="/plumbing/plumbing-problems/shower-sewage-smell" className="hover:text-blue-400 transition-colors">ריח של ביוב במקלחת</Link></li>
+                <li><Link href="/plumbing/plumbing-problems/faucet-leak" className="hover:text-blue-400 transition-colors">נזילה בברז</Link></li>
+                <li><Link href="/plumbing/plumbing-problems/siphon-leak" className="hover:text-blue-400 transition-colors">נזילה בסיפון</Link></li>
+                <li><Link href="/plumbing/plumbing-problems/pipe-burst" className="hover:text-blue-400 transition-colors">פיצוץ צינור</Link></li>
+              </ul>
+            </motion.div>
+
+            <motion.div
+              id="articles"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              className="scroll-mt-24"
+            >
+              <h2 className="text-2xl font-semibold text-blue-400 mb-6 flex items-center gap-2">
+                <FaBook />
+                <span>מאמרים מקצועיים</span>
+                <span className="text-sm">({sections[8].count})</span>
+              </h2>
+              <ul className="space-y-2" role="list" aria-label="רשימת מאמרים מקצועיים">
+                <li><Link href="/blog/plumbing/fix-leaking-faucet" className="hover:text-blue-400 transition-colors">תיקון ברז דולף</Link></li>
+                <li><Link href="/blog/plumbing/no-water-at-home" className="hover:text-blue-400 transition-colors">אין מים בבית</Link></li>
+                <li><Link href="/blog/plumbing/old-pipes-replacement" className="hover:text-blue-400 transition-colors">החלפת צנרת ישנה</Link></li>
+                <li><Link href="/blog/leak-detection/hidden-leaks" className="hover:text-blue-400 transition-colors">איתור נזילות נסתרות</Link></li>
+                <li><Link href="/blog/leak-detection/wall-leaks" className="hover:text-blue-400 transition-colors">איתור נזילות בקירות</Link></li>
+                <li><Link href="/blog/leak-detection/water-pipe-detection" className="hover:text-blue-400 transition-colors">איתור נזילות בצנרת</Link></li>
+                <li><Link href="/blog/renovations/bathroom-renovation-haifa" className="hover:text-blue-400 transition-colors">שיפוץ חדר אמבטיה בחיפה</Link></li>
+                <li><Link href="/blog/renovations/complete-apartment-renovation" className="hover:text-blue-400 transition-colors">שיפוץ דירה מלא</Link></li>
+                <li><Link href="/blog/renovations/balcony-waterproofing" className="hover:text-blue-400 transition-colors">איטום מרפסות</Link></li>
+                <li><Link href="/blog/housekeeping/water-systems-maintenance" className="hover:text-blue-400 transition-colors">תחזוקת מערכות מים</Link></li>
+                <li><Link href="/blog/housekeeping/home-systems-maintenance" className="hover:text-blue-400 transition-colors">תחזוקת מערכות הבית</Link></li>
+                <li><Link href="/blog/housekeeping/wall-mounted-toilet-maintenance" className="hover:text-blue-400 transition-colors">תחזוקת אסלה תלויה</Link></li>
+                <li><Link href="/blog/tips/water-saving-tips" className="hover:text-blue-400 transition-colors">טיפים לחיסכון במים</Link></li>
+                <li><Link href="/blog/tips/ac-maintenance-tips" className="hover:text-blue-400 transition-colors">טיפים לתחזוקת מזגן</Link></li>
+                <li><Link href="/blog/tips/caustic-soda-dangers" className="hover:text-blue-400 transition-colors">סכנות בשימוש בסודה קאוסטית</Link></li>
               </ul>
             </motion.div>
 
@@ -253,16 +384,20 @@ export default function SitemapPage() {
               <h2 className="text-2xl font-semibold text-blue-400 mb-6 flex items-center gap-2">
                 <FaInfoCircle />
                 <span>מידע נוסף</span>
-                <span className="text-sm">({sections[5].count})</span>
+                <span className="text-sm">({sections[9].count})</span>
               </h2>
               <ul className="space-y-2" role="list" aria-label="רשימת דפי מידע נוסף">
                 <li><Link href="/about" className="hover:text-blue-400 transition-colors">קצת עלינו</Link></li>
-                <li><Link href="/articles" className="hover:text-blue-400 transition-colors">מאמרים</Link></li>
+                <li><Link href="/blog" className="hover:text-blue-400 transition-colors">בלוג</Link></li>
                 <li><Link href="/gallery" className="hover:text-blue-400 transition-colors">אלבום הזהב</Link></li>
                 <li><Link href="/pricing" className="hover:text-blue-400 transition-colors">כמה עולה?</Link></li>
                 <li><Link href="/terms" className="hover:text-blue-400 transition-colors">תנאי שימוש</Link></li>
                 <li><Link href="/privacy" className="hover:text-blue-400 transition-colors">מדיניות פרטיות</Link></li>
                 <li><Link href="/accessibility" className="hover:text-blue-400 transition-colors">הצהרת נגישות</Link></li>
+                <li><Link href="/hotdeals" className="hover:text-blue-400 transition-colors">מבצעים חמים</Link></li>
+                <li><Link href="/plumbing" className="hover:text-blue-400 transition-colors">שירותי אינסטלציה</Link></li>
+                <li><Link href="/leak-detection" className="hover:text-blue-400 transition-colors">איתור נזילות</Link></li>
+                <li><Link href="/water-heaters" className="hover:text-blue-400 transition-colors">דודי שמש וחשמל</Link></li>
               </ul>
             </motion.div>
           </div>

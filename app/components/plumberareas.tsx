@@ -32,87 +32,87 @@ const serviceAreas: ServiceArea[] = [
     cities: [
       {
         name: 'אינסטלטור בחיפה',
-        href: '/plumber/haifa',
+        href: '/plumbing/areas/haifa',
         population: '285,300',
         description: 'שירותי אינסטלציה מקצועיים באזור חיפה',
         isPopular: true
       },
       {
         name: 'אינסטלטור בקריות',
-        href: '/plumber/krayot',
+        href: '/plumbing/areas/krayot',
         population: '220,000',
         description: 'שירותי אינסטלציה מקיפים לכל אזור הקריות',
         isPopular: true
       },
       {
         name: 'אינסטלטור בנהריה',
-        href: '/plumber/nahariya',
+        href: '/plumbing/areas/nahariya',
         population: '60,000',
         description: 'שירות אינסטלציה מקצועי לאזור נהריה'
       },
       {
         name: 'אינסטלטור בעכו',
-        href: '/plumber/akko',
+        href: '/plumbing/areas/akko',
         population: '55,000',
         description: 'פתרונות אינסטלציה מקצועיים בעכו והסביבה'
       },
       {
         name: 'אינסטלטור ביוקנעם',
-        href: '/plumber/yokneam',
+        href: '/plumbing/areas/yokneam',
         population: '24,000',
         description: 'שירותי אינסטלציה מקיפים ליוקנעם והסביבה'
       },
       {
         name: 'אינסטלטור בנשר',
-        href: '/plumber/nesher',
+        href: '/plumbing/areas/nesher',
         population: '24,000',
         description: 'שירותי אינסטלציה מקצועיים בנשר'
       },
       {
         name: 'אינסטלטור בטבעון',
-        href: '/plumber/tivon',
+        href: '/plumbing/areas/tivon',
         population: '18,000',
         description: 'שירות אינסטלציה איכותי לטבעון והסביבה'
       },
       {
         name: 'אינסטלטור ברמת ישי',
-        href: '/plumber/ramat-yishai',
+        href: '/plumbing/areas/ramat-yishai',
         population: '8,000',
         description: 'פתרונות אינסטלציה לרמת ישי והסביבה'
       },
       {
         name: 'אינסטלטור בכרמיאל',
-        href: '/plumber/karmiel',
+        href: '/plumbing/areas/karmiel',
         population: '45,300',
         description: 'שירותי אינסטלציה מהירים בכרמיאל'
       },
       {
         name: 'אינסטלטור בטירת הכרמל',
-        href: '/plumber/tirat-carmel',
+        href: '/plumbing/areas/tirat-carmel',
         population: '19,000',
         description: 'שירותי אינסטלציה בטירת הכרמל והסביבה'
       },
       {
         name: 'אינסטלטור במעלות',
-        href: '/plumber/maalot',
+        href: '/plumbing/areas/maalot',
         population: '21,000',
         description: 'שירות אינסטלציה מקצועי למעלות והסביבה'
       },
       {
         name: 'אינסטלטור בשלומי',
-        href: '/plumber/shlomi',
+        href: '/plumbing/areas/shlomi',
         population: '6,500',
         description: 'פתרונות אינסטלציה לשלומי והסביבה'
       },
       {
         name: 'אינסטלטור בנוף הגליל',
-        href: '/plumber/nof-hagalil',
+        href: '/plumbing/areas/nof-hagalil',
         population: '41,000',
         description: 'שירותי אינסטלציה בנוף הגליל והסביבה'
       },
       {
         name: 'אינסטלטור בעתלית',
-        href: '/plumber/atlit',
+        href: '/plumbing/areas/atlit',
         population: '9,000',
         description: 'שירותי אינסטלציה מקצועיים בעתלית'
       }

@@ -23,8 +23,8 @@ export default function HaifaPlumberPage() {
     "name": "אשף האינסטלציה - אינסטלטור בחיפה",
     "description": "שירותי אינסטלציה מקצועיים בחיפה והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
     "image": "/images/plumber-haifa-hero.jpg",
-    "@id": "https://ashaf-plumbing.co.il/plumbing/areas/haifa",
-    "url": "https://ashaf-plumbing.co.il/plumbing/areas/haifa",
+    "@id": "https://ashaf-d.com/plumbing/areas/haifa",
+    "url": "https://ashaf-d.com/plumbing/areas/haifa",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "address": {

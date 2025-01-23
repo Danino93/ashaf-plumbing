@@ -12,7 +12,7 @@ export default function WaterHeaterProblemsPage() {
     openGraph: {
       title: "מדריך מקיף לבעיות דודי שמש ופתרונות מקצועיים",
       description: "כל מה שצריך לדעת על בעיות נפוצות בדודי שמש: איתור תקלות, פתרונות מקצועיים וטיפים למניעה. שירות מקצועי 24/7 בפריסה ארצית.",
-      url: "https://ashaf-inst.co.il/water-heaters/problems",
+      url: "https://ashaf-d.com/water-heaters/problems",
       type: "article",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

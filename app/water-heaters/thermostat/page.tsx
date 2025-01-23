@@ -10,7 +10,7 @@ export default function ThermostatPage() {
     openGraph: {
       title: "החלפת טרמוסטט לדוד - שירות מקצועי 24/7 | אשף האינסטלציה",
       description: "שירות החלפת ותיקון טרמוסטט לדוד חשמל ודוד שמש. צוות מקצועי, שירות מהיר, אחריות מלאה ומחירים הוגנים.",
-      url: "https://ashaf-inst.co.il/water-heaters/thermostat",
+      url: "https://ashaf-d.com/water-heaters/thermostat",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

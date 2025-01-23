@@ -5,7 +5,7 @@
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
-  <!-- דף הבית -->
+  <!-- דפים ראשיים מתורגמים -->
   <url>
     <loc>https://ashaf-d.com/</loc>
     <lastmod>2025-01-20</lastmod>
@@ -17,7 +17,17 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://ashaf-d.com/ar"/>
   </url>
 
-  <!-- דף מבצעים -->
+  <url>
+    <loc>https://ashaf-d.com/blog</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="he" href="https://ashaf-d.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ashaf-d.com/en/blog"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ashaf-d.com/ru/blog"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ashaf-d.com/ar/blog"/>
+  </url>
+
   <url>
     <loc>https://ashaf-d.com/deals</loc>
     <lastmod>2025-01-20</lastmod>
@@ -29,291 +39,249 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://ashaf-d.com/ar/deals"/>
   </url>
 
-  <!-- דפי איתור נזילות לפי אזורים בצפון - עדיפות גבוהה מאוד -->
+  <!-- דפים ראשיים -->
   <url>
-    <loc>https://ashaf-d.com/leak-detection/haifa</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="he" href="https://ashaf-d.com/leak-detection/haifa"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ashaf-d.com/en/leak-detection/haifa"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://ashaf-d.com/ru/leak-detection/haifa"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ashaf-d.com/ar/leak-detection/haifa"/>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/leak-detection/krayot</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="he" href="https://ashaf-d.com/leak-detection/krayot"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ashaf-d.com/en/leak-detection/krayot"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://ashaf-d.com/ru/leak-detection/krayot"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ashaf-d.com/ar/leak-detection/krayot"/>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/leak-detection/nahariya</loc>
+    <loc>https://ashaf-d.com/plumbing</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/akko</loc>
+    <loc>https://ashaf-d.com/leak-detection</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/yokneam</loc>
+    <loc>https://ashaf-d.com/water-heaters</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/nesher</loc>
+    <loc>https://ashaf-d.com/contact</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>
+<!-- איתור נזילות בצפון -->
+  <url>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/haifa</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/tirat-carmel</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/krayot</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/karmiel</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/nahariya</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/maalot</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/akko</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/shlomi</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/yokneam</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/nof-hagalil</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/nesher</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/ramat-yishai</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/tirat-carmel</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/atlit</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- דפי איתור נזילות לפי אזורים במרכז - עדיפות גבוהה מאוד -->
-  <url>
-    <loc>https://ashaf-d.com/leak-detection/netanya</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/karmiel</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/hadera</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/maalot</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/caesarea</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/shlomi</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/or-akiva</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/nof-hagalil</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/binyamina</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/ramat-yishai</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/herzliya</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/atlit</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/tel-aviv</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/kfar-vradim</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/bat-yam</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/tiberias</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- איתור נזילות במרכז -->
+  <url>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/netanya</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/holon</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/hadera</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/ramat-gan</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/caesarea</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/givatayim</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/or-akiva</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/bnei-brak</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/binyamina</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/hod-hasharon</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/herzliya</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/kfar-saba</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/tel-aviv</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/raanana</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/bat-yam</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- דפי שירותי אינסטלציה - עדיפות גבוהה -->
   <url>
-    <loc>https://ashaf-d.com/plumbing/water-pipes</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/holon</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/plumbing/sewage-pipes</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/ramat-gan</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/plumbing/bathroom</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/givatayim</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/plumbing/water-pressure</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/bnei-brak</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/plumbing/interputz</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/hod-hasharon</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/plumbing/faucets</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/kfar-saba</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/plumbing/sp-pipes</loc>
+    <loc>https://ashaf-d.com/leak-detection/service-areas/raanana</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>1.0</priority>
   </url>
 
-  <url>
-    <loc>https://ashaf-d.com/plumbing/toilet</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/water-filter</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/water-manifold</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/hidden-flush</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- דפי שירותי איתור נזילות - עדיפות גבוהה -->
+ <!-- שירותי איתור נזילות -->
   <url>
     <loc>https://ashaf-d.com/leak-detection/court-report</loc>
     <lastmod>2025-01-20</lastmod>
@@ -419,435 +387,13 @@
     <priority>0.9</priority>
   </url>
 
-  <!-- דפי שירותי דודים - עדיפות רגילה -->
   <url>
-    <loc>https://ashaf-d.com/water-heaters/installation</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/repair</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/maintenance</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/solar</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/electric</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/replacement</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/emergency</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/boiler</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- דפים כלליים -->
-  <url>
-    <loc>https://ashaf-d.com/about</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/contact</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/pricing</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/about/trusted</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/about/certified</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/about/24hours</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- דפי בלוג - עדיפות בינונית -->
-  <url>
-    <loc>https://ashaf-d.com/blog/leak-detection</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/plumbing</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/plumbing/no-water-at-home</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/plumbing/fix-leaking-faucet</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/leak-detection/wall-leaks</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- דפי אינסטלטור לפי אזורים - עדיפות גבוהה מאוד -->
-  <url>
-    <loc>https://ashaf-d.com/plumbing/areas/haifa</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="he" href="https://ashaf-d.com/plumbing/areas/haifa"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ashaf-d.com/en/plumbing/areas/haifa"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://ashaf-d.com/ru/plumbing/areas/haifa"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ashaf-d.com/ar/plumbing/areas/haifa"/>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/areas/krayot</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="he" href="https://ashaf-d.com/plumbing/areas/krayot"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ashaf-d.com/en/plumbing/areas/krayot"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://ashaf-d.com/ru/plumbing/areas/krayot"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ashaf-d.com/ar/plumbing/areas/krayot"/>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/areas/akko</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/areas/karmiel</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/areas/nahariya</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/areas/maalot</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/areas/yokneam</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/areas/tirat-carmel</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/areas/nesher</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/areas/nof-hagalil</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- דפי שירותים נוספים באינסטלציה -->
-  <url>
-    <loc>https://ashaf-d.com/plumbing/pipe-replacement</loc>
+    <loc>https://ashaf-d.com/leak-detection/sealing-leak</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- דפי שירותים נוספים באיתור נזילות -->
-  <url>
-    <loc>https://ashaf-d.com/leak-detection/underground</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- דפי שירות חדשים -->
-  <url>
-    <loc>https://ashaf-d.com/plumbing/faucets-sp</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/building-committee</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/emergency</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/pricing</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/certifications</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- דפי בלוג נוספים -->
-  <url>
-    <loc>https://ashaf-d.com/blog/plumbing/emergency-service</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/plumbing/maintenance-tips</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/leak-detection/thermal-imaging</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/leak-detection/water-damage</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- דפי שירות נוספים -->
-  <url>
-    <loc>https://ashaf-d.com/services/commercial</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/services/residential</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/services/maintenance</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- דפי מידע -->
-  <url>
-    <loc>https://ashaf-d.com/about/team</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/about/testimonials</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/about/insurance</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/about/emergency-service</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- דפי בלוג נוספים -->
-  <url>
-    <loc>https://ashaf-d.com/blog/tips/caustic-soda-dangers</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://ashaf-d.com/blog/tips/ac-maintenance-tips</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/tips/water-saving-tips</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/housekeeping/wall-mounted-toilet-maintenance</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/renovations/bathroom-renovation-haifa</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/renovations/complete-apartment-renovation</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- דפי מילון מקצועי -->
-  <url>
-    <loc>https://ashaf-d.com/dictionary</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- דפי מידע משפטי -->
-  <url>
-    <loc>https://ashaf-d.com/accessibility</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/privacy</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/terms</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-  <!-- דפי תוכן -->
-  <url>
-    <loc>https://ashaf-d.com/gallery</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- דפי שירותי איתור נזילות - עדיפות גבוהה -->
   <url>
     <loc>https://ashaf-d.com/leak-detection/sewer-inspection</loc>
     <lastmod>2025-01-20</lastmod>
@@ -855,217 +401,100 @@
     <priority>0.9</priority>
   </url>
 
-  <!-- דף בלוג ראשי -->
   <url>
-    <loc>https://ashaf-d.com/blog</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="he" href="https://ashaf-d.com/blog"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ashaf-d.com/en/blog"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://ashaf-d.com/ru/blog"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://ashaf-d.com/ar/blog"/>
-  </url>
-
-  <!-- דפי בלוג נוספים -->
-  <url>
-    <loc>https://ashaf-d.com/blog/plumbing/emergency-service</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/plumbing/maintenance-tips</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/leak-detection/thermal-imaging</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/leak-detection/water-damage</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- דפי שירות נוספים -->
-  <url>
-    <loc>https://ashaf-d.com/plumbing/building-committee</loc>
+    <loc>https://ashaf-d.com/leak-detection/wall-leaks</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/plumbing/certifications</loc>
+    <loc>https://ashaf-d.com/leak-detection/Liquidity-certified</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/plumbing/emergency</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/plumbing/pricing</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- דפי מידע נוספים -->
-  <url>
-    <loc>https://ashaf-d.com/about/team</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/about/testimonials</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/about/insurance</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/about/emergency-service</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/dictionary</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <!-- דפי בלוג נוספים -->
-  <url>
-    <loc>https://ashaf-d.com/blog/housekeeping/wall-mounted-toilet-maintenance</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/renovations/bathroom-renovation-haifa</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/renovations/complete-apartment-renovation</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- דפי שירות נוספים -->
-  <url>
-    <loc>https://ashaf-d.com/services/commercial-plumbing</loc>
+    <loc>https://ashaf-d.com/leak-detection/Hidden-leak</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/services/industrial-plumbing</loc>
+    <loc>https://ashaf-d.com/leak-detection/floor-leak</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- שירותי אינסטלציה -->
+  <url>
+    <loc>https://ashaf-d.com/plumbing/water-pipes</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/services/renovation</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- דפי מידע נוספים -->
-  <url>
-    <loc>https://ashaf-d.com/about/warranty</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/about/faq</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/about/areas</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <!-- דפי בלוג נוספים -->
-  <url>
-    <loc>https://ashaf-d.com/blog/tips/water-saving</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/tips/plumbing-maintenance</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/blog/tips/leak-prevention</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- דפי שירותי אינסטלציה נוספים -->
-  <url>
-    <loc>https://ashaf-d.com/plumbing/blockages</loc>
+    <loc>https://ashaf-d.com/plumbing/sewage-pipes</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/plumbing/plumbing-problems</loc>
+    <loc>https://ashaf-d.com/plumbing/bathroom</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/plumbing/roof-sealing</loc>
+    <loc>https://ashaf-d.com/plumbing/water-pressure</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/interputz</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/faucets</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/sp-pipes</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/toilet</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/water-filter</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/water-manifold</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -1073,6 +502,13 @@
 
   <url>
     <loc>https://ashaf-d.com/plumbing/concealed-tank</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/roof-sealing</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -1092,72 +528,79 @@
     <priority>0.9</priority>
   </url>
 
-  <!-- דפי שירותי דודים נוספים -->
+  <!-- פתיחת סתימות -->
+  <url>
+    <loc>https://ashaf-d.com/plumbing/blockages</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/blockages/bath</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/blockages/toilet</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/blockages/sink</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/blockages/sewage</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/blockages/shower</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/blockages/blockage-Roots</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <!-- דודי שמש וחשמל -->
+  <url>
+    <loc>https://ashaf-d.com/water-heaters/solar</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/water-heaters/electric</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/water-heaters/repair</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <url>
     <loc>https://ashaf-d.com/water-heaters/problems</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/solar-collector</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/quick-heater</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/electric-timer</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/smart-solar</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/thermostat</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/pressure-relief</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/heat-accelerator</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/heating-element</loc>
-    <lastmod>2025-01-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://ashaf-d.com/water-heaters/flange-replacement</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1171,53 +614,385 @@
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/water-heaters/electric-installation</loc>
+    <loc>https://ashaf-d.com/water-heaters/flange</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/water-heaters/solar-installation</loc>
+    <loc>https://ashaf-d.com/water-heaters/heating-element</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
-  <!-- דפי איתור נזילות נוספים -->
   <url>
-    <loc>https://ashaf-d.com/leak-detection/floor-leak</loc>
+    <loc>https://ashaf-d.com/water-heaters/heat-accelerator</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/water-heaters/pressure-release</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/water-heaters/thermostat</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/water-heaters/smart-solar</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/water-heaters/timer</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/water-heaters/quick-heater</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/water-heaters/collector</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- בעיות אינסטלציה -->
+  <url>
+    <loc>https://ashaf-d.com/plumbing/plumbing-problems/low-water-pressure</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/Hidden-leak</loc>
+    <loc>https://ashaf-d.com/plumbing/plumbing-problems/dripping-faucet</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/Liquidity-certified</loc>
+    <loc>https://ashaf-d.com/plumbing/plumbing-problems/toilet-smell</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/wall-leak</loc>
+    <loc>https://ashaf-d.com/plumbing/plumbing-problems/sink-smell</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://ashaf-d.com/leak-detection/underfloor-drying</loc>
+    <loc>https://ashaf-d.com/plumbing/plumbing-problems/high-water-bill</loc>
     <lastmod>2025-01-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
-</urlset> 
+  <url>
+    <loc>https://ashaf-d.com/plumbing/plumbing-problems/shower-sewage-smell</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/plumbing-problems/faucet-leak</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/plumbing-problems/siphon-leak</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/plumbing-problems/pipe-burst</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- אזורי שירות אינסטלטור -->
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/haifa</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/krayot</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/nahariya</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/akko</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/yokneam</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/nesher</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/tivon</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/ramat-yishai</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/karmiel</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/tirat-carmel</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/maalot</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/shlomi</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/nof-hagalil</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/plumbing/areas/atlit</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- מאמרים וכתבות -->
+  <url>
+    <loc>https://ashaf-d.com/blog/plumbing/fix-leaking-faucet</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/plumbing/no-water-at-home</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/plumbing/old-pipes-replacement</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/leak-detection/hidden-leaks</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/leak-detection/wall-leaks</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/leak-detection/water-pipe-detection</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/renovations/bathroom-renovation-haifa</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/renovations/complete-apartment-renovation</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/renovations/balcony-waterproofing</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/housekeeping/water-systems-maintenance</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/housekeeping/home-systems-maintenance</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/housekeeping/wall-mounted-toilet-maintenance</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/tips/water-saving-tips</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/tips/ac-maintenance-tips</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/blog/tips/caustic-soda-dangers</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- דפי מידע -->
+  <url>
+    <loc>https://ashaf-d.com/about</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/pricing</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/terms</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/privacy</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/accessibility</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/gallery</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://ashaf-d.com/hotdeals</loc>
+    <lastmod>2025-01-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>

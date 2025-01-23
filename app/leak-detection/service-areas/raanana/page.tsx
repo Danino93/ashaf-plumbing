@@ -6,9 +6,15 @@ import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import BotAndCall from '@/app/components/BotAndCall';
 
-interface MouseEvent {
-  clientX: number;
-  clientY: number;
+// SEO Data
+const seoData = { 
+  title: 'איתור נזילות ברעננה | מומחה לאיתור נזילה ברעננה | אשף האינסטלציה',
+  description: 'שירות מקצועי לאיתור נזילות ברעננה והסביבה 24/7 🔍 מומחים באיתור נזילה ברעננה ✓ מצלמה תרמית ✓ ציוד מתקדם ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
+  keywords: 'איתור נזילות ברעננה, איתור נזילה ברעננה, איתור נזילות מים ברעננה, מאתר נזילות ברעננה, בדיקת נזילות ברעננה, חברה לאיתור נזילות ברעננה, שירות איתור נזילות ברעננה, מומחה לאיתור נזילות ברעננה, איתור נזילות בקירות ברעננה, איתור נזילות מתחת לריצוף ברעננה, מצלמה תרמית ברעננה',
+  ogTitle: 'איתור נזילות ברעננה | שירות מקצועי 24/7 | אשף האינסטלציה',
+  ogDescription: 'שירות מקצועי לאיתור נזילות ברעננה 🔍 מומחים לאיתור נזילות בקירות ומתחת לריצוף בכל שכונות רעננה. שימוש במצלמה תרמית וציוד מתקדם. הגעה מהירה 24/7.',
+  ogImage: 'https://ashaf-d.com/images/raanana-leak-detection.jpg',
+  ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/raanana' 
 }
 
 export default function Page() {

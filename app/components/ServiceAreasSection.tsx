@@ -32,40 +32,97 @@ const serviceAreas: ServiceArea[] = [
     cities: [
       {
         name: 'איתור נזילה בחיפה',
-        href: '/leak-detection/haifa',
+        href: '/leak-detection/service-areas/haifa',
         population: '285,300',
         description: 'שירות מהיר ומקצועי באזור חיפה והקריות',
         isPopular: true
       },
       {
         name: 'איתור נזילה בקריות',
-        href: '/leak-detection/krayot',
+        href: '/leak-detection/service-areas/krayot',
         population: '220,000',
         description: 'כיסוי מלא לכל אזור הקריות',
-      },
-      {
-        name: 'איתור נזילה בעכו',
-        href: '/leak-detection/akko',
-        population: '55,000',
-        description: 'שירות מקיף לעכו והסביבה'
-      },
-      {
-        name: 'איתור נזילה בכרמיאל',
-        href: '/leak-detection/karmiel',
-        population: '45,300',
-        description: 'פתרונות איתור נזילות בכרמיאל'
+        isPopular: true
       },
       {
         name: 'איתור נזילה בנהריה',
-        href: '/leak-detection/nahariya',
+        href: '/leak-detection/service-areas/nahariya',
         population: '60,000',
         description: 'שירות מקצועי לאזור נהריה'
       },
       {
+        name: 'איתור נזילה בעכו',
+        href: '/leak-detection/service-areas/akko',
+        population: '55,000',
+        description: 'שירות מקיף לעכו והסביבה'
+      },
+      {
+        name: 'איתור נזילה ביוקנעם',
+        href: '/leak-detection/service-areas/yokneam',
+        population: '24,200',
+        description: 'שירות מקצועי ליוקנעם והסביבה'
+      },
+      {
         name: 'איתור נזילה בטבריה',
-        href: '/leak-detection/tiberias',
+        href: '/leak-detection/service-areas/tiberias',
         population: '45,000',
         description: 'כיסוי מלא לאזור טבריה והסביבה',
+        isPopular: true
+      },
+      {
+        name: 'איתור נזילה בטבעון',
+        href: '/leak-detection/service-areas/tivon',
+        population: '18,500',
+        description: 'שירות איכותי לטבעון והסביבה'
+      },
+      {
+        name: 'איתור נזילה ברמת ישי',
+        href: '/leak-detection/service-areas/ramat-yishai',
+        population: '8,500',
+        description: 'פתרונות איתור נזילות ברמת ישי'
+      },
+      {
+        name: 'איתור נזילה בכרמיאל',
+        href: '/leak-detection/service-areas/karmiel',
+        population: '45,300',
+        description: 'פתרונות איתור נזילות בכרמיאל',
+        isPopular: true
+      },
+      {
+        name: 'איתור נזילה בנוף הגליל',
+        href: '/leak-detection/service-areas/nof-hagalil',
+        population: '41,200',
+        description: 'שירות מקצועי לנוף הגליל והסביבה'
+      },
+      {
+        name: 'איתור נזילה בכפר ורדים',
+        href: '/leak-detection/service-areas/kfar-vradim',
+        population: '5,800',
+        description: 'שירות איכותי לכפר ורדים'
+      },
+      {
+        name: 'איתור נזילה במגדל העמק',
+        href: '/leak-detection/service-areas/migdal-haemek',
+        population: '25,800',
+        description: 'פתרונות איתור נזילות במגדל העמק'
+      },
+      {
+        name: 'איתור נזילה בשלומי',
+        href: '/leak-detection/service-areas/shlomi',
+        population: '6,500',
+        description: 'שירות מקצועי לשלומי והסביבה'
+      },
+      {
+        name: 'איתור נזילה במעלות',
+        href: '/leak-detection/service-areas/maalot',
+        population: '21,400',
+        description: 'כיסוי מלא לאזור מעלות'
+      },
+      {
+        name: 'איתור נזילה בעפולה',
+        href: '/leak-detection/service-areas/afula',
+        population: '55,900',
+        description: 'שירות מקיף לעפולה והסביבה',
         isPopular: true
       }
     ]
@@ -81,41 +138,99 @@ const serviceAreas: ServiceArea[] = [
     cities: [
       {
         name: 'איתור נזילה בתל אביב',
-        href: '/leak-detection/tel-aviv',
+        href: '/leak-detection/service-areas/tel-aviv',
         population: '460,600',
         description: 'כיסוי מלא למטרופולין תל אביב',
         isPopular: true
       },
       {
-        name: 'איתור נזילה בחדרה',
-        href: '/leak-detection/hadera',
-        population: '95,700',
-        description: 'שירות מקצועי לחדרה והסביבה'
-      },
-      {
         name: 'איתור נזילה בנתניה',
-        href: '/leak-detection/netanya',
+        href: '/leak-detection/service-areas/netanya',
         population: '220,200',
         description: 'פתרונות איתור נזילות בנתניה',
         isPopular: true
       },
       {
-        name: 'איתור נזילה בפתח תקווה',
-        href: '/leak-detection/petah-tikva',
-        population: '248,000',
-        description: 'שירות מהיר ומקצועי בפתח תקווה',
+        name: 'איתור נזילה בחדרה',
+        href: '/leak-detection/service-areas/hadera',
+        population: '95,700',
+        description: 'שירות מקצועי לחדרה והסביבה'
       },
       {
-        name: 'איתור נזילה בראשון',
-        href: '/leak-detection/rishon',
-        population: '254,400',
-        description: 'כיסוי מלא לראשון לציון והסביבה'
+        name: 'איתור נזילה בהרצליה',
+        href: '/leak-detection/service-areas/herzliya',
+        population: '95,100',
+        description: 'שירות איכותי להרצליה והסביבה',
+        isPopular: true
       },
       {
         name: 'איתור נזילה ברמת גן',
-        href: '/leak-detection/ramat-gan',
+        href: '/leak-detection/service-areas/ramat-gan',
         population: '163,800',
-        description: 'שירות איכותי לאזור רמת גן'
+        description: 'שירות מקצועי לאזור רמת גן',
+        isPopular: true
+      },
+      {
+        name: 'איתור נזילה בחולון',
+        href: '/leak-detection/service-areas/holon',
+        population: '194,300',
+        description: 'פתרונות איתור נזילות בחולון',
+        isPopular: true
+      },
+      {
+        name: 'איתור נזילה בבת ים',
+        href: '/leak-detection/service-areas/bat-yam',
+        population: '128,900',
+        description: 'שירות מקיף לבת ים והסביבה'
+      },
+      {
+        name: 'איתור נזילה בגבעתיים',
+        href: '/leak-detection/service-areas/givatayim',
+        population: '60,200',
+        description: 'שירות מקצועי לאזור גבעתיים'
+      },
+      {
+        name: 'איתור נזילה בבני ברק',
+        href: '/leak-detection/service-areas/bnei-brak',
+        population: '208,800',
+        description: 'פתרונות איתור נזילות בבני ברק',
+        isPopular: true
+      },
+      {
+        name: 'איתור נזילה בהוד השרון',
+        href: '/leak-detection/service-areas/hod-hasharon',
+        population: '63,900',
+        description: 'שירות איכותי להוד השרון'
+      },
+      {
+        name: 'איתור נזילה בכפר סבא',
+        href: '/leak-detection/service-areas/kfar-saba',
+        population: '110,500',
+        description: 'פתרונות מקצועיים לכפר סבא'
+      },
+      {
+        name: 'איתור נזילה ברעננה',
+        href: '/leak-detection/service-areas/raanana',
+        population: '75,800',
+        description: 'שירות מקיף לרעננה והסביבה'
+      },
+      {
+        name: 'איתור נזילה בקיסריה',
+        href: '/leak-detection/service-areas/caesarea',
+        population: '5,500',
+        description: 'שירות מקצועי לקיסריה והסביבה'
+      },
+      {
+        name: 'איתור נזילה בבנימינה',
+        href: '/leak-detection/service-areas/binyamina',
+        population: '15,800',
+        description: 'פתרונות איתור נזילות בבנימינה'
+      },
+      {
+        name: 'איתור נזילה באור עקיבא',
+        href: '/leak-detection/service-areas/or-akiva',
+        population: '19,900',
+        description: 'שירות מקיף לאור עקיבא והסביבה'
       }
     ]
   }

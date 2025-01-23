@@ -19,7 +19,7 @@ export default function HodHasharonLeakDetection() {
     "@type": "ProfessionalService",
     "name": "אשף האינסטלציה - איתור נזילות בהוד השרון",
     "description": "שירות מקצועי לאיתור נזילות בהוד השרון והסביבה. מומחים בגילוי נזילות מים, ביוב וגז עם ציוד מתקדם וטכנולוגיה חדישה.",
-    "url": "https://instaplumber.co.il/leak-detection/service-areas/hod-hasharon",
+    "url": "https://ashaf-d.com/leak-detection/service-areas/hod-hasharon",
     "telephone": "052-4516082",
     "priceRange": "₪₪₪",
     "address": {

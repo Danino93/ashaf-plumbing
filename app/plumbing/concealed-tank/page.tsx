@@ -15,7 +15,7 @@ export default function ConcealedTankPage() {
     openGraph: {
       title: "תיקון ניאגרה סמויה - שירות מקצועי עם אחריות",
       description: "שירות מקצועי לתיקון והתקנת ניאגרה סמויה. מומחים בכל סוגי הניאגרות הסמויות. זמינות 24/7 והגעה מהירה.",
-      url: "https://ashaf-inst.co.il/plumbing/concealed-tank",
+      url: "https://ashaf-d.com/plumbing/concealed-tank",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

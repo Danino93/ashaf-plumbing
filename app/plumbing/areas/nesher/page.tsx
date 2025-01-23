@@ -19,7 +19,7 @@ export default function NesherPlumberPage() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - אינסטלטור בנשר",
     "description": "שירותי אינסטלציה מקצועיים בנשר והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב.",
-    "url": "https://ashaf-inst.co.il/plumbing/areas/nesher",
+    "url": "https://ashaf-d.com/plumbing/areas/nesher",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "address": {

@@ -14,7 +14,7 @@ export default function BlockageRootsPage() {
     openGraph: {
       title: "מומחים לפתיחת סתימת שורשים בביוב | שירות 24/7",
       description: "שירות מקצועי לטיפול בחדירת שורשים לצנרת ביוב. צוות מומחים, ציוד מתקדם ופתרונות מקיפים לכל בעיית שורשים בביוב.",
-      url: "https://ashaf-plumbing.co.il/plumbing/blockages/blockage-Roots",
+      url: "https://ashaf-d.com/plumbing/blockages/blockage-Roots",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

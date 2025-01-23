@@ -42,7 +42,7 @@ export default function KarmielLeakDetectionPage() {
     '@type': 'LocalBusiness',
     name: 'אשף האינסטלציה - איתור נזילות בכרמיאל',
     description: 'שירות מקצועי לאיתור נזילות בכרמיאל. מומחים באיתור נזילה בכרמיאל עם מצלמה תרמית וציוד מתקדם. שירות 24/7 עם הגעה מהירה.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/karmiel',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/karmiel',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

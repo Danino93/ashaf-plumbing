@@ -37,7 +37,7 @@ export default function ShowerBlockagePage() {
     openGraph: {
       title: "פתיחת סתימה במקלחת - שירות מקצועי 24/7",
       description: "שירות מקצועי לפתיחת סתימות במקלחת. זמינות 24/7, הגעה תוך 30 דקות, מחירים הוגנים ואחריות מלאה",
-      url: "https://ashaf-inst.co.il/plumbing/blockages/shower",
+      url: "https://ashaf-d.com/plumbing/blockages/shower",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

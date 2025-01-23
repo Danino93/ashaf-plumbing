@@ -18,7 +18,7 @@ export default function ShlomiPlumberPage() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - אינסטלטור בשלומי",
     "description": "שירותי אינסטלציה מקצועיים בשלומי והסביבה. מומחים בפתיחת סתימות, איתור נזילות, תיקוני צנרת ושירותי ביוב.",
-    "url": "https://www.plumber-wizard.co.il/plumbing/areas/shlomi",
+    "url": "https://ashaf-d.com/plumbing/areas/shlomi",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "address": {

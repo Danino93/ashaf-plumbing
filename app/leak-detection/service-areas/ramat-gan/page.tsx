@@ -40,7 +40,7 @@ export default function RamatGanLeakDetection() {
     "@type": "ProfessionalService",
     "name": "אשף האינסטלציה - איתור נזילות ברמת גן",
     "description": "שירות מקצועי לאיתור וגילוי נזילות ברמת גן. צוות מומחים עם ציוד מתקדם הכולל מצלמה טרמית וציוד חדשני. זמינות 24/7, תגובה מהירה ומחירים הוגנים.",
-    "url": "https://www.ashaf-inst.co.il/leak-detection/service-areas/ramat-gan",
+    "url": "https://ashaf-d.com/leak-detection/service-areas/ramat-gan",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "address": {

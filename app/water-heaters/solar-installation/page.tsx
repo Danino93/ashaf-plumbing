@@ -15,7 +15,7 @@ export default function SolarInstallationPage() {
     openGraph: {
       title: "התקנת דודי שמש מקצועית | אשף האינסטלציה",
       description: "התקנת דודי שמש מקצועית על ידי מומחים מוסמכים. שירות 24/7, אחריות מלאה ומחירים הוגנים.",
-      url: "https://ashaf-inst.co.il/water-heaters/solar-installation",
+      url: "https://ashaf-d.com/water-heaters/solar-installation",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

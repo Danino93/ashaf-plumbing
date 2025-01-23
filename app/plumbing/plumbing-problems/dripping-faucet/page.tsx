@@ -59,7 +59,7 @@ export default function DrippingFaucetPage() {
     openGraph: {
       title: "תיקון ברז מטפטף - שירות מקצועי עם אחריות | אשף האינסטלציה",
       description: "מתמודדים עם ברז מטפטף? צוות המומחים שלנו יגיע תוך 30 דקות לתיקון מקצועי. שירות 24/7, מחירים הוגנים ואחריות מלאה.",
-      url: "https://ashaf-inst.co.il/plumbing/plumbing-problems/dripping-faucet",
+      url: "https://ashaf-d.com/plumbing/plumbing-problems/dripping-faucet",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

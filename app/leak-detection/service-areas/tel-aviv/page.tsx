@@ -48,7 +48,8 @@ export default function TelAvivLeakDetectionPage() {
     keywords: 'איתור נזילות בתל אביב, איתור נזילות מים בתל אביב, מאתר נזילות בתל אביב, חברה לאיתור נזילות בתל אביב, איתור נזילות בקירות תל אביב, מצלמה תרמית תל אביב, איתור נזילות מתחת לריצוף תל אביב',
     ogTitle: 'איתור נזילות בתל אביב | מומחים לאיתור נזילות מים',
     ogDescription: 'שירות מקצועי לאיתור נזילות בתל אביב עם מצלמה תרמית. מומחים באיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה 24/7 לכל שכונות תל אביב.',
-    ogImage: 'https://ashaf-insta.co.il/images/tel-aviv-leak-detection.jpg'
+    ogImage: 'https://ashaf-d.com/images/tel-aviv-leak-detection.jpg',
+    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/tel-aviv'
   };
 
   // Schema.org Data
@@ -57,7 +58,7 @@ export default function TelAvivLeakDetectionPage() {
     '@type': 'ProfessionalService',
     name: 'אשף האינסטלציה - איתור נזילות בתל אביב',
     description: 'שירות מקצועי לאיתור נזילות בתל אביב והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/tel-aviv',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/tel-aviv',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

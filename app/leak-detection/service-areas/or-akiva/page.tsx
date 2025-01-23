@@ -32,7 +32,8 @@ export default function OrAkivaLeakDetectionPage() {
     keywords: 'איתור נזילות באור עקיבא, איתור נזילה באור עקיבה, איתור נזילות מים באור עקיבא, מאתר נזילות באור עקיבא, בדיקת נזילות באור עקיבא, חברה לאיתור נזילות באור עקיבא, שירות איתור נזילות באור עקיבא, מומחה לאיתור נזילות באור עקיבא, איתור נזילות בקירות באור עקיבא, איתור נזילות מתחת לריצוף באור עקיבא, מצלמה תרמית אור עקיבא',
     ogTitle: 'איתור נזילות באור עקיבא | מומחה מוסמך לאיתור נזילה באור עקיבה',
     ogDescription: 'שירות מקצועי לאיתור נזילות באור עקיבא והסביבה 🏠 מומחים באיתור נזילה באור עקיבה עם ציוד מתקדם ומצלמה תרמית. הגעה מהירה 24/7 לכל אזור אור עקיבא והסביבה.',
-    ogImage: 'https://ashaf-insta.co.il/images/or-akiva-leak-detection.jpg'
+    ogImage: 'https://ashaf-d.co  m/images/or-akiva-leak-detection.jpg',
+    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/or-akiva'
   };
 
   // Schema.org Data

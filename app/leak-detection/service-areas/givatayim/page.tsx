@@ -19,7 +19,7 @@ export default function GivatayimLeakDetection() {
     "@type": "ProfessionalService",
     "name": "אשף האינסטלציה - איתור נזילות בגבעתיים",
     "description": "שירות מקצועי לאיתור נזילות בגבעתיים עם מכשור מתקדם וצוות מומחים. זמינות 24/7, פתרון מהיר לכל סוגי הנזילות ומחירים הוגנים.",
-    "url": "https://ashaf-inst.co.il/leak-detection/service-areas/givatayim",
+    "url": "https://ashaf-d.com/leak-detection/service-areas/givatayim",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "address": {

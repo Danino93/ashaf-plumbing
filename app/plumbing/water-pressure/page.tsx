@@ -10,7 +10,7 @@ export default function WaterPressurePage() {
     openGraph: {
       title: "שירות מקצועי להגברת לחץ מים | פתרונות מתקדמים",
       description: "פתרונות מקצועיים להגברת לחץ מים בבית ובעסק. התקנת משאבות, טיפול בצנרת ומערכות הגברת לחץ מתקדמות",
-      url: "https://ashaf-inst.co.il/plumbing/water-pressure",
+      url: "https://ashaf-d.com/plumbing/water-pressure",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

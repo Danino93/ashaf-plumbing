@@ -11,7 +11,8 @@ export default function WaterPipeLeakDetectionPage() {
     keywords: 'איתור נזילות בצנרת מים, איתור נזילות בצנרת, נזילות בצנרת, תיקון נזילות בצנרת, בדיקת נזילות בצנרת, איתור נזילות מים, שירות איתור נזילות',
     ogTitle: 'איתור נזילות בצנרת מים | מומחים לאיתור נזילות בצנרת',
     ogDescription: 'שירות מקצועי לאיתור נזילות בצנרת מים. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות בצנרת ביתית ומסחרית.',
-    ogImage: '/images/water-pipe-leak.jpg'
+    ogImage: '/images/water-pipe-leak.jpg',
+    ogUrl: 'https://ashaf-d.com/leak-detection/water-pipe'
   };
 
   // Schema.org Data

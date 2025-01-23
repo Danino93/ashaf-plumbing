@@ -11,7 +11,8 @@ export default function YardLeakDetectionPage() {
     keywords: 'איתור נזילות בחצר, איתור נזילות מים בגינה, בדיקת נזילות בחצר, נזילות מים בחצר הבית, איתור נזילות תת קרקעיות, איתור נזילות בגינה, מכשיר לאיתור נזילה בחצר',
     ogTitle: 'איתור נזילות בחצר - שירות מקצועי עם ציוד מתקדם | אשף האינסטלציה',
     ogDescription: 'מומחים באיתור נזילות בחצר ובגינה. שימוש בטכנולוגיה מתקדמת לאיתור מדויק של נזילות תת קרקעיות. שירות מהיר, מקצועי ואמין.',
-    ogImage: '/images/yard-leak-detection.jpg'
+    ogImage: '/images/yard-leak-detection.jpg',
+    ogUrl: 'https://ashaf-d.com/leak-detection/yard-leak'
   };
 
   // Schema.org Data

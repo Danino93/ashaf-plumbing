@@ -12,7 +12,7 @@ export default function HeatAcceleratorPage() {
     openGraph: {
       title: "מאיץ חום לדוד חשמל | התקנה מקצועית - אשף האינסטלציה",
       description: "שירות החלפת והתקנת מאיץ חום לדוד חשמל. מומחים בכל סוגי הדודים, שירות מקצועי 24/7, אחריות מלאה ומחירים הוגנים.",
-      url: "https://ashaf-inst.co.il/water-heaters/heat-accelerator",
+      url: "https://ashaf-d.com/water-heaters/heat-accelerator",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

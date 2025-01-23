@@ -15,10 +15,10 @@ const contactSchema = {
   "@type": "ContactPage",
   "name": "צור קשר - אשף האינסטלציה",
   "description": "צרו קשר עם אשף האינסטלציה - שירות מקצועי ואמין 24/7",
-  "url": "https://www.ashaf-inst.co.il/contact",
+  "url": "https://www.ashaf-d.com/contact",
   "contactPoint": {
     "@type": "ContactPoint",
-    "telephone": "+972-50-1234567",
+    "telephone": "+972-52-4516082",
     "contactType": "customer service",
     "availableLanguage": ["Hebrew", "English"]
   }

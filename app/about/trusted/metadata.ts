@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     locale: 'he_IL',
     type: 'website',
     siteName: 'אינסטלטור יצאת צדיק',
-    url: 'https://your-domain.com/about/trusted',
+    url: 'https://ashaf-d.com/about/trusted',
   },
   twitter: {
     card: 'summary_large_image',
@@ -51,14 +51,14 @@ export const metadata: Metadata = {
     yandex: 'YOUR-YANDEX-VERIFICATION-ID',
   },
   alternates: {
-    canonical: 'https://your-domain.com/about/trusted',
+    canonical: 'https://ashaf-d.com/about/trusted',
     languages: {
-      'en-US': 'https://your-domain.com/en/about/trusted',
-      'ar': 'https://your-domain.com/ar/about/trusted',
-      'ru': 'https://your-domain.com/ru/about/trusted',
+      'en-US': 'https://ashaf-d.com/en/about/trusted',
+      'ar': 'https://ashaf-d.com/ar/about/trusted',
+      'ru': 'https://ashaf-d.com/ru/about/trusted',
     },
   },
-  authors: [{ name: 'אינסטלטור יצאת צדיק', url: 'https://your-domain.com/about/us' }],
+  authors: [{ name: 'אינסטלטור יצאת צדיק', url: 'https://ashaf-d.com/about/us' }],
   category: 'שירותי אינסטלציה',
   creator: 'אינסטלטור יצאת צדיק',
   publisher: 'אינסטלטור יצאת צדיק בע"מ',

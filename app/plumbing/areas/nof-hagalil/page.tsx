@@ -20,7 +20,7 @@ export default function NofHagalilPlumberPage() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - אינסטלטור בנוף הגליל",
     "description": "שירותי אינסטלציה מקצועיים בנוף הגליל והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
-    "url": "https://www.ashaf-inst.co.il/plumbing/areas/nof-hagalil",
+    "url": "https://ashaf-d.com/plumbing/areas/nof-hagalil",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "address": {

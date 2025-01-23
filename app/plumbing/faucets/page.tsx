@@ -35,7 +35,7 @@ export default function FaucetsPage() {
     openGraph: {
       title: "התקנת ברזים מקצועית - שירות 24/7 בכל הארץ",
       description: "שירות מקצועי להתקנת ברזים בכל הארץ. מומחים בהתקנה, החלפה ותיקון של כל סוגי הברזים. הגעה מהירה ✓ מחיר הוגן ✓ אחריות",
-      url: "https://ashaf-inst.co.il/plumbing/faucets",
+      url: "https://ashaf-d.com/plumbing/faucets",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

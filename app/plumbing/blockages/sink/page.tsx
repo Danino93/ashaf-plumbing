@@ -14,7 +14,7 @@ export default function SinkBlockagePage() {
     openGraph: {
       title: "פתיחת סתימה בכיור | שירות מקצועי ומהיר",
       description: "שירות מקצועי לפתיחת סתימות בכיור. זמינות 24/7, הגעה מהירה, מחירים הוגנים ואחריות מלאה על העבודה.",
-      url: "https://ashaf-inst.co.il/plumbing/blockages/sink",
+      url: "https://ashaf-d.com/plumbing/blockages/sink",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

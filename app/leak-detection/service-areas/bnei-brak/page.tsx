@@ -15,7 +15,7 @@ export default function BneiBrakLeakDetection() {
     "@type": "ProfessionalService",
     "name": "אשף האינסטלציה - איתור נזילות בבני ברק",
     "description": "שירות מקצועי לאיתור נזילות בבני ברק. צוות מומחים עם ציוד מתקדם לגילוי נזילות בקירות, רצפה וצנרת. זמינים 24/7 לכל קריאה.",
-    "url": "https://ashaf-inst.co.il/leak-detection/service-areas/bnei-brak",
+    "url": "https://ashaf-d.com/leak-detection/service-areas/bnei-brak",
     "telephone": "052-4516082",
     "priceRange": "₪₪₪",
     "address": {

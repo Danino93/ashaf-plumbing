@@ -12,7 +12,7 @@ export default function FlangeReplacementPage() {
     openGraph: {
       title: "החלפת פלאנץ' דוד שמש | שירות מקצועי 24/7",
       description: "שירות החלפת פלאנץ' מקצועי לכל סוגי דודי השמש. צוות מומחים, אחריות מלאה ומחירים הוגנים. התקשרו עכשיו!",
-      url: "https://ashaf-inst.co.il/water-heaters/flange-replacement",
+      url: "https://ashaf-d.com/water-heaters/flange-replacement",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

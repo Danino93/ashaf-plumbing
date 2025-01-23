@@ -48,7 +48,7 @@ export default function MaalotLeakDetectionPage() {
     '@type': 'ProfessionalService',
     name: 'אשף האינסטלציה - איתור נזילות במעלות תרשיחא',
     description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/maalot',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/maalot',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

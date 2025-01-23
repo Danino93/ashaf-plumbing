@@ -42,7 +42,7 @@ export default function MigdalHaemekLeakDetectionPage() {
     '@type': 'LocalBusiness',
     name: 'אשף האינסטלציה - איתור נזילות במגדל העמק',
     description: 'שירות מקצועי לאיתור נזילות במגדל העמק. מומחים באיתור נזילות בכל שכונות העיר עם ציוד מתקדם וטכנולוגיה חדישה.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/migdal-haemek',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/migdal-haemek',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

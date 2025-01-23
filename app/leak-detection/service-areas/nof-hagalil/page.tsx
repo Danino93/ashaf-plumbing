@@ -46,7 +46,8 @@ export default function NofHagilLeakDetectionPage() {
     keywords: 'איתור נזילות בנוף הגליל, איתור נזילה בנוף הגליל, מאתר נזילות בנוף הגליל, בדיקת נזילות בנוף הגליל, חברה לאיתור נזילות בנוף הגליל, איתור נזילות מים בנוף הגליל, נזילה בקיר בנוף הגליל, נזילה מתחת לריצוף בנוף הגליל, איתור נזילות בהר יונה, איתור נזילות ברמת יזרעאל',
     ogTitle: 'איתור נזילות בנוף הגליל | שירות מקצועי 24/7 | אשף האינסטלציה',
     ogDescription: 'שירות מקצועי לאיתור נזילות בנוף הגליל 🔍 מומחים לאיתור נזילות בקירות ומתחת לריצוף בכל שכונות נוף הגליל. שימוש במצלמה תרמית וציוד מתקדם. הגעה מהירה 24/7.',
-    ogImage: 'https://ashaf-insta.co.il/images/leak-detection-nof-hagalil.jpg'
+    ogImage: 'https://ashaf-d.com/images/leak-detection-nof-hagalil.jpg',
+    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/nof-hagalil'
   };
 
   // Schema.org Data

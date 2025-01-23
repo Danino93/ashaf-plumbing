@@ -24,7 +24,7 @@ export default function AkkoPlumberPage() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - אינסטלטור בעכו",
     "description": "שירותי אינסטלציה מקצועיים בעכו והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב 24/7.",
-    "url": "https://ashaf-inst.co.il/plumbing/areas/akko",
+    "url": "https://ashaf-d.com/plumbing/areas/akko",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "address": {

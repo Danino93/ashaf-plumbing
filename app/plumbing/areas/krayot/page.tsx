@@ -70,7 +70,7 @@ export default function KrayotPlumberPage() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - אינסטלטור בקריות",
     "description": "שירותי אינסטלציה מקצועיים בקריות והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
-    "url": "https://ashaf-inst.co.il/plumbing/areas/krayot",
+    "url": "https://ashaf-d.com/plumbing/areas/krayot",
     "telephone": "052-4516082",
     "priceRange": "₪₪",
     "address": {

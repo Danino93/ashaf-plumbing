@@ -12,7 +12,8 @@ export default function UnderfloorDryingPage() {
     keywords: 'ייבוש תת רצפתי, ייבוש רטיבות מתחת לריצוף, טיפול ברטיבות תת רצפתית, ייבוש מקצועי, ייבוש נזקי מים',
     ogTitle: 'ייבוש תת רצפתי מקצועי | מומחים לטיפול ברטיבות מתחת לריצוף',
     ogDescription: 'שירות מקצועי לייבוש תת רצפתי עם טכנולוגיה מתקדמת. מומחים בטיפול בנזקי רטיבות מתחת לריצוף. הגעה מהירה, מחירים הוגנים ותוצאות מובטחות.',
-    ogImage: '/images/underfloor-drying.jpg'
+    ogImage: '/images/underfloor-drying.jpg',
+    ogUrl: 'https://ashaf-d.com/leak-detection/underfloor-drying'
   };
 
   // Schema.org Data

@@ -96,7 +96,6 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
     { href: "/plumbing/blockages/sewage", text: "פתיחת סתימה בביוב" },
     { href: "/plumbing/blockages/blockage-Roots", text: "פתיחת סתימת שורשים" },
     { href: "/plumbing/blockages/shower", text: "פתיחת סתימה במקלחת" },
-    { href: "/plumbing/blockages/bathtub", text: "פתיחת סתימה באמבטיה" }
   ];
 
   const plumbingProblems = [

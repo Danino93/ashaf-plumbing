@@ -12,7 +12,7 @@ export default function BathtubBlockagePage() {
     openGraph: {
       title: "פתיחת סתימה באמבטיה - שירות מקצועי 24/7",
       description: "שירות מקצועי לפתיחת סתימות באמבטיה. צוות מיומן, ציוד מתקדם, הגעה תוך 30 דקות",
-      url: "https://ashaf-inst.co.il/plumbing/blockages/bathtub",
+      url: "https://ashaf-d.com/plumbing/blockages/bathtub",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

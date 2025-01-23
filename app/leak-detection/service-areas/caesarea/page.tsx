@@ -33,7 +33,8 @@ export default function CaesareaLeakDetectionPage() {
     keywords: 'איתור נזילות בקיסריה, איתור נזילה בקיסריה, מאתר נזילות בקיסריה, חברה לאיתור נזילות בקיסריה, בדיקת נזילות בקיסריה, איתור נזילות מים בקיסריה, מומחה לאיתור נזילות בקיסריה, שירות איתור נזילות בקיסריה, איתור נזילות בקירות בקיסריה, איתור נזילות מתחת לריצוף בקיסריה',
     ogTitle: 'איתור נזילות בקיסריה | מומחה מוסמך לאיתור נזילה | אשף האינסטלציה',
     ogDescription: 'שירות מקצועי לאיתור נזילות בקיסריה. מומחים באיתור נזילה בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת. הגעה מהירה 24/7 לכל מקום בקיסריה.',
-    ogImage: 'https://ashaf-insta.co.il/images/leak-detection-caesarea.jpg'
+    ogImage: 'https://ashaf-d.com/images/leak-detection-caesarea.jpg',
+    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/caesarea'
   };
 
   // Schema.org Data
@@ -42,7 +43,7 @@ export default function CaesareaLeakDetectionPage() {
     '@type': 'ProfessionalService',
     name: 'אשף האינסטלציה - איתור נזילות בקיסריה',
     description: 'שירות מקצועי לאיתור נזילות בקיסריה. מומחים באיתור נזילה בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת. שירות מהיר ומקצועי 24/7.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/caesarea',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/caesarea',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

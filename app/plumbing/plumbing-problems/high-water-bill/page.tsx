@@ -15,7 +15,7 @@ export default function HighWaterBillPage() {
     openGraph: {
       title: "פתרונות לחשבון מים גבוה | אשף האינסטלציה",
       description: "שירות מקצועי לאיתור וטיפול בבעיות צריכת מים גבוהה. מומחים באיתור נזילות ותיקון צנרת.",
-      url: "https://ashaf-inst.co.il/plumbing/plumbing-problems/high-water-bill",
+      url: "https://ashaf-d.com/plumbing/plumbing-problems/high-water-bill",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

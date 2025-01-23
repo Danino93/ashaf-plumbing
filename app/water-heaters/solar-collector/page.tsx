@@ -15,7 +15,7 @@ export default function SolarCollectorPage() {
     openGraph: {
       title: "תיקון והחלפת קולט שמש | שירות מקצועי 24/7",
       description: "שירות מקצועי לתיקון והחלפת קולטי שמש. מומחים בכל סוגי הקולטים, אחריות מלאה ומחירים הוגנים.",
-      url: "https://ashaf-inst.co.il/water-heaters/solar-collector",
+      url: "https://ashaf-d.com/water-heaters/solar-collector",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

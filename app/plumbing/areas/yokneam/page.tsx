@@ -20,7 +20,7 @@ export default function YokneamPlumberPage() {
     "@type": "LocalBusiness",
     name: "אשף האינסטלציה - אינסטלטור ביוקנעם",
     description: "שירותי אינסטלציה מקצועיים ביוקנעם והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב.",
-    url: "https://ashaf-plumbing.co.il/plumbing/areas/yokneam",
+    url: "https://ashaf-d.com/plumbing/areas/yokneam",
     telephone: "052-4516082",
     priceRange: "₪₪",
     address: {

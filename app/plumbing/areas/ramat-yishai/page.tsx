@@ -20,7 +20,7 @@ export default function RamatYishaiPlumber() {
     "@type": "PlumbingService",
     "name": "אשף האינסטלציה - אינסטלטור ברמת ישי",
     "description": "שירותי אינסטלציה מקצועיים ברמת ישי והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב. זמינות 24/7.",
-    "url": "https://www.ashaf-inst.co.il/plumbing/areas/ramat-yishai",
+    "url": "https://www.ashaf-d.com/plumbing/areas/ramat-yishai",
     "telephone": "052-4516082",
     "priceRange": "₪₪-₪₪₪",
     "address": {

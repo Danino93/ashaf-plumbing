@@ -35,7 +35,7 @@ export default function ToiletInstallationPage() {
     openGraph: {
       title: "התקנת אסלה מקצועית | מומחים בכל סוגי האסלות",
       description: "שירות התקנת אסלות מקצועי עם אחריות מלאה. מגיעים תוך 30 דקות לכל מקום בארץ. התקנה מקצועית של אסלות תלויות, מונובלוק ומיכל סמוי.",
-      url: "https://ashaf-inst.co.il/plumbing/toilet",
+      url: "https://ashaf-d.com/plumbing/toilet",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

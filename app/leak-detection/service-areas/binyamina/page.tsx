@@ -42,7 +42,7 @@ export default function BinyaminaLeakDetectionPage() {
     '@type': 'ProfessionalService',
     name: 'אשף האינסטלציה - איתור נזילות בבנימינה',
     description: 'שירות מקצועי לאיתור נזילות בבנימינה. מומחים לאיתור נזילות בקירות ומתחת לריצוף עם מצלמה תרמית FLIR מתקדמת.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/binyamina',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/binyamina',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

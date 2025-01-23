@@ -49,7 +49,7 @@ export default function SinkSmellPage() {
     openGraph: {
       title: "פתרון מקצועי לריח רע מהכיור | אשף האינסטלציה",
       description: "סובלים מריח רע בכיור? המומחים שלנו יטפלו בבעיה באופן מקצועי עם אחריות מלאה. זמינים 24/7 לכל סוגי הריחות הרעים במטבח ובאמבטיה",
-      url: "https://ashaf-inst.co.il/plumbing/plumbing-problems/sink-smell",
+      url: "https://ashaf-d.com/plumbing/plumbing-problems/sink-smell",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

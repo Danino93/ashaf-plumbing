@@ -52,6 +52,7 @@ export default function TivonLeakDetectionPage() {
     description: 'שירות מקצועי לאיתור נזילות בטבעון והסביבה 24/7 ⭐ מצלמה תרמית מתקדמת ⭐ מכשור חדשני לאיתור נזילות בקירות וברצפה ⭐ מחירים הוגנים ⭐ הגעה תוך 30 דקות ⭐ מומחים באיתור נזילות בקרית טבעון',
     keywords: 'איתור נזילות בטבעון, איתור נזילות בקרית טבעון, איתור נזילות מים בטבעון, מאתר נזילות בטבעון, בדיקת נזילות בטבעון, חברת איתור נזילות בטבעון, איתור נזילות בקירות טבעון, איתור נזילות מתחת לריצוף טבעון, איתור נזילות מים בקרית טבעון, שירות איתור נזילות בטבעון',
     ogTitle: 'איתור נזילות בטבעון - שירות מקצועי 24/7 | מומחה לאיתור נזילות בקרית טבעון',
+    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/tivon',
     ogDescription: 'מומחים לאיתור נזילות בטבעון עם ציוד מתקדם ומצלמה תרמית. איתור מדויק של נזילות מים בקירות, רצפה וצנרת תת קרקעית. שירות מהיר ומקצועי 24/7 בקרית טבעון והסביבה.',
     ogImage: '/images/tivon-leak-detection.jpg'
   };
@@ -62,7 +63,7 @@ export default function TivonLeakDetectionPage() {
     '@type': 'ProfessionalService',
     name: 'אשף האינסטלציה - איתור נזילות בטבעון',
     description: 'שירות מקצועי לאיתור נזילות בטבעון והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם. שירות 24/7 בכל קרית טבעון.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/tivon',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/tivon',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

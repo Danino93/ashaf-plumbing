@@ -24,7 +24,7 @@ export default function LowWaterPressurePage() {
     openGraph: {
       title: "פתרון מקצועי לבעיות לחץ מים נמוך | אשף האינסטלציה",
       description: "סובלים מלחץ מים נמוך? המומחים שלנו יפתרו את הבעיה במהירות ובמקצועיות. שירות 24/7, הגעה מהירה ואחריות מלאה.",
-      url: "https://ashaf-inst.co.il/plumbing/plumbing-problems/low-water-pressure",
+      url: "https://ashaf-d.com/plumbing/plumbing-problems/low-water-pressure",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה",

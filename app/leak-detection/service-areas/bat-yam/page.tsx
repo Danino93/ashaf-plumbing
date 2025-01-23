@@ -22,7 +22,7 @@ export default function BatYamLeakDetection() {
     '@type': 'ProfessionalService',
     name: 'אשף האינסטלציה - איתור נזילות בבת ים',
     description: 'שירות מקצועי לאיתור נזילות בבת ים והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/bat-yam',
+    url: 'https://ashaf-d.com/leak-detection/service-areas/bat-yam',
     telephone: '052-4516082',
     priceRange: '₪₪₪',
     address: {

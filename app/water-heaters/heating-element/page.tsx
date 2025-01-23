@@ -10,7 +10,7 @@ export default function HeatingElementPage() {
     openGraph: {
       title: "החלפת גוף חימום לדוד חשמל | מומחים בתיקון גופי חימום",
       description: "שירות מקצועי להחלפת גוף חימום לדוד חשמל. מומחים בתיקון והחלפת גופי חימום לכל סוגי הדודים. זמינות 24/7, הגעה תוך 30 דקות ואחריות מלאה.",
-      url: "https://ashaf-inst.co.il/water-heaters/heating-element",
+      url: "https://ashaf-d.com/water-heaters/heating-element",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

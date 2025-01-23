@@ -273,7 +273,7 @@ export default function LeakDetectionPageTemplate({
       {/* Hero Section */}
       <section className="pt-20 md:pt-32 pb-8 md:pb-16 relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800" />
+          <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900" />
           <div className="absolute inset-0 bg-[url('/images/circuit-pattern.png')] opacity-5" />
           
           {/* Animated Particles */}
@@ -452,105 +452,299 @@ export default function LeakDetectionPageTemplate({
         <div className="container mx-auto px-4">
           <div className="bg-white rounded-2xl shadow-2xl p-4 md:p-8 lg:p-12">
             {/* Floating Stats Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 -mt-12 md:-mt-24 mb-8 md:mb-12">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 -mt-12 md:-mt-24 mb-8 md:mb-12">
+              {/* 24/7 Card */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
                 whileHover={{ scale: 1.02 }}
-                className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white relative overflow-hidden group"
+                className="relative h-[200px] group"
               >
-                <motion.div
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2, duration: 0.5 }}
-                  className="absolute inset-0 bg-[url('/images/circuit-pattern.png')] opacity-10 group-hover:opacity-20 transition-opacity"
-                />
-                <div className="relative z-10">
-                  <div className="flex items-start gap-4">
-                    <motion.div
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.5 }}
-                      className="p-3 bg-white/10 rounded-lg backdrop-blur-sm"
-                    >
-                      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                      </svg>
-                    </motion.div>
-                    <div>
-                      <div className="text-3xl font-bold mb-1">24/7</div>
-                      <div className="text-blue-100">זמינות מלאה</div>
-                    </div>
+                {/* Water Wave Effect Background */}
+                <div className="absolute inset-0 bg-gradient-to-b from-blue-900 to-blue-950 rounded-2xl overflow-hidden">
+                  <div className="absolute inset-0 opacity-20">
+                    {[...Array(5)].map((_, i) => (
+                      <motion.div
+                        key={i}
+                        className="absolute inset-x-0 h-[20%]"
+                        style={{ 
+                          top: `${i * 20}%`,
+                          background: `linear-gradient(90deg, transparent, rgba(56, 189, 248, ${0.1 + (i * 0.05)}) 50%, transparent)`,
+                          transform: 'translateX(-100%)'
+                        }}
+                        animate={{
+                          x: ['0%', '200%']
+                        }}
+                        transition={{
+                          duration: 3 + i,
+                          repeat: Infinity,
+                          ease: 'linear',
+                          delay: i * 0.2
+                        }}
+                      />
+                    ))}
                   </div>
+                </div>
+
+                {/* Content */}
+                <div className="relative h-full p-4 flex flex-col items-center justify-between">
+                  {/* Icon Container */}
+                  <div className="relative">
+                    <motion.div
+                      className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-400/20 to-blue-600/20 backdrop-blur-xl flex items-center justify-center"
+                      animate={{
+                        boxShadow: [
+                          '0 0 15px rgba(59, 130, 246, 0.5)',
+                          '0 0 25px rgba(59, 130, 246, 0.3)',
+                          '0 0 15px rgba(59, 130, 246, 0.5)'
+                        ]
+                      }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      <div className="relative">
+                        <motion.div
+                          className="text-3xl"
+                          animate={{ rotateY: 360 }}
+                          transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
+                        >
+                          🔧
+                        </motion.div>
+                      </div>
+                    </motion.div>
+                  </div>
+
+                  {/* Text Content */}
+                  <div className="text-center">
+                    <motion.h3
+                      className="text-3xl font-bold text-white mb-1"
+                      animate={{ 
+                        textShadow: [
+                          '0 0 8px rgba(59, 130, 246, 0.5)',
+                          '0 0 16px rgba(59, 130, 246, 0.3)',
+                          '0 0 8px rgba(59, 130, 246, 0.5)'
+                        ]
+                      }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      24/7
+                    </motion.h3>
+                    <p className="text-blue-200 text-base font-medium">זמינות מלאה</p>
+                  </div>
+
+                  {/* Bottom Wave */}
+                  <motion.div
+                    className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-blue-400 to-transparent"
+                    animate={{
+                      scaleX: [0.5, 1.2, 0.5],
+                      opacity: [0.5, 1, 0.5]
+                    }}
+                    transition={{ duration: 3, repeat: Infinity }}
+                  />
                 </div>
               </motion.div>
 
+              {/* Fast Response Card */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.2 }}
                 whileHover={{ scale: 1.02 }}
-                className="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white relative overflow-hidden group"
+                className="relative h-[200px] group"
               >
-                <motion.div
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.4, duration: 0.5 }}
-                  className="absolute inset-0 bg-[url('/images/circuit-pattern.png')] opacity-10 group-hover:opacity-20 transition-opacity"
-                />
-                <div className="relative z-10">
-                  <div className="flex items-start gap-4">
-                    <motion.div
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.5 }}
-                      className="p-3 bg-white/10 rounded-lg backdrop-blur-sm"
-                    >
-                      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </motion.div>
-                    <div>
-                      <div className="text-3xl font-bold mb-1">30</div>
-                      <div className="text-green-100">דקות זמן הגעה</div>
-                    </div>
+                {/* Pipe Background */}
+                <div className="absolute inset-0 bg-gradient-to-b from-cyan-900 to-cyan-950 rounded-2xl overflow-hidden">
+                  <div className="absolute inset-0">
+                    {[...Array(6)].map((_, i) => (
+                      <motion.div
+                        key={i}
+                        className="absolute h-1.5 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"
+                        style={{ 
+                          top: `${15 + (i * 15)}%`,
+                          left: 0,
+                          right: 0,
+                          transform: `rotate(${i % 2 ? 2 : -2}deg)`
+                        }}
+                        animate={{
+                          x: ['-100%', '100%']
+                        }}
+                        transition={{
+                          duration: 4,
+                          repeat: Infinity,
+                          ease: 'linear',
+                          delay: i * 0.3
+                        }}
+                      />
+                    ))}
                   </div>
+                </div>
+
+                {/* Content */}
+                <div className="relative h-full p-4 flex flex-col items-center justify-between">
+                  {/* Icon Container */}
+                  <div className="relative">
+                    <motion.div
+                      className="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400/20 to-cyan-600/20 backdrop-blur-xl flex items-center justify-center"
+                      animate={{
+                        boxShadow: [
+                          '0 0 15px rgba(34, 211, 238, 0.5)',
+                          '0 0 25px rgba(34, 211, 238, 0.3)',
+                          '0 0 15px rgba(34, 211, 238, 0.5)'
+                        ]
+                      }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      <motion.div
+                        className="text-3xl"
+                        animate={{ 
+                          scale: [1, 1.2, 1],
+                          rotate: [0, -10, 10, 0]
+                        }}
+                        transition={{ 
+                          duration: 1.5,
+                          repeat: Infinity
+                        }}
+                      >
+                        ⚡
+                      </motion.div>
+                    </motion.div>
+                  </div>
+
+                  {/* Text Content */}
+                  <div className="text-center">
+                    <motion.h3
+                      className="text-3xl font-bold text-white mb-1"
+                      animate={{ 
+                        textShadow: [
+                          '0 0 8px rgba(34, 211, 238, 0.5)',
+                          '0 0 16px rgba(34, 211, 238, 0.3)',
+                          '0 0 8px rgba(34, 211, 238, 0.5)'
+                        ]
+                      }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      30 דקות
+                    </motion.h3>
+                    <p className="text-cyan-200 text-base font-medium">זמן הגעה מהיר</p>
+                  </div>
+
+                  {/* Bottom Flow */}
+                  <motion.div
+                    className="absolute bottom-0 left-0 right-0 h-1"
+                    style={{
+                      background: 'linear-gradient(90deg, transparent, rgb(34 211 238), transparent)'
+                    }}
+                    animate={{
+                      x: ['-100%', '100%']
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: 'linear'
+                    }}
+                  />
                 </div>
               </motion.div>
 
+              {/* Satisfaction Card */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.4 }}
                 whileHover={{ scale: 1.02 }}
-                className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white relative overflow-hidden group"
+                className="relative h-[200px] group"
               >
-                <motion.div
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.6, duration: 0.5 }}
-                  className="absolute inset-0 bg-[url('/images/circuit-pattern.png')] opacity-10 group-hover:opacity-20 transition-opacity"
-                />
-                <div className="relative z-10">
-                  <div className="flex items-start gap-4">
+                {/* Bubble Background */}
+                <div className="absolute inset-0 bg-gradient-to-b from-indigo-900 to-indigo-950 rounded-2xl overflow-hidden">
+                  {[...Array(8)].map((_, i) => (
                     <motion.div
-                      whileHover={{ rotate: 360 }}
-                      transition={{ duration: 0.5 }}
-                      className="p-3 bg-white/10 rounded-lg backdrop-blur-sm"
+                      key={i}
+                      className="absolute w-3 h-3 rounded-full bg-indigo-400/20"
+                      style={{
+                        left: `${Math.random() * 100}%`,
+                        top: '100%'
+                      }}
+                      animate={{
+                        y: [0, `-${100 + Math.random() * 50}%`],
+                        x: [0, (Math.random() - 0.5) * 30],
+                        scale: [1, 0.5],
+                        opacity: [0.8, 0]
+                      }}
+                      transition={{
+                        duration: 2 + Math.random() * 2,
+                        repeat: Infinity,
+                        ease: 'easeOut',
+                        delay: i * 0.2
+                      }}
+                    />
+                  ))}
+                </div>
+
+                {/* Content */}
+                <div className="relative h-full p-4 flex flex-col items-center justify-between">
+                  {/* Icon Container */}
+                  <div className="relative">
+                    <motion.div
+                      className="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-400/20 to-indigo-600/20 backdrop-blur-xl flex items-center justify-center"
+                      animate={{
+                        boxShadow: [
+                          '0 0 15px rgba(129, 140, 248, 0.5)',
+                          '0 0 25px rgba(129, 140, 248, 0.3)',
+                          '0 0 15px rgba(129, 140, 248, 0.5)'
+                        ]
+                      }}
+                      transition={{ duration: 2, repeat: Infinity }}
                     >
-                      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
+                      <motion.div
+                        className="text-3xl"
+                        animate={{ 
+                          scale: [1, 1.2, 1],
+                          rotate: [0, 360]
+                        }}
+                        transition={{ 
+                          scale: { duration: 2, repeat: Infinity },
+                          rotate: { duration: 8, repeat: Infinity }
+                        }}
+                      >
+                        ⭐
+                      </motion.div>
                     </motion.div>
-                    <div>
-                      <div className="text-3xl font-bold mb-1">100%</div>
-                      <div className="text-purple-100">שביעות רצון</div>
-                    </div>
+                  </div>
+
+                  {/* Text Content */}
+                  <div className="text-center">
+                    <motion.h3
+                      className="text-3xl font-bold text-white mb-1"
+                      animate={{ 
+                        textShadow: [
+                          '0 0 8px rgba(129, 140, 248, 0.5)',
+                          '0 0 16px rgba(129, 140, 248, 0.3)',
+                          '0 0 8px rgba(129, 140, 248, 0.5)'
+                        ]
+                      }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      100%
+                    </motion.h3>
+                    <p className="text-indigo-200 text-base font-medium">שביעות רצון</p>
+                  </div>
+
+                  {/* Bottom Sparkle */}
+                  <div className="absolute bottom-0 left-0 right-0 h-1 overflow-hidden">
+                    <motion.div
+                      className="absolute inset-0 bg-gradient-to-r from-transparent via-indigo-400 to-transparent"
+                      animate={{
+                        x: ['-100%', '100%']
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: 'linear'
+                      }}
+                    />
                   </div>
                 </div>
               </motion.div>

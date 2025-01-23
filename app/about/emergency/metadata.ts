@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   keywords: 'אינסטלטור חירום, שירותי אינסטלציה 24/7, פיצוץ צינור, סתימה דחופה, נזילת מים, תיקון דחוף, שירות מיידי',
   openGraph: {
     title: 'שירותי אינסטלציה בחירום 24/7 | זמינות מיידית',
+    url: 'https://ashaf-d.com/about/emergency',
     description: 'צוות מקצועי זמין 24/7 לכל קריאת חירום. הגעה מהירה תוך 20-30 דקות, מחירים הוגנים וציוד מתקדם לפתרון מיידי.',
     images: ['/images/emergency-plumbing.jpg'],
   },

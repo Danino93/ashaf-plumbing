@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
 export default function PlumberPrice() {
   const particles = useRef(Array.from({ length: 30 }).map(() => ({
@@ -10,6 +10,45 @@ export default function PlumberPrice() {
     duration: 5 + Math.random() * 5,
     delay: Math.random() * 2
   })));
+
+  // סטייט לחישוב המחיר
+  const [selectedService, setSelectedService] = useState('plumbing');
+  const [workScope, setWorkScope] = useState(1);
+  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
+
+  // מחירי בסיס לשירותים
+  const baseServicePrices = {
+    plumbing: 300,
+    installation: 500
+  };
+
+  // מחירי תוספות
+  const addonPrices = {
+    urgent: 150,
+    parts: 200,
+    construction: 500,
+    planning: 300
+  };
+
+  // חישוב המחיר הסופי
+  const calculateTotal = () => {
+    // מחיר בסיס לפי סוג השירות
+    let total = baseServicePrices[selectedService as keyof typeof baseServicePrices];
+    
+    // תוספת לפי היקף העבודה (מכפיל)
+    // במקום 20% לכל רמה, נעשה 50% לכל רמה
+    total *= (1 + (workScope - 1) * 0.5);
+    
+    // הוספת מחירי התוספות שנבחרו
+    selectedAddons.forEach(addon => {
+      total += addonPrices[addon as keyof typeof addonPrices];
+    });
+
+    return Math.round(total);
+  };
+
+  // חישוב המחיר הכולל
+  const totalPrice = calculateTotal();
 
   return (
     <section className="py-24 relative">
@@ -77,39 +116,40 @@ export default function PlumberPrice() {
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                title: "תיקון בסיסי",
-                price: "250",
+                title: "טיפול בסיסי",
+                price: "299",
                 includes: [
-                  "תיקון נזילה פשוטה",
+                  "פתיחת סתימה בכיור",
+                  "תיקון נזילה בברז",
                   "החלפת אטמים",
-                  "פתיחת סתימה קלה",
+                  "בדיקת תקינות כללית",
                   "אחריות לחודש"
                 ]
               },
               {
-                title: "שירות מקיף",
-                price: "500",
+                title: "טיפול מקיף",
+                price: "799",
                 isPopular: true,
                 includes: [
-                  "תיקון נזילות מורכבות",
-                  "החלפת ברזים",
-                  "התקנת כיורים",
-                  "פתיחת סתימות קשות",
-                  "אחריות ל-3 חודשים",
-                  "ייעוץ מקצועי"
+                  "פתיחת סתימות מורכבות",
+                  "החלפת ברזים וכיורים",
+                  "תיקון נזילות בצנרת",
+                  "איתור נזילות נסתרות",
+                  "שטיפת קווים",
+                  "אחריות ל-3 חודשים"
                 ]
               },
               {
-                title: "התקנות ושיפוצים",
-                price: "1,200",
+                title: "שיפוץ והתקנות",
+                price: "2,499",
                 includes: [
-                  "התקנת מערכות אינסטלציה",
-                  "החלפת צנרת",
-                  "שיפוץ חדרי אמבטיה",
-                  "התקנת דודי שמש",
-                  "אחריות לשנה",
-                  "ליווי מקצועי",
-                  "תכנון והתאמה אישית"
+                  "החלפת צנרת מלאה",
+                  "התקנת כלים סניטריים",
+                  "שיפוץ חדר אמבטיה",
+                  "התקנת דוד שמש/חשמל",
+                  "בידוד צנרת",
+                  "תכנון והתאמה אישית",
+                  "אחריות לשנה"
                 ]
               }
             ].map((plan, index) => (
@@ -178,9 +218,10 @@ export default function PlumberPrice() {
                       plan.isPopular
                         ? 'bg-gradient-to-r from-blue-600 to-blue-400 text-white shadow-xl shadow-blue-500/25'
                         : 'bg-gradient-to-r from-gray-50 to-gray-100 text-gray-900 hover:from-blue-50 hover:to-blue-100'
-                    }`}>
+                    }`}
+                    onClick={() => window.location.href = 'tel:0524516082'}>
                       <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-20 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
-                      הזמן עכשיו
+                      חייג עכשיו
                     </button>
                   </div>
                 </div>
@@ -220,14 +261,18 @@ export default function PlumberPrice() {
                           <label className="block text-lg font-bold text-gray-900">סוג השירות</label>
                           <div className="grid grid-cols-2 gap-4">
                             {[
-                              { icon: "🚰", label: "תיקון נזילה" },
-                              { icon: "🚽", label: "התקנת כלים סניטריים" },
-                            ].map((type, idx) => (
+                              { id: 'plumbing', icon: "🚰", label: "תיקון נזילה" },
+                              { id: 'installation', icon: "🚽", label: "התקנת כלים סניטריים" },
+                            ].map((type) => (
                               <button
-                                key={idx}
-                                className="relative group bg-gradient-to-br from-gray-50 to-gray-100/50 hover:from-blue-50 hover:to-blue-100/50 p-4 rounded-xl border-2 border-gray-100 hover:border-blue-200 transition-all duration-300"
+                                key={type.id}
+                                onClick={() => setSelectedService(type.id)}
+                                className={`relative group p-4 rounded-xl border-2 transition-all duration-300 ${
+                                  selectedService === type.id 
+                                    ? 'bg-blue-50 border-blue-400' 
+                                    : 'bg-gradient-to-br from-gray-50 to-gray-100/50 border-gray-100 hover:border-blue-200'
+                                }`}
                               >
-                                <div className="absolute inset-0 bg-gradient-to-r from-blue-400/0 to-blue-400/0 group-hover:from-blue-400/5 group-hover:to-indigo-400/5 rounded-xl transition-all duration-500"></div>
                                 <div className="relative flex flex-col items-center gap-2">
                                   <span className="text-3xl transform group-hover:scale-110 transition-transform duration-300">{type.icon}</span>
                                   <span className="font-medium text-gray-900 group-hover:text-blue-600 transition-colors duration-300">{type.label}</span>
@@ -250,6 +295,8 @@ export default function PlumberPrice() {
                               type="range"
                               min="1"
                               max="5"
+                              value={workScope}
+                              onChange={(e) => setWorkScope(Number(e.target.value))}
                               className="w-full h-2 bg-transparent appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-blue-500 [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:shadow-blue-500/30 [&::-webkit-slider-thumb]:transition-all [&::-webkit-slider-thumb]:duration-300 [&::-webkit-slider-thumb]:hover:scale-110"
                             />
                           </div>
@@ -260,16 +307,26 @@ export default function PlumberPrice() {
                           <label className="block text-lg font-bold text-gray-900">תוספות</label>
                           <div className="grid grid-cols-2 gap-4">
                             {[
-                              { icon: "⚡", label: "שירות דחוף", price: 150 },
-                              { icon: "🔧", label: "החלפת חלקים", price: 200 },
-                              { icon: "🏗️", label: "עבודות בנייה", price: 500 },
-                              { icon: "📝", label: "תכנון מקצועי", price: 300 }
-                            ].map((feature, idx) => (
+                              { id: 'urgent', icon: "⚡", label: "שירות דחוף", price: 150 },
+                              { id: 'parts', icon: "🔧", label: "החלפת חלקים", price: 200 },
+                              { id: 'construction', icon: "🏗️", label: "עבודות בנייה", price: 500 },
+                              { id: 'planning', icon: "📝", label: "תכנון מקצועי", price: 300 }
+                            ].map((feature) => (
                               <div
-                                key={idx}
-                                className="relative group bg-gradient-to-br from-gray-50 to-gray-100/50 hover:from-blue-50 hover:to-blue-100/50 p-4 rounded-xl border-2 border-gray-100 hover:border-blue-200 transition-all duration-300 cursor-pointer"
+                                key={feature.id}
+                                onClick={() => {
+                                  setSelectedAddons(prev => 
+                                    prev.includes(feature.id) 
+                                      ? prev.filter(id => id !== feature.id)
+                                      : [...prev, feature.id]
+                                  );
+                                }}
+                                className={`relative group p-4 rounded-xl border-2 transition-all duration-300 cursor-pointer ${
+                                  selectedAddons.includes(feature.id)
+                                    ? 'bg-blue-50 border-blue-400'
+                                    : 'bg-gradient-to-br from-gray-50 to-gray-100/50 border-gray-100 hover:border-blue-200'
+                                }`}
                               >
-                                <div className="absolute inset-0 bg-gradient-to-r from-blue-400/0 to-blue-400/0 group-hover:from-blue-400/5 group-hover:to-indigo-400/5 rounded-xl transition-all duration-500"></div>
                                 <div className="relative flex items-center justify-between">
                                   <div className="flex items-center gap-3">
                                     <span className="text-2xl transform group-hover:scale-110 transition-transform duration-300">{feature.icon}</span>
@@ -278,7 +335,17 @@ export default function PlumberPrice() {
                                       <div className="text-sm text-blue-500">₪{feature.price}</div>
                                     </div>
                                   </div>
-                                  <div className="w-6 h-6 rounded-full border-2 border-gray-200 group-hover:border-blue-400 transition-colors duration-300"></div>
+                                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                                    selectedAddons.includes(feature.id)
+                                      ? 'border-blue-400 bg-blue-400'
+                                      : 'border-gray-200'
+                                  }`}>
+                                    {selectedAddons.includes(feature.id) && (
+                                      <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                      </svg>
+                                    )}
+                                  </div>
                                 </div>
                               </div>
                             ))}
@@ -324,34 +391,39 @@ export default function PlumberPrice() {
                               <div className="space-y-3">
                                 <div className="flex justify-between items-center pb-3 border-b border-white/20">
                                   <span className="text-white">מחיר בסיס</span>
-                                  <span className="text-xl font-bold text-white">₪500</span>
+                                  <span className="text-xl font-bold text-white">₪{baseServicePrices[selectedService as keyof typeof baseServicePrices]}</span>
                                 </div>
                                 <div className="flex justify-between items-center pb-3 border-b border-white/20">
                                   <span className="text-white">תוספת היקף</span>
                                   <div className="flex items-center gap-2">
                                     <span className="text-sm text-white">+</span>
-                                    <span className="text-xl font-bold text-white">₪200</span>
+                                    <span className="text-xl font-bold text-white">
+                                      ₪{Math.round(baseServicePrices[selectedService as keyof typeof baseServicePrices] * ((workScope - 1) * 0.5))}
+                                    </span>
                                   </div>
                                 </div>
                                 <div className="flex justify-between items-center pb-3 border-b border-white/20">
                                   <span className="text-white">תוספות</span>
                                   <div className="flex items-center gap-2">
                                     <span className="text-sm text-white">+</span>
-                                    <span className="text-xl font-bold text-white">₪300</span>
+                                    <span className="text-xl font-bold text-white">
+                                      ₪{selectedAddons.reduce((sum, addon) => sum + addonPrices[addon as keyof typeof addonPrices], 0)}
+                                    </span>
                                   </div>
                                 </div>
                                 <div className="flex justify-between items-center pt-3">
                                   <span className="text-lg font-medium text-white">סה"כ</span>
-                                  <span className="text-3xl font-bold text-white">₪1,000</span>
+                                  <span className="text-3xl font-bold text-white">₪{totalPrice}</span>
                                 </div>
                               </div>
                             </div>
                           </div>
 
-                          <button className="w-full bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-700 hover:to-blue-500 text-white py-4 rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/25 relative overflow-hidden group">
+                          <button className="w-full bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-700 hover:to-blue-500 text-white py-4 rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/25 relative overflow-hidden group"
+                          onClick={() => window.location.href = 'tel:0524516082'}>
                             <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-20 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                             <div className="relative flex items-center justify-center gap-2">
-                              <span>הזמן שירות</span>
+                              <span>חייג עכשיו</span>
                               <svg className="w-5 h-5 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                               </svg>
@@ -418,9 +490,10 @@ export default function PlumberPrice() {
                       </div>
                       <div className="text-xl font-bold text-blue-600">₪{service.price}</div>
                     </div>
-                    <button className="w-full py-2 border-2 border-blue-500 text-blue-600 rounded-xl font-medium transition-all duration-300 relative overflow-hidden group-hover:bg-blue-500 group-hover:text-white">
+                    <button className="w-full py-2 border-2 border-blue-500 text-blue-600 rounded-xl font-medium transition-all duration-300 relative overflow-hidden group-hover:bg-blue-500 group-hover:text-white"
+                    onClick={() => window.location.href = 'tel:0524516082'}>
                       <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-20 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
-                      הזמן שירות
+                      חייג עכשיו
                     </button>
                   </div>
                 </motion.div>
@@ -441,11 +514,15 @@ export default function PlumberPrice() {
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+                      המחירים הינם מחושבים לפי מחירי שוק כלליים ויכולים להישתנות בהתאם לנסיבות
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
                     תיתכן תוספת נסיעה לאזורים מרוחקים
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
-                    בקריאות חירום בין השעות 20:00-07:00 תחול תוספת של 25%
+                    בקריאות חירום בין השעות 20:00-07:00 תחול תוספת החל מ- 25%
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>

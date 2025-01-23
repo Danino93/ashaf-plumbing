@@ -13,7 +13,7 @@ export default function InterputzPage() {
     openGraph: {
       title: "התקנת אינטרפוץ מקצועית | מומחים להחלפת אינטרפוץ",
       description: "שירות מקצועי להתקנת והחלפת אינטרפוץ. עבודה מהירה, אחריות מלאה ומחירים הוגנים. צוות מוסמך עם ניסיון רב.",
-      url: "https://ashaf-inst.co.il/plumbing/interputz",
+      url: "https://ashaf-d.com/plumbing/interputz",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

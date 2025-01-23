@@ -27,7 +27,7 @@ export default function ShowerRenovationPage() {
     openGraph: {
       title: "שיפוץ חדר מקלחת | מומחים לשיפוץ חדרי אמבטיה בצפון",
       description: "שירותי שיפוץ חדרי מקלחת ואמבטיה מקצועיים בחיפה, קריות והצפון. התקשרו עכשיו לייעוץ חינם",
-      url: "https://ashaf-plumbing.co.il/plumbing/shower-renovation",
+      url: "https://ashaf-d.com/plumbing/shower-renovation",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"

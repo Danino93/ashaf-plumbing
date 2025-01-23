@@ -14,6 +14,7 @@ export default function LeakDetectionHadera() {
     description: 'שירות איתור נזילות מקצועי בחדרה והסביבה עם ציוד מתקדם: מצלמה טרמית, סיב אופטי ועוד. זיהוי מדויק ומהיר של נזילות מים.',
     keywords: 'איתור נזילות בחדרה, בדיקת נזילות בחדרה, גילוי נזילות בחדרה, תיקון נזילות בחדרה',
     ogTitle: 'איתור נזילות בחדרה - שירות מקצועי 24/7',
+    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/hadera',
     ogDescription: 'שירות איתור נזילות מקצועי בחדרה והסביבה עם ציוד מתקדם',
     ogImage: '/images/leak-detection-hadera.jpg'
   };

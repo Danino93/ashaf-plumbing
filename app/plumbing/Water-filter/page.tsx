@@ -10,7 +10,7 @@ export default function WaterFilterPage() {
     openGraph: {
       title: "התקנת מסנני מים מקצועית | שירות מהיר ואמין",
       description: "התקנת מסנני מים מקצועית עם אחריות. מומחים בהתקנה ותחזוקת מערכות סינון מים. שירות 24/7 בכל הארץ.",
-      url: "https://ashaf-inst.co.il/plumbing/water-filter",
+      url: "https://ashaf-d.com/plumbing/water-filter",
       type: "website",
       locale: "he_IL",
       site_name: "אשף האינסטלציה"
