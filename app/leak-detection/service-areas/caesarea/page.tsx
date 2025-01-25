@@ -195,7 +195,7 @@ export default function CaesareaLeakDetectionPage() {
     { id: 'methods', label: 'שיטות איתור', href: '#methods' },
     { id: 'stats', label: 'נתונים וסטטיסטיקות', href: '#stats' },
     { id: 'emergency', label: 'מדריך חירום', href: '#emergency' },
-    { id: 'forum', label: 'פורום שאלות ותשובות', href: '#forum' }
+    { id: 'forum', label: 'פורום שאלות ', href: '#forum' }
   ];
 
   // Custom Content for Caesarea

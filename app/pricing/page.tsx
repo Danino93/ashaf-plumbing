@@ -7,7 +7,7 @@ import Header from '../components/Header';
 import Image from "next/image";
 import BotAndCall from '../components/BotAndCall';
 import Footer from '../components/Footer';
-
+import BlogPage from "../components/blog/BlogPage";
 // יצירת מערך קבוע של ערכים לאנימציות
 const particlePositions = Array.from({ length: 40 }, (_, i) => ({
   x: ((i * 17) % 100),  // פיזור אחיד על פני הציר האופקי
@@ -2515,6 +2515,7 @@ export default function Pricing() {
       </section>
 
       <BotAndCall />
+      <BlogPage />
       <Footer />
     </div>
   );

@@ -1,738 +1,1423 @@
-"use client";
+import PlumberLayout from '@/app/components/plumberlayout';
+import { Metadata } from 'next';
 
-import React, { useState, useEffect, useRef } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import Link from "next/link";
-import Image from "next/image";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import BotAndCall from "../components/BotAndCall";
-import ProfessionalDictionary from "../components/milon";
-import ServicesSection, { defaultServices, defaultServiceCategories } from "../components/ServicesSection";
-import ServiceAreasSection from '../components/ServiceAreasSection';
-import PricingSection from '../components/PriceSection';
-import PlumberAreas from '../components/plumberareas';
-import PlumberServices from '../components/plumberservices';
-import PlumberPrice from '../components/plumberprice';
-import PlumberGallery from '../components/plumbergallery';
-
-// SEO Schema
-const servicesSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "שירותי אינסטלציה מקצועיים",
-  "provider": {
-    "@type": "LocalBusiness",
-    "name": "אשף האינסטלציה",
-    "image": "URL_TO_YOUR_LOGO",
-    "address": {
-      "@type": "PostalAddress",
-      "addressRegion": "צפון ומרכז הארץ",
-      "addressCountry": "IL"
-    }
+// SEO Metadata
+export const metadata: Metadata = {
+  title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה - מומחים בתיקון וחידוש צנרת',
+  description: 'שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית. מומחים בתיקון נזילות, החלפת צנרת, פתיחת סתימות ושירותי ביוב. התקשרו עכשיו לייעוץ חינם!',
+  keywords: ['אינסטלציה', 'שירותי אינסטלציה', 'תיקון נזילות', 'החלפת צנרת', 'פתיחת סתימות', 'שירותי ביוב', 'אינסטלטור מקצועי', 'תיקון צנרת', 'שירות 24/7', 'אינסטלטור בחיפה', 'אינסטלטור בקריות'],
+  openGraph: {
+    title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה',
+    description: 'שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית. מומחים בתיקון נזילות, החלפת צנרת, פתיחת סתימות ושירותי ביוב.',
+    url: 'https://ashaf-inst.co.il/plumbing',
+    type: 'website',
+    locale: 'he_IL',
+    siteName: 'אשף האינסטלציה',
   },
-  "areaServed": {
-    "@type": "Place",
-    "name": "צפון ומרכז ישראל"
-  },
-  "serviceType": ["תיקון נזילות", "פתיחת סתימות", "שיפוץ חדרי אמבטיה"],
-  "availableChannel": {
-    "@type": "ServiceChannel",
-    "serviceUrl": "URL_TO_YOUR_WEBSITE",
-    "servicePhone": "052-4516082"
-  }
 };
 
-// Testimonials Data
-const testimonials = [
-  {
-    name: "דוד כהן",
-    location: "חיפה",
-    text: "נתקלתי בבעיית נזילה מורכבת בקיר המטבח. הצוות הגיע תוך שעה, איתר את מקור הנזילה עם מצלמה תרמית ותיקן את הבעיה ביסודיות. העבודה הייתה מקצועית והמחיר הוגן. ממליץ בחום!",
-    date: "15.3.2024",
-    service: "איתור ותיקון נזילות",
-    rating: 5
-  },
-  {
-    name: "מירי לוי",
-    location: "קריות",
-    text: "ביצעתי שיפוץ מקיף של חדר האמבטיה. העבודה כללה החלפת צנרת, איטום, ריצוף והתקנת כלים סניטריים. התוצאה מדהימה והכל נעשה במקצועיות רבה ובזמנים שסוכמו. מרוצה מאוד!",
-    date: "1.3.2024",
-    service: "שיפוץ חדרי אמבטיה",
-    rating: 5
-  },
-  {
-    name: "יוסי אברהם",
-    location: "עכו",
-    text: "הזמנתי שירות חירום בשבת בלילה בגלל פיצוץ צינור. תוך 25 דקות הגיע טכנאי מקצועי, טיפל בבעיה ומנע נזק גדול לדירה. השירות היה מעולה והמחיר סביר בהחלט למרות שזה היה בשבת.",
-    date: "20.2.2024",
-    service: "שירותי חירום",
-    rating: 5
-  },
-  {
-    name: "רחל דוידוב",
-    location: "כרמיאל",
-    text: "התקינו לי דוד שמש חדש כולל קולטים. העבודה בוצעה במקצועיות, עם הסבר מפורט על המערכת והמלצות לתחזוקה. כבר רואה חיסכון משמעותי בחשבון החשמל. שירות אמין ומקצועי!",
-    date: "10.2.2024",
-    service: "התקנת דודי שמש",
-    rating: 5
-  }
-];
-
-// Service Areas Data
-const serviceAreas = [
-  "חיפה והקריות",
-  "עכו ונהריה",
-  "כרמיאל והסביבה",
-  "קריית שמונה והגליל העליון",
-  "טבריה והסביבה",
-  "עפולה והעמקים",
-  "נתניה והשרון",
-  "תל אביב והמרכז"
-];
-
-const servicesKeywords = {
-  leakDetection: [
-    "מכשור מתקדם לאיתור נזילות",
-    "בדיקת נזילות מקצועית",
-    "איתור נזילות תת קרקעיות",
-    "איתור נזילות בצנרת משותפת",
-    "מומחה לאיתור נזילות",
-    "שירות איתור נזילות מהיר"
-  ],
-  plumbing: [
-    "שירותי אינסטלציה מקצועיים",
-    "תיקון צנרת מים",
-    "החלפת צנרת ישנה",
-    "התקנת צנרת חדשה",
-    "טיפול בקווי ביוב",
-    "התקנת מערכות אינסטלציה"
-  ],
-  renovation: [
-    "שיפוץ יחידות דיור",
-    "שיפוץ חדרי רחצה",
-    "עבודות איטום מקצועיות",
-    "שיפוץ מטבחים",
-    "החלפת אמבטיה",
-    "התקנת מקלחון"
-  ],
-  waterHeaters: [
-    "התקנת דודי שמש",
-    "תיקון דודי חשמל",
-    "החלפת קולטי שמש",
-    "תחזוקת דודי שמש",
-    "שדרוג מערכות חימום מים",
-    "התקנת דוד בבית משותף"
-  ]
-};
-
-const pageTitle = "שירותי אינסטלציה מקצועיים | איתור נזילות | שיפוצים | התקנת דודי שמש";
-const pageDescription = "פתרונות מקיפים לכל צרכי האינסטלציה: איתור נזילות מתקדם, שיפוץ חדרי אמבטיה, התקנת דודי שמש, טיפול בקווי ביוב ומים";
-
-const expertiseContent = {
-  commercialProjects: {
-    title: "מומחיות בפרויקטים מסחריים",
-    content: [
-      "התקנת מערכות אינסטלציה בקניונים",
-      "שדרוג תשתיות במבני משרדים",
-      "תחזוקת מערכות בבנייני מגורים",
-      "פתרונות מים למרכזי מסחר"
-    ],
-    keywords: [
-      "מערכות אינסטלציה לבניינים",
-      "החלפת צנרת בבניין משותף",
-      "שדרוג מערכות אינסטלציה",
-      "תשתיות מים מסחריות"
-    ]
-  },
-  renovationExpertise: {
-    title: "התמחות בשיפוצים מורכבים",
-    content: [
-      "שיפוץ מקיף של חדרי רחצה",
-      "חידוש תשתיות בבניינים",
-      "עבודות איטום מתקדמות",
-      "שדרוג מערכות ישנות"
-    ],
-    keywords: [
-      "שיפוץ יסודי",
-      "חידוש תשתיות",
-      "שיפוץ מערכות אינסטלציה",
-      "שיפוץ חדרי רחצה"
-    ]
-  },
-  professionalArticles: [
-    {
-      title: "החלפת צנרת בבניין משותף - מדריך מקיף",
-      link: "/blog/building-plumbing-replacement",
-      tags: ["צנרת בניין", "שיפוץ תשתיות", "החלפת צנרת"]
-    },
-    {
-      title: "שיקום מערכות אינסטלציה במבנים מסחריים",
-      link: "/blog/commercial-plumbing-renovation",
-      tags: ["מבנים מסחריים", "שיקום תשתיות", "מערכות מים"]
-    },
-    {
-      title: "איטום מקצועי בפרויקטים גדולים",
-      link: "/blog/professional-sealing",
-      tags: ["איטום מקצועי", "פרויקטים גדולים", "מניעת נזילות"]
-    }
-  ]
-};
-
-export default function Services() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [activeService, setActiveService] = useState<number>(0);
-  const [activeTestimonial, setActiveTestimonial] = useState<number>(0);
-  const [hoveredAdvantage, setHoveredAdvantage] = useState<number | null>(null);
-  const heroRef = useRef(null);
-  const { scrollY } = useScroll();
-  const heroOpacity = useTransform(scrollY, [0, 300], [1, 0]);
-  const heroScale = useTransform(scrollY, [0, 300], [1, 0.8]);
-
-  // Auto-rotate testimonials
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // SEO Meta Tags
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(servicesSchema);
-    document.head.appendChild(script);
-    return () => {
-      document.head.removeChild(script);
-    };
-  }, []);
-
-  useEffect(() => {
-    let timeoutId: NodeJS.Timeout;
-    const handleScroll = () => {
-      if (timeoutId) {
-        clearTimeout(timeoutId);
+export default function PlumbingPage() {
+  // נתונים לתבנית
+  const pageData = {
+    seoData: {
+      title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה',
+      description: 'שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית. מומחים בתיקון נזילות, החלפת צנרת, פתיחת סתימות ושירותי ביוב.',
+      keywords: ['אינסטלציה', 'שירותי אינסטלציה', 'תיקון נזילות'],
+      openGraph: {
+        title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה',
+        description: 'שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית',
+        url: 'https://ashaf-inst.co.il/plumbing',
+        type: 'website',
+        locale: 'he_IL',
+        site_name: 'אשף האינסטלציה'
       }
-      timeoutId = setTimeout(() => {
-        setIsScrolled(window.scrollY > 50);
-      }, 100);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (timeoutId) {
-        clearTimeout(timeoutId);
+    },
+    schemaData: {
+      '@context': 'https://schema.org',
+      '@type': 'PlumbingService',
+      name: 'אשף האינסטלציה',
+      description: 'שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית',
+      image: 'https://ashaf-inst.co.il/images/logo.png',
+      '@id': 'https://ashaf-inst.co.il/plumbing',
+      url: 'https://ashaf-inst.co.il/plumbing',
+      telephone: '052-4516082',
+      priceRange: '₪₪₪',
+      provider: {
+        '@type': 'LocalBusiness',
+        name: 'אשף האינסטלציה',
+        image: 'https://ashaf-inst.co.il/images/logo.png',
+        telephone: '052-4516082',
+        priceRange: '₪₪₪',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'חיפה',
+          addressRegion: 'חיפה',
+          addressCountry: 'IL'
+        }
+      },
+      areaServed: [
+        {
+          '@type': 'City',
+          name: 'חיפה',
+          sameAs: 'https://he.wikipedia.org/wiki/חיפה'
+        },
+        {
+          '@type': 'City',
+          name: 'קריות',
+          sameAs: 'https://he.wikipedia.org/wiki/הקריות'
+        }
+      ],
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '00:00',
+        closes: '23:59'
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'שירותי אינסטלציה',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'תיקון נזילות',
+              description: 'איתור ותיקון נזילות מקצועי בכל מערכת האינסטלציה'
+            }
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'החלפת צנרת',
+              description: 'החלפת צנרת ישנה בחדשה עם אחריות מלאה'
+            }
+          }
+        ]
+      },
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: '4.9',
+        reviewCount: '150',
+        bestRating: '5',
+        worstRating: '1'
       }
-    };
-  }, []);
+    },
+    heroData: {
+      title: 'שירותי אינסטלציה מקצועיים',
+      subtitle: 'זמינות 24/7',
+      description: 'צוות המומחים שלנו מספק פתרונות אינסטלציה מתקדמים ומקצועיים בפריסה ארצית. אנחנו כאן בשבילכם 24/7 לכל בעיית אינסטלציה.',
+      mainImage: {
+        src: '/images/plumbing-hero.jpg',
+        alt: 'שירותי אינסטלציה מקצועיים'
+      },
+      breadcrumbs: [
+        { label: 'דף הבית', href: '/' },
+        { label: 'שירותי אינסטלציה', href: '/plumbing' }
+      ]
+    },
+    expertData: {
+      title: 'המומחים שלנו',
+      subtitle: 'צוות מקצועי ומנוסה',
+      description: 'הצוות שלנו מורכב ממומחי אינסטלציה מוסמכים עם שנים של ניסיון בתחום',
+      image: {
+        src: '/images/plumbing-expert.jpg',
+        alt: 'צוות המומחים שלנו'
+      },
+      stats: [
+        { value: '15+', label: 'שנות ניסיון', icon: '🏆' },
+        { value: '1000+', label: 'לקוחות מרוצים', icon: '😊' },
+        { value: '24/7', label: 'זמינות', icon: '⚡' }
+      ],
+      features: [
+        { title: 'מקצועיות', description: 'צוות מוסמך ומקצועי' },
+        { title: 'אמינות', description: 'שירות אמין ומהיר' }
+      ]
+    },
+    navigationData: [
+      { id: 'services', label: 'שירותים מובילים', href: '#services' },
+      { id: 'process', label: 'תהליך העבודה', href: '#process' },
+      { id: 'special-services', label: 'שירותים מיוחדים', href: '#special-services' },
+      { id: 'diy', label: 'מדריכי DIY', href: '#diy' },
+      { id: 'materials', label: 'השוואת חומרים', href: '#materials' },
+      { id: 'water-saving', label: 'חיסכון במים', href: '#water-saving' },
+      { id: 'professional', label: 'מידע מקצועי', href: '#professional' },
+      { id: 'green', label: 'אינסטלציה ירוקה', href: '#green' },
+      { id: 'regulations', label: 'חוקים ותקנות', href: '#regulations' },
+      { id: 'bathroom', label: 'שיפוץ אמבטיה', href: '#bathroom' }
+    ],
+    mainTitleData: {
+      title: 'פתרונות אינסטלציה מתקדמים',
+      subtitle: 'שירות מקצועי ואמין',
+      description: 'אנחנו מספקים פתרונות אינסטלציה מתקדמים ומקצועיים לכל סוגי הבעיות. הצוות שלנו מוסמך ומנוסה, ואנחנו מתחייבים לאיכות ולשירות הטוב ביותר.'
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-blue-50">
-      <Header isScrolled={isScrolled} />
-
-      {/* Hero Section */}
-      <motion.section
-        ref={heroRef}
-        style={{ opacity: heroOpacity, scale: heroScale }}
-        className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20"
-      >
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-blue-500/20 to-white/0" />
-          {/* Animated Background Patterns */}
-          <div className="absolute inset-0">
-            {/* Animated Circles */}
-            {Array.from({ length: 3 }).map((_, i) => (
-              <motion.div
-                key={`circle-${i}`}
-                className="absolute rounded-full bg-blue-400/10 backdrop-blur-3xl"
-                style={{
-                  width: `${300 + i * 200}px`,
-                  height: `${300 + i * 200}px`,
-                  right: `${-50 - i * 100}px`,
-                  top: `${50 + i * 50}px`,
-                }}
-                animate={{
-                  scale: [1, 1.2, 1],
-                  rotate: [0, 180, 360],
-                }}
-                transition={{
-                  duration: 20 + i * 5,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-              />
-            ))}
-
-            {/* Floating Icons */}
-            {[
-              { icon: "🔧", size: "text-2xl" },
-              { icon: "💧", size: "text-3xl" },
-              { icon: "🚰", size: "text-2xl" },
-              { icon: "🏠", size: "text-3xl" },
-              { icon: "⚡", size: "text-2xl" },
-            ].map((item, i) => (
-              <motion.div
-                key={`icon-${i}`}
-                className={`absolute ${item.size} opacity-20`}
-                style={{
-                  top: `${Math.random() * 100}%`,
-                  left: `${Math.random() * 100}%`,
-                }}
-                animate={{
-                  y: [0, -50, 0],
-                  opacity: [0.2, 0.3, 0.2],
-                }}
-                transition={{
-                  duration: 5 + Math.random() * 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                {item.icon}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        <div className="container mx-auto px-4 relative">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center max-w-4xl mx-auto"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="inline-block bg-gradient-to-r from-blue-600 to-blue-400 text-white px-8 py-3 rounded-full text-sm font-medium mb-8"
-            >
-              השירותים שלנו
-            </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="text-6xl font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600"
-            >
-              שירותי אינסטלציה, איתור נזילות ושיפוצים
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="text-xl text-gray-600 mb-12 leading-relaxed"
-            >
-              פתרונות מקצועיים ומקיפים לכל צרכי האינסטלציה, איתור נזילות, שיפוצים ומערכות מים מתקדמות
-            </motion.p>
-          </motion.div>
-        </div>
-      </motion.section>
-
-
-      {/* Statistics Section */}
-      <div className="relative py-32 overflow-hidden">
-        {/* Dynamic Background */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-indigo-900 to-blue-900" />
-          <div className="absolute inset-0 bg-[url('/images/circuit-pattern.png')] opacity-5" />
-          
-          {/* Animated Particles */}
-          {Array.from({ length: 20 }).map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-blue-400 rounded-full"
-              style={{
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-              }}
-              animate={{
-                y: [0, -100, 0],
-                opacity: [0, 1, 0],
-              }}
-              transition={{
-                duration: 5 + Math.random() * 5,
-                repeat: Infinity,
-                delay: Math.random() * 5,
-              }}
-            />
-          ))}
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              {
-                number: "20+",
-                label: "שנות ניסיון",
-                description: "ניסיון עשיר בפתרון בעיות אינסטלציה מורכבות",
-                icon: "⭐"
-              },
-              {
-                number: "12,000+",
-                label: "לקוחות מרוצים",
-                description: "המלצות חמות מאלפי לקוחות מרוצים ברחבי הארץ",
-                icon: "👥"
-              },
-              {
-                number: "30",
-                label: "דקות תגובה ממוצע",
-                description: "הגעה מהירה לכל קריאת שירות בחירום",
-                icon: "⚡"
-              },
-              {
-                number: "98.7%",
-                label: "שביעות רצון",
-                description: "אחוז גבוה של לקוחות ממליצים על שירותינו",
-                icon: "🌟"
-              }
-            ].map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="group relative"
-              >
-                {/* Card Background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl backdrop-blur-lg transform group-hover:scale-105 transition-all duration-300" />
-                
-                {/* Glowing Effect */}
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-2xl opacity-0 group-hover:opacity-20 blur transition-all duration-300" />
-                
-                {/* Content */}
-                <div className="relative bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center">
-                  <div className="text-4xl mb-4">{stat.icon}</div>
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    transition={{ type: "spring", stiffness: 100 }}
-                    className="text-5xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-blue-200 to-indigo-200"
-                  >
-                    {stat.number}
-                  </motion.div>
-                  <div className="text-xl font-semibold mb-2 text-white">{stat.label}</div>
-                  <div className="text-blue-200 text-sm leading-relaxed">{stat.description}</div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Interactive Process Timeline */}
-      <div className="py-24">
+    <PlumberLayout {...pageData}>
+      {/* סקשן 1: שירותים מובילים */}
+      <section id="services" className="py-12 md:py-16">
         <div className="container mx-auto px-4">
-          <div className="relative">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">השירותים המובילים שלנו</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
-                step: 1,
-                title: "יצירת קשר",
-                description: "צרו איתנו קשר דרך הטלפון או השאירו פרטים באתר",
-                icon: "📞"
+                title: 'תיקון נזילות',
+                description: 'איתור ותיקון נזילות מקצועי בכל מערכת האינסטלציה, כולל נזילות סמויות ונזילות בצנרת תת-קרקעית',
+                features: [
+                  'איתור נזילות בשיטות מתקדמות',
+                  'תיקון ללא הרס מיותר',
+                  'אחריות לשנה על התיקון'
+                ],
+                price: 'החל מ-200 ₪',
+                arrivalTime: 'תוך שעה',
+                icon: '💧'
               },
               {
-                step: 2,
-                title: "אבחון מקצועי",
-                description: "נבצע בדיקה מקיפה של הבעיה ונציע פתרונות",
-                icon: "🔍"
+                title: 'החלפת צנרת',
+                description: 'החלפת צנרת ישנה בחדשה עם אחריות מלאה, שימוש בחומרים איכותיים העומדים בתקן הישראלי',
+                features: [
+                  'צנרת SP או פקסגול איכותית',
+                  'עבודה מהירה ונקייה',
+                  'אחריות ל-10 שנים'
+                ],
+                price: 'החל מ-1,500 ₪',
+                arrivalTime: 'תיאום מראש',
+                icon: '🔧'
               },
               {
-                step: 3,
-                title: "הצעת מחיר",
-                description: "נציע מחיר הוגן ושקוף לפתרון הבעיה",
-                icon: "💰"
+                title: 'פתיחת סתימות',
+                description: 'פתיחת סתימות מקצועית בכל חלקי הבית, שימוש בציוד מתקדם כולל מצלמה טרמית',
+                features: [
+                  'קבלת צילום וידאו של הסתימה',
+                  'פתרון שורש הבעיה',
+                  'המלצות למניעת סתימות'
+                ],
+                price: 'החל מ-250 ₪',
+                arrivalTime: 'תוך 30 דקות',
+                icon: '🚰'
               },
               {
-                step: 4,
-                title: "ביצוע העבודה",
-                description: "נבצע את העבודה במקצועיות ובמהירות",
-                icon: "🛠️"
+                title: 'שירותי ביוב',
+                description: 'טיפול מקצועי בבעיות ביוב ותשתיות, כולל שטיפת קווים בלחץ מים גבוה וצילום צנרת',
+                features: [
+                  'שטיפת קווים בלחץ',
+                  'צילום צנרת מתקדם',
+                  'פתרונות ארוכי טווח'
+                ],
+                price: 'החל מ-400 ₪',
+                arrivalTime: 'תוך שעתיים',
+                icon: '🏗️'
+              },
+              {
+                title: 'התקנת מערכות',
+                description: 'התקנת מערכות אינסטלציה חדשות, כולל מערכות חכמות לחיסכון במים וניטור צריכה',
+                features: [
+                  'מערכות חכמות לחיסכון',
+                  'התקנה מקצועית',
+                  'תכנון מותאם אישית'
+                ],
+                price: 'הצעת מחיר בהתאם לפרויקט',
+                arrivalTime: 'תיאום מראש',
+                icon: '⚡'
+              },
+              {
+                title: 'שירות חירום',
+                description: 'שירות חירום 24/7 לכל בעיית אינסטלציה, כולל שבתות וחגים, עם צוות זמין ומקצועי',
+                features: [
+                  'זמינות 24/7',
+                  'הגעה מהירה',
+                  'ציוד מקצועי'
+                ],
+                price: 'תוספת 50% בשעות חירום',
+                arrivalTime: 'תוך 30 דקות',
+                icon: '🚨'
+              }
+            ].map((service, index) => (
+              <div key={index} className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+                <div className="text-4xl mb-4">{service.icon}</div>
+                <h3 className="text-xl font-bold mb-2">{service.title}</h3>
+                <p className="text-gray-600 mb-4">{service.description}</p>
+                <ul className="space-y-2 mb-4">
+                  {service.features.map((feature, i) => (
+                    <li key={i} className="flex items-center gap-2 text-gray-600">
+                      <span className="text-green-500">✓</span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <div className="border-t pt-4">
+                  <div className="flex justify-between items-center text-sm text-gray-500">
+                    <span>מחיר: {service.price}</span>
+                    <span>זמן הגעה: {service.arrivalTime}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן 2: למה לבחור בנו */}
+      <section id="why-us" className="py-12 md:py-16 bg-gradient-to-br from-blue-50 to-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">למה לבחור באשף האינסטלציה?</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              {
+                title: 'מקצועיות',
+                description: 'צוות מוסמך עם ניסיון רב',
+                icon: '🏆'
+              },
+              {
+                title: 'זמינות 24/7',
+                description: 'זמינים עבורכם בכל שעה',
+                icon: '⏰'
+              },
+              {
+                title: 'מחירים הוגנים',
+                description: 'תמחור שקוף ללא הפתעות',
+                icon: '💰'
+              },
+              {
+                title: 'אחריות מלאה',
+                description: 'אחריות על כל העבודות',
+                icon: '✅'
+              }
+            ].map((feature, index) => (
+              <div key={index} className="text-center">
+                <div className="text-4xl mb-4">{feature.icon}</div>
+                <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
+                <p className="text-gray-600">{feature.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן 3: תהליך העבודה */}
+      <section id="process" className="py-12 md:py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">תהליך העבודה שלנו</h2>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            {[
+              {
+                step: '1',
+                title: 'יצירת קשר',
+                description: 'התקשרו אלינו לתיאום ביקור',
+                icon: '📞'
+              },
+              {
+                step: '2',
+                title: 'אבחון',
+                description: 'נבצע אבחון מקצועי של הבעיה',
+                icon: '🔍'
+              },
+              {
+                step: '3',
+                title: 'הצעת מחיר',
+                description: 'נציע מחיר הוגן וברור',
+                icon: '💼'
+              },
+              {
+                step: '4',
+                title: 'ביצוע',
+                description: 'נבצע את העבודה במקצועיות',
+                icon: '🛠️'
               }
             ].map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-                className="relative flex items-center mb-12"
-              >
-                <div className="absolute left-0 w-full h-0.5 bg-blue-200"></div>
-                <div className="relative z-10 bg-white rounded-full p-4 shadow-xl">
-                  <div className="text-3xl">{step.icon}</div>
-                </div>
-                <div className="ml-6">
-                  <h3 className="text-xl font-bold">{step.title}</h3>
+              <div key={index} className="relative">
+                <div className="bg-white rounded-xl shadow-lg p-6 text-center relative z-10">
+                  <div className="text-4xl mb-4">{step.icon}</div>
+                  <div className="text-blue-600 font-bold text-xl mb-2">שלב {step.step}</div>
+                  <h3 className="text-xl font-bold mb-2">{step.title}</h3>
                   <p className="text-gray-600">{step.description}</p>
                 </div>
-              </motion.div>
+                {index < 3 && (
+                  <div className="hidden md:block absolute top-1/2 right-0 w-full h-0.5 bg-blue-200 transform translate-x-1/2">
+                    <div className="absolute top-1/2 right-0 w-3 h-3 bg-blue-500 rounded-full transform -translate-y-1/2"></div>
+                  </div>
+                )}
+              </div>
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Testimonials Carousel */}
-      <div className="py-24 bg-gradient-to-br from-gray-50 to-blue-50">
+      {/* סקשן 4: שירותים מיוחדים */}
+      <section id="special-services" className="py-12 md:py-16 bg-gradient-to-br from-blue-900 to-blue-700 text-white">
         <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto"
-          >
-            <AnimatePresence mode="wait">
-              {testimonials.map((testimonial, index) => (
-                activeTestimonial === index && (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    className="bg-white rounded-2xl p-8 shadow-xl relative"
-                  >
-                    <div className="absolute top-4 left-4 flex items-center space-x-2">
-                      <span className="text-blue-600 text-sm">{testimonial.date}</span>
-                      <span className="text-gray-300">|</span>
-                      <span className="text-blue-600 text-sm">{testimonial.service}</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">שירותים מיוחדים</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                title: 'צילום צנרת',
+                description: 'איתור מדויק של בעיות בצנרת באמצעות מצלמה מתקדמת',
+                icon: '📹'
+              },
+              {
+                title: 'שטיפת קווים',
+                description: 'ניקוי יסודי של מערכת האינסטלציה בלחץ מים',
+                icon: '💦'
+              },
+              {
+                title: 'איטום נזילות',
+                description: 'איטום מקצועי של נזילות בשיטות מתקדמות',
+                icon: '🛡️'
+              }
+            ].map((service, index) => (
+              <div key={index} className="bg-white/10 backdrop-blur-lg rounded-xl p-6 hover:bg-white/20 transition-colors">
+                <div className="text-4xl mb-4">{service.icon}</div>
+                <h3 className="text-xl font-bold mb-2">{service.title}</h3>
+                <p className="text-blue-100">{service.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן חדש: מדריכי DIY לתיקונים קטנים */}
+      <section id="diy" className="py-12 md:py-16 bg-gradient-to-br from-gray-50 to-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">מדריכי DIY לתיקונים קטנים</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                title: 'החלפת אטם בברז דולף',
+                difficulty: 'קל',
+                time: '15 דקות',
+                tools: ['מברג', 'מפתח צינורות', 'אטם חדש'],
+                steps: [
+                  'סגירת המים הראשית',
+                  'פירוק ידית הברז',
+                  'החלפת האטם',
+                  'הרכבה מחדש'
+                ],
+                icon: '🔧'
+              },
+              {
+                title: 'פתיחת סתימה בכיור',
+                difficulty: 'קל',
+                time: '10 דקות',
+                tools: ['פומפה', 'חומר לפתיחת סתימות'],
+                steps: [
+                  'שימוש בפומפה',
+                  'הוספת חומר מתאים',
+                  'שטיפה במים חמים'
+                ],
+                icon: '🚰'
+              },
+              {
+                title: 'ניקוי מסנן בראש מקלחת',
+                difficulty: 'קל',
+                time: '5 דקות',
+                tools: ['מברג קטן', 'חומץ'],
+                steps: [
+                  'פירוק ראש המקלחת',
+                  'ניקוי המסנן',
+                  'השריה בחומץ'
+                ],
+                icon: '🚿'
+              }
+            ].map((guide, index) => (
+              <div key={index} className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all">
+                <div className="flex items-center gap-4 mb-4">
+                  <span className="text-4xl">{guide.icon}</span>
+                  <div>
+                    <h3 className="text-xl font-bold">{guide.title}</h3>
+                    <div className="flex gap-4 text-sm text-gray-600">
+                      <span>רמת קושי: {guide.difficulty}</span>
+                      <span>זמן: {guide.time}</span>
                     </div>
-                    <div className="flex justify-end mb-4">
-                      {[...Array(testimonial.rating)].map((_, i) => (
-                        <span key={i} className="text-yellow-400 text-xl">★</span>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-bold mb-2">כלים נדרשים:</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {guide.tools.map((tool, i) => (
+                        <span key={i} className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">
+                          {tool}
+                        </span>
                       ))}
                     </div>
-                    <div className="text-4xl text-blue-600 mb-4">"</div>
-                    <p className="text-xl text-gray-600 mb-6 leading-relaxed">{testimonial.text}</p>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center">
-                        <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-400 rounded-full flex items-center justify-center text-white text-xl font-bold shadow-lg">
-                          {testimonial.name[0]}
-                        </div>
-                        <div className="mr-4">
-                          <div className="font-bold text-gray-800">{testimonial.name}</div>
-                          <div className="text-gray-600 flex items-center">
-                            <span className="text-blue-500 ml-1">📍</span>
-                            {testimonial.location}
-                          </div>
-                        </div>
-                      </div>
-                      <motion.button
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.9 }}
-                        className="text-blue-600 hover:text-blue-700"
-                        onClick={() => setActiveTestimonial((prev) => (prev + 1) % testimonials.length)}
-                      >
-                        <span className="text-2xl">→</span>
-                      </motion.button>
-                    </div>
-                  </motion.div>
-                )
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                  </div>
+                  <div>
+                    <h4 className="font-bold mb-2">שלבי ביצוע:</h4>
+                    <ol className="list-decimal list-inside space-y-1 text-gray-600">
+                      {guide.steps.map((step, i) => (
+                        <li key={i}>{step}</li>
+                      ))}
+                    </ol>
+                  </div>
+                </div>
+                <div className="mt-4 text-center">
+                  <button className="text-blue-600 hover:text-blue-800 font-medium">
+                    צפה במדריך המלא →
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 text-center text-gray-600">
+            <p className="text-sm">* המדריכים מיועדים לתיקונים פשוטים בלבד. במקרה של ספק, תמיד מומלץ להתייעץ עם איש מקצוע.</p>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Service Areas Map */}
-      <div className="py-24">
+      {/* סקשן חדש: השוואת חומרים */}
+      <section id="materials" className="py-12 md:py-16">
         <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <h2 className="text-4xl font-bold">אזורי שירות</h2>
-              <p className="text-xl text-gray-600">
-                אנו מספקים שירות מקצועי ומהיר באזור הצפון והמרכז
-              </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">מדריך להשוואת חומרים וצנרת</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="col-span-1 lg:col-span-3 mb-8">
+              <div className="bg-blue-50 rounded-xl p-6">
+                <h3 className="text-xl font-bold mb-4">איך לבחור את הצנרת המתאימה?</h3>
+                <p className="text-gray-700">בחירת הצנרת המתאימה היא קריטית להצלחת כל פרויקט אינסטלציה. יש להתחשב במספר גורמים כמו: סוג השימוש, תנאי הסביבה, תקציב, ואורך חיים רצוי.</p>
+              </div>
+            </div>
+            
+            {[
+              {
+                type: 'צנרת נחושת',
+                pros: ['עמידות גבוהה', 'מוליכות חום טובה', 'אנטי-בקטריאלי'],
+                cons: ['יקר יחסית', 'דורש התקנה מקצועית', 'רגיש לכימיקלים מסוימים'],
+                bestFor: ['מערכות חימום', 'מים חמים', 'גז'],
+                lifespan: '50+ שנים',
+                price: '₪₪₪₪'
+              },
+              {
+                type: 'צנרת פקסגול',
+                pros: ['גמיש', 'קל להתקנה', 'עמיד בפני קורוזיה'],
+                cons: ['רגיש לקרינת UV', 'לא מתאים לטמפרטורות גבוהות מאוד'],
+                bestFor: ['מים קרים וחמים', 'חימום תת רצפתי'],
+                lifespan: '40-50 שנים',
+                price: '₪₪₪'
+              },
+              {
+                type: 'צנרת PVC',
+                pros: ['זול', 'קל להתקנה', 'עמיד בפני כימיקלים'],
+                cons: ['לא מתאים למים חמים', 'פחות עמיד מחומרים אחרים'],
+                bestFor: ['ביוב', 'ניקוז', 'מים קרים'],
+                lifespan: '30-40 שנים',
+                price: '₪₪'
+              }
+            ].map((material, index) => (
+              <div key={index} className="bg-white rounded-xl shadow-lg p-6">
+                <h3 className="text-xl font-bold mb-4">{material.type}</h3>
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-bold text-green-600 mb-2">יתרונות:</h4>
+                    <ul className="list-disc list-inside space-y-1 text-gray-600">
+                      {material.pros.map((pro, i) => (
+                        <li key={i}>{pro}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-red-600 mb-2">חסרונות:</h4>
+                    <ul className="list-disc list-inside space-y-1 text-gray-600">
+                      {material.cons.map((con, i) => (
+                        <li key={i}>{con}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-blue-600 mb-2">מתאים במיוחד ל:</h4>
+                    <ul className="list-disc list-inside space-y-1 text-gray-600">
+                      {material.bestFor.map((use, i) => (
+                        <li key={i}>{use}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="flex justify-between items-center pt-4 border-t">
+                    <div>
+                      <span className="text-gray-600">אורך חיים:</span>
+                      <span className="font-bold mr-2">{material.lifespan}</span>
+                    </div>
+                    <div>
+                      <span className="text-gray-600">עלות יחסית:</span>
+                      <span className="font-bold mr-2">{material.price}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן חדש: חיסכון במים */}
+      <section id="water-saving" className="py-12 md:py-16 bg-gradient-to-br from-blue-50 to-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">חיסכון במים - טיפים ופתרונות</h2>
+          
+          {/* מונה חיסכון */}
+          <div className="bg-white rounded-xl shadow-lg p-6 mb-12">
+            <div className="text-center">
+              <h3 className="text-2xl font-bold mb-4">כמה אפשר לחסוך?</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="bg-blue-50 rounded-lg p-4">
+                  <div className="text-4xl font-bold text-blue-600 mb-2">30%</div>
+                  <p className="text-gray-600">חיסכון ממוצע בצריכת המים</p>
+                </div>
+                <div className="bg-green-50 rounded-lg p-4">
+                  <div className="text-4xl font-bold text-green-600 mb-2">₪1,200</div>
+                  <p className="text-gray-600">חיסכון שנתי ממוצע</p>
+                </div>
+                <div className="bg-teal-50 rounded-lg p-4">
+                  <div className="text-4xl font-bold text-teal-600 mb-2">50,000</div>
+                  <p className="text-gray-600">ליטרים נחסכים בשנה</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                title: 'חסכמים לברזים',
+                description: 'התקנת חסכמים יכולה להפחית את צריכת המים ב-50%',
+                tips: [
+                  'קל להתקנה עצמית',
+                  'החזר השקעה תוך חודשיים',
+                  'מתאים לרוב סוגי הברזים'
+                ],
+                savings: '50%',
+                icon: '🚰'
+              },
+              {
+                title: 'ראשי מקלחת חסכוניים',
+                description: 'מקלחת חסכונית שומרת על לחץ מים תוך חיסכון משמעותי',
+                tips: [
+                  'שומר על חווית מקלחת טובה',
+                  'חיסכון של עד 9 ליטר לדקה',
+                  'התקנה פשוטה'
+                ],
+                savings: '40%',
+                icon: '🚿'
+              },
+              {
+                title: 'מיכל הדחה דו-כמותי',
+                description: 'מאפשר בחירה בין הדחה מלאה לחלקית',
+                tips: [
+                  'חיסכון של 3-6 ליטר בכל הדחה',
+                  'התקנה מקצועית',
+                  'תקן ישראלי'
+                ],
+                savings: '30%',
+                icon: '🚽'
+              },
+              {
+                title: 'מערכת השקיה חכמה',
+                description: 'בקרת השקיה אוטומטית לפי תנאי מזג האוויר',
+                tips: [
+                  'תכנות לפי שעות וימים',
+                  'חיישני גשם',
+                  'שליטה מרחוק'
+                ],
+                savings: '35%',
+                icon: '🌱'
+              },
+              {
+                title: 'איתור נזילות',
+                description: 'בדיקה תקופתית וטיפול בנזילות נסתרות',
+                tips: [
+                  'בדיקת מונה מים בלילה',
+                  'איתור כתמי רטיבות',
+                  'תיקון מיידי של טפטופים'
+                ],
+                savings: '20%',
+                icon: '💧'
+              },
+              {
+                title: 'מחזור מים אפורים',
+                description: 'שימוש חוזר במים מהמקלחת והכיור להשקיה',
+                tips: [
+                  'מערכת סינון מתקדמת',
+                  'חיסכון משמעותי במים',
+                  'ידידותי לסביבה'
+                ],
+                savings: '45%',
+                icon: '♻️'
+              }
+            ].map((solution, index) => (
+              <div key={index} className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all">
+                <div className="flex items-center gap-4 mb-4">
+                  <span className="text-4xl">{solution.icon}</span>
+                  <div>
+                    <h3 className="text-xl font-bold">{solution.title}</h3>
+                    <span className="text-green-600 font-bold">חיסכון עד {solution.savings}</span>
+                  </div>
+                </div>
+                <p className="text-gray-600 mb-4">{solution.description}</p>
+                <ul className="space-y-2">
+                  {solution.tips.map((tip, i) => (
+                    <li key={i} className="flex items-center gap-2 text-gray-600">
+                      <span className="text-green-500">✓</span>
+                      {tip}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <button className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors">
+              קבל ייעוץ חינם לחיסכון במים
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן 5: מידע מקצועי */}
+      <section id="professional" className="py-12 md:py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">מידע מקצועי</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-gray-50 rounded-xl p-6">
+              <h3 className="text-xl font-bold mb-4">המלצות לתחזוקת מערכת האינסטלציה</h3>
+              <div className="space-y-6">
+                <div>
+                  <h4 className="font-semibold text-blue-800 mb-2">בדיקות תקופתיות</h4>
+                  <ul className="space-y-2">
+                    <li className="flex items-center gap-2">
+                      <span className="text-blue-500">✓</span>
+                      <div>
+                        <span className="font-medium">בדיקת לחץ מים: </span>
+                        <span className="text-gray-600">מדידה חודשית, לחץ תקין: 2.5-4 בר</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-blue-500">✓</span>
+                      <div>
+                        <span className="font-medium">בדיקת צנרת: </span>
+                        <span className="text-gray-600">סריקה חצי שנתית לאיתור נזילות וקורוזיה</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-blue-500">✓</span>
+                      <div>
+                        <span className="font-medium">ניקוי מסננים: </span>
+                        <span className="text-gray-600">ניקוי רבעוני של מסנני ברזים ומקלחות</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-blue-800 mb-2">טיפול מונע</h4>
+                  <ul className="space-y-2">
+                    <li className="flex items-center gap-2">
+                      <span className="text-blue-500">✓</span>
+                      <div>
+                        <span className="font-medium">מערכת ביוב: </span>
+                        <span className="text-gray-600">שטיפת קווים שנתית בלחץ של 120-150 בר</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-blue-500">✓</span>
+                      <div>
+                        <span className="font-medium">דוד שמש: </span>
+                        <span className="text-gray-600">ניקוי אבנית כל 18 חודשים</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-blue-500">✓</span>
+                      <div>
+                        <span className="font-medium">בידוד צנרת: </span>
+                        <span className="text-gray-600">בדיקת תקינות שנתית, עובי מינימלי 9 מ"מ</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gray-50 rounded-xl p-6">
+              <h3 className="text-xl font-bold mb-4">זיהוי ואבחון בעיות נפוצות</h3>
+              <div className="space-y-6">
+                <div>
+                  <h4 className="font-semibold text-red-800 mb-2">סימני אזהרה מיידיים</h4>
+                  <ul className="space-y-2">
+                    <li className="flex items-center gap-2">
+                      <span className="text-red-500">⚠️</span>
+                      <div>
+                        <span className="font-medium">רעשים מהצנרת: </span>
+                        <span className="text-gray-600">נקישות מעל 60 דציבל מעידות על לחץ מים גבוה</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-red-500">⚠️</span>
+                      <div>
+                        <span className="font-medium">לחץ מים חלש: </span>
+                        <span className="text-gray-600">מתחת ל-2 בר דורש בדיקה מיידית</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-red-500">⚠️</span>
+                      <div>
+                        <span className="font-medium">שינוי בצבע המים: </span>
+                        <span className="text-gray-600">מעיד על קורוזיה בצנרת או חדירת חלודה</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-orange-800 mb-2">בעיות מתפתחות</h4>
+                  <ul className="space-y-2">
+                    <li className="flex items-center gap-2">
+                      <span className="text-orange-500">⚠️</span>
+                      <div>
+                        <span className="font-medium">עליה בחשבון המים: </span>
+                        <span className="text-gray-600">שינוי של מעל 20% דורש בדיקת נזילות</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-orange-500">⚠️</span>
+                      <div>
+                        <span className="font-medium">סתימות חוזרות: </span>
+                        <span className="text-gray-600">יותר מ-3 סתימות בחודש מצביעות על בעיה מבנית</span>
+                      </div>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-orange-500">⚠️</span>
+                      <div>
+                        <span className="font-medium">ריח ביוב: </span>
+                        <span className="text-gray-600">מעיד על אוורור לקוי או סדקים בצנרת</span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* מידע טכני נוסף */}
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-blue-50 rounded-xl p-6">
+              <h4 className="font-bold text-lg mb-4">תקנים ישראליים רלוונטיים</h4>
+              <ul className="space-y-2 text-gray-700">
+                <li>• ת"י 1205 - מתקני תברואה</li>
+                <li>• ת"י 5452 - איכות מי שתייה</li>
+                <li>• ת"י 4476 - מערכות שרברבות</li>
+              </ul>
+            </div>
+            <div className="bg-green-50 rounded-xl p-6">
+              <h4 className="font-bold text-lg mb-4">חיסכון וייעול</h4>
+              <ul className="space-y-2 text-gray-700">
+                <li>• חסכמים תקניים: חיסכון של 30-50%</li>
+                <li>• בידוד צנרת: חיסכון של 20-30% באנרגיה</li>
+                <li>• מערכות חכמות: התראה על נזילות בזמן אמת</li>
+              </ul>
+            </div>
+            <div className="bg-purple-50 rounded-xl p-6">
+              <h4 className="font-bold text-lg mb-4">אורך חיים צפוי</h4>
+              <ul className="space-y-2 text-gray-700">
+                <li>• צנרת נחושת: 50+ שנים</li>
+                <li>• צנרת פקסגול: 40-50 שנים</li>
+                <li>• צנרת PVC: 30-40 שנים</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן 6: אזורי שירות */}
+      <section id="areas" className="py-12 md:py-16 bg-gradient-to-br from-gray-50 to-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">אזורי שירות</h2>
+          
+          {/* מפת אזורי שירות */}
+          <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <div className="aspect-w-16 aspect-h-9 mb-6">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d107178.95106522589!2d34.9421011754172!3d32.79754523099668!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151dba4c750de845%3A0xc35d23982a81529a!2z15fXmdek15Q!5e0!3m2!1siw!2sil!4v1647887774745!5m2!1siw!2sil"
+                className="w-full h-full rounded-lg"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <p className="text-center text-gray-600 mb-4">אנחנו מספקים שירותי אינסטלציה מקצועיים בכל אזור חיפה והקריות</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                city: 'חיפה',
+                areas: ['הדר', 'כרמל', 'נווה שאנן', 'קריית חיים'],
+                arrivalTime: '15-30 דקות',
+                services: ['שירות 24/7', 'טיפול בנזילות', 'החלפת צנרת'],
+                specialServices: 'שירותי חירום זמינים 24/7',
+                icon: '🏢'
+              },
+              {
+                city: 'קריות',
+                areas: ['קריית ביאליק', 'קריית מוצקין', 'קריית ים', 'קריית אתא'],
+                arrivalTime: '20-35 דקות',
+                services: ['פתיחת סתימות', 'איתור נזילות', 'שיפוץ אמבטיה'],
+                specialServices: 'מחירים מיוחדים לתושבי הקריות',
+                icon: '🏘️'
+              },
+              {
+                city: 'נשר',
+                areas: ['רמות יצחק', 'גבעת עמוס', 'תל חנן'],
+                arrivalTime: '25-40 דקות',
+                services: ['תיקוני צנרת', 'התקנת דודים', 'שיפוץ מקלחות'],
+                specialServices: 'שירות מותאם לבנייה ותיקה',
+                icon: '🏭'
+              },
+              {
+                city: 'טירת הכרמל',
+                areas: ['גלי כרמל', 'רמת חן', 'קריית עמל'],
+                arrivalTime: '30-45 דקות',
+                services: ['החלפת צנרת', 'טיפול בביוב', 'התקנת מערכות'],
+                specialServices: 'מומחיות בבניינים רבי קומות',
+                icon: '🌅'
+              },
+              {
+                city: 'עכו',
+                areas: ['העיר העתיקה', 'צפון', 'דרום'],
+                arrivalTime: '35-50 דקות',
+                services: ['שיקום צנרת', 'טיפול במשאבות', 'איטום רטיבות'],
+                specialServices: 'התמחות במבנים היסטוריים',
+                icon: '🏰'
+              },
+              {
+                city: 'נהריה',
+                areas: ['מרכז', 'עין שרה', 'גבעת אוסישקין'],
+                arrivalTime: '40-55 דקות',
+                services: ['תיקון נזילות', 'החלפת צנרת', 'התקנת מערכות'],
+                specialServices: 'פתרונות לבתים צמודי קרקע',
+                icon: '🌊'
+              }
+            ].map((area, index) => (
+              <div key={index} className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-4xl">{area.icon}</span>
+                  <div>
+                    <h3 className="text-xl font-bold">{area.city}</h3>
+                    <p className="text-gray-500">זמן הגעה: {area.arrivalTime}</p>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-semibold text-blue-800 mb-2">שכונות עיקריות:</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {area.areas.map((subArea, i) => (
+                        <span key={i} className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">
+                          {subArea}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <h4 className="font-semibold text-green-800 mb-2">שירותים זמינים:</h4>
+                    <ul className="space-y-1">
+                      {area.services.map((service, i) => (
+                        <li key={i} className="flex items-center gap-2 text-gray-600">
+                          <span className="text-green-500">✓</span>
+                          {service}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  
+                  <div className="border-t pt-4">
+                    <h4 className="font-semibold text-purple-800 mb-2">שירות מיוחד:</h4>
+                    <p className="text-gray-600">{area.specialServices}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <p className="text-gray-600 mb-4">לא מצאת את האזור שלך? צור קשר ונשמח לבדוק אם אנחנו מגיעים לאזורך</p>
+            <button className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors">
+              בדוק זמינות באזורך
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן 7: שאלות נפוצות */}
+      <section id="faq" className="py-12 md:py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">שאלות נפוצות</h2>
+          <div className="max-w-3xl mx-auto space-y-6">
+            {[
+              {
+                question: 'כמה עולה קריאת שירות?',
+                answer: 'מחיר קריאת שירות מתחיל מ-150 ₪ בשעות היום ו-250 ₪ בלילה. המחיר הסופי נקבע לפי סוג הבעיה, מורכבות התיקון, והחלפים הנדרשים. אנו מספקים הצעת מחיר מפורטת לפני תחילת העבודה.',
+                category: 'מחירים'
+              },
+              {
+                question: 'איזה סוג צנרת מומלץ להתקין בבית?',
+                answer: 'ההמלצה שלנו היא צנרת SP או פקסגול, שמציעות את היחס הטוב ביותר בין עלות לאיכות. צנרת SP עמידה לאורך שנים, קלה להתקנה ועמידה בפני קורוזיה. אורך החיים הצפוי הוא 50 שנה, והיא עומדת בתקן הישראלי 5433.',
+                category: 'טכני'
+              },
+              {
+                question: 'מה כולל שירות איתור נזילות?',
+                answer: 'שירות איתור נזילות כולל: 1) סריקה ראשונית עם מצלמה תרמית 2) בדיקת לחץ מים 3) שימוש במכשור אקוסטי מתקדם 4) צילום צנרת במידת הצורך. התהליך לוקח בין שעה לשעתיים ומאפשר איתור מדויק של הנזילה ללא הרס מיותר.',
+                category: 'טכני'
+              },
+              {
+                question: 'האם אתם נותנים אחריות?',
+                answer: 'כן, אנחנו מספקים אחריות מקיפה: שנה על תיקוני נזילות, 10 שנים על החלפת צנרת, ו-3 חודשים על פתיחת סתימות. האחריות מגובה בתעודה כתובה ומכסה את העבודה והחלקים שהותקנו.',
+                category: 'שירות'
+              },
+              {
+                question: 'מה ההבדל בין סתימה רגילה לסתימה מורכבת?',
+                answer: 'סתימה רגילה נמצאת בצנרת הפנימית של הבית וניתנת לפתיחה עם ציוד בסיסי תוך 30-60 דקות. סתימה מורכבת נמצאת בקווים ראשיים או דורשת שימוש בציוד מיוחד כמו קפיץ חשמלי או מכונת לחץ מים. זמן הטיפול יכול להגיע ל-3 שעות.',
+                category: 'טכני'
+              },
+              {
+                question: 'כמה זמן לוקח להחליף צנרת בדירה?',
+                answer: 'החלפת צנרת מלאה בדירה ממוצעת (3-4 חדרים) אורכת 3-5 ימי עבודה. התהליך כולל: יום להכנות והגנה על הריהוט, 2-3 ימים לעבודות האינסטלציה עצמן, ויום לסגירת הקירות וניקיון. אנו עובדים במקביל בכמה חדרים כדי לקצר את משך העבודה.',
+                category: 'טכני'
+              },
+              {
+                question: 'האם אתם עובדים בשבת?',
+                answer: 'כן, אנחנו מספקים שירותי חירום 24/7 כולל שבתות וחגים. בשבת וחג אנו מטפלים רק במקרי חירום כמו פיצוץ צינור או הצפה, עם תוספת תשלום של 50%. שירותים רגילים מתבצעים בימי חול.',
+                category: 'שירות'
+              },
+              {
+                question: 'איך מונעים היווצרות אבנית בצנרת?',
+                answer: 'למניעת אבנית אנו ממליצים על: 1) התקנת מרכך מים במערכת המים הראשית 2) שימוש בפילטר מקדים 3) ניקוי תקופתי של ראשי ברזים ומקלחות 4) שמירה על טמפרטורת דוד לא גבוהה מ-60 מעלות. אנו מציעים גם טיפול מונע שנתי להסרת אבנית קיימת.',
+                category: 'תחזוקה'
+              }
+            ].map((faq, index) => (
+              <div key={index} className="bg-white rounded-xl shadow-md p-6">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className={`text-sm font-medium px-3 py-1 rounded-full ${
+                    faq.category === 'טכני' ? 'bg-blue-100 text-blue-800' :
+                    faq.category === 'מחירים' ? 'bg-green-100 text-green-800' :
+                    faq.category === 'שירות' ? 'bg-purple-100 text-purple-800' :
+                    'bg-orange-100 text-orange-800'
+                  }`}>
+                    {faq.category}
+                  </span>
+                </div>
+                <h3 className="text-xl font-bold mb-2">{faq.question}</h3>
+                <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן חדש: מדריך לבחירת אינסטלטור */}
+      <section id="plumber-guide" className="py-12 md:py-16 bg-gradient-to-br from-gray-50 to-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">איך לבחור אינסטלטור מקצועי?</h2>
+          
+          {/* רשימת בדיקה */}
+          <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <h3 className="text-xl font-bold mb-6 text-blue-800">רשימת בדיקה לפני בחירת אינסטלטור</h3>
+              <div className="space-y-4">
+                {[
+                  'רישיון והסמכות מקצועיות',
+                  'ביטוח מקצועי ואחריות',
+                  'ניסיון וותק בתחום',
+                  'המלצות מלקוחות קודמים',
+                  'שקיפות במחירים',
+                  'זמינות ומהירות תגובה',
+                  'אחריות על העבודה'
+                ].map((item, index) => (
+                  <div key={index} className="flex items-center gap-3">
+                    <span className="text-green-500 text-xl">✓</span>
+                    <span className="text-gray-700">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <h3 className="text-xl font-bold mb-6 text-red-800">סימני אזהרה - למה לשים לב</h3>
+              <div className="space-y-4">
+                {[
+                  'מחירים נמוכים באופן חשוד',
+                  'חוסר שקיפות במחירים',
+                  'אי מתן אחריות בכתב',
+                  'היעדר המלצות או ביקורות',
+                  'אי הצגת תעודות הסמכה',
+                  'תקשורת לקויה',
+                  'איחורים תכופים'
+                ].map((item, index) => (
+                  <div key={index} className="flex items-center gap-3">
+                    <span className="text-red-500 text-xl">⚠️</span>
+                    <span className="text-gray-700">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* שאלות מומלצות */}
+          <div className="bg-blue-50 rounded-xl p-8 mb-12">
+            <h3 className="text-2xl font-bold text-center mb-8">שאלות חשובות לשאול לפני בחירת אינסטלטור</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  question: 'כמה שנות ניסיון יש לך?',
+                  why: 'ניסיון מעיד על מקצועיות ואמינות'
+                },
+                {
+                  question: 'האם יש לך רישיון והסמכות?',
+                  why: 'חשוב לוודא עבודה עם איש מקצוע מוסמך'
+                },
+                {
+                  question: 'האם אתה נותן אחריות?',
+                  why: 'אחריות מעידה על ביטחון באיכות העבודה'
+                },
+                {
+                  question: 'מה כולל המחיר?',
+                  why: 'חשוב להבין את כל העלויות מראש'
+                },
+                {
+                  question: 'כמה זמן תיקח העבודה?',
+                  why: 'תכנון זמנים נכון חשוב להצלחת הפרויקט'
+                },
+                {
+                  question: 'האם יש לך ביטוח?',
+                  why: 'ביטוח מגן עליך במקרה של תקלות'
+                }
+              ].map((item, index) => (
+                <div key={index} className="bg-white rounded-lg p-4 shadow">
+                  <h4 className="font-bold text-blue-800 mb-2">{item.question}</h4>
+                  <p className="text-sm text-gray-600">{item.why}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן חדש: אינסטלציה ירוקה */}
+      <section id="green" className="py-12 md:py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">אינסטלציה ירוקה וחסכונית</h2>
+          
+          {/* מידע על חיסכון */}
+          <div className="bg-green-50 rounded-xl p-8 mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+              <div>
+                <div className="text-4xl font-bold text-green-600 mb-2">40%</div>
+                <p className="text-gray-700">חיסכון בצריכת המים</p>
+              </div>
+              <div>
+                <div className="text-4xl font-bold text-green-600 mb-2">30%</div>
+                <p className="text-gray-700">חיסכון בחשבון החשמל</p>
+              </div>
+              <div>
+                <div className="text-4xl font-bold text-green-600 mb-2">50%</div>
+                <p className="text-gray-700">הפחתת פליטת גזי חממה</p>
+              </div>
+            </div>
+          </div>
+
+          {/* פתרונות ירוקים */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                title: 'מערכות סולאריות',
+                description: 'חימום מים באמצעות אנרגיית השמש',
+                features: [
+                  'חיסכון משמעותי בחשמל',
+                  'ידידותי לסביבה',
+                  'תחזוקה מינימלית'
+                ],
+                icon: '☀️'
+              },
+              {
+                title: 'מחזור מים אפורים',
+                description: 'שימוש חוזר במים ממקלחות וכיורים',
+                features: [
+                  'חיסכון במים',
+                  'הפחתת עומס על מערכת הביוב',
+                  'מתאים להשקיה'
+                ],
+                icon: '♻️'
+              },
+              {
+                title: 'מערכות חכמות',
+                description: 'בקרה וניטור חכם של צריכת המים',
+                features: [
+                  'זיהוי נזילות בזמן אמת',
+                  'שליטה מרחוק',
+                  'התראות חריגה'
+                ],
+                icon: '🤖'
+              },
+              {
+                title: 'ברזים חסכוניים',
+                description: 'ברזים עם חיישנים וחסכמים',
+                features: [
+                  'הפחתת בזבוז מים',
+                  'היגיינה משופרת',
+                  'קל להתקנה'
+                ],
+                icon: '🚰'
+              },
+              {
+                title: 'בידוד צנרת',
+                description: 'בידוד מתקדם לצנרת מים חמים',
+                features: [
+                  'חיסכון באנרגיה',
+                  'מניעת איבוד חום',
+                  'הגנה על הצנרת'
+                ],
+                icon: '🔧'
+              },
+              {
+                title: 'איסוף מי גשמים',
+                description: 'מערכות לאיסוף וניצול מי גשמים',
+                features: [
+                  'חיסכון במים',
+                  'מתאים להשקיה',
+                  'ידידותי לסביבה'
+                ],
+                icon: '🌧️'
+              }
+            ].map((solution, index) => (
+              <div key={index} className="bg-white rounded-xl shadow-lg p-6">
+                <div className="flex items-center gap-4 mb-4">
+                  <span className="text-4xl">{solution.icon}</span>
+                  <h3 className="text-xl font-bold">{solution.title}</h3>
+                </div>
+                <p className="text-gray-600 mb-4">{solution.description}</p>
+                <ul className="space-y-2">
+                  {solution.features.map((feature, i) => (
+                    <li key={i} className="flex items-center gap-2 text-gray-600">
+                      <span className="text-green-500">✓</span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן חדש: חוקים ותקנות */}
+      <section id="regulations" className="py-12 md:py-16 bg-gradient-to-br from-gray-50 to-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">חוקים ותקנות באינסטלציה</h2>
+          
+          {/* תקנים עיקריים */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <h3 className="text-xl font-bold mb-6 text-blue-800">תקנים ישראליים חשובים</h3>
+              <div className="space-y-4">
+                {[
+                  'ת"י 1205 - מתקני תברואה',
+                  'ת"י 158 - צינורות פלדה',
+                  'ת"י 349 - צינורות נחושת',
+                  'ת"י 4476 - מערכות שרברבות',
+                  'ת"י 5433 - מערכות נקזים'
+                ].map((standard, index) => (
+                  <div key={index} className="flex items-center gap-3">
+                    <span className="text-blue-500">📋</span>
+                    <span className="text-gray-700">{standard}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <h3 className="text-xl font-bold mb-6 text-blue-800">דרישות רישוי והסמכה</h3>
+              <div className="space-y-4">
+                {[
+                  'רישיון משרד העבודה',
+                  'הסמכת מתקין גז מוסמך',
+                  'אישור עבודה בגובה',
+                  'ביטוח אחריות מקצועית',
+                  'היתרי בנייה לשינויים מבניים'
+                ].map((requirement, index) => (
+                  <div key={index} className="flex items-center gap-3">
+                    <span className="text-blue-500">✔️</span>
+                    <span className="text-gray-700">{requirement}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* הנחיות חשובות */}
+          <div className="bg-blue-50 rounded-xl p-8">
+            <h3 className="text-2xl font-bold text-center mb-8">הנחיות חשובות לעבודות אינסטלציה</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  title: 'מרחקי בטיחות',
+                  content: 'שמירה על מרחקים תקניים בין מערכות שונות'
+                },
+                {
+                  title: 'איכות חומרים',
+                  content: 'שימוש בחומרים העומדים בתקן הישראלי'
+                },
+                {
+                  title: 'בטיחות בעבודה',
+                  content: 'עמידה בכללי בטיחות ושימוש בציוד מגן'
+                },
+                {
+                  title: 'תיעוד ובקרה',
+                  content: 'תיעוד כל השינויים והעבודות שבוצעו'
+                },
+                {
+                  title: 'אישורי רשויות',
+                  content: 'קבלת אישורים נדרשים לפני ביצוע שינויים'
+                },
+                {
+                  title: 'בדיקות תקופתיות',
+                  content: 'ביצוע בדיקות תקופתיות למערכות'
+                }
+              ].map((item, index) => (
+                <div key={index} className="bg-white rounded-lg p-4 shadow">
+                  <h4 className="font-bold text-blue-800 mb-2">{item.title}</h4>
+                  <p className="text-sm text-gray-600">{item.content}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן חדש: מדריך לשיפוץ חדר אמבטיה */}
+      <section id="bathroom" className="py-12 md:py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">המדריך המקיף לשיפוץ חדר אמבטיה</h2>
+
+          {/* שלבי התכנון */}
+          <div className="max-w-4xl mx-auto mb-12">
+            <h3 className="text-2xl font-bold mb-6">שלבי תכנון השיפוץ</h3>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              {[
+                {
+                  step: '1',
+                  title: 'תכנון ועיצוב',
+                  content: 'בחירת סגנון, צבעים וחומרים',
+                  icon: '📐'
+                },
+                {
+                  step: '2',
+                  title: 'תקציב',
+                  content: 'הגדרת תקציב ותעדוף עבודות',
+                  icon: '💰'
+                },
+                {
+                  step: '3',
+                  title: 'בחירת קבלנים',
+                  content: 'בחירת אנשי מקצוע מתאימים',
+                  icon: '👷'
+                },
+                {
+                  step: '4',
+                  title: 'ביצוע',
+                  content: 'ניהול וביצוע העבודות',
+                  icon: '🏗️'
+                }
+              ].map((phase, index) => (
+                <div key={index} className="bg-white rounded-xl shadow-lg p-6 text-center">
+                  <div className="text-4xl mb-4">{phase.icon}</div>
+                  <div className="text-blue-600 font-bold mb-2">שלב {phase.step}</div>
+                  <h4 className="font-bold mb-2">{phase.title}</h4>
+                  <p className="text-gray-600 text-sm">{phase.content}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* טיפים חשובים */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <h3 className="text-xl font-bold mb-6">טיפים לחיסכון בעלויות</h3>
               <ul className="space-y-4">
-                {serviceAreas.map((area, index) => (
-                  <motion.li
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="flex items-center space-x-3"
-                  >
-                    <span className="text-blue-500">•</span>
-                    <span>{area}</span>
-                  </motion.li>
+                {[
+                  'תכנון מדויק של מיקום כלים סניטריים',
+                  'שימוש בחומרים איכותיים אך במחיר סביר',
+                  'שמירה על תשתיות קיימות במידת האפשר',
+                  'בחירת אריחים בגדלים סטנדרטיים',
+                  'תכנון נכון של תאורה טבעית'
+                ].map((tip, index) => (
+                  <li key={index} className="flex items-center gap-3">
+                    <span className="text-green-500">💡</span>
+                    <span className="text-gray-700">{tip}</span>
+                  </li>
                 ))}
               </ul>
             </div>
-            <div className="relative h-[400px] rounded-2xl overflow-hidden">
-              {/* Add your map component here */}
+
+            <div className="bg-white rounded-xl shadow-lg p-6">
+              <h3 className="text-xl font-bold mb-6">נקודות חשובות לתשומת לב</h3>
+              <ul className="space-y-4">
+                {[
+                  'איטום מקצועי של הרצפה והקירות',
+                  'אוורור נכון של החדר',
+                  'תכנון נקודות חשמל בטיחותיות',
+                  'שיפועים נכונים לניקוז',
+                  'גישה נוחה לצנרת לתחזוקה עתידית'
+                ].map((point, index) => (
+                  <li key={index} className="flex items-center gap-3">
+                    <span className="text-red-500">⚠️</span>
+                    <span className="text-gray-700">{point}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Emergency Services */}
-      <div className="py-24 bg-gradient-to-br from-red-600 to-red-700 text-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto">
-            <motion.div
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              className="text-6xl mb-8"
-            >
-              🚨
-            </motion.div>
-            <h2 className="text-4xl font-bold mb-6">שירותי חירום 24/7</h2>
-            <p className="text-xl mb-8">
-              נתקלתם בבעיית אינסטלציה דחופה? אנחנו כאן בשבילכם 24 שעות ביממה, 7 ימים בשבוע
-            </p>
-            <motion.a
-              href="tel:052-4516082"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-block bg-white text-red-600 px-8 py-4 rounded-xl font-bold hover:bg-red-50 transition-all"
-            >
-              חייגו עכשיו לשירות חירום
-            </motion.a>
-          </div>
-        </div>
-      </div>
-
-      {/* Professional Expertise Section */}
-      <div className="relative py-32 overflow-hidden">
-        {/* Dynamic Background */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-900/90 to-indigo-900/90" />
-          <div className="absolute inset-0 bg-[url('/images/pattern-bg.png')] opacity-5" />
-          
-          {/* Animated Shapes */}
-          <motion.div
-            animate={{
-              scale: [1, 1.2, 1],
-              rotate: [0, 90, 0],
-              opacity: [0.1, 0.2, 0.1]
-            }}
-            transition={{ duration: 15, repeat: Infinity }}
-            className="absolute top-0 right-0 w-96 h-96 bg-blue-400 rounded-full filter blur-3xl opacity-10"
-          />
-          <motion.div
-            animate={{
-              scale: [1, 1.3, 1],
-              rotate: [0, -90, 0],
-              opacity: [0.1, 0.15, 0.1]
-            }}
-            transition={{ duration: 20, repeat: Infinity }}
-            className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-400 rounded-full filter blur-3xl opacity-10"
-          />
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="inline-block"
-            >
-              <span className="text-blue-300 text-sm font-semibold tracking-wider uppercase mb-4 block">
-                המומחיות שלנו
-              </span>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                פרויקטים מורכבים ועבודות בקנה מידה גדול
-              </h2>
-              <p className="text-xl text-blue-100 leading-relaxed">
-                ניסיון עשיר בביצוע פרויקטים מאתגרים ומערכות מתקדמות
-              </p>
-            </motion.div>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                title: "מערכות מסחריות",
-                description: "התקנה ותחזוקה של מערכות אינסטלציה מתקדמות בקניונים ומרכזי מסחר",
-                icon: "🏢",
-                features: [
-                  "מערכות אינסטלציה לקניונים",
-                  "תשתיות מים למרכזי מסחר",
-                  "מערכות ביוב מסחריות",
-                  "תחזוקה שוטפת"
-                ]
-              },
-              {
-                title: "בנייני מגורים",
-                description: "שדרוג והחלפת מערכות אינסטלציה בבניינים רבי קומות",
-                icon: "🏗️",
-                features: [
-                  "החלפת צנרת ראשית",
-                  "שדרוג תשתיות מים",
-                  "טיפול במערכות ביוב",
-                  "התקנת מערכות סינון"
-                ]
-              },
-              {
-                title: "פרויקטים מיוחדים",
-                description: "ביצוע פרויקטים מורכבים הדורשים מומחיות ייחודית",
-                icon: "⚡",
-                features: [
-                  "מערכות מים מתקדמות",
-                  "פתרונות אינסטלציה חכמים",
-                  "מערכות חיסכון במים",
-                  "פתרונות ירוקים"
-                ]
-              }
-            ].map((category, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-                className="group relative bg-white/10 backdrop-blur-lg rounded-2xl p-8 hover:bg-white/15 transition-all duration-300"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-white/0 rounded-2xl transform group-hover:scale-105 transition-transform duration-300" />
-                <div className="relative z-10">
-                  <div className="text-4xl mb-6">{category.icon}</div>
-                  <h3 className="text-2xl font-bold text-white mb-4">{category.title}</h3>
-                  <p className="text-blue-100 mb-6 leading-relaxed">{category.description}</p>
-                  <ul className="space-y-3">
-                    {category.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center text-blue-200">
-                        <span className="text-blue-400 mr-2">✓</span>
-                        {feature}
+          {/* מפרט טכני */}
+          <div className="bg-gray-50 rounded-xl p-8">
+            <h3 className="text-2xl font-bold text-center mb-8">מפרט טכני מומלץ</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  category: 'צנרת',
+                  items: [
+                    'צנרת SP או פקסגול',
+                    'בידוד תרמי לצנרת חמה',
+                    'ברזי ניתוק נגישים'
+                  ]
+                },
+                {
+                  category: 'איטום',
+                  items: [
+                    'שכבת איטום כפולה',
+                    'יריעות איטום תקניות',
+                    'איטום סביב חדירות צנרת'
+                  ]
+                },
+                {
+                  category: 'אביזרים',
+                  items: [
+                    'ברזים חסכוניים',
+                    'מוצרים עם תו תקן',
+                    'אחריות יצרן מלאה'
+                  ]
+                }
+              ].map((spec, index) => (
+                <div key={index} className="bg-white rounded-lg p-4 shadow">
+                  <h4 className="font-bold text-blue-800 mb-4">{spec.category}</h4>
+                  <ul className="space-y-2">
+                    {spec.items.map((item, i) => (
+                      <li key={i} className="flex items-center gap-2 text-gray-600">
+                        <span className="text-blue-500">•</span>
+                        {item}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-400 to-indigo-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 rounded-b-2xl" />
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="mt-16 text-center">
-            <Link href="/contact">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-gradient-to-r from-blue-400 to-indigo-400 text-white px-8 py-4 rounded-xl font-bold hover:from-blue-500 hover:to-indigo-500 transition-all duration-300 shadow-lg hover:shadow-xl"
-              >
-                לשיחת ייעוץ על הפרויקט שלכם
-              </motion.button>
-            </Link>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-
-      {/* Add ServicesSection */}
-      <ServicesSection services={defaultServices} serviceCategories={defaultServiceCategories} />
-      <ServiceAreasSection />
-      <PricingSection />
-      <PlumberAreas />
-      <PlumberServices />
-      <PlumberPrice />
-      <PlumberGallery />
-      <BotAndCall />
-      <ProfessionalDictionary />
-      <Footer />
-    </div>
+      </section>
+    </PlumberLayout>
   );
 }

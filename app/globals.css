@@ -178,3 +178,12 @@ html {
 .animate-wave-slow {
   animation: wave-slow 12s ease-in-out infinite;
 }
+
+/* Hide only the Trustindex widget that appears at the bottom of the page */
+footer ~ .ti-widget,  /* ווידג'ט שמופיע אחרי הפוטר */
+#main-footer ~ .ti-widget, /* ווידג'ט שמופיע אחרי הפוטר לפי ID */
+body > .ti-widget:last-of-type /* הווידג'ט האחרון בדף */ {
+  display: none !important;
+}
+
+/* Remove the mobile hiding code completely */

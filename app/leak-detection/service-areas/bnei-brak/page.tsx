@@ -178,23 +178,13 @@ export default function BneiBrakLeakDetection() {
       href: "#process"
     },
     {
-      id: "service-areas",
-      label: "אזורי שירות",
-      href: "#service-areas"
-    },
-    {
       id: "faq",
       label: "שאלות נפוצות",
       href: "#faq"
     },
     {
-      id: "reviews",
-      label: "המלצות לקוחות",
-      href: "#reviews"
-    },
-    {
       id: "tips",
-      label: "טיפים למניעת נזילות",
+      label: "טיפים למניעה",
       href: "#tips"
     },
     {
@@ -212,11 +202,6 @@ export default function BneiBrakLeakDetection() {
       label: "בטיחות מים",
       href: "#safety"
     },
-    {
-      id: "contact",
-      label: "צור קשר",
-      href: "#contact"
-    }
   ];
 
   return (

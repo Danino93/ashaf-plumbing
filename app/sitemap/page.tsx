@@ -13,7 +13,7 @@ export default function SitemapPage() {
     { id: "center", title: "איתור נזילות במרכז", icon: FaMapMarkerAlt, count: 15 },
     { id: "plumbing", title: "שירותי אינסטלציה", icon: FaWrench, count: 20 },
     { id: "heaters", title: "דודי שמש וחשמל", icon: FaSun, count: 14 },
-    { id: "detection", title: "שירותי איתור נזילות", icon: GiWaterDrop, count: 21 },
+    { id: "detection", title: "שירותי איתור נזילות", icon: GiWaterDrop, count: 20 },
     { id: "areas", title: "אזורי שירות אינסטלטור", icon: FaMapMarkerAlt, count: 14 },
     { id: "professional", title: "אינסטלטור מקצועי", icon: FaUserTie, count: 8 },
     { id: "problems", title: "בעיות אינסטלציה", icon: FaExclamationTriangle, count: 9 },
@@ -246,7 +246,6 @@ export default function SitemapPage() {
                 <li><Link href="/leak-detection/gas" className="hover:text-blue-400 transition-colors">איתור נזילות בגז</Link></li>
                 <li><Link href="/leak-detection/non-destructive" className="hover:text-blue-400 transition-colors">איתור נזילות ללא הרס</Link></li>
                 <li><Link href="/leak-detection/moisture" className="hover:text-blue-400 transition-colors">איתור רטיבות</Link></li>
-                <li><Link href="/leak-detection/pricing" className="hover:text-blue-400 transition-colors">מחירון איתור נזילות</Link></li>
                 <li><Link href="/leak-detection/thermographic" className="hover:text-blue-400 transition-colors">סקירה טרמוגרפית</Link></li>
                 <li><Link href="/leak-detection/under-floor" className="hover:text-blue-400 transition-colors">ייבוש תת ריצפתי</Link></li>
                 <li><Link href="/leak-detection/water-pipes" className="hover:text-blue-400 transition-colors">איתור נזילות בצנרת מים</Link></li>

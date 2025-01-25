@@ -3,6 +3,8 @@
 import React, { useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import Script from 'next/script';
+import BlogComponent from './blog/blogcompon-in';
 
 export default function LeakDetectionGallery() {
   // יצירת מערך קבוע של נקודות עם מיקומים
@@ -94,6 +96,21 @@ export default function LeakDetectionGallery() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+            {/* Trustindex Widget Container */}
+            <section className="py-16 bg-white w-full">
+        <div className="w-full">
+          <Script
+            src="https://cdn.trustindex.io/loader.js?473ba4b7410699555b50ea4c53"
+            strategy="afterInteractive"
+          />
+          <div 
+            className="trustindex-widget"
+            data-src="https://cdn.trustindex.io/loader.js?473ba4b7410699555b50ea4c53"
+            data-widget-id="473ba4b7410699555b50ea4c53"
+            style={{ width: '100%', height: '350px', overflow: 'hidden' }}
+          />
         </div>
       </section>
 
@@ -424,6 +441,13 @@ export default function LeakDetectionGallery() {
           </div>
         </div>
       </section>
+
+      {/* Blog Section */}
+      <BlogComponent 
+        categories={['leak-detection', 'plumbing', 'tips']}
+        defaultCategory="leak-detection"
+        showAllButton={true}
+      />
     </>
   );
 } 

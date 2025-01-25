@@ -58,7 +58,7 @@ export default function Footer() {
             transform: `translateY(${isSticky ? '0' : '0'}px)`,
             transition: 'transform 0.3s ease-out'
           }}
-          className={`bg-gradient-to-br from-gray-900/80 via-blue-900/80 to-gray-900/80 backdrop-blur-lg rounded-2xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.3)] border border-white/10 p-6 transform transition-all duration-300 group z-50`}
+          className={`hidden md:block bg-gradient-to-br from-gray-900/80 via-blue-900/80 to-gray-900/80 backdrop-blur-lg rounded-2xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.3)] border border-white/10 p-6 transform transition-all duration-300 group z-50`}
           whileHover={{
             scale: 1.02,
             transition: { duration: 0.3, ease: "easeOut" },
@@ -384,7 +384,7 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="grid md:grid-cols-6 gap-4 mr-[22rem]"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-8 mr-0 md:mr-[22rem]"
           >
             {/* איתור נזילות בצפון */}
             <motion.div
@@ -891,13 +891,13 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="border-t border-white/10 mt-8 pt-6 text-center mr-[22rem]"
+            className="border-t border-white/10 mt-8 pt-6 text-center mr-0 md:mr-[22rem]"
           >
-            <div className="flex justify-center gap-4 mb-6 flex-wrap">
+            <div className="flex justify-center gap-2 md:gap-4 mb-6 flex-wrap px-2">
               <Link href="/about">
                 <motion.span
                   whileHover={{ color: "#60A5FA" }}
-                  className="text-gray-400 cursor-pointer mx-3"
+                  className="text-gray-400 cursor-pointer mx-1 md:mx-3 text-sm md:text-base"
                 >
                   קצת עלינו
                 </motion.span>
@@ -905,7 +905,7 @@ export default function Footer() {
               <Link href="/articles">
                 <motion.span
                   whileHover={{ color: "#60A5FA" }}
-                  className="text-gray-400 cursor-pointer mx-3"
+                  className="text-gray-400 cursor-pointer mx-1 md:mx-3 text-sm md:text-base"
                 >
                   מאמרים
                 </motion.span>
@@ -913,7 +913,7 @@ export default function Footer() {
               <Link href="/golden-album">
                 <motion.span
                   whileHover={{ color: "#60A5FA" }}
-                  className="text-gray-400 cursor-pointer mx-3"
+                  className="text-gray-400 cursor-pointer mx-1 md:mx-3 text-sm md:text-base"
                 >
                   אלבום הזהב
                 </motion.span>
@@ -921,7 +921,7 @@ export default function Footer() {
               <Link href="/pricing">
                 <motion.span
                   whileHover={{ color: "#60A5FA" }}
-                  className="text-gray-400 cursor-pointer mx-3"
+                  className="text-gray-400 cursor-pointer mx-1 md:mx-3 text-sm md:text-base"
                 >
                   כמה עולה?
                 </motion.span>
@@ -929,7 +929,7 @@ export default function Footer() {
               <Link href="/sitemap">
                 <motion.span
                   whileHover={{ color: "#60A5FA" }}
-                  className="text-gray-400 cursor-pointer mx-3"
+                  className="text-gray-400 cursor-pointer mx-1 md:mx-3 text-sm md:text-base"
                 >
                   מפת אתר
                 </motion.span>
@@ -937,7 +937,7 @@ export default function Footer() {
               <Link href="/terms">
                 <motion.span
                   whileHover={{ color: "#60A5FA" }}
-                  className="text-gray-400 cursor-pointer mx-3"
+                  className="text-gray-400 cursor-pointer mx-1 md:mx-3 text-sm md:text-base"
                 >
                   תנאי שימוש
                 </motion.span>
@@ -945,7 +945,7 @@ export default function Footer() {
               <Link href="/privacy">
                 <motion.span
                   whileHover={{ color: "#60A5FA" }}
-                  className="text-gray-400 cursor-pointer mx-3"
+                  className="text-gray-400 cursor-pointer mx-1 md:mx-3 text-sm md:text-base"
                 >
                   מדיניות פרטיות
                 </motion.span>
@@ -953,7 +953,7 @@ export default function Footer() {
               <Link href="/accessibility">
                 <motion.span
                   whileHover={{ color: "#60A5FA" }}
-                  className="text-gray-400 cursor-pointer mx-3"
+                  className="text-gray-400 cursor-pointer mx-1 md:mx-3 text-sm md:text-base"
                 >
                   הצהרת נגישות
                 </motion.span>

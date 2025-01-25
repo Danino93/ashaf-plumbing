@@ -49,7 +49,6 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
     { href: "/leak-detection/gas-leak", text: "איתור נזילות בגז" },
     { href: "/leak-detection/non-destructive", text: "איתור נזילות ללא הרס" },
     { href: "/leak-detection/moisture", text: "איתור רטיבות" },
-    { href: "/leak-detection/Leakage-price", text: "מחירון איתור נזילות" },
     { href: "/leak-detection/thermographic", text: "סקירה טרמוגרפית" },
     { href: "/leak-detection/underfloor-drying", text: "ייבוש תת ריצפתי" },
     { href: "/leak-detection/water-pipe", text: "איתור נזילות בצנרת מים" },

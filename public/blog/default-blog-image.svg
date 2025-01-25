@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- רקע גרדיאנט -->
+  <defs>
+    <linearGradient id="gradient" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    
+    <!-- גרדיאנט לאפקט זוהר -->
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- רקע -->
+  <rect width="800" height="600" fill="url(#gradient)"/>
+  
+  <!-- אפקט זוהר -->
+  <circle cx="400" cy="300" r="200" fill="url(#glow)"/>
+  
+  <!-- עיטורים -->
+  <path d="M0 100 Q 400 150, 800 100" stroke="#60A5FA" stroke-width="1" stroke-opacity="0.2"/>
+  <path d="M0 500 Q 400 450, 800 500" stroke="#60A5FA" stroke-width="1" stroke-opacity="0.2"/>
+  
+  <!-- אייקון מרכזי -->
+  <g transform="translate(300, 200)">
+    <!-- צינור ראשי -->
+    <path d="M100 50 
+             L150 50 
+             A20 20 0 0 1 150 90
+             L50 90
+             A20 20 0 0 1 50 50
+             L100 50" 
+          stroke="#E2E8F0" 
+          stroke-width="6"
+          fill="none"/>
+    
+    <!-- ברז -->
+    <path d="M100 90 
+             L100 130
+             L120 130
+             L120 150
+             L80 150
+             L80 130
+             L100 130" 
+          stroke="#E2E8F0" 
+          stroke-width="6"
+          fill="none"/>
+    
+    <!-- טיפות מים -->
+    <g transform="translate(100, 160)">
+      <path d="M0 0 Q10 30 20 0" stroke="#60A5FA" stroke-width="4" fill="none">
+        <animate attributeName="d" 
+                 dur="2s" 
+                 values="M0 0 Q10 30 20 0;M0 0 Q10 40 20 0;M0 0 Q10 30 20 0" 
+                 repeatCount="indefinite"/>
+      </path>
+      <path d="M-20 10 Q-10 40 0 10" stroke="#60A5FA" stroke-width="4" fill="none">
+        <animate attributeName="d" 
+                 dur="2s" 
+                 values="M-20 10 Q-10 40 0 10;M-20 10 Q-10 50 0 10;M-20 10 Q-10 40 0 10" 
+                 repeatCount="indefinite"
+                 begin="0.5s"/>
+      </path>
+      <path d="M20 10 Q30 40 40 10" stroke="#60A5FA" stroke-width="4" fill="none">
+        <animate attributeName="d" 
+                 dur="2s" 
+                 values="M20 10 Q30 40 40 10;M20 10 Q30 50 40 10;M20 10 Q30 40 40 10" 
+                 repeatCount="indefinite"
+                 begin="1s"/>
+      </path>
+    </g>
+  </g>
+  
+  <!-- כותרת -->
+  <g transform="translate(400, 400)">
+    <rect x="-150" y="-30" width="300" height="60" 
+          fill="#1E293B" rx="10"/>
+    <text x="0" y="0" 
+          font-family="Arial, sans-serif" 
+          font-size="28" 
+          fill="#E2E8F0" 
+          text-anchor="middle"
+          dominant-baseline="middle"
+          font-weight="bold">
+      אשף האינסטלציה
+    </text>
+    <text x="0" y="25" 
+          font-family="Arial, sans-serif" 
+          font-size="16" 
+          fill="#60A5FA" 
+          text-anchor="middle"
+          dominant-baseline="middle">
+      מאמרים מקצועיים
+    </text>
+  </g>
+</svg> 

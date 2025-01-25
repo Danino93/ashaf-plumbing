@@ -46,7 +46,6 @@ export default async function ArticlePage() {
       <div className="min-h-screen">
         <MDXArticle 
           source={mdxSource} 
-          frontmatter={frontmatter}
           navigation={navigation}
         />
       </div>

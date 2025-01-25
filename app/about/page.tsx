@@ -12,6 +12,8 @@ import 'leaflet/dist/leaflet.css';
 import { Icon } from 'leaflet';
 import dynamic from 'next/dynamic';
 import DarkGradientLayout from "../components/layouts/DarkGradientLayout";
+import Logo from "../components/logo";
+import BlogPage from "../components/blog/BlogPage";
 
 const Map = dynamic(
   () => import('@/app/components/Map'),
@@ -45,20 +47,25 @@ const markerIcon = new Icon({
 // Service areas data
 const serviceAreas = [
   {
-    name: "אזור הצפון",
-    center: [32.8191, 35.0661], // קואורדינטות של חיפה
-    cities: ["חיפה", "נשר", "טירת הכרמל", "עכו", "כרמיאל", "צפת"],
-    mountains: ["הר הכרמל", "רכס הגליל", "הר מירון"],
-    response: "45 דקות",
+    name: "אזור חיפה והקריות",
+    center: [32.8191, 35.0661],
+    cities: ["חיפה", "קרית אתא", "קרית ביאליק", "קרית מוצקין", "קרית ים", "נשר", "טירת הכרמל"],
+    response: "30 דקות",
     color: "#3B82F6"
   },
   {
-    name: "אזור המרכז",
-    center: [32.0853, 34.7818], // קואורדינטות של תל אביב
-    cities: ["תל אביב", "פתח תקווה", "הוד השרון", "כפר סבא", "ראש העין"],
-    mountains: ["הרי השומרון", "הרי ירושלים"],
-    response: "30 דקות",
+    name: "אזור הצפון",
+    center: [32.9216, 35.2908],
+    cities: ["עכו", "כרמיאל", "נהריה", "קרית שמונה", "צפת", "טבריה"],
+    response: "45 דקות",
     color: "#6366F1"
+  },
+  {
+    name: "אזור חדרה והסביבה",
+    center: [32.4370, 34.9197],
+    cities: ["חדרה", "פרדס חנה", "אור עקיבא", "בנימינה", "זכרון יעקב", "קיסריה"],
+    response: "45 דקות",
+    color: "#8B5CF6"
   }
 ];
 
@@ -116,11 +123,12 @@ export default function About() {
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-indigo-500 transform rotate-3 rounded-2xl" />
                   <div className="relative bg-gray-900/50 backdrop-blur-xl p-6 rounded-2xl border border-white/10">
                     <Image
-                      src="/about/team.jpg"
-                      alt="הצוות שלנו"
+                      src="/images/ashaf-van.png"
+                      alt="אשף האינסטלציה - הרכב שלנו"
                       width={600}
                       height={400}
                       className="rounded-xl"
+                      priority
                     />
                   </div>
                 </div>
@@ -137,12 +145,13 @@ export default function About() {
                     הסיפור שלנו
                   </div>
                   <h2 className="text-4xl font-bold mb-6 text-blue-100">
-                    15 שנות מקצועיות ושירות
+                    מקצוענות, שירות ואמינות
                   </h2>
                   <p className="text-gray-300 leading-relaxed">
-                    אשף האינסטלציה נוסד מתוך אמונה פשוטה - כל אחד ראוי לקבל שירותי אינסטלציה
-                    מקצועיים, אמינים ובמחיר הוגן. לאורך השנים, צברנו ניסיון עשיר בטיפול במגוון
-                    רחב של בעיות אינסטלציה, החל מתיקונים פשוטים ועד לפרויקטים מורכבים.
+                    אשף האינסטלציה הוקמה מתוך חזון להביא בשורה חדשה לעולם האינסטלציה והשיפוצים. 
+                    אנחנו מאמינים שכל לקוח זכאי לקבל שירות מקצועי, אמין ובמחיר הוגן. 
+                    הצוות שלנו מורכב ממיטב אנשי המקצוע בתחומם, כל אחד מומחה בתחומו, 
+                    ויחד אנחנו מספקים פתרון כולל לכל צרכי הבית והעסק.
                   </p>
                 </div>
               </motion.div>
@@ -175,32 +184,32 @@ export default function About() {
                 {
                   icon: "🎯",
                   title: "מקצועיות",
-                  description: "צוות מיומן ומקצועי עם הכשרה מתמדת בטכנולוגיות החדשות ביותר",
+                  description: "צוות מיומן ומקצועי עם ניסיון עשיר בכל תחומי האינסטלציה והשיפוצים",
                 },
                 {
                   icon: "⚡",
                   title: "זמינות ומהירות",
-                  description: "מענה מהיר ומקצועי 24/7 לכל קריאה",
+                  description: "שירות מהיר ומקצועי 24/7, כולל שירותי חירום",
                 },
                 {
                   icon: "🤝",
-                  title: "אמינות ושקיפות",
-                  description: "עבודה בשקיפות מלאה מול הלקוח, כולל הסבר מפורט על כל שלב",
+                  title: "יחס אישי",
+                  description: "ליווי אישי ומקצועי לכל אורך הדרך, תוך הקפדה על שקיפות מלאה",
                 },
                 {
                   icon: "💪",
                   title: "אחריות מלאה",
-                  description: "אחריות על כל עבודה שאנחנו מבצעים",
+                  description: "אחריות מלאה על כל העבודות שלנו, עם דגש על איכות ודיוק",
                 },
                 {
                   icon: "💡",
-                  title: "חדשנות",
-                  description: "שימוש בטכנולוגיות מתקדמות לאיתור וטיפול בבעיות",
+                  title: "פתרונות מתקדמים",
+                  description: "שימוש בטכנולוגיות חדישות ומתקדמות לאיתור וטיפול בבעיות",
                 },
                 {
                   icon: "❤️",
-                  title: "שירות אישי",
-                  description: "יחס אישי ומותאם לכל לקוח ולקוח",
+                  title: "שביעות רצון",
+                  description: "המטרה שלנו היא 100% שביעות רצון של הלקוחות שלנו",
                 },
               ].map((value, index) => (
                 <motion.div
@@ -240,26 +249,68 @@ export default function About() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-4 gap-8">
               {[
                 {
-                  name: "יוסי כהן",
-                  role: "מנכ\"ל ומייסד",
-                  image: "/team/yossi.jpg",
-                  description: "20 שנות ניסיון בתחום האינסטלציה",
+                  name: "אלירן דנינו",
+                  role: "מנכ\"ל ומייסד החברה",
+                  description: "מנהל ומייסד החברה, מוביל את הצוות המקצועי",
                 },
                 {
-                  name: "דוד לוי",
-                  role: "ראש צוות טכני",
-                  image: "/team/david.jpg",
-                  description: "מומחה לאיתור נזילות מתקדם",
+                  name: "מיכאל אוחיון",
+                  role: "רצף בחסד עליון",
+                  description: "מומחה בעבודות ריצוף ואריחים",
                 },
                 {
-                  name: "רונן ישראלי",
-                  role: "מנהל שירות לקוחות",
-                  image: "/team/ronen.jpg",
-                  description: "אחראי על חווית לקוח מושלמת",
+                  name: "עומר ביטון",
+                  role: "הנדימן",
+                  description: "מומחה רב-תחומי לכל סוגי התיקונים",
                 },
+                {
+                  name: "שמעון אוחנה",
+                  role: "שפכטליסט אומן",
+                  description: "מומחה לעבודות גימור וטיח",
+                },
+                {
+                  name: "דוד דהן",
+                  role: "סמנכ\"ל בכיר",
+                  description: "אחראי על ניהול הפרויקטים והצוותים",
+                },
+                {
+                  name: "מורדי נחמיאס",
+                  role: "מנעולן מורשה",
+                  description: "מומחה לפריצת מנעולים ומערכות אבטחה",
+                },
+                {
+                  name: "ניסים לוי ויוסף חיים",
+                  role: "נגרות ועיצוב עץ",
+                  description: "מומחים לעבודות נגרות ועיצוב בעץ",
+                },
+                {
+                  name: "נתנאל",
+                  role: "מומחה מקלחונים",
+                  description: "התקנה ותיקון של מקלחונים",
+                },
+                {
+                  name: "מיכאל",
+                  role: "בעל מקצוע מעולם אחר",
+                  description: "מומחה רב-תחומי",
+                },
+                {
+                  name: "קורל דנינו",
+                  role: "מנהלת יחסי ציבור ומדיה",
+                  description: "אחראית על התקשורת והמדיה החברתית",
+                },
+                {
+                  name: "יעקב כהן",
+                  role: "חשמלאי מוסמך",
+                  description: "מומחה לעבודות חשמל",
+                },
+                {
+                  name: "רועי דהן",
+                  role: "מנהל צוות צפון",
+                  description: "אחראי על פעילות החברה באזור הצפון",
+                }
               ].map((member, index) => (
                 <motion.div
                   key={index}
@@ -267,21 +318,24 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-gray-900/50 backdrop-blur-xl rounded-2xl overflow-hidden group border border-white/10 hover:border-blue-500/50 transition-all"
+                  className="text-center p-6"
                 >
-                  <div className="relative h-64">
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-300"
+                  <div className="mb-4">
+                    <Logo
+                      width={120}
+                      height={120}
+                      enablePathGlow={true}
+                      enableEyeGlow={true}
+                      enableColorShift={true}
+                      pathColor="#3b82f6"
+                      eyeColor="#3b82f6"
+                      animationDuration={3}
+                      className="mx-auto"
                     />
                   </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold mb-2 text-blue-100">{member.name}</h3>
-                    <div className="text-blue-400 mb-4">{member.role}</div>
-                    <p className="text-gray-300">{member.description}</p>
-                  </div>
+                  <h3 className="text-xl font-bold mb-2 text-blue-100">{member.name}</h3>
+                  <div className="text-blue-400 mb-4">{member.role}</div>
+                  <p className="text-gray-300">{member.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -431,33 +485,33 @@ export default function About() {
               {/* Timeline Items */}
               {[
                 {
-                  year: "2008",
-                  title: "תחילת הדרך",
-                  description: "הקמת החברה מתוך חזון לספק שירותי אינסטלציה מקצועיים ואמינים",
+                  year: "2015",
+                  title: "הקמת החברה",
+                  description: "הקמת אשף האינסטלציה עם חזון של שירות מקצועי ואמין",
                   icon: "🚀",
                 },
                 {
-                  year: "2012",
+                  year: "2017",
                   title: "הרחבת השירותים",
-                  description: "הוספת שירותי איתור נזילות מתקדמים והרחבת צוות המומחים",
+                  description: "הוספת שירותי שיפוצים ועבודות גמר מקצועיות",
                   icon: "📈",
                 },
                 {
-                  year: "2015",
-                  title: "חדשנות טכנולוגית",
-                  description: "הטמעת טכנולוגיות מתקדמות לאיתור נזילות וצילום צנרת",
+                  year: "2019",
+                  title: "צמיחה והתפתחות",
+                  description: "הרחבת צוות המומחים והוספת שירותים מתקדמים",
                   icon: "💡",
                 },
                 {
-                  year: "2018",
-                  title: "הרחבה ארצית",
-                  description: "פריסת שירות ארצית והקמת מוקד שירות 24/7",
+                  year: "2021",
+                  title: "פריסה ארצית",
+                  description: "הרחבת השירות לאזורים נוספים בארץ",
                   icon: "🌍",
                 },
                 {
                   year: "2023",
-                  title: "מובילי השוק",
-                  description: "מעל 10,000 לקוחות מרוצים וצוות של 20 מומחים מקצועיים",
+                  title: "חדשנות ומצוינות",
+                  description: "שדרוג השירותים והטמעת טכנולוגיות חדשות",
                   icon: "👑",
                 },
               ].map((item, index) => (
@@ -521,32 +575,32 @@ export default function About() {
             <div className="grid md:grid-cols-4 gap-8">
               {[
                 {
-                  number: 15000,
+                  number: 5000,
                   suffix: "+",
-                  label: "קריאות שירות",
-                  icon: "🔧",
-                  description: "טופלו בהצלחה",
-                },
-                {
-                  number: 98,
-                  suffix: "%",
-                  label: "שביעות רצון",
+                  label: "לקוחות מרוצים",
                   icon: "😊",
-                  description: "לקוחות מרוצים",
+                  description: "פרויקטים מוצלחים",
                 },
                 {
                   number: 30,
                   suffix: "דק׳",
                   label: "זמן תגובה",
                   icon: "⚡",
-                  description: "ממוצע לקריאה",
+                  description: "בממוצע לקריאות חירום",
                 },
                 {
-                  number: 50,
+                  number: 20,
+                  suffix: "+",
+                  label: "אנשי צוות",
+                  icon: "👥",
+                  description: "מומחים מקצועיים",
+                },
+                {
+                  number: 30,
                   suffix: "+",
                   label: "ערים",
                   icon: "🌍",
-                  description: "אזורי שירות",
+                  description: "באזור השירות שלנו",
                 },
               ].map((stat, index) => (
                 <motion.div
@@ -598,18 +652,18 @@ export default function About() {
             <div className="grid md:grid-cols-3 gap-8">
               {[
                 {
+                  region: "חיפה והקריות",
+                  cities: ["חיפה", "קרית אתא", "קרית ביאליק", "קרית מוצקין", "קרית ים", "נשר", "טירת הכרמל"],
+                  icon: "🏢",
+                },
+                {
                   region: "צפון",
-                  cities: ["חיפה", "קריות", "נהריה", "עכו", "יקנעם", "נשר", "טבעון", "רמת ישי", "כרמיאל", "טירת הכרמל", "מעלות", "שלומי", "נוף הגליל", "עתלית"],
+                  cities: ["עכו", "כרמיאל", "נהריה", "קרית שמונה", "צפת", "טבריה", "מגדל העמק", "עפולה"],
                   icon: "🌲",
                 },
                 {
-                  region: "מרכז",
-                  cities: ["נתניה", "חדרה", "קיסריה", "אור עקיבא", "בנימינה", "הרצליה", "תל אביב", "בת ים", "חולון", "רמת גן", "גבעתיים", "בני ברק", "הוד השרון", "כפר סבא", "רעננה"],
-                  icon: "🌆",
-                },
-                {
-                  region: "שרון",
-                  cities: ["רעננה", "כפר סבא", "הוד השרון", "רמת השרון", "הרצליה", "נתניה", "חדרה", "פרדס חנה", "זכרון יעקב"],
+                  region: "חדרה והסביבה",
+                  cities: ["חדרה", "פרדס חנה", "אור עקיבא", "בנימינה", "זכרון יעקב", "קיסריה", "גבעת עדה"],
                   icon: "🌅",
                 },
               ].map((area, index) => (
@@ -667,22 +721,22 @@ export default function About() {
               {[
                 {
                   title: "רישיון קבלן רשום",
-                  description: "קבלן רשום בפנקס הקבלנים",
+                  description: "קבלן רשום בפנקס הקבלנים - רישיון מספר 141618",
                   icon: "📜",
                 },
                 {
                   title: "הסמכת משרד העבודה",
-                  description: "מוסמך לעבודות אינסטלציה",
+                  description: "מוסמך לעבודות אינסטלציה סניטרית ומערכות מים",
                   icon: "🔧",
                 },
                 {
-                  title: "תקן ISO 9001",
-                  description: "עמידה בתקני איכות בינלאומיים",
-                  icon: "🌟",
+                  title: "הסמכת איתור נזילות",
+                  description: "מוסמך לאיתור נזילות מתקדם עם ציוד טכנולוגי",
+                  icon: "💧",
                 },
                 {
                   title: "הסמכת בטיחות",
-                  description: "עמידה בתקני בטיחות מחמירים",
+                  description: "עמידה בתקני בטיחות מחמירים ועבודה בגובה",
                   icon: "🛡️",
                 },
               ].map((cert, index) => (
@@ -708,6 +762,61 @@ export default function About() {
             </div>
           </div>
         </section>
+
+        {/* Contact Information Section */}
+        <section className="py-20 relative overflow-hidden">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.5 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                className="inline-block bg-blue-500/20 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-blue-500/20"
+              >
+                צור קשר
+              </motion.div>
+              <h2 className="text-4xl font-bold mb-6 text-blue-100">
+                פרטי התקשרות
+              </h2>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="bg-gray-900/50 backdrop-blur-xl p-8 rounded-2xl border border-white/10 hover:border-blue-500/50 transition-all group"
+              >
+                <div className="text-4xl mb-4 transform group-hover:scale-110 transition-transform">📍</div>
+                <h3 className="text-xl font-bold mb-2 text-blue-100">כתובת</h3>
+                <p className="text-gray-300">רחוב זבולון 8 קרית אתא, ישראל</p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="bg-gray-900/50 backdrop-blur-xl p-8 rounded-2xl border border-white/10 hover:border-blue-500/50 transition-all group"
+              >
+                <div className="text-4xl mb-4 transform group-hover:scale-110 transition-transform">📞</div>
+                <h3 className="text-xl font-bold mb-2 text-blue-100">טלפון</h3>
+                <p className="text-gray-300">052-451-6082</p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="bg-gray-900/50 backdrop-blur-xl p-8 rounded-2xl border border-white/10 hover:border-blue-500/50 transition-all group"
+              >
+                <div className="text-4xl mb-4 transform group-hover:scale-110 transition-transform">📧</div>
+                <h3 className="text-xl font-bold mb-2 text-blue-100">דואר אלקטרוני</h3>
+                <p className="text-gray-300">danino93@gmail.com</p>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+        <BlogPage />
       </DarkGradientLayout>
     </>
   );

@@ -9,6 +9,7 @@ import Footer from '@/app/components/Footer';
 import Link from 'next/link';
 import ErrorBoundary from '@/app/components/ErrorBoundary';
 import DarkGradientLayout from '@/app/components/layouts/DarkGradientLayout';
+import BlogPage from "../components/blog/BlogPage";
 
 // המלצות לקוחות
 const testimonials = [
@@ -795,7 +796,7 @@ export default function Gallery() {
           </section>
 
           <BotAndCall />
-          <Footer />
+          <BlogPage />
         </div>
       </DarkGradientLayout>
     </ErrorBoundary>

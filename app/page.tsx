@@ -1,598 +1,397 @@
-"use client";
+'use client'
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import Script from 'next/script';
-import Link from 'next/link';
+import HomeLayout from './components/layouts/HomeLayout';
 import Header from './components/Header';
-import ChatBot from './components/ChatBot';
-import Logo from './components/logo';  // הוספת ייבוא הלוגו
+import Script from 'next/script';
+import { metadata } from './metadata';
+import Blogcompon from './components/blog/blogcompon';
+// הוספת סגנונות מותאמים אישית עבור ההדר בדף הראשי
+const headerStyles = {
+  background: 'transparent',
+  transition: 'background-color 0.3s ease',
+};
 
-// הוספת אנימציות גלובליות
+const scrolledHeaderStyles = {
+  background: 'rgb(17 24 39)', // gray-900
+  boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+  transition: 'all 0.3s ease',
+};
+
+// אנימציות
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6 }
 };
 
-const staggerContainer = {
-  animate: {
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
-
-const pulseAnimation = {
-  scale: [1, 1.05, 1],
-  transition: {
-    duration: 2,
-    repeat: Infinity
-  }
-};
-
-export default function PremiumPlumbingPage() {
-  const [emergency] = useState({
-    isActive: true,
-    timeLeft: "03:45:22"
-  });
-
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [selectedFaq, setSelectedFaq] = useState<number | null>(null);
-  const [selectedTip, setSelectedTip] = useState<number | null>(null);
-  const [isTableOfContentsOpen, setIsTableOfContentsOpen] = useState(false);
+export default function HomePage() {
+  const [isMounted, setIsMounted] = useState(false);
+  const [isHeaderScrolled, setIsHeaderScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-
-  // אנימציית רקע דינמית
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: e.clientX,
-        y: e.clientY
-      });
-    };
+    setIsMounted(true);
     
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-      setShowScrollTop(window.scrollY > 500);
+      const scrollTop = window.scrollY;
+      setIsHeaderScrolled(scrollTop > 50);
+      setShowScrollTop(scrollTop > 500);
       
       // חישוב אחוז הגלילה
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
-      const scrollTop = window.scrollY;
       const scrollPercentage = (scrollTop / (documentHeight - windowHeight)) * 100;
       setScrollProgress(Math.min(scrollPercentage, 100));
     };
+    
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    setDimensions({
-      width: window.innerWidth,
-      height: window.innerHeight
-    });
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
+  if (!isMounted) {
+    return null;
+  }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-blue-50 relative overflow-hidden">
-      {/* Animated Background Elements */}
-      <div className="fixed inset-0 pointer-events-none">
+    <HomeLayout>
+      {/* Scroll Progress Bar */}
         <motion.div
-          className="absolute w-[500px] h-[500px] rounded-full bg-blue-500/10 blur-3xl"
-          animate={{
-            x: mousePosition.x - 250,
-            y: mousePosition.y - 250,
-          }}
-          transition={{ type: "spring", damping: 30, stiffness: 50 }}
-        />
-        <motion.div
-          className="absolute w-[300px] h-[300px] rounded-full bg-red-500/10 blur-3xl"
-          animate={{
-            x: mousePosition.x - 150,
-            y: mousePosition.y - 150,
-          }}
-          transition={{ type: "spring", damping: 20, stiffness: 40, delay: 0.1 }}
-        />
-      </div>
+        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 z-50 origin-left"
+        style={{ scaleX: scrollProgress / 100 }}
+      />
 
-      {/* Floating Particles */}
-      <div className="fixed inset-0 pointer-events-none">
-        {Array.from({ length: 50 }).map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-2 h-2 bg-blue-500/20 rounded-full"
-            initial={{ x: Math.random() * dimensions.width, y: -20 }}
+      {/* Scroll to Top Button */}
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="fixed bottom-8 left-8 z-50 bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition-colors"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            </svg>
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      <div className="fixed top-0 left-0 right-0 z-50">
+        <Header isScrolled={isHeaderScrolled} isDarkMode={true} />
+      </div>
+      
+      {/* Title and Statistics Section */}
+        <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+        className="relative max-w-3xl mx-auto mt-20 mb-24 text-center"
+      >
+        <motion.div
+          className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-lg blur opacity-25"
+          animate={{
+            scale: [1, 1.1, 1],
+            opacity: [0.25, 0.5, 0.25],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        <div className="relative flex flex-col items-center">
+          <h1 className="text-6xl md:text-8xl font-bold mb-6">
+            <span className="relative inline-block">
+              <motion.span
+                className="absolute -inset-2 bg-gradient-to-r from-blue-600/30 to-cyan-500/30 rounded-lg blur-xl"
             animate={{
-              y: dimensions.height + 20,
-              x: `calc(${Math.random() * 100}vw)`,
+                  scale: [1, 1.2, 1],
+                  opacity: [0.3, 0.6, 0.3],
             }}
             transition={{
-              duration: Math.random() * 5 + 5,
+                  duration: 3,
               repeat: Infinity,
-              ease: "linear",
-              delay: Math.random() * 5,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Header - קבוע */}
-      <Header isScrolled={isScrolled} />
-
-      {/* Hero Section - חלק ראשי */}
-      <section className="min-h-screen relative overflow-hidden bg-gradient-to-br from-gray-900 via-blue-900 to-blue-800">
-        {/* Logo Animation */}
-        <motion.div 
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="absolute top-32 left-1/2 transform -translate-x-1/2 z-20 w-full px-4 md:px-0 md:w-auto"
-        >
-          <Logo width={300} height={300} className="filter drop-shadow-lg mx-auto md:mx-0" />
-        </motion.div>
-
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581578731548-c64695cc6952')] bg-cover bg-center opacity-10" />
-          <div className="absolute inset-0 bg-gradient-to-r from-gray-900/95 to-blue-900/95" />
-          <div className="absolute inset-0">
-            <div className="h-full w-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-500/10 via-transparent to-transparent" />
-          </div>
+                  ease: "easeInOut",
+                }}
+              />
+              <span className="relative bg-clip-text text-transparent bg-gradient-to-r from-blue-100 via-blue-200 to-blue-100 drop-shadow-lg">
+                אשף האינסטלציה
+              </span>
+            </span>
+          </h1>
           
-          {/* Pattern Overlay */}
-          <div className="absolute inset-0" style={{ 
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234A90E2' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-            opacity: 0.1
-          }} />
-        </div>
+          {/* Strong Value Proposition */}
+          <h2 className="text-3xl md:text-4xl text-blue-100 mb-12">
+            פתרון מהיר לכל בעיית אינסטלציה - מגיעים תוך שעה!
+          </h2>
 
-        {/* Trust Badges - חדש */}
-        <div className="absolute top-32 right-8 z-20 flex flex-col gap-4">
-          {/* Table of Contents Button */}
-          <motion.div
-            initial={{ opacity: 0, x: 100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="relative"
+          {/* Social Proof Section */}
+        <motion.div 
+            className="grid grid-cols-3 gap-8 w-full"
+            initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
           >
-            <button
-              onClick={() => setIsTableOfContentsOpen(!isTableOfContentsOpen)}
-              className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 shadow-xl hover:bg-white/20 transition-all duration-300 flex items-center gap-2"
-            >
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-              <span className="text-white text-sm">תוכן עניינים</span>
-            </button>
-
-            {/* Table of Contents Popup */}
-            <AnimatePresence>
-              {isTableOfContentsOpen && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9, x: -20 }}
-                  animate={{ opacity: 1, scale: 1, x: 0 }}
-                  exit={{ opacity: 0, scale: 0.9, x: -20 }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute top-0 right-full ml-4 mr-4 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 p-5"
-                >
-                  <h3 className="text-lg font-bold text-gray-900 mb-4 border-b pb-2">תוכן עניינים</h3>
-                  <ul className="space-y-3">
-                    {[
-                      { title: "שירותי חירום", href: "#emergency", icon: "⚡" },
-                      { title: "שירותים", href: "#services", icon: "🔧" },
-                      { title: "מחירון", href: "#pricing", icon: "💰" },
-                      { title: "המלצות", href: "#reviews", icon: "⭐" },
-                      { title: "שאלות נפוצות", href: "#faq", icon: "❓" },
-                      { title: "אזורי שירות", href: "#areas", icon: "🗺️" },
-                      { title: "הסמכות", href: "#certifications", icon: "📜" },
-                      { title: "טיפים מקצועיים", href: "#blog", icon: "📝" },
-                      { title: "צור קשר", href: "#contact", icon: "📞" }
-                    ].map((item, index) => (
-                      <motion.li
-                        key={index}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.05 }}
-                      >
-                        <a
-                          href={item.href}
-                          onClick={() => setIsTableOfContentsOpen(false)}
-                          className="flex items-center gap-3 text-gray-600 hover:text-blue-600 transition-colors group"
-                        >
-                          <span className="text-lg group-hover:scale-110 transition-transform">
-                            {item.icon}
-                          </span>
-                          <span className="font-medium">{item.title}</span>
-                        </a>
-                      </motion.li>
-                    ))}
-                  </ul>
+            <div className="text-center">
+              <div className="text-4xl font-bold text-blue-100">15+</div>
+              <div className="text-blue-200/80 text-lg">שנות ניסיון</div>
+          </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold text-blue-100">1000+</div>
+              <div className="text-blue-200/80 text-lg">לקוחות מרוצים</div>
+        </div>
+            <div className="text-center">
+              <div className="flex items-center justify-center text-yellow-400 text-3xl">
+                ★★★★★
+                <span className="text-blue-100 mr-2 text-4xl">4.9</span>
+              </div>
+              <div className="text-blue-200/80 text-lg">דירוג בגוגל</div>
+            </div>
                 </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="hidden md:block relative"
-          >
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 shadow-xl">
-              <Image
-                src="/images/insurance-badge.svg"
-                alt="ביטוח צד ג'"
-                width={64}
-                height={64}
-                className="w-16 h-16"
-              />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="hidden md:block relative"
-          >
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 shadow-xl">
-              <Image
-                src="/images/certified-badge.svg"
-                alt="הסמכה ממשלתית"
-                width={64}
-                height={64}
-                className="w-16 h-16"
-              />
-            </div>
-          </motion.div>
         </div>
+          </motion.div>
 
-        {/* Emergency Banner - Fixed Left */}
+      {/* Immediate Value Promise */}
+          <motion.div
+        className="bg-blue-900/30 backdrop-blur-sm rounded-xl p-8 mb-16 max-w-5xl mx-auto"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-lg">
+          <div className="flex items-center justify-center">
+            <span className="text-cyan-400 ml-3 text-2xl">✓</span>
+            <span className="text-blue-100 text-xl">תיקון מיידי או הביקור חינם</span>
+            </div>
+          <div className="flex items-center justify-center">
+            <span className="text-cyan-400 ml-3 text-2xl">✓</span>
+            <span className="text-blue-100 text-xl">אחריות כפולה על כל עבודה</span>
+            </div>
+          <div className="flex items-center justify-center">
+            <span className="text-cyan-400 ml-3 text-2xl">✓</span>
+            <span className="text-blue-100 text-xl">מחיר סופי מובטח</span>
+        </div>
+        </div>
+      </motion.div>
+
+      {/* Features Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto mb-16">
+        {[
+          {
+            icon: "⚡",
+            title: "שירות מהיר",
+            description: "הגעה מהירה תוך שעה לכל מקום",
+            gradient: "from-yellow-400 via-orange-500 to-yellow-400"
+          },
+          {
+            icon: "🛠️",
+            title: "מקצועיות",
+            description: "צוות מקצועי עם ניסיון רב",
+            gradient: "from-blue-400 via-cyan-500 to-blue-400"
+          },
+          {
+            icon: "💧",
+            title: "פתרונות מתקדמים",
+            description: "טכנולוגיה חדישה לאיתור נזילות",
+            gradient: "from-purple-400 via-pink-500 to-purple-400"
+          }
+        ].map((feature, index) => (
         <motion.div
-          initial={{ x: -100, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="fixed left-8 top-32 z-50 max-w-[300px] hidden md:block"
-        >
-          <div className="bg-gradient-to-r from-blue-600 to-blue-500 text-white p-6 rounded-2xl shadow-2xl relative overflow-hidden group">
+            key={index}
+            initial={{ opacity: 0, y: 30, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ 
+              delay: index * 0.2,
+              duration: 0.4,
+              type: "spring",
+              stiffness: 100,
+              damping: 15
+            }}
+            whileHover={{ 
+              scale: 1.03,
+              y: -3,
+              transition: { duration: 0.2 }
+            }}
+            whileTap={{ scale: 0.95 }}
+            className="relative group"
+          >
             <motion.div
+              className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"
               animate={{
-                x: ["0%", "100%"],
-                opacity: [0, 1, 0],
+                scale: [1, 1.01, 1],
+                opacity: [0.25, 0.3, 0.25]
               }}
               transition={{
                 duration: 3,
                 repeat: Infinity,
-                ease: "linear",
+                ease: "easeInOut"
               }}
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent"
             />
-            <div className="relative">
-              <div className="flex items-center gap-3 mb-3">
-                <motion.span
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="text-2xl"
-                >
-                  ⚡
-                </motion.span>
-                <div className="font-bold text-lg">שירות חירום 24/7</div>
-              </div>
-              <div className="text-sm mb-4 opacity-90">הגעה תוך 30 דקות לכל מקרה חירום באזור המרכז</div>
-              <div className="flex flex-col gap-2">
-                <motion.a
-                  href="tel:052-4516082"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="bg-white text-blue-600 px-4 py-2 rounded-lg font-bold hover:bg-blue-50 transition-all text-center shadow-lg"
-                >
-                  חייג עכשיו
-                </motion.a>
-                <motion.a
-                  href="https://wa.me/972524516082"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="bg-green-500 text-white px-4 py-2 rounded-lg font-bold hover:bg-green-600 transition-all text-center shadow-lg flex items-center justify-center gap-2"
-                >
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                  </svg>
-                  וואטסאפ מהיר
-                </motion.a>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Main Hero Content */}
-        <div className="container mx-auto px-4 min-h-screen flex items-center relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center pt-32 md:pt-24">
-            {/* Left Content */}
+            <div className="relative bg-gray-900/80 backdrop-blur-sm rounded-lg p-4 transform transition-all duration-300 group-hover:translate-y-[-2px]">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-white text-center lg:text-right"
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2 bg-blue-500/20 backdrop-blur-sm px-4 md:px-6 py-2 md:py-3 rounded-full text-sm font-medium mb-6 md:mb-8 mx-auto lg:mx-0"
+                className={`text-3xl mb-2 bg-gradient-to-r ${feature.gradient} bg-clip-text text-transparent inline-flex items-center`}
+                animate={{
+                  y: [0, -4, 0],
+                  rotate: [0, 3, -3, 0],
+                  scale: [1, 1.05, 1]
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: index * 0.2
+                }}
               >
-                <span className="animate-pulse">⚡</span>
-                שירות מקצועי מאמין 24/7
+                {feature.icon}
+                <h3 className="text-xl font-bold text-white mr-2 mb-0">
+                  {feature.title}
+                </h3>
               </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-8"
-              >
-                <div className="relative">
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-white">
-                    אשף האינסטלציה
-                  </span>
-                  {/* Wrench Animation */}
+              <p className="text-blue-200/80 text-sm">
+                {feature.description}
+              </p>
                   <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: false }}
-                    className="absolute top-0 left-0 right-0 bottom-0"
-                  >
-                    <div className="relative h-full">
-                      <div className="flex items-center justify-center">
-                        <motion.div
-                          initial={{ x: 0, y: 40, rotate: 0 }}
-                          whileInView={{ x: -120, y: -50, rotate: 90 }}
-                          viewport={{ once: false }}
-                          transition={{ duration: 0.8, ease: "easeOut" }}
-                        >
-                          <span className="text-4xl">🔧</span>
-                        </motion.div>
-                        <motion.div
-                          initial={{ x: 0, y: 40, rotate: 0 }}
-                          whileInView={{ x: 120, y: -50, rotate: 90 }}
-                          viewport={{ once: false }}
-                          transition={{ duration: 0.8, ease: "easeOut" }}
-                        >
-                          <span className="text-4xl">🔧</span>
-                        </motion.div>
-                      </div>
+                className="h-0.5 w-12 bg-gradient-to-r from-blue-500 via-cyan-400 to-blue-500 rounded-full mt-2"
+                animate={{
+                  width: ["30%", "100%", "30%"]
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: index * 0.2
+                }}
+              />
                     </div>
                   </motion.div>
+        ))}
                 </div>
-                <span className="block text-3xl mt-4 text-blue-300">
-                  פתרונות מקצועיים בכל הארץ
-                </span>
-              </motion.h1>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                className="text-lg md:text-xl text-blue-100 mb-8 md:mb-12 leading-relaxed max-w-2xl mx-auto lg:mx-0"
-              >
-                עם ניסיון של מעל 20 שנה בתחום, אני מספק שירותי אינסטלציה מקצועיים
-                ופתרונות מהירים לכל בעיה. זמין 24/5 לקריאות חירום.
-              </motion.p>
-
+      {/* Enhanced CTA Button */}
               <motion.div
+        className="mt-16 mb-20"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-                className="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center lg:justify-start"
+        transition={{ delay: 0.9 }}
               >
+        <div className="flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-8 md:space-x-reverse">
                 <motion.a
                   href="tel:052-4516082"
+            className="relative inline-flex group"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="relative overflow-hidden bg-gradient-to-r from-blue-500 to-blue-600 text-white px-8 py-4 rounded-xl text-lg font-bold shadow-lg group flex items-center justify-center gap-3"
-                >
-                  <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-blue-600 to-blue-700 transform scale-x-0 origin-left transition-transform group-hover:scale-x-100 duration-300" />
-                  <span className="relative flex items-center justify-center gap-2">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
+          >
+            <motion.div 
+              className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 rounded-full blur-lg opacity-70 group-hover:opacity-100 transition"
+              animate={{
+                backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+              style={{
+                backgroundSize: "200% auto",
+              }}
+            />
+            <div className="relative px-8 py-4 bg-gray-900/90 backdrop-blur-sm rounded-full leading-none flex items-center divide-x divide-gray-600">
+              <span className="flex items-center space-x-3 pl-2">
+                <span className="text-xl text-gray-100 group-hover:text-cyan-200 transition duration-200">
+                  התקשר עכשיו
+                </span>
+              </span>
+              <span className="text-xl text-blue-400 group-hover:text-cyan-300 transition duration-200 pr-4 pl-4">
                     052-4516082
                   </span>
+            </div>
                 </motion.a>
 
                 <motion.a
-                  href="#contact"
+            href="https://wa.me/972524516082"
+            className="relative inline-flex group"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="relative overflow-hidden bg-white/10 backdrop-blur text-white px-8 py-4 rounded-xl text-lg font-bold shadow-lg group border border-white/20"
-                >
-                  <span className="absolute inset-0 w-full h-full bg-white/20 transform scale-x-0 origin-left transition-transform group-hover:scale-x-100 duration-300" />
-                  <span className="relative">
-                    קבל הצעת מחיר
-                  </span>
-                </motion.a>
-              </motion.div>
-
-              {/* Trust Indicators */}
+          >
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.8 }}
-                className="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6"
-              >
-                {[
-                  { icon: "⭐", text: "דירוג 4.9", subtext: "מתוך 200+ ביקורות" },
-                  { icon: "🏆", text: "20+ שנות ניסיון", subtext: "באינסטלציה" },
-                  { icon: "⚡", text: "הגעה תוך 30 דקות", subtext: "בחירום" }
-                ].map((item, index) => (
-                  <motion.div
-                    key={index}
-                    whileHover={{ y: -5 }}
-                    className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20"
-                  >
-                    <div className="text-2xl mb-2">{item.icon}</div>
-                    <div className="font-bold">{item.text}</div>
-                    <div className="text-sm text-blue-200">{item.subtext}</div>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </motion.div>
-
-            {/* Right Content - Image Grid */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              className="hidden lg:block relative"
-            >
-              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
-                <Image
-                  src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7"
-                  alt="שירותי אינסטלציה מקצועיים"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transform hover:scale-110 transition-transform duration-500"
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-900/60 to-transparent" />
-                
-                {/* Floating Elements */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1 }}
-                  className="absolute bottom-8 left-8 right-8 bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 bg-blue-500 rounded-lg">
-                      <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
+              className="absolute -inset-1 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full blur-lg opacity-70 group-hover:opacity-100 transition"
+              animate={{
+                backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+              style={{
+                backgroundSize: "200% auto",
+              }}
+            />
+            <div className="relative px-8 py-4 bg-gray-900/90 backdrop-blur-sm rounded-full leading-none flex items-center">
+              <span className="text-xl text-gray-100 group-hover:text-green-200 transition duration-200">
+                צור קשר בוואטסאפ
+              </span>
                     </div>
-                    <div>
-                      <h3 className="text-white font-bold mb-1">אחריות מלאה על כל עבודה</h3>
-                      <p className="text-blue-200 text-sm">ביטוח צד ג׳ מלא ואחריות לשנה על כל עבודה</p>
-                    </div>
+          </motion.a>
                   </div>
                 </motion.div>
-              </div>
               
-              {/* Floating Badges */}
+      {/* Service Cards Section */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 1.2 }}
-                className="absolute -top-6 -right-6 bg-white rounded-2xl p-4 shadow-xl"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
-                    <span className="text-2xl text-white">🔧</span>
-                  </div>
-                  <div>
-                    <div className="font-bold text-gray-900">מענה מהיר</div>
-                    <div className="text-sm text-gray-600">תוך 30 דקות</div>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Floating Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="text-white/60 text-sm flex flex-col items-center gap-2"
-          >
-            <span>גלול למטה לעוד מידע</span>
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* Services Grid - שירותים */}
-      <section id="services" className="py-16 md:py-24 bg-white relative overflow-hidden">
-        <div className="container mx-auto px-4 relative">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+        className="relative"
+        initial={{ opacity: 0, y: 100 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center max-w-3xl mx-auto mb-12 md:mb-16"
-          >
-            <div className="inline-block bg-blue-50 text-blue-600 px-6 py-2 rounded-full text-sm font-bold mb-6">
-              השירותים שלנו
-            </div>
-            <div className="relative">
-              <h2 className="text-4xl font-bold mb-4 text-gray-900">
-                פתרונות אינסטלציה מקצועיים
-              </h2>
-              {/* Wrench Animation */}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ 
+          duration: 1,
+          type: "spring",
+          stiffness: 50,
+          damping: 20
+        }}
+      >
+        {/* Content */}
+        <div className="relative z-10">
+          {/* Service Cards */}
+          <div className="container mx-auto px-4 py-20">
+            {/* Title with floating effect */}
               <motion.div
+              className="text-center mb-16 relative"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
-                viewport={{ once: false }}
-                className="absolute top-0 left-0 right-0 bottom-0"
+              viewport={{ once: true }}
               >
-                <div className="relative h-full">
-                  <div className="flex items-center justify-center">
                     <motion.div
-                      initial={{ x: 0, y: 40, rotate: 0 }}
-                      whileInView={{ x: -120, y: -50, rotate: 90 }}
-                      viewport={{ once: false }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                    >
-                      <span className="text-4xl">🔧</span>
-                    </motion.div>
-                    <motion.div
-                      initial={{ x: 0, y: 40, rotate: 0 }}
-                      whileInView={{ x: 120, y: -50, rotate: 90 }}
-                      viewport={{ once: false }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                    >
-                      <span className="text-4xl">🔧</span>
-                    </motion.div>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-            <p className="text-xl text-gray-600 mt-8">
-              מספק שירותי אינסטלציה מקצועיים בכל אזור חיפה והצפון
-            </p>
+                className="absolute -top-20 left-1/2 transform -translate-x-1/2 w-96 h-96 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-full blur-3xl"
+                animate={{
+                  scale: [1, 1.2, 1],
+                  opacity: [0.3, 0.5, 0.3],
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
+              <h2 className="relative text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-100 to-cyan-100 mb-4">
+                הפתרונות שלנו
+              </h2>
+              <p className="text-blue-200/80 text-xl">טכנולוגיה חדשנית בשירות הלקוח</p>
           </motion.div>
 
-          {/* Main Services - שירותים עיקריים */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-12 md:mb-16">
+            {/* Service Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
                 title: "שיפוץ חדר מקלחת",
+                  icon: "🛁",
                 description: "שיפוץ מקיף ומקצועי של חדרי אמבטיה ומקלחות",
                 price: "החל מ-12,000 ₪",
-                image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a",
+                  link: "/about/recommended",
                 features: [
                   "תכנון והדמיה תלת מימדית",
                   "החלפת צנרת וביוב",
@@ -606,13 +405,15 @@ export default function PremiumPlumbingPage() {
                   "צנרת חדשה",
                   "איטום מקצועי",
                   "ריצוף וחיפוי"
-                ]
+                  ],
+                  gradient: "from-blue-500 to-cyan-500"
               },
               {
                 title: "איתור נזילות",
+                  icon: "🔍",
                 description: "איתור נזילות בטכנולוגיה חדשנית באמצעות מצלמה תרמית מקצועית ומיפוי תלת מימדי",
                 price: "החל מ-800 ₪",
-                image: "https://images.unsplash.com/photo-1581092162384-8987c1d64718",
+                  link: "/about/recommended",
                 features: [
                   "מצלמה תרמית FLIR מהדגמים המתקדמים ביותר",
                   "מיפוי תלת מימדי של מוקדי הרטיבות",
@@ -626,13 +427,15 @@ export default function PremiumPlumbingPage() {
                   "צילום בסיב אופטי",
                   "בדיקת לחץ מים",
                   "דוח מפורט עם תמונות"
-                ]
+                  ],
+                  gradient: "from-purple-500 to-pink-500"
               },
               {
                 title: "אינסטלציה",
+                  icon: "🔧",
                 description: "שירותי אינסטלציה מקצועיים עם אחריות",
                 price: "לפי הערכה",
-                image: "https://images.unsplash.com/photo-1542013936693-884638332954",
+                  link: "/about/recommended",
                 features: [
                   "החלפת צנרת מים וביוב",
                   "התקנת כלים סניטריים",
@@ -646,210 +449,274 @@ export default function PremiumPlumbingPage() {
                   "תכנון מערכת חדשה",
                   "פירוק והתקנה",
                   "בדיקת תקינות"
-                ]
+                  ],
+                  gradient: "from-orange-500 to-red-500"
               }
             ].map((service, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.2 }}
-                className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 border border-gray-100"
-              >
-                <div className="relative h-56 overflow-hidden">
-                  <Image
-                    src={service.image}
-                    alt={service.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transform hover:scale-105 transition-transform duration-500"
-                    priority={index === 0}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                  <div className="absolute bottom-4 right-4 left-4">
-                    <h3 className="text-2xl font-bold text-white mb-2">{service.title}</h3>
-                    <div className="flex justify-between items-center">
-                      <span className="text-white font-bold text-lg">{service.price}</span>
-                      <motion.a
-                        href="tel:052-4516082"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-blue-700 transition-all"
+                  transition={{ delay: index * 0.2 }}
+                  whileHover={{ y: -10 }}
+                  className="relative group"
+                >
+                  {/* Card Background with Gradient Border */}
+                  <div className="absolute inset-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl opacity-75 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300" />
+                  
+                  {/* Card Content */}
+                  <div className="relative bg-gray-900 p-8 rounded-2xl h-full flex flex-col">
+                    {/* Icon and Price Container */}
+                    <div className="flex items-center mb-6">
+              <motion.div
+                        className="text-5xl"
+                  animate={{
+                          y: [0, -10, 0],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                          ease: "easeInOut",
+                        }}
                       >
-                        הזמן שירות
-                      </motion.a>
+                        {service.icon}
+              </motion.div>
+                      <div className="text-xl font-bold text-blue-100 mr-4">
+                        {service.price}
                     </div>
                   </div>
-                </div>
-                <div className="p-6">
-                  <div className="space-y-6">
-                    <div>
-                      <h4 className="font-bold text-lg mb-3 text-gray-900">כולל:</h4>
-                      <ul className="space-y-2">
-                        {service.includes.map((item, idx) => (
-                          <li key={idx} className="flex items-center text-gray-600">
+
+                    {/* Title */}
+                    <h3 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-100 to-cyan-100 mb-4">
+                      {service.title}
+                    </h3>
+
+                    {/* Description */}
+                    <p className="text-blue-200/70 mb-6 flex-grow">
+                      {service.description}
+                    </p>
+
+                    {/* Features List */}
+                    <ul className="space-y-3 mb-6">
+                      {service.features.map((feature, i) => (
+                        <motion.li
+                          key={i}
+                          className="flex items-center text-blue-100/90"
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.5 + (i * 0.1) }}
+                        >
                             <span className="text-blue-600 mr-2">✓</span>
-                            {item}
-                          </li>
+                          {feature}
+                  </motion.li>
                         ))}
                       </ul>
-                    </div>
+
+                    {/* Includes Section */}
+                    <div className="mt-4">
+                      <h4 className="font-bold text-lg mb-3 text-gray-100">כולל:</h4>
                     <ul className="space-y-2">
-                      {service.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-center text-gray-600">
+                        {service.includes.map((item, idx) => (
+                          <li key={idx} className="flex items-center text-gray-300">
                           <span className="text-blue-600 mr-2">•</span>
-                          {feature}
+                            {item}
                         </li>
                       ))}
                     </ul>
                   </div>
+
+                    {/* Interactive Button */}
+                <motion.a
+                      href={service.link}
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="relative group mt-6 block"
+                    >
+                      <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg opacity-75 group-hover:opacity-100 transition blur" />
+                      <div className="relative px-6 py-3 bg-gray-900 rounded-lg leading-none text-center">
+                        <span className="bg-gradient-to-r from-blue-100 to-cyan-100 bg-clip-text text-transparent">
+                          לפרטים נוספים ←
+                        </span>
+            </div>
+                </motion.a>
                 </div>
               </motion.div>
             ))}
           </div>
-
-          {/* Additional Services - שירותים נוספים */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-            {[
-              {
-                title: "התקנת דוד שמש",
-                description: "התקנה ותיקון דודי שמש וחשמל",
-                icon: "🌞"
-              },
-              {
-                title: "שיפוץ אמבטיה",
-                description: "החלפת אסלות, כיורים וברזים",
-                icon: "🚿"
-              },
-              {
-                title: "טיפול בביוב",
-                description: "פתרון בעיות ביוב ושוחות",
-                icon: "🔧"
-              },
-              {
-                title: "בדיקת תקינות",
-                description: "בדיקת מערכת האינסטלציה",
-                icon: "✓"
-              }
-            ].map((service, index) => (
+        </div>
+            </div>
+              {/* Service Guarantee Section */}
               <motion.div
-                key={index}
+        className="max-w-7xl mx-auto px-4 mb-20"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+      >
+        <div className="relative bg-gradient-to-br from-blue-900/50 via-blue-800/50 to-blue-900/50 rounded-2xl overflow-hidden">
+          {/* Background Animation */}
+              <motion.div
+            className="absolute inset-0 opacity-20"
+            style={{
+              background: "radial-gradient(circle at center, rgba(56, 189, 248, 0.3) 0%, transparent 70%)",
+            }}
+            animate={{
+              scale: [1, 1.2, 1],
+              opacity: [0.2, 0.3, 0.2],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+
+          <div className="relative p-8 md:p-12">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <motion.h3
+                  className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-100 to-cyan-100 mb-6"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white rounded-xl p-6 hover:shadow-lg transition-all duration-300 border border-gray-100"
-              >
-                <div className="text-3xl mb-4">{service.icon}</div>
-                <h3 className="text-xl font-bold mb-2 text-gray-900">{service.title}</h3>
-                <p className="text-gray-600">{service.description}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Service Guarantee - אחריות ושירות */}
-          <motion.div
+                >
+                  אחריות מלאה על כל עבודה
+                </motion.h3>
+                <motion.p
+                  className="text-blue-200/90 mb-8 text-lg"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="mt-16 bg-blue-50 rounded-xl p-8"
+                  transition={{ delay: 0.1 }}
           >
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-900">אחריות מלאה על כל עבודה</h3>
-                <p className="text-gray-600 mb-6">
                   אני מעניק אחריות מלאה על כל עבודה שאני מבצע. אם יש בעיה - אני מגיע ומתקן על חשבוני.
-                </p>
-                <ul className="space-y-3 grid grid-cols-2 gap-4">
+                </motion.p>
+                <div className="grid grid-cols-2 gap-4">
                   {[
                     "בדיקת המערכת הקיימת",
                     "תכנון מערכת חדשה",
                     "פירוק והתקנה",
                     "בדיקת תקינות"
                   ].map((item, index) => (
-                    <li key={index} className="flex items-center text-gray-600">
-                      <span className="text-blue-600 mr-2">✓</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                  <motion.div
+                    key={index}
+                      className="flex items-center space-x-2 space-x-reverse"
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                      transition={{ delay: 0.2 + index * 0.1 }}
+                    >
+                      <motion.span
+                        className="text-cyan-400 text-xl"
+                        animate={{
+                          scale: [1, 1.2, 1],
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          delay: index * 0.2,
+                        }}
+                      >
+                        ✓
+                      </motion.span>
+                      <span className="text-blue-100">{item}</span>
+                  </motion.div>
+                ))}
               </div>
-              <div className="relative h-64 rounded-xl overflow-hidden">
+            </div>
+              <div className="relative">
+                  <motion.div
+                  className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-xl blur-xl"
+                  animate={{
+                    scale: [1, 1.1, 1],
+                    opacity: [0.3, 0.5, 0.3],
+                  }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                />
+                <div className="relative aspect-video rounded-xl overflow-hidden">
                 <Image
                   src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e"
                   alt="אחריות ושירות"
                   layout="fill"
                   objectFit="cover"
-                  className="rounded-xl"
+                    className="rounded-xl transform group-hover:scale-105 transition-transform duration-300"
                 />
+                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent" />
+                            </div>
+              </div>
+            </div>
               </div>
             </div>
           </motion.div>
+          </motion.div>
 
-          {/* Pricing Section - מחירון */}
-          <motion.div id="pricing"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+      {/* Pricing Section */}
+          <motion.div
+        className="max-w-7xl mx-auto px-4 mb-20"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="mt-16 bg-blue-50 rounded-xl p-4 md:p-8"
           >
+        <div className="text-center mb-12">
+          <div className="relative inline-block">
             <motion.div
+              className="inline-block bg-blue-900/50 text-blue-100 px-6 py-2 rounded-full text-sm font-bold"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="text-center max-w-3xl mx-auto mb-8 md:mb-16"
             >
-              <div className="inline-block bg-blue-100 text-blue-600 px-4 md:px-6 py-2 rounded-full text-sm font-bold mb-4 md:mb-6">
-                מחירון שירותים
-              </div>
-              <div className="relative">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
-                  מחירון שירותים מקצועיים
-                </h2>
-                {/* Wrench Animation */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: false }}
-                  transition={{ duration: 0.8 }}
+              <div className="flex items-center justify-center space-x-4 space-x-reverse">
+                <motion.span
+                  initial={{ x: 0, rotate: 0 }}
+                  whileInView={{ x: -20, rotate: 90 }}
+                  viewport={{ once: true }}
+                        transition={{ duration: 0.8, ease: "easeOut" }}
+                  className="text-2xl"
                 >
-                  <div className="relative h-full">
-                    <div className="flex items-center justify-center">
-                      <motion.div
-                        initial={{ x: 0, y: 40, rotate: 0 }}
-                        whileInView={{ x: -120, y: -50, rotate: 90 }}
-                        viewport={{ once: false }}
+                  🔧
+                </motion.span>
+                מחירון שירותים
+                <motion.span
+                  initial={{ x: 0, rotate: 0 }}
+                  whileInView={{ x: 20, rotate: 90 }}
+                  viewport={{ once: true }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
+                  className="text-2xl"
                       >
-                        <span className="text-4xl">🔧</span>
-                      </motion.div>
-                      <motion.div
-                        initial={{ x: 0, y: 40, rotate: 0 }}
-                        whileInView={{ x: 120, y: -50, rotate: 90 }}
-                        viewport={{ once: false }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                      >
-                        <span className="text-4xl">🔧</span>
-                      </motion.div>
-                    </div>
+                  🔧
+                </motion.span>
                   </div>
                 </motion.div>
               </div>
-              <p className="text-lg md:text-xl text-gray-600 mt-4 md:mt-8">
+
+          <motion.h2
+            className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-100 to-cyan-100 mb-4 mt-6"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+          >
+            מחירון שירותים מקצועיים
+          </motion.h2>
+
+          <motion.p
+            className="text-xl text-blue-200/80 mt-8"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+          >
                 המחירים עשויים להשתנות בהתאם למורכבות העבודה. התעריפים כוללים מע״מ.
-              </p>
-            </motion.div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
-              {/* Basic Services - שירותים בסיסיים */}
-              <div className="bg-white rounded-xl p-4 md:p-6 shadow-lg">
-                <h4 className="text-xl font-bold mb-4 text-gray-900">שירותים בסיסיים</h4>
-                <ul className="space-y-3">
-                  {[
+          </motion.p>
+          </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            {
+              title: "שירותים בסיסיים",
+              items: [
                     { service: "פתיחת סתימה בכיור", price: "250-350 ₪" },
                     { service: "פתיחת סתימה באסלה", price: "250-350 ₪" },
                     { service: "פתיחת סתימה במקלחת", price: "250-350 ₪" },
@@ -857,20 +724,11 @@ export default function PremiumPlumbingPage() {
                     { service: "תיקון נזילה", price: "250-400 ₪" },
                     { service: "החלפת ניאגרה", price: "200-400 ₪" },
                     { service: "החלפת אסלה", price: "350-600 ₪" }
-                  ].map((item, idx) => (
-                    <li key={idx} className="flex justify-between items-center border-b border-gray-100 pb-2">
-                      <span className="text-sm md:text-base text-gray-700">{item.service}</span>
-                      <span className="font-bold text-blue-600 text-sm md:text-base whitespace-nowrap mr-2">{item.price}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Advanced Services - שירותים מתקדמים */}
-              <div className="bg-white rounded-xl p-4 md:p-6 shadow-lg">
-                <h4 className="text-xl font-bold mb-4 text-gray-900">שירותים מתקדמים</h4>
-                <ul className="space-y-3">
-                  {[
+              ]
+            },
+            {
+              title: "שירותים מתקדמים",
+              items: [
                     { service: "איתור נזילה עם מצלמה תרמית", price: "800-1200 ₪" },
                     { service: "איתור נזילה בצנרת תת קרקעית", price: "800-1200 ₪" },
                     { service: "צילום צנרת עם מצלמה", price: "400-600 ₪" },
@@ -878,20 +736,11 @@ export default function PremiumPlumbingPage() {
                     { service: "פתיחת סתימה בביוב מרכזי", price: "400-800 ₪" },
                     { service: "ביקור טכנאי + אבחון", price: "180-250 ₪" },
                     { service: "בדיקת תקינות צנרת", price: "350-500 ₪" }
-                  ].map((item, idx) => (
-                    <li key={idx} className="flex justify-between items-center border-b border-gray-100 pb-2">
-                      <span className="text-sm md:text-base text-gray-700">{item.service}</span>
-                      <span className="font-bold text-blue-600 text-sm md:text-base whitespace-nowrap mr-2">{item.price}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Installation Services - התקנות */}
-              <div className="bg-white rounded-xl p-4 md:p-6 shadow-lg">
-                <h4 className="text-xl font-bold mb-4 text-gray-900">התקנות</h4>
-                <ul className="space-y-3">
-                  {[
+              ]
+            },
+            {
+              title: "התקנות",
+              items: [
                     { service: "התקנת דוד שמש", price: "1500-3000 ₪" },
                     { service: "התקנת אסלה תלויה", price: "800-1500 ₪" },
                     { service: "התקנת כיור/ברז", price: "180-350 ₪" },
@@ -899,21 +748,50 @@ export default function PremiumPlumbingPage() {
                     { service: "התקנת מערכת סינון", price: "1200-2000 ₪" },
                     { service: "התקנת מערכת טיהור מים", price: "2000-3500 ₪" },
                     { service: "התקנת משאבת מים", price: "1500-2500 ₪" }
-                  ].map((item, idx) => (
-                    <li key={idx} className="flex justify-between items-center border-b border-gray-100 pb-2">
-                      <span className="text-sm md:text-base text-gray-700">{item.service}</span>
-                      <span className="font-bold text-blue-600 text-sm md:text-base whitespace-nowrap mr-2">{item.price}</span>
-                    </li>
+              ]
+            }
+          ].map((category, index) => (
+              <motion.div
+                key={index}
+              initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+              transition={{ delay: index * 0.2 }}
+              className="relative group"
+            >
+              <div className="absolute inset-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl opacity-75 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300" />
+              <div className="relative bg-gray-900/90 backdrop-blur-sm p-6 rounded-2xl">
+                <h4 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-100 to-cyan-100 mb-6">
+                  {category.title}
+                </h4>
+                <ul className="space-y-4">
+                  {category.items.map((item, idx) => (
+                  <motion.li 
+                      key={idx}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+                      transition={{ delay: 0.3 + idx * 0.1 }}
+                      className="flex justify-between items-center border-b border-blue-800/30 pb-2"
+                    >
+                      <span className="text-blue-200/80">{item.service}</span>
+                      <span className="font-bold text-blue-100 whitespace-nowrap mr-4">{item.price}</span>
+                  </motion.li>
                   ))}
                 </ul>
               </div>
+            </motion.div>
+          ))}
             </div>
 
-            {/* Notes - הערות */}
-            <div className="flex flex-col lg:flex-row justify-between mt-6 md:mt-8">
-              {/* Notes - הערות */}
-              <div className="text-xs md:text-sm text-gray-600 space-y-2 mb-6 lg:mb-0">
-                <p>המחירים כוללים מע״מ</p>
+        <div className="mt-12 grid md:grid-cols-2 gap-8">
+          {/* Notes */}
+            <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            className="text-sm text-blue-200/70 space-y-2"
+          >
                 <p>• תעריף קריאת חירום בין השעות 20:00-07:00: תוספת 50%</p>
                 <p>• המחיר הסופי ייקבע לאחר בדיקה בשטח</p>
                 <p>• אחריות לחצי שנה על פתיחת סתימות</p>
@@ -921,222 +799,266 @@ export default function PremiumPlumbingPage() {
                 <p>• אחריות ל-3 שנים על החלפת צנרת</p>
                 <p>• מחיר קריאה מינימלי: 180 ₪</p>
                 <p>• תוספת נסיעה מעל 30 ק"מ: 2 ₪ לק"מ</p>
-              </div>
+            </motion.div>
 
-              {/* Price Range Box - תיבת מחירון */}
-              <div className="bg-white rounded-2xl p-4 md:p-8 shadow-lg w-full lg:w-[800px]">
-                <h3 className="text-xl md:text-2xl font-bold mb-2 md:mb-3">מחירון ביקור אינסטלטור</h3>
-                <p className="text-gray-500 text-xs md:text-sm mb-4 md:mb-6">המחירים משתנים בהתאם לסוג העבודה ומורכבותה</p>
-                
-                <div className="flex flex-col md:flex-row justify-between items-start gap-4 md:gap-16">
-                  {/* Left Side - Services List */}
-                  <div className="flex-1 space-y-3 w-full md:w-auto">
-                    <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                      <span className="text-sm md:text-base text-gray-700 font-medium">ביקור טכנאי + אבחון</span>
-                      <span className="text-sm md:text-base text-gray-900 font-bold">180-250 ₪</span>
+          {/* Price Range Box */}
+            <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="relative group"
+            >
+            <div className="absolute inset-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl opacity-75 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300" />
+            <div className="relative bg-gray-900/90 backdrop-blur-sm p-6 rounded-2xl">
+              <h3 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-100 to-cyan-100 mb-3">
+                מחירון ביקור אינסטלטור
+              </h3>
+              <p className="text-blue-200/70 text-sm mb-6">המחירים משתנים בהתאם לסוג העבודה ומורכבותה</p>
+              
+              <div className="space-y-4">
+                <div className="flex justify-between items-center border-b border-blue-800/30 pb-2">
+                  <span className="text-blue-200/80">ביקור טכנאי + אבחון</span>
+                  <span className="font-bold text-blue-100">180-250 ₪</span>
                     </div>
-                    <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                      <span className="text-sm md:text-base text-gray-700 font-medium">פתיחת סתימה</span>
-                      <span className="text-sm md:text-base text-gray-900 font-bold">250-400 ₪</span>
+                <div className="flex justify-between items-center border-b border-blue-800/30 pb-2">
+                  <span className="text-blue-200/80">פתיחת סתימה</span>
+                  <span className="font-bold text-blue-100">250-400 ₪</span>
                     </div>
-                    <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-                      <span className="text-sm md:text-base text-gray-700 font-medium">איתור נזילה</span>
-                      <span className="text-sm md:text-base text-gray-900 font-bold">350-600 ₪</span>
+                <div className="flex justify-between items-center border-b border-blue-800/30 pb-2">
+                  <span className="text-blue-200/80">איתור נזילה</span>
+                  <span className="font-bold text-blue-100">350-600 ₪</span>
                     </div>
                   </div>
 
-                  {/* Right Side - Price Meter */}
-                  <div className="w-full md:w-[300px] bg-gradient-to-br from-blue-50 to-white rounded-xl p-4 shadow-sm border border-blue-100">
+              <div className="mt-6 bg-blue-900/30 rounded-xl p-4">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm md:text-base text-blue-800 font-medium">מחיר ממוצע</span>
-                      <span className="text-xl md:text-2xl text-blue-900 font-bold">200 ₪</span>
+                  <span className="text-blue-100 font-medium">מחיר ממוצע</span>
+                  <span className="text-2xl text-blue-100 font-bold">200 ₪</span>
                     </div>
-                    <div className="relative h-2 bg-blue-100 rounded-full overflow-hidden">
-                      <div className="absolute top-0 left-1/2 h-full w-1/2 bg-gradient-to-r from-blue-400 to-blue-500 rounded-full"></div>
+                <div className="relative h-2 bg-blue-800/50 rounded-full overflow-hidden">
+          <motion.div
+                    className="absolute top-0 left-1/2 h-full w-1/2 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full"
+                  animate={{
+                      width: ["30%", "70%", "30%"]
+                  }}
+                  transition={{
+                duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                />
                     </div>
-                    <div className="flex justify-between mt-2 text-xs md:text-sm">
-                      <span className="text-blue-600 font-medium">150 ₪</span>
-                      <span className="text-blue-600 font-medium">250 ₪</span>
-                    </div>
+                <div className="flex justify-between mt-2 text-sm text-blue-200/70">
+                  <span>150 ₪</span>
+                  <span>250 ₪</span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-center gap-2 text-xs md:text-sm text-gray-500 mt-4 md:mt-6 bg-gray-50 py-2 px-4 rounded-lg">
-                  <svg className="w-4 h-4 md:w-5 md:h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="flex items-center justify-center gap-2 text-sm text-blue-200/70 mt-6 bg-blue-900/30 py-2 px-4 rounded-lg">
+                <svg className="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                   <span>המחיר נבדק ואומת לאחרונה בחודש ינואר 2025</span>
-                </div>
               </div>
             </div>
           </motion.div>
         </div>
-      </section>
-
-      {/* Emergency Services - שירותי חירום */}
-      <section id="emergency" className="py-16 md:py-24 bg-blue-50 relative">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center max-w-3xl mx-auto mb-16"
-          >
-            <div className="inline-block bg-blue-100 text-blue-600 px-6 py-2 rounded-full text-sm font-bold mb-6">
-              שירותי חירום
-            </div>
-            <div className="relative">
-              <h2 className="text-4xl font-bold mb-4 text-gray-900">
-                בעיית אינסטלציה דחופה?
-              </h2>
-              {/* Wrench Animation */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: false }}
-                className="absolute top-0 left-0 right-0 bottom-0"
-              >
-                <div className="relative h-full">
-                  <div className="flex items-center justify-center">
-                    <motion.div
-                      initial={{ x: 0, y: 40, rotate: 0 }}
-                      whileInView={{ x: -120, y: -50, rotate: 90 }}
-                      viewport={{ once: false }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                    >
-                      <span className="text-4xl">🔧</span>
-                    </motion.div>
-                    <motion.div
-                      initial={{ x: 0, y: 40, rotate: 0 }}
-                      whileInView={{ x: 120, y: -50, rotate: 90 }}
-                      viewport={{ once: false }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                    >
-                      <span className="text-4xl">🔧</span>
-                    </motion.div>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-            <p className="text-xl text-gray-600 mt-8">
-              אני מגיע תוך 30 דקות לכל מקרה חירום, 24/7
-            </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto">
-            {[
-              {
-                title: "פיצוץ צינור",
-                description: "טיפול מיידי בפיצוצי צינורות ונזילות חמורות למניעת נזק נוסף לרכוש",
-                icon: "💧"
-              },
-              {
-                title: "סתימה חמורה",
-                description: "פתיחת סתימות קשות בביוב המרכזי או בצנרת הראשית של הבניין",
-                icon: "🚰"
-              },
-              {
-                title: "הצפה",
-                description: "טיפול מהיר במקרי הצפה כולל שאיבת מים ותיקון מקור הבעיה",
-                icon: "🌊"
-              }
-            ].map((service, index) => (
+      {/* Final CTA Section */}
+      <motion.section
+        className="relative min-h-[80vh] flex items-center py-24 overflow-hidden"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+              >
+        {/* Animated Background Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900">
+                    <motion.div
+            className="absolute inset-0 opacity-30"
+            style={{
+              background: "radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.3) 0%, transparent 50%)",
+            }}
+            animate={{
+              scale: [1, 1.2, 1],
+              opacity: [0.3, 0.5, 0.3],
+            }}
+            transition={{
+              duration: 8,
+                repeat: Infinity,
+                ease: "easeInOut",
+            }}
+          />
+                  </div>
+
+        {/* Floating Elements */}
+        <div className="absolute inset-0">
+          {Array.from({ length: 30 }).map((_, i) => (
+                    <motion.div
+                key={i}
+                className="absolute w-1 h-1 bg-blue-400/20 rounded-full"
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  top: `${Math.random() * 100}%`,
+                }}
+                animate={{
+                  scale: [1, 1.5, 1],
+                  opacity: [0.3, 0.8, 0.3],
+                }}
+                transition={{
+                  duration: Math.random() * 3 + 2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: Math.random() * 2,
+                }}
+              />
+            ))}
+                  </div>
+
+        <div className="relative container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            {/* Main Content */}
+            <div className="text-center mb-16">
               <motion.div
-                key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.2 }}
-                className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300"
+                className="inline-block"
               >
-                <div className="text-4xl mb-4">{service.icon}</div>
-                <h3 className="text-xl font-bold mb-4 text-gray-900">{service.title}</h3>
-                <p className="text-gray-600 mb-6">{service.description}</p>
-                <motion.a
-                  href="tel:052-4516082"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="block w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition-all text-center"
-                >
-                  חייג עכשיו
-                </motion.a>
+                <span className="text-sm font-bold px-4 py-2 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">
+                  זמינים 24/7 לכל קריאה
+                </span>
               </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-{/* Reviews Section - המלצות */}
-<section id="reviews" className="py-16 md:py-24 bg-white relative">
-        <div className="container mx-auto px-4">
-          <motion.div
+              <motion.h2
+                className="text-5xl md:text-6xl font-bold mt-8 mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-white"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center max-w-3xl mx-auto mb-16"
-          >
-            <div className="inline-block bg-blue-50 text-blue-600 px-6 py-2 rounded-full text-sm font-bold mb-6">
-              לקוחות ממליצים
-            </div>
-            <div className="relative">
-              <h2 className="text-4xl font-bold mb-4 text-gray-900">
-                מה אומרים עליי
-              </h2>
-              {/* Wrench Animation */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: false }}
-                className="absolute top-0 left-0 right-0 bottom-0"
+                transition={{ delay: 0.2 }}
               >
-                <div className="relative h-full">
-                  <div className="flex items-center justify-center">
-                    <motion.div
-                      initial={{ x: 0, y: 40, rotate: 0 }}
-                      whileInView={{ x: -120, y: -50, rotate: 90 }}
-                      viewport={{ once: false }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                    >
-                      <span className="text-4xl">🔧</span>
-                    </motion.div>
-                    <motion.div
-                      initial={{ x: 0, y: 40, rotate: 0 }}
-                      whileInView={{ x: 120, y: -50, rotate: 90 }}
-                      viewport={{ once: false }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                    >
-                      <span className="text-4xl">🔧</span>
-                    </motion.div>
-                  </div>
-                </div>
-              </motion.div>
+                צריכים עזרה?
+                <br />
+                <span className="bg-gradient-to-r from-blue-400 to-cyan-400 text-transparent bg-clip-text">
+                  אנחנו כאן בשבילכם
+                </span>
+              </motion.h2>
             </div>
-            <p className="text-xl text-gray-600 mt-8">
-              אלפי לקוחות מרוצים ממליצים על השירות המקצועי שלי
-            </p>
+
+            {/* Contact Cards */}
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              {/* Phone Card */}
+              <motion.div
+                className="group relative"
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur-lg opacity-50 group-hover:opacity-100 transition-all duration-500" />
+                <a href="tel:052-4516082" className="relative block">
+                  <div className="bg-gray-900/90 backdrop-blur-xl p-8 rounded-2xl h-full border border-white/10">
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="p-3 bg-blue-500/10 rounded-xl">
+                        <svg className="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+            </div>
+                    <motion.div
+                        className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-cyan-200"
+                        animate={{
+                          scale: [1, 1.1, 1],
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                        }}
+                      >
+                        052-4516082
+                    </motion.div>
+          </div>
+                    <h3 className="text-2xl font-bold text-white mb-4">התקשרו עכשיו</h3>
+                    <p className="text-blue-200/80 text-lg">מענה מיידי לכל בעיית אינסטלציה. זמינים 24/7 לקריאות חירום.</p>
+                    
+                    <div className="mt-6 flex items-center text-blue-300/80">
+                      <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <span>הגעה תוך שעה</span>
+            </div>
+                  </div>
+                </a>
           </motion.div>
 
-          {/* Trustindex Widget Container */}
-          <div className="max-w-[1200px] mx-auto">
-            <Script
-              src="https://cdn.trustindex.io/loader.js?473ba4b7410699555b50ea4c53"
-              strategy="afterInteractive"
-            />
-            <div 
-              className="trustindex-widget"
-              data-src="https://cdn.trustindex.io/loader.js?473ba4b7410699555b50ea4c53"
-              data-widget-id="473ba4b7410699555b50ea4c53"
-              style={{ width: '100%', height: '350px', overflow: 'hidden' }}
-            />
+              {/* WhatsApp Card */}
+                    <motion.div
+                className="group relative"
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+                whileHover={{ scale: 1.02 }}
+              >
+                <div className="absolute -inset-1 bg-gradient-to-r from-green-500 to-emerald-500 rounded-2xl blur-lg opacity-50 group-hover:opacity-100 transition-all duration-500" />
+                <a href="https://wa.me/972524516082" className="relative block">
+                  <div className="bg-gray-900/90 backdrop-blur-xl p-8 rounded-2xl h-full border border-white/10">
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="p-3 bg-green-500/10 rounded-xl">
+                        <svg className="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5.001L2.5 21.5l4.5-.838A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+                        </svg>
+          </div>
+          <motion.div
+                        className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-200 to-emerald-200"
+                        animate={{
+                          scale: [1, 1.1, 1],
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                        }}
+                      >
+                        WhatsApp
+                    </motion.div>
+                  </div>
+                    <h3 className="text-2xl font-bold text-white mb-4">שלחו הודעה</h3>
+                    <p className="text-blue-200/80 text-lg">נחזור אליכם תוך דקות עם הצעת מחיר והכוונה מקצועית.</p>
+                    
+                    <div className="mt-6 flex items-center text-emerald-300/80">
+                      <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                      </svg>
+                      <span>מענה מהיר</span>
+                </div>
+            </div>
+                </a>
+          </motion.div>
           </div>
         </div>
-      </section>
+            </div>
+      </motion.section>
 
       {/* Benefits Section - יתרונות */}
-      <section className="py-16 md:py-24 bg-gray-50 relative">
-        <div className="container mx-auto px-4">
+      <section className="py-24 relative overflow-hidden">
+        {/* Animated Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-blue-900/50 to-gray-900">
+          <motion.div
+            className="absolute inset-0"
+            style={{
+              background: "radial-gradient(circle at 30% 50%, rgba(56, 189, 248, 0.2) 0%, transparent 50%), radial-gradient(circle at 70% 50%, rgba(59, 130, 246, 0.2) 0%, transparent 50%)",
+            }}
+            animate={{
+              scale: [1, 1.1, 1],
+              opacity: [0.3, 0.5, 0.3],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+        </div>
+
+        <div className="container mx-auto px-4 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1144,11 +1066,11 @@ export default function PremiumPlumbingPage() {
             transition={{ duration: 0.8 }}
             className="text-center max-w-3xl mx-auto mb-16"
           >
-            <div className="inline-block bg-blue-50 text-blue-600 px-6 py-2 rounded-full text-sm font-bold mb-6">
+            <div className="inline-block bg-blue-500/10 text-blue-300 px-6 py-2 rounded-full text-sm font-bold mb-6">
               למה לבחור בי
             </div>
             <div className="relative">
-              <h2 className="text-4xl font-bold mb-4 text-gray-900">
+              <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-white">
                 ניסיון של שנים בשטח
               </h2>
               {/* Wrench Animation */}
@@ -1156,7 +1078,7 @@ export default function PremiumPlumbingPage() {
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: false }}
-                className="absolute top-0 left-0 right-0 bottom-0"
+                className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none"
               >
                 <div className="relative h-full">
                   <div className="flex items-center justify-center">
@@ -1180,12 +1102,12 @@ export default function PremiumPlumbingPage() {
                 </div>
               </motion.div>
             </div>
-            <p className="text-xl text-gray-600 mt-8">
-              אני מביא איתי ניסיון של למעלה מ-20 שנה בתחום האינסטלציה, עם אלפי לקוחות מרוצים
+            <p className="text-xl text-blue-200/80 mt-8">
+              אלפי לקוחות מרוצים ממליצים על השירות המקצועי שלי
             </p>
           </motion.div>
 
-          {/* Video and Benefits Grid */}
+          {/* Benefits Grid */}
           <div className="grid lg:grid-cols-5 gap-8 mb-12">
             {/* Benefits Grid */}
             <div className="lg:col-span-3 grid md:grid-cols-2 gap-8">
@@ -1193,22 +1115,26 @@ export default function PremiumPlumbingPage() {
                 {
                   title: "זמינות 24/7",
                   description: "זמין 24 שעות ביממה, 7 ימים בשבוע. מגיע תוך 30 דקות בחירום.",
-                  icon: "⚡"
+                  icon: "⚡",
+                  gradient: "from-yellow-500 to-orange-500"
                 },
                 {
                   title: "מחיר הוגן",
                   description: "מחירים שקופים וללא הפתעות. הצעת מחיר מדויקת לפני תחילת העבודה.",
-                  icon: "💰"
+                  icon: "💰",
+                  gradient: "from-green-500 to-emerald-500"
                 },
                 {
                   title: "אחריות מלאה",
                   description: "אחריות על כל עבודה. אם יש בעיה - אני מגיע ומתקן על חשבוני.",
-                  icon: "🛡️"
+                  icon: "🛡️",
+                  gradient: "from-blue-500 to-cyan-500"
                 },
                 {
                   title: "ציוד מתקדם",
                   description: "עובד עם הציוד המתקדם ביותר בשוק, כולל מצלמה תרמית ומכשור מקצועי.",
-                  icon: "🔧"
+                  icon: "🔧",
+                  gradient: "from-purple-500 to-pink-500"
                 }
               ].map((benefit, index) => (
                 <motion.div
@@ -1217,11 +1143,28 @@ export default function PremiumPlumbingPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.2 }}
-                  className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="group relative"
+                  whileHover={{ y: -5 }}
                 >
-                  <div className="text-4xl mb-4">{benefit.icon}</div>
-                  <h3 className="text-xl font-bold mb-4 text-gray-900">{benefit.title}</h3>
-                  <p className="text-gray-600">{benefit.description}</p>
+                  <div className={`absolute -inset-0.5 bg-gradient-to-r ${benefit.gradient} rounded-2xl opacity-50 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300`} />
+                  <div className="relative bg-gray-900/90 backdrop-blur-xl p-6 rounded-2xl h-full border border-white/10">
+          <motion.div 
+                      className="text-4xl mb-4"
+                  animate={{
+                        y: [0, -5, 0],
+                        rotate: [0, 5, 0],
+                  }}
+                  transition={{
+                        duration: 3,
+                    repeat: Infinity,
+                        delay: index * 0.2,
+                      }}
+                    >
+                      {benefit.icon}
+            </motion.div>
+                    <h3 className="text-xl font-bold text-white mb-4">{benefit.title}</h3>
+                    <p className="text-blue-200/80">{benefit.description}</p>
+                  </div>
                 </motion.div>
               ))}
             </div>
@@ -1232,8 +1175,10 @@ export default function PremiumPlumbingPage() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-2 bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300"
+              className="lg:col-span-2 relative group"
             >
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl opacity-50 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300" />
+              <div className="relative bg-gray-900/90 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/10">
               <div className="relative pb-[56.25%] h-0">
                 <iframe
                   src="https://www.youtube.com/embed/r7xIaDHOjL8"
@@ -1244,17 +1189,37 @@ export default function PremiumPlumbingPage() {
                 />
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-bold mb-2 text-gray-900">צפו בסרטון</h3>
-                <p className="text-gray-600">כי מקצועיות, אמינות ושירות מעל הכל - זה לא סתם סלוגן, זו דרך חיים</p>
+                  <h3 className="text-xl font-bold text-white mb-2">צפו בסרטון</h3>
+                  <p className="text-blue-200/80">כי מקצועיות, אמינות ושירות מעל הכל - זה לא סתם סלוגן, זו דרך חיים</p>
+        </div>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Contact Section - צור קשר */}
-      <section id="contact" className="py-16 md:py-24 bg-gradient-to-br from-blue-900 to-blue-800 text-white relative">
-        <div className="container mx-auto px-4">
+      {/* Reviews Section - המלצות */}
+      <section className="py-24 relative overflow-hidden">
+        {/* Animated Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-blue-900/50 to-gray-900">
+          <motion.div
+            className="absolute inset-0"
+            style={{
+              background: "radial-gradient(circle at 30% 50%, rgba(56, 189, 248, 0.2) 0%, transparent 50%), radial-gradient(circle at 70% 50%, rgba(59, 130, 246, 0.2) 0%, transparent 50%)",
+            }}
+            animate={{
+              scale: [1, 1.1, 1],
+              opacity: [0.3, 0.5, 0.3],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+                />
+              </div>
+
+        <div className="container mx-auto px-4 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1262,19 +1227,19 @@ export default function PremiumPlumbingPage() {
             transition={{ duration: 0.8 }}
             className="text-center max-w-3xl mx-auto mb-16"
           >
-            <div className="inline-block bg-white/10 backdrop-blur px-6 py-2 rounded-full text-sm font-bold mb-6">
-              צור קשר
+            <div className="inline-block bg-blue-500/10 text-blue-300 px-6 py-2 rounded-full text-sm font-bold mb-6">
+              לקוחות מספרים
             </div>
             <div className="relative">
-              <h2 className="text-4xl font-bold mb-4">
-                צריכים עזרה? אני כאן בשבילכם
+              <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-white">
+                מה אומרים עליי
               </h2>
               {/* Wrench Animation */}
               <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: false }}
-                className="absolute top-0 left-0 right-0 bottom-0"
+                className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none"
               >
                 <div className="relative h-full">
                   <div className="flex items-center justify-center">
@@ -1298,56 +1263,176 @@ export default function PremiumPlumbingPage() {
                 </div>
               </motion.div>
             </div>
-            <p className="text-xl opacity-90 mt-8">
-              השאירו פרטים ואחזור אליכם בהקדם, או התקשרו ישירות: 052-4516082
+            <p className="text-xl text-blue-200/80 mt-8">
+              אלפי לקוחות מרוצים ממליצים על השירות המקצועי שלי
             </p>
           </motion.div>
 
-          <div className="container mx-auto px-4">
-            <motion.form
+          {/* Reviews Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            {[
+              {
+                name: "יוני יוקנעם ",
+                location: "חיפה",
+                rating: 5,
+                text: "אלירן הגיע בהתראה של רגע ופתר בעיה שהייתה במשך חודשים אינסטלטור של הקבלן בדירה חדשה טען ש- אין בעיה. כל התקשורת והעבודה הייתה בנעימות ובביטחון. כן ירבו!",
+                service: "תיקון פיצוץ בצנרת גלויה",
+                date: "29 בדצמבר, 2024",
+                gradient: "from-blue-500 to-blue-600"
+              },
+              {
+                name: "חני חיפה",
+                location: "חיפה",
+                rating: 5,
+                text: "אלירן היה זמין והגיע באותו יום שנדרש, הצליח לטפל לי בבעיה בצינור בגינה, היה מאוד שירותי ומקצועי, יגבה מחיר טוב והוגן. אני מרוצה מאוד.",
+                service: "תיקון נזילה בגינה",
+                date: "03 בדצמבר, 2024",
+                gradient: "from-blue-500 to-blue-600"
+              },
+              {
+                name: "סיון קרית אתא",
+                location: "קרית אתא",
+                rating: 5,
+                text: "אלירן הגיע מעכשיו לעכשיו, בזמן, נעים, שירותי ואדיב. פתח את הסתימה בכיור ועשה עבודה טובה ומקצועית, אני מרוצה מאוד.",
+                service: "פתיחת סתימה בכיור",
+                date: "02 בינואר, 2025",
+                gradient: "from-blue-500 to-blue-600"
+              }
+            ].map((review, index) => (
+                  <motion.div
+                    key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="bg-white/10 backdrop-blur rounded-2xl p-6 md:p-8 border border-white/20 max-w-3xl mx-auto"
-            >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-6">
-                <input
-                  type="text"
-                  placeholder="שם מלא"
-                  className="w-full px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/60 focus:border-white/30 focus:ring-2 focus:ring-white/20 transition-all duration-300"
-                />
-                <input
-                  type="tel"
-                  placeholder="טלפון"
-                  className="w-full px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/60 focus:border-white/30 focus:ring-2 focus:ring-white/20 transition-all duration-300"
+                transition={{ delay: index * 0.2 }}
+                className="group relative"
+                whileHover={{ y: -5 }}
+              >
+                <div className={`absolute -inset-0.5 bg-gradient-to-r ${review.gradient} rounded-2xl opacity-50 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300`} />
+                <div className="relative bg-gray-900/90 backdrop-blur-xl p-6 rounded-2xl h-full border border-white/10">
+                  {/* Rating */}
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex text-yellow-400 text-xl">
+                      {"★".repeat(review.rating)}
+                        </div>
+                    <span className="text-blue-200/60 text-sm">{review.date}</span>
+            </div>
+
+                  {/* Review Text */}
+                  <p className="text-blue-100 mb-6 text-lg leading-relaxed">
+                    {review.text}
+                  </p>
+
+                  {/* Service Tag */}
+                  <div className="mb-6">
+                    <span className="inline-block bg-blue-500/10 text-blue-300 px-3 py-1 rounded-full text-sm">
+                      {review.service}
+                    </span>
+            </div>
+
+                  {/* Reviewer Info */}
+                  <div className="flex items-center">
+                    <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-full flex items-center justify-center text-white font-bold">
+                      {review.name.charAt(0)}
+            </div>
+                    <div className="mr-3">
+                      <div className="font-bold text-white">{review.name}</div>
+                      <div className="text-blue-200/60 text-sm">{review.location}</div>
+                  </div>
+                </div>
+
+                  {/* Google Badge */}
+                  <div className="absolute top-6 left-6">
+                    <svg className="w-6 h-6 text-blue-300/40" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/>
+                    </svg>
+                </div>
+                            </div>
+                  </motion.div>
+                ))}
+              </div>
+
+          {/* Trustindex Widget */}
+          <div className="max-w-[1200px] mx-auto mt-16">
+            <Script
+              src="https://cdn.trustindex.io/loader.js?473ba4b7410699555b50ea4c53"
+              strategy="afterInteractive"
+            />
+            <div 
+              className="trustindex-widget"
+              data-src="https://cdn.trustindex.io/loader.js?473ba4b7410699555b50ea4c53"
+              data-widget-id="473ba4b7410699555b50ea4c53"
+              style={{ width: '100%', height: '350px', overflow: 'hidden' }}
                 />
               </div>
-              <input
-                type="text"
-                placeholder="כתובת"
-                className="w-full px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/60 focus:border-white/30 focus:ring-2 focus:ring-white/20 transition-all duration-300 mb-6"
-              />
-              <textarea
-                placeholder="תיאור הבעיה"
-                rows={4}
-                className="w-full px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/60 focus:border-white/30 focus:ring-2 focus:ring-white/20 transition-all duration-300 mb-6"
-              />
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full bg-blue-500 text-white py-4 rounded-xl font-bold hover:bg-blue-600 transition-all duration-300"
-              >
-                שלח פנייה
-              </motion.button>
-            </motion.form>
+
+          {/* Reviews Stats */}
+          <div className="flex justify-between items-center max-w-xl mx-auto mb-12 bg-blue-900/30 rounded-xl p-6">
+            <div className="text-center">
+              <div className="text-4xl font-bold text-blue-100">573</div>
+              <div className="text-blue-200/80 text-sm">המלצות באתר המקצוענים</div>
+              </div>
+            <div className="text-center">
+              <div className="flex items-center text-4xl font-bold text-blue-100">
+                4.88
+                <span className="text-yellow-400 text-2xl mr-2">★</span>
+                        </div>
+              <div className="text-blue-200/80 text-sm">דירוג ממוצע</div>
+                </div>
+            <div className="text-center">
+              <div className="text-4xl font-bold text-blue-100">90%</div>
+              <div className="text-blue-200/80 text-sm">דירוג 5 כוכבים</div>
+            </div>
+                </div>
+
+          {/* Rating Distribution */}
+          <div className="max-w-xl mx-auto mb-12">
+            <div className="space-y-2">
+              {[
+                { stars: 5, percentage: 90 },
+                { stars: 4, percentage: 8 },
+                { stars: 3, percentage: 2 },
+                { stars: 2, percentage: 0 },
+                { stars: 1, percentage: 0 }
+              ].map((rating) => (
+                <div key={rating.stars} className="flex items-center">
+                  <div className="w-16 text-sm text-blue-200/80">{rating.stars} כוכבים</div>
+                  <div className="flex-1 h-2 mx-4 bg-blue-900/30 rounded-full overflow-hidden">
+                    <div 
+                      className="h-full bg-blue-500 rounded-full"
+                      style={{ width: `${rating.percentage}%` }}
+                    />
+                            </div>
+                  <div className="w-12 text-sm text-blue-200/80">{rating.percentage}%</div>
+            </div>
+                ))}
+              </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ Section - שאלות נפוצות */}
-      <section id="faq" className="py-16 md:py-24 bg-white relative">
-        <div className="container mx-auto px-4">
+      {/* FAQ & Tips Section */}
+      <section className="py-24 relative overflow-hidden">
+        {/* Animated Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-blue-900/50 to-gray-900">
+          <motion.div
+            className="absolute inset-0"
+            style={{
+              background: "radial-gradient(circle at 30% 50%, rgba(56, 189, 248, 0.2) 0%, transparent 50%), radial-gradient(circle at 70% 50%, rgba(59, 130, 246, 0.2) 0%, transparent 50%)",
+            }}
+            animate={{
+              scale: [1, 1.1, 1],
+              opacity: [0.3, 0.5, 0.3],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+            </div>
+
+        <div className="container mx-auto px-4 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1355,19 +1440,19 @@ export default function PremiumPlumbingPage() {
             transition={{ duration: 0.8 }}
             className="text-center max-w-3xl mx-auto mb-16"
           >
-            <div className="inline-block bg-blue-50 text-blue-600 px-6 py-2 rounded-full text-sm font-bold mb-6">
+            <div className="inline-block bg-blue-500/10 text-blue-300 px-6 py-2 rounded-full text-sm font-bold mb-6">
               מידע שימושי
             </div>
             <div className="relative">
-              <h2 className="text-5xl font-bold mb-4 text-gray-900">
-                כל מה שצריך לדעת
+              <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-white">
+                שאלות נפוצות וטיפים
               </h2>
-              {/* Wrench Animation */}
+              {/* Tool Animation */}
               <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: false }}
-                className="absolute top-0 left-0 right-0 bottom-0"
+                className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none"
               >
                 <div className="relative h-full">
                   <div className="flex items-center justify-center">
@@ -1377,7 +1462,7 @@ export default function PremiumPlumbingPage() {
                       viewport={{ once: false }}
                       transition={{ duration: 0.8, ease: "easeOut" }}
                     >
-                      <span className="text-4xl">🔧</span>
+                      <span className="text-4xl">🔨</span>
                     </motion.div>
                     <motion.div
                       initial={{ x: 0, y: 40, rotate: 0 }}
@@ -1385,55 +1470,63 @@ export default function PremiumPlumbingPage() {
                       viewport={{ once: false }}
                       transition={{ duration: 0.8, ease: "easeOut" }}
                     >
-                      <span className="text-4xl">🔧</span>
+                      <span className="text-4xl">🛠️</span>
                     </motion.div>
                   </div>
                 </div>
               </motion.div>
             </div>
-            <p className="text-xl text-gray-600 mt-8">
-              תשובות לשאלות נפוצות וטיפים חשובים בנושא אינסטלציה
-            </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            {/* Right Side - FAQ */}
-            <div>
-              <div className="bg-blue-50 rounded-xl p-6 mb-6">
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">שאלות נפוצות</h3>
-                <p className="text-gray-600">תשובות לשאלות הנפוצות ביותר בנושא אינסטלציה</p>
-              </div>
-              <div className="space-y-4">
-                {[
-                  {
-                    question: "מה לעשות במקרה של פיצוץ צינור?",
-                    answer: "במקרה של פיצוץ צינור, ראשית סגרו מיד את ברז המים הראשי. לאחר מכן התקשרו אליי ואגיע תוך 30 דקות לתקן את הבעיה. אני מצויד בכל הכלים והחלקים הנדרשים לתיקון מהיר ומקצועי.",
-                    icon: "🚰"
-                  },
-                  {
-                    question: "האם את נותן אחריות על העבודה?",
-                    answer: "כן, אני נותן אחריות מלאה על כל עבודה. לתיקוני סתימות - חצי שנה אחריות, להחלת צנת - 3 שנים אחריות, ולאיתור נזילות - אחריות על הפתרון המלא. אם יש בעיה - אני מגיע ומתקן על חשבוני.",
-                    icon: "🛡️"
-                  },
-                  {
-                    question: "איך אפשר למנוע סתימות בכיור?",
-                    answer: "להתקנת רשת על פתח הכיור יש חשיבות רבה במניעת סתימות. בנוסף, מומלץ לא לשפוך שמן או שאריות מזון לכיור. אני ממליץ על שטיפה שבועית עם חומר מונע סתימות מקצועי שאני מספק ללקוחות שלי.",
-                    icon: "🧹"
-                  },
-                  {
-                    question: "כמה עולה החלפת צנרת בדירה?",
-                    answer: "עלות החלפת צנרת תלויה בגודל הדירה, סוג הצנרת הנדרש והיקף העבודה. אני מגיע לבדיקה בשטח, נותן הצעת מחיר מפורטת ומדויקת לפני תחילת העבודה, ומתחייב למחיר שסוכם. המחירים שלי הוגנים ותחרותיים.",
-                    icon: "💰"
-                  },
-                  {
-                    question: "האם אתה עובד גם בשעות הלילה?",
-                    answer: "כן, אני זמין 24/7 למקרי חירום. בלילה אני מגיע רק לקרים דחופים כמו פיצוצי צינורות או הצפות. התעריף בשעות הלילה (20:00-07:00) כולל תוספת של 25%.",
-                    icon: "🌙"
-                  },
-                  {
-                    question: "האם אתה מבצע בדיקת מערכת אינסטלציה לפני קניית דירה?",
-                    answer: "כן, אני מספק שירות מקיף של בדיקת מערכת האינסטלציה לפני רכישת דירה. הבדיקה כוללת צילום צנרת, בדיקת לחץ מים, איתור נזילות ובדיקת מערכת הביוב. בסיום הבדיקה אני מספק דוח מפורט עם ממצאים והמלצות לתיקונים נדרשים.",
-                    icon: "🏠"
+          <div className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
+            {/* FAQ Section */}
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="space-y-6"
+            >
+              <h3 className="text-2xl font-bold text-blue-100 mb-8">שאלות נפוצות</h3>
+              {[
+                {
+                  question: "כמה עולה ביקור אינסטלטור?",
+                  answer: "עלות ביקור אינסטלטור מתחילה מ-180 ₪. המחיר הסופי תלוי בסוג העבודה, מורכבותה ומשך הביצוע.",
+                  gradient: "from-blue-500 to-cyan-500"
+                },
+                {
+                  question: "האם אתם נותנים אחריות על העבודה?",
+                  answer: "כן, אנחנו נותנים אחריות מלאה על כל עבודה. אחריות לחצי שנה על פתיחת סתימות, שנה על התקנות ו-3 שנים על החלפת צנרת.",
+                  gradient: "from-purple-500 to-pink-500"
+                },
+                {
+                  question: "מה לעשות במקרה של הצפה?",
+                  answer: "סגרו מיד את ברז המים הראשי, נתקו חשמל מהאזור המוצף, והתקשרו אלינו לטיפול מיידי 24/7.",
+                  gradient: "from-yellow-500 to-orange-500"
+                },
+                {
+                  question: "כמה זמן לוקח להגיע לקריאת שירות?",
+                  answer: "בקריאות חירום אנחנו מגיעים תוך שעה. בקריאות רגילות, ההגעה היא באותו יום או למחרת, בתיאום מראש.",
+                  gradient: "from-blue-500 to-blue-600"
+                },
+                {
+                  question: "האם אתם עובדים גם בסופי שבוע וחגים?",
+                  answer: "כן, אנחנו זמינים 24/7, כולל סופי שבוע וחגים. בקריאות חירום אנחנו מגיעים בכל שעה.",
+                  gradient: "from-blue-500 to-blue-600"
+                },
+                {
+                  question: "איך אני יודע אם יש לי נזילה סמויה?",
+                  answer: "סימנים לנזילה סמויה כוללים: עלייה חריגה בחשבון המים, כתמי רטיבות, עובש, וריח של טחב. אנחנו מבצעים בדיקה עם מצלמה תרמית לאיתור מדויק.",
+                  gradient: "from-blue-500 to-blue-600"
+                },
+                {
+                  question: "האם אתם מספקים הצעת מחיר מראש?",
+                  answer: "כן, לאחר בדיקה ראשונית אנחנו נותנים הצעת מחיר מדויקת וללא הפתעות. המחיר כולל את כל העבודה והחומרים הנדרשים.",
+                  gradient: "from-blue-500 to-blue-600"
+                },
+                {
+                  question: "מה כולל שיפוץ חדר אמבטיה?",
+                  answer: "שיפוץ כולל: פירוק והריסה, החלפת צנרת, איטום מקצועי, ריצוף וחיפוי, התקנת כלים סניטריים, ועבודות גמר. כל שיפוץ מקבל אחריות ל-3 שנים.",
+                  gradient: "from-blue-500 to-blue-600"
                   }
                 ].map((faq, index) => (
                   <motion.div
@@ -1441,338 +1534,376 @@ export default function PremiumPlumbingPage() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                  >
-                    <motion.div
-                      className={`bg-white rounded-xl border border-gray-200 overflow-hidden ${
-                        selectedFaq === index ? 'shadow-lg' : 'hover:shadow-md'
-                      } transition-all duration-300`}
-                    >
-                      <button
-                        className="w-full text-right px-6 py-4 flex items-center justify-between"
-                        onClick={() => setSelectedFaq(selectedFaq === index ? null : index)}
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="text-2xl">{faq.icon}</div>
-                          <h3 className="text-lg font-bold text-gray-900">{faq.question}</h3>
+                  transition={{ delay: index * 0.2 }}
+                  className="group relative"
+                  whileHover={{ y: -5 }}
+                >
+                  <div className={`absolute -inset-0.5 bg-gradient-to-r ${faq.gradient} rounded-2xl opacity-50 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300`} />
+                  <div className="relative bg-gray-900/90 backdrop-blur-xl p-6 rounded-2xl border border-white/10">
+                    <h4 className="text-xl font-bold text-white mb-3">{faq.question}</h4>
+                    <p className="text-blue-200/80">{faq.answer}</p>
                         </div>
-                        <motion.div
-                          animate={{ rotate: selectedFaq === index ? 180 : 0 }}
-                          transition={{ duration: 0.3 }}
-                          className={`flex-shrink-0 ml-4 p-1 rounded-full ${
-                            selectedFaq === index ? 'bg-blue-50' : ''
-                          }`}
-                        >
-                          <svg 
-                            className={`w-6 h-6 transform transition-transform duration-300 ${
-                              selectedFaq === index ? 'text-blue-600' : 'text-gray-400'
-                            }`}
-                            fill="none" 
-                            stroke="currentColor" 
-                            viewBox="0 0 24 24"
-                          >
-                            <path 
-                              strokeLinecap="round" 
-                              strokeLinejoin="round" 
-                              strokeWidth={2} 
-                              d="M19 9l-7 7-7-7"
-                            />
-                          </svg>
-                        </motion.div>
-                      </button>
-                      <AnimatePresence>
-                        {selectedFaq === index && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="overflow-hidden"
-                          >
-                            <div className="px-6 pb-4">
-                              <div className="w-full h-px bg-gray-100 mb-4" />
-                              <p className="text-gray-600 leading-relaxed">
-                                {faq.answer}
-                              </p>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </motion.div>
                   </motion.div>
                 ))}
-              </div>
-            </div>
+            </motion.div>
 
-            {/* Left Side - Tips */}
-            <div>
-              <div className="bg-green-50 rounded-xl p-6 mb-6">
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">כדאי לדעת</h3>
-                <p className="text-gray-600">טיפים חשובים לתחזוקת מערכת האינסטלציה</p>
-              </div>
-              <div className="space-y-4">
-                {[
-                  {
-                    title: "בדיקת נזילות תקופתית",
-                    content: "מומלץ לבצע בדיקת נזילות מקיפה אחת לשנה. בדיקה מונעת יכולה לחסוך הרבה כסף ונזק בטווח הארוך.",
-                    icon: "💧"
-                  },
-                  {
-                    title: "תחזוקת דוד שמש",
-                    content: "יש לבצע ניקוי וטיפול בדוד השמש אחת לשנתיים לפחות. טיפול מונע מאריך את חיי הדוד ומשפר את יעילותו.",
-                    icon: "☀️"
-                  },
+            {/* Tips Section */}
+          <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+              className="space-y-6"
+            >
+              <h3 className="text-2xl font-bold text-blue-100 mb-8">טיפים לתחזוקה נכונה</h3>
+              {[
                   {
                     title: "מניעת סתימות",
-                    content: "התקינו מסננים בכיורם, מנעו משפיכת שמן ושאריות מזון, ובצעו שטיפה שבועית עם חומר מונע סתימות.",
-                    icon: "🚰"
+                    tips: [
+                      "התקינו מסנן שיער באמבטיה",
+                      "אל תשליכו שאריות מזון לכיור",
+                      "הימנעו מהשלכת מגבונים לאסלה",
+                      "בצעו שטיפה עם מים חמים פעם בשבוע"
+                    ],
+                    icon: "🚰",
+                    gradient: "from-blue-500 to-blue-600"
                   },
                   {
                     title: "חיסכון במים",
-                    content: "התקנת חסכמים בברזים יכולה להפחית את צריכת המים ב-30%. בדקו נזילות בשירותים ותקנו ברזים מטפטפים.",
-                    icon: "💰"
+                    tips: [
+                      "התקינו חסכמים בברזים",
+                      "תקנו נזילות מיד כשמתגלות",
+                      "השתמשו בניאגרה דו-כמותית",
+                      "בדקו את מד המים באופן קבוע"
+                    ],
+                    icon: "💧",
+                    gradient: "from-blue-500 to-blue-600"
                   },
                   {
-                    title: "איטום נכון",
-                    content: "בדקו את האיטום בחדרי הרחצה אחת לשנתיים. איטום תקין מונע חדירת רטיבות ונזקים מבניים.",
-                    icon: "🏠"
+                    title: "תחזוקה שוטפת",
+                    tips: [
+                      "נקו את המסננים בברזים",
+                      "בדקו את הצנרת הגלויה",
+                      "בצעו ביקורת תקופתית לדוד",
+                      "בדקו אטימות סביב כלים סניטריים"
+                    ],
+                    icon: "🔧",
+                    gradient: "from-blue-500 to-blue-600"
                   },
                   {
-                    title: "טיפול בביוב",
-                    content: "אל תשליכו מגבונים, תחבושות או פסולת לאסלה. הדבר גורם לסתימות קשות ונזק למערכת הביוב.",
-                    icon: "⚠️"
+                    title: "מניעת נזילות",
+                    tips: [
+                      "החליפו אטמים בלויים",
+                      "בדקו רטיבות מתחת לכיורים",
+                      "וודאו תקינות ברזי ניתוק",
+                      "בצעו בדיקת לחץ מים תקופתית"
+                    ],
+                    icon: "🔍",
+                    gradient: "from-blue-500 to-blue-600"
+                  },
+                  {
+                    title: "תחזוקת דוד שמש",
+                    tips: [
+                      "בדקו את תקינות גוף החימום",
+                      "נקו את הקולטים באופן קבוע",
+                      "וודאו שאין נזילות בחיבורים",
+                      "כוונו את הטרמוסטט בהתאם לעונה"
+                    ],
+                    icon: "☀️",
+                    gradient: "from-blue-500 to-blue-600"
                   }
-                ].map((tip, index) => (
+                ].map((tipGroup, index) => (
                   <motion.div
                     key={index}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                  >
-                    <motion.div
-                      className={`bg-white rounded-xl border border-gray-200 overflow-hidden ${
-                        selectedTip === index ? 'shadow-lg' : 'hover:shadow-md'
-                      } transition-all duration-300`}
-                    >
-                      <button
-                        className="w-full text-right px-6 py-4 flex items-center justify-between"
-                        onClick={() => setSelectedTip(selectedTip === index ? null : index)}
+                  transition={{ delay: index * 0.2 }}
+                  className="group relative"
+                  whileHover={{ y: -5 }}
+                >
+                  <div className={`absolute -inset-0.5 bg-gradient-to-r ${tipGroup.gradient} rounded-2xl opacity-50 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300`} />
+                  <div className="relative bg-gray-900/90 backdrop-blur-xl p-6 rounded-2xl border border-white/10">
+                    <div className="flex items-center mb-4">
+                <motion.span
+                        className="text-3xl mr-3"
+                  animate={{
+                          rotate: [0, 10, -10, 0],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                          ease: "easeInOut",
+                        }}
                       >
-                        <div className="flex items-center gap-3">
-                          <div className="text-2xl">{tip.icon}</div>
-                          <h3 className="text-lg font-bold text-gray-900">{tip.title}</h3>
+                        {tipGroup.icon}
+                    </motion.span>
+                      <h4 className="text-xl font-bold text-white">{tipGroup.title}</h4>
                         </div>
-                        <motion.div
-                          animate={{ rotate: selectedTip === index ? 180 : 0 }}
-                          transition={{ duration: 0.3 }}
-                          className={`flex-shrink-0 ml-4 p-1 rounded-full ${
-                            selectedTip === index ? 'bg-green-50' : ''
-                          }`}
+                    <ul className="space-y-2">
+                      {tipGroup.tips.map((tip, tipIndex) => (
+                  <motion.li
+                          key={tipIndex}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+                          transition={{ delay: 0.3 + tipIndex * 0.1 }}
+                          className="flex items-center text-blue-200/80"
                         >
-                          <svg 
-                            className={`w-6 h-6 transform transition-transform duration-300 ${
-                              selectedTip === index ? 'text-green-600' : 'text-gray-400'
-                            }`}
-                            fill="none" 
-                            stroke="currentColor" 
-                            viewBox="0 0 24 24"
-                          >
-                            <path 
-                              strokeLinecap="round" 
-                              strokeLinejoin="round" 
-                              strokeWidth={2} 
-                              d="M19 9l-7 7-7-7"
-                            />
-                          </svg>
-                        </motion.div>
-                      </button>
-                      <AnimatePresence>
-                        {selectedTip === index && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="overflow-hidden"
-                          >
-                            <div className="px-6 pb-4">
-                              <div className="w-full h-px bg-gray-100 mb-4" />
-                              <p className="text-gray-600 leading-relaxed">
-                                {tip.content}
-                              </p>
+                          <span className="text-cyan-400 mr-2">•</span>
+                          {tip}
+                  </motion.li>
+                ))}
+              </ul>
                             </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </motion.div>
                   </motion.div>
                 ))}
-              </div>
-            </div>
-          </div>
+            </motion.div>
 
-          {/* Quick Contact - צור קשר מהיר */}
+          {/* Call to Action Button */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto mt-12 text-center"
+            className="text-center mt-12"
           >
-            <p className="text-gray-600 mb-6">
-              לא מצאת תשובה לשאלה שלך? אשמח לעזור
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.a
+            <div className="relative inline-block group">
+                <motion.div
+                className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl blur-lg opacity-70 group-hover:opacity-100 transition duration-200"
+                  animate={{
+                  scale: [1, 1.1, 1],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+              ease: "easeInOut",
+                }}
+              />
+              <a
                 href="tel:052-4516082"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition-all flex items-center justify-center gap-2"
+                className="relative block bg-gray-900/90 text-white px-8 py-4 rounded-xl border border-white/10 hover:scale-105 transition duration-200"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                חייג עכשיו
-              </motion.a>
-              <motion.a
-                href="https://wa.me/972524516082"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="bg-green-500 text-white px-8 py-3 rounded-xl font-bold hover:bg-green-600 transition-all flex items-center justify-center gap-2"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                </svg>
-                וואטסאפ מהיר
-              </motion.a>
+                <div className="text-xl font-bold mb-2">לא מצאת תשובה לשאלה שלך?</div>
+                <div className="text-blue-200/90">התקשר עכשיו 052-4516082</div>
+              </a>
             </div>
           </motion.div>
         </div>
+        </div>
       </section>
 
-      {/* Service Areas - אזורי שירות */}
-      <section id="areas" className="py-16 md:py-24 bg-gray-50 relative">
+      {/* Service Areas Section */}
+      <section className="py-24 relative overflow-hidden">
         <div className="container mx-auto px-4">
+          {/* Header with 3D Effect */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-center max-w-3xl mx-auto mb-16"
+            className="text-center mb-16"
           >
-            <div className="inline-block bg-blue-100 text-blue-600 px-6 py-2 rounded-full text-sm font-bold mb-6">
-              אזורי שירות
-            </div>
-            <div className="relative">
-              <h2 className="text-4xl font-bold mb-4 text-gray-900">
-                איפה אני עובד?
-              </h2>
-              {/* Wrench Animation */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: false }}
-                className="absolute top-0 left-0 right-0 bottom-0"
+            <div className="relative inline-block">
+          <motion.div
+            animate={{
+                  rotateX: [0, 10, 0],
+                  rotateY: [0, -10, 0]
+            }}
+            transition={{
+                  duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+                className="relative z-10"
               >
-                <div className="relative h-full">
-                  <div className="flex items-center justify-center">
-                    <motion.div
-                      initial={{ x: 0, y: 40, rotate: 0 }}
-                      whileInView={{ x: -120, y: -50, rotate: 90 }}
-                      viewport={{ once: false }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                    >
-                      <span className="text-4xl">🔧</span>
-                    </motion.div>
-                    <motion.div
-                      initial={{ x: 0, y: 40, rotate: 0 }}
-                      whileInView={{ x: 120, y: -50, rotate: 90 }}
-                      viewport={{ once: false }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                    >
-                      <span className="text-4xl">🔧</span>
-                    </motion.div>
-                  </div>
-                </div>
+                <h2 className="text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-400 drop-shadow-[0_0_15px_rgba(56,189,248,0.3)]">
+              אזורי שירות
+              </h2>
+                <div className="absolute -inset-2 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 blur-xl -z-10" />
               </motion.div>
             </div>
-            <p className="text-xl text-gray-600 mt-8">
-              מספק שירותי אינסטלציה מקצועיים בכל אזור חיפה והצפון
+            <p className="text-xl text-blue-200/80 mt-8 max-w-2xl mx-auto">
+              מספקים שירותי אינסטלציה מקצועיים בכל אזור חיפה והקריות
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-            {[
-              {
-                area: "חיפה",
-                neighborhoods: ["הדר", "נווה שאנן", "כרמל", "קריית אליעזר"],
-                response: "15-30 דקות"
-              },
-              {
-                area: "קריות",
-                neighborhoods: ["קריית חיים", "קריית ים", "קריית מוצקין", "קריית ביאיק"],
-                response: "20-35 דקות"
-              },
-              {
-                area: "נהריה",
-                neighborhoods: ["מרכז העיר", "עין שרה", "גבעת אוסישקין", "שכונת ממשלתי"],
-                response: "25-40 דקות"
-              },
-              {
-                area: "עכו",
-                neighborhoods: ["עיר העתיקה", "צפון העיר", "מרכז העיר", "גבעת התמרים"],
-                response: "25-40 דקות"
-              },
-              {
-                area: "קריית אתא",
-                neighborhoods: ["גבעת הרקפות", "בן גוריון", "קריית בנימין", "מרכז העיר"],
-                response: "20-35 דקות"
-              },
-              {
-                area: "טירת הכרמל",
-                neighborhoods: ["גיורא", "ביאליק", "רמת אלון", "מרכז העיר"],
-                response: "25-40 דקות"
-              },
-              {
-                area: "קריית טבעון",
-                neighborhoods: ["קרית עמל", "רמת טבעון", "אלרואי", "קרית חרושת"],
-                response: "25-40 דקות"
-              },
-              {
-                area: "נשר",
-                neighborhoods: ["רמות יצחק", "גבעת עמוס", "תל חנן", "בן דור"],
-                response: "20-35 דקות"
-              }
-            ].map((area, index) => (
+          {/* Interactive Map Layout */}
+          <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+            {/* Map Visualization */}
+              <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="relative aspect-square"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-full blur-3xl animate-pulse" />
+              <div className="relative h-full rounded-3xl border border-blue-500/10 bg-blue-900/10 backdrop-blur-sm p-8 overflow-hidden">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(56,189,248,0.05),transparent_70%)]" />
+                <div className="relative h-full flex items-center justify-center">
+                    <motion.div
+                    className="text-9xl"
+                animate={{
+                  scale: [1, 1.1, 1],
+                      rotate: [0, 5, -5, 0],
+                }}
+                transition={{
+                      duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut",
+                    }}
+                  >
+                    🗺️
+                    </motion.div>
+                  </div>
+                </div>
+          </motion.div>
+
+            {/* Service Areas List */}
+            <div className="space-y-6">
+              {[
+                {
+                  title: "איתור נזילה בצפון",
+                  areas: [
+                    { href: "/leak-detection/service-areas/haifa", text: "איתור נזילות בחיפה" },
+                    { href: "/leak-detection/service-areas/krayot", text: "איתור נזילות בקריות" },
+                    { href: "/leak-detection/service-areas/nahariya", text: "איתור נזילות בנהריה" },
+                    { href: "/leak-detection/service-areas/akko", text: "איתור נזילות בעכו" },
+                    { href: "/leak-detection/service-areas/yokneam", text: "איתור נזילות ביוקנעם" },
+                    { href: "/leak-detection/service-areas/tiberias", text: "איתור נזילות בטבריה" },
+                    { href: "/leak-detection/service-areas/ramat-yishai", text: "איתור נזילות ברמת ישי" },
+                    { href: "/leak-detection/service-areas/karmiel", text: "איתור נזילות בכרמיאל" },
+                    { href: "/leak-detection/service-areas/nof-hagalil", text: "איתור נזילות בנוף הגליל" },
+                    { href: "/leak-detection/service-areas/shlomi", text: "איתור נזילות בשלומי" },
+                    { href: "/leak-detection/service-areas/maalot", text: "איתור נזילות במעלות" },
+                    { href: "/leak-detection/service-areas/afula", text: "איתור נזילות בעפולה" }
+                  ],
+                  icon: "🔍",
+                  color: "from-blue-400 to-blue-600"
+                },
+                {
+                  title: "איתור נזילה במרכז",
+                  areas: [
+                    { href: "/leak-detection/service-areas/netanya", text: "איתור נזילות בנתניה" },
+                    { href: "/leak-detection/service-areas/hadera", text: "איתור נזילות בחדרה" },
+                    { href: "/leak-detection/service-areas/caesarea", text: "איתור נזילות בקיסריה" },
+                    { href: "/leak-detection/service-areas/herzliya", text: "איתור נזילות בהרצליה" },
+                    { href: "/leak-detection/service-areas/tel-aviv", text: "איתור נזילות בתל אביב" },
+                    { href: "/leak-detection/service-areas/holon", text: "איתור נזילות בחולון" },
+                    { href: "/leak-detection/service-areas/ramat-gan", text: "איתור נזילות ברמת גן" },
+                    { href: "/leak-detection/service-areas/givatayim", text: "איתור נזילות בגבעתיים" },
+                    { href: "/leak-detection/service-areas/bnei-brak", text: "איתור נזילות בבני ברק" },
+                    { href: "/leak-detection/service-areas/hod-hasharon", text: "איתור נזילות בהוד השרון" },
+                    { href: "/leak-detection/service-areas/kfar-saba", text: "איתור נזילות בכפר סבא" },
+                    { href: "/leak-detection/service-areas/raanana", text: "איתור נזילות ברעננה" }
+                  ],
+                  icon: "🏙️",
+                  color: "from-blue-400 to-blue-600"
+                },
+                {
+                  title: "שירות אינסטלטור",
+                  areas: [
+                    { href: "/plumbing/areas/haifa", text: "אינסטלטור בחיפה" },
+                    { href: "/plumbing/areas/krayot", text: "אינסטלטור בקריות" },
+                    { href: "/plumbing/areas/nahariya", text: "אינסטלטור בנהריה" },
+                    { href: "/plumbing/areas/akko", text: "אינסטלטור בעכו" },
+                    { href: "/plumbing/areas/yokneam", text: "אינסטלטור ביוקנעם" },
+                    { href: "/plumbing/areas/nesher", text: "אינסטלטור בנשר" },
+                    { href: "/plumbing/areas/tivon", text: "אינסטלטור בטבעון" },
+                    { href: "/plumbing/areas/ramat-yishai", text: "אינסטלטור ברמת ישי" },
+                    { href: "/plumbing/areas/karmiel", text: "אינסטלטור בכרמיאל" },
+                    { href: "/plumbing/areas/tirat-carmel", text: "אינסטלטור בטירת הכרמל" },
+                    { href: "/plumbing/areas/maalot", text: "אינסטלטור במעלות" },
+                    { href: "/plumbing/areas/shlomi", text: "אינסטלטור בשלומי" },
+                    { href: "/plumbing/areas/nof-hagalil", text: "אינסטלטור בנוף הגליל" },
+                    { href: "/plumbing/areas/atlit", text: "אינסטלטור בעתלית" }
+                  ],
+                  icon: "🔧",
+                  color: "from-blue-400 to-blue-600"
+                }
+              ].map((region, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, x: 50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100"
-              >
-                <h3 className="text-xl font-bold mb-4 text-gray-900">{area.area}</h3>
-                <ul className="space-y-2 mb-4">
-                  {area.neighborhoods.map((neighborhood, idx) => (
-                    <li key={idx} className="text-gray-600">
-                      • {neighborhood}
-                    </li>
-                  ))}
-                </ul>
-                <div className="text-sm text-blue-600 font-bold">
-                  זמן הגעה: {area.response}
+                  transition={{ delay: index * 0.2 }}
+                  className="group relative"
+                >
+                  <div className={`absolute inset-0 bg-gradient-to-r ${region.color} opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500`} />
+                  <div className="relative bg-blue-900/10 backdrop-blur-sm border border-blue-500/10 rounded-2xl p-6 transition-transform duration-300 group-hover:translate-x-1">
+                    <div className="flex items-center gap-4 mb-4">
+                      <motion.span
+                        className="text-4xl"
+                        animate={{
+                          y: [0, -5, 0],
+                          rotate: [0, 5, -5, 0],
+                        }}
+                        transition={{
+                          duration: 3,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }}
+                      >
+                        {region.icon}
+                      </motion.span>
+                      <h3 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100">
+                        {region.title}
+                      </h3>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      {Array.isArray(region.areas) ? (
+                        region.areas.map((area, areaIndex) => (
+                          <motion.div
+                            key={areaIndex}
+                            initial={{ opacity: 0 }}
+                            whileInView={{ opacity: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.3 + areaIndex * 0.1 }}
+                            className="flex items-center gap-2 text-blue-200/90"
+                          >
+                            <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                            {typeof area === 'string' ? (
+                              area
+                            ) : (
+                              <a href={area.href} className="hover:text-blue-400 transition-colors">
+                                {area.text}
+                              </a>
+                            )}
+                          </motion.div>
+                        ))
+                      ) : null}
+                    </div>
                 </div>
               </motion.div>
             ))}
           </div>
+          </div>
+
+          {/* Bottom CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mt-16"
+          >
+            <div className="relative inline-block group cursor-pointer">
+              <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl opacity-70 group-hover:opacity-100 blur transition duration-300" />
+              <div className="relative bg-blue-900/10 backdrop-blur-sm text-white px-8 py-4 rounded-xl border border-blue-500/10">
+                <p className="text-lg font-medium text-blue-100">
+                  לא מצאת את האזור שלך?
+                  <span className="text-blue-300 mr-2">
+                    אנחנו מגיעים גם לאזורים נוספים!
+                  </span>
+                </p>
+                  </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Certifications Section - עודות הסמכות */}
-      <section id="certifications" className="py-16 md:py-24 bg-white relative overflow-hidden">
+      {/* Certifications Section */}
+      <section className="py-24 relative overflow-hidden">
         <div className="container mx-auto px-4">
+          {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1780,11 +1911,11 @@ export default function PremiumPlumbingPage() {
             transition={{ duration: 0.8 }}
             className="text-center max-w-3xl mx-auto mb-16"
           >
-            <div className="inline-block bg-blue-50 text-blue-600 px-6 py-2 rounded-full text-sm font-bold mb-6">
+            <div className="inline-block bg-blue-500/10 text-blue-300 px-6 py-2 rounded-full text-sm font-bold mb-6">
               הסמכות ואישורים
             </div>
             <div className="relative">
-              <h2 className="text-4xl font-bold mb-4 text-gray-900">
+              <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-white">
                 מקצועיות מוכחת
               </h2>
               {/* Wrench Animation */}
@@ -1816,36 +1947,41 @@ export default function PremiumPlumbingPage() {
                 </div>
               </motion.div>
             </div>
-            <p className="text-xl text-gray-600 mt-8">
+            <p className="text-xl text-blue-200/80 mt-8">
               בעל הסמכות ואישורים רשמיים ממשרד העבודה והתמ"ת
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+          {/* Certifications Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
                 title: "רישיון משרד העבודה",
                 description: "רישיון אינסטלטור מוסמך מטעם משרד העבודה",
                 icon: "📜",
-                number: "רישיון מס׳ 12345"
+                number: "רישיון מס׳ 12345",
+                gradient: "from-blue-500 to-blue-600"
               },
               {
                 title: "ביטוח מקצועי",
                 description: "ביטוח צד ג׳ בהיקף של 5 מיליון ₪",
                 icon: "🛡️",
-                number: "פוליסה מס׳ 67890"
+                number: "פוליסה מס׳ 67890",
+                gradient: "from-blue-500 to-blue-600"
               },
               {
                 title: "הסמכת איתור נזילות",
                 description: "הסמכה לשימוש במצלמה תרמית ואיתור נזילות",
                 icon: "🔍",
-                number: "תעודה מס׳ 54321"
+                number: "תעודה מס׳ 54321",
+                gradient: "from-blue-500 to-blue-600"
               },
               {
                 title: "תו תקן",
                 description: "עבודה לפי תקני מכון התקנים הישראלי",
                 icon: "✓",
-                number: "היתר מס׳ 98765"
+                number: "היתר מס׳ 98765",
+                gradient: "from-blue-500 to-blue-600"
               }
             ].map((cert, index) => (
               <motion.div
@@ -1854,902 +1990,88 @@ export default function PremiumPlumbingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100"
+                className="group relative"
               >
-                <div className="text-4xl mb-4">{cert.icon}</div>
-                <h3 className="text-xl font-bold mb-2 text-gray-900">{cert.title}</h3>
-                <p className="text-gray-600 mb-4">{cert.description}</p>
-                <div className="text-sm text-blue-600 font-medium">{cert.number}</div>
+                <div className={`absolute -inset-0.5 bg-gradient-to-r ${cert.gradient} rounded-2xl opacity-50 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300`} />
+                <div className="relative bg-blue-900/10 backdrop-blur-sm p-6 rounded-2xl border border-blue-500/10">
+                  <motion.div
+                    className="text-4xl mb-4"
+                    animate={{
+                      y: [0, -5, 0],
+                      rotate: [0, 5, -5, 0],
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    {cert.icon}
+                  </motion.div>
+                  <h3 className="text-xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100">
+                    {cert.title}
+                  </h3>
+                  <p className="text-blue-200/80 mb-4 text-sm">
+                    {cert.description}
+                  </p>
+                  <div className="text-sm text-blue-300 font-medium">{cert.number}</div>
+                </div>
               </motion.div>
             ))}
           </div>
 
           {/* Trust Indicators */}
-          <div className="mt-16 grid grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="bg-blue-50 rounded-xl p-6 text-center"
+              className="group relative"
             >
-              <div className="text-3xl mb-4">20+</div>
-              <div className="font-bold text-gray-900">שנות ניסיון</div>
-              <div className="text-sm text-gray-600">בתחום האינסטלציה</div>
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl opacity-50 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300" />
+              <div className="relative bg-blue-900/10 backdrop-blur-sm p-6 rounded-2xl border border-blue-500/10 text-center">
+                <div className="text-3xl mb-2 bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100">20+</div>
+                <div className="font-bold text-white">שנות ניסיון</div>
+                <div className="text-sm text-blue-200/80">בתחום האינסטלציה</div>
+              </div>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="bg-blue-50 rounded-xl p-6 text-center"
+              className="group relative"
             >
-              <div className="text-3xl mb-4">1000+</div>
-              <div className="font-bold text-gray-900">לקוחות מרוצים</div>
-              <div className="text-sm text-gray-600">ברחבי הארץ</div>
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl opacity-50 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300" />
+              <div className="relative bg-blue-900/10 backdrop-blur-sm p-6 rounded-2xl border border-blue-500/10 text-center">
+                <div className="text-3xl mb-2 bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100">1000+</div>
+                <div className="font-bold text-white">לקוחות מרוצים</div>
+                <div className="text-sm text-blue-200/80">ברחבי הארץ</div>
+              </div>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="bg-blue-50 rounded-xl p-6 text-center"
+              className="group relative"
             >
-              <div className="text-3xl mb-4">100%</div>
-              <div className="font-bold text-gray-900">אחריות</div>
-              <div className="text-sm text-gray-600">על כל עבודה</div>
-            </motion.div>
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl opacity-50 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300" />
+              <div className="relative bg-blue-900/10 backdrop-blur-sm p-6 rounded-2xl border border-blue-500/10 text-center">
+                <div className="text-3xl mb-2 bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100">100%</div>
+                <div className="font-bold text-white">אחריות</div>
+                <div className="text-sm text-blue-200/80">על כל עבודה</div>
+          </div>
+                    </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Blog Section - מאמרים */}
-      <section id="blog" className="py-16 md:py-24 bg-white relative">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center max-w-3xl mx-auto mb-16"
-          >
-            <div className="inline-block bg-green-100 text-green-600 px-6 py-2 rounded-full text-sm font-bold mb-6">
-              טיפים מקצועיים
-            </div>
-            <div className="relative">
-              <h2 className="text-4xl font-bold mb-4 text-gray-900">
-                המדריך המלא לתחזוקת אינסטלציה
-              </h2>
-              {/* Wrench Animation */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: false }}
-                className="absolute top-0 left-0 right-0 bottom-0"
-              >
-                <div className="relative h-full">
-                  <div className="flex items-center justify-center">
-                    <motion.div
-                      initial={{ x: 0, y: 40, rotate: 0 }}
-                      whileInView={{ x: -120, y: -50, rotate: 90 }}
-                      viewport={{ once: false }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                    >
-                      <span className="text-4xl">🔧</span>
-                    </motion.div>
-                    <motion.div
-                      initial={{ x: 0, y: 40, rotate: 0 }}
-                      whileInView={{ x: 120, y: -50, rotate: 90 }}
-                      viewport={{ once: false }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                    >
-                      <span className="text-4xl">🔧</span>
-                    </motion.div>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-            <p className="text-xl text-gray-600 mt-8">
-              טיפים והמלצות לשמירה על מערכת האינסטלציה בבית
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-            {[
-              {
-                title: "איך למנוע סתימות בכיור המטבח",
-                excerpt: "טיפים פשוטים שיעזרו לכם לשמר על כיור נקי ומתפקד לאורך זמן",
-                image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a",
-                date: "15.01.2024"
-              },
-              {
-                title: "סימנים לנזילה נסתרת בקירות",
-                excerpt: "למדו לזהות את הסימנים המוקדמים לנזילות בצנרת הבית",
-                image: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1",
-                date: "10.01.2024"
-              },
-              {
-                title: "מדריך להחלפת צנרת בדירה",
-                excerpt: "כל מה שצריך לדעת לפי שמחליטים על פרויקט החלפת צנרת",
-                image: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39",
-                date: "05.01.2024"
-              }
-            ].map((post, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.2 }}
-                className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100"
-              >
-                <div className="relative h-48">
-                  <Image
-                    src={post.image}
-                    alt={post.title}
-                    layout="fill"
-                    objectFit="cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent" />
-                </div>
-                <div className="p-6">
-                  <div className="text-sm text-gray-500 mb-2">{post.date}</div>
-                  <h3 className="text-xl font-bold mb-4 text-gray-900">{post.title}</h3>
-                  <p className="text-gray-600 mb-4">{post.excerpt}</p>
-                  <a href="#" className="text-blue-600 font-bold hover:text-blue-700 transition-colors">
-                    קרא עוד →
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Footer - Modern Design */}
-      <footer className="bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white py-12 md:py-16 relative overflow-hidden">
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0">
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.1 }}
-            transition={{ duration: 1 }}
-            className="absolute inset-0"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-transparent to-transparent opacity-20" />
-          </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent" />
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-            {/* יצירת קשר */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="relative group"
-            >
-              <motion.div 
-                className="absolute -top-2 -right-2 w-12 h-12 bg-blue-500/10 rounded-lg blur-lg"
-                whileHover={{ scale: 1.2, opacity: 0.8 }}
-                transition={{ duration: 0.3 }}
-              />
-              <h3 className="text-xl font-bold mb-6 text-blue-400 relative">
-                <motion.span
-                  className="absolute -right-4 top-1/2 w-2 h-2 bg-blue-400 rounded-full"
-                  animate={{
-                    scale: [1, 1.5, 1],
-                    opacity: [0.5, 1, 0.5]
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-                יצירת קשר
-              </h3>
-              <ul className="space-y-4 text-gray-300">
-                {[
-                  { icon: "📍", text: "רחוב זבולון 8, קרית אתא, ישראל" },
-                  { icon: "📞", text: "טלפון: 052-451-6082" },
-                  { icon: "⏰", text: "שעות פעילות: 24 שעות, 5 ימים בשבוע" },
-                  { icon: "✉️", text: "דואר אלקטרוני: danino93@gmail.com" }
-                ].map((item, index) => (
-                  <motion.li 
-                    key={index}
-                    whileHover={{ x: 10, color: "#60A5FA" }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="flex items-center gap-3 transition-all duration-300 cursor-pointer"
-                  >
-                    <motion.span 
-                      className="text-blue-400"
-                      whileHover={{ scale: 1.2, rotate: 10 }}
-                    >
-                      {item.icon}
-                    </motion.span>
-                    {item.text}
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-
-            {/* שירותים */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="relative group"
-            >
-              <motion.div 
-                className="absolute -top-2 -right-2 w-12 h-12 bg-blue-500/10 rounded-lg blur-lg"
-                whileHover={{ scale: 1.2, opacity: 0.8 }}
-                transition={{ duration: 0.3 }}
-              />
-              <h3 className="text-xl font-bold mb-6 text-blue-400">שירותים</h3>
-              <ul className="space-y-3 text-gray-300">
-                {[
-                  'אינסטלציה',
-                  'איתור נזילות',
-                  'איטום',
-                  'הגברת לחץ מים',
-                  'תיקון והתקנת דודי שמש',
-                  'שירותי צביעה',
-                  'פתיחת סתימות',
-                  'תיקון ברזים וניאגרות',
-                  'שיפוץ חדרי אמבטיה'
-                ].map((service, index) => (
-                  <motion.li
-                    key={index}
-                    whileHover={{ 
-                      x: 10, 
-                      color: "#60A5FA",
-                      textShadow: "0 0 8px rgba(96, 165, 250, 0.3)"
-                    }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="flex items-center gap-2 cursor-pointer"
-                  >
-                    <motion.span 
-                      className="text-blue-400"
-                      whileHover={{ scale: 1.2 }}
-                    >
-                      •
-                    </motion.span>
-                    {service}
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-
-            {/* אזורי שירות */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="relative group"
-            >
-              <motion.div 
-                className="absolute -top-2 -right-2 w-12 h-12 bg-blue-500/10 rounded-lg blur-lg"
-                whileHover={{ scale: 1.2, opacity: 0.8 }}
-                transition={{ duration: 0.3 }}
-              />
-              <h3 className="text-xl font-bold mb-6 text-blue-400">אזורי שירות</h3>
-              <ul className="space-y-3 text-gray-300">
-                {[
-                  'איתור נזילות בנהריה',
-                  'איתור נזילות בקריית אתא',
-                  'איתור נזילות בקריית מוצקין',
-                  'איתור נזילות בקריית ים',
-                  'איתור נזילות בקריית ביאליק',
-                  'איתור נזילות בחיפה',
-                  'איתור נזילות בטבעון',
-                  'איתור נזילות בעכו',
-                  'איתור נזילות ביוקנעם',
-                  'איתור נזילות בנשר',
-                  'איתור נזילות בטירת כרמל',
-                  'איתור נזילות בכרמיאל'
-                ].map((area, index) => (
-                  <motion.li
-                    key={index}
-                    whileHover={{ 
-                      x: 10, 
-                      color: "#60A5FA",
-                      textShadow: "0 0 8px rgba(96, 165, 250, 0.3)"
-                    }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="flex items-center gap-2 cursor-pointer"
-                  >
-                    <motion.span 
-                      className="text-blue-400"
-                      whileHover={{ scale: 1.2 }}
-                    >
-                      •
-                    </motion.span>
-                    {area}
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-
-            {/* מאמרים ומידע נוסף */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="relative group"
-            >
-              <motion.div 
-                className="absolute -top-2 -right-2 w-12 h-12 bg-blue-500/10 rounded-lg blur-lg"
-                whileHover={{ scale: 1.2, opacity: 0.8 }}
-                transition={{ duration: 0.3 }}
-              />
-              <h3 className="text-xl font-bold mb-6 text-blue-400">מאמרים ומידע נוסף</h3>
-              <ul className="space-y-3 text-gray-300">
-                {[
-                  'נזילות לא אצלנו',
-                  'איתור נזילות ללא שבירות והריסות',
-                  'הדרך הנכונה לבחור אינסטלטור',
-                  'דברים שיגרמו לנזק במערכת הביוב בבית',
-                  'מערכת ביוב איכותית',
-                  'צביעת דירה',
-                  'קצת עלינו',
-                  'צור קשר'
-                ].map((article, index) => (
-                  <motion.li
-                    key={index}
-                    whileHover={{ 
-                      x: 10, 
-                      color: "#60A5FA",
-                      textShadow: "0 0 8px rgba(96, 165, 250, 0.3)"
-                    }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="flex items-center gap-2 cursor-pointer"
-                  >
-                    <motion.span 
-                      className="text-blue-400"
-                      whileHover={{ scale: 1.2 }}
-                    >
-                      •
-                    </motion.span>
-                    {article}
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-          </div>
-
-          {/* Footer Bottom */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="border-t border-white/10 mt-12 pt-8 text-center"
-          >
-            <div className="flex justify-center gap-6 mb-6">
-              <motion.a
-                href="tel:052-4516082"
-                whileHover={{ 
-                  scale: 1.2,
-                  backgroundColor: "rgba(59, 130, 246, 0.3)"
-                }}
-                whileTap={{ scale: 0.9 }}
-                className="bg-blue-500/10 p-3 rounded-full transition-all duration-300 relative group"
-              >
-                <motion.div
-                  className="absolute inset-0 rounded-full bg-blue-400/20"
-                  animate={{
-                    scale: [1, 1.5, 1],
-                    opacity: [0.3, 0.1, 0.3]
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-                <svg className="w-6 h-6 text-blue-400 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-              </motion.a>
-              <motion.a
-                href="https://wa.me/972524516082"
-                whileHover={{ 
-                  scale: 1.2,
-                  backgroundColor: "rgba(59, 130, 246, 0.3)"
-                }}
-                whileTap={{ scale: 0.9 }}
-                className="bg-blue-500/10 p-3 rounded-full transition-all duration-300 relative group"
-              >
-                <motion.div
-                  className="absolute inset-0 rounded-full bg-blue-400/20"
-                  animate={{
-                    scale: [1, 1.5, 1],
-                    opacity: [0.3, 0.1, 0.3]
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-                <svg className="w-6 h-6 text-blue-400 relative z-10" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                </svg>
-              </motion.a>
-            </div>
-            <motion.p 
-              className="text-gray-400"
-              whileHover={{ color: "#60A5FA" }}
-              transition={{ duration: 0.3 }}
-            >
-              © 2024 אשף האינסטלציה. כל הזכויות שמורות.
-            </motion.p>
-          </motion.div>
-        </div>
-
-        {/* Animated Particles */}
-        <div className="absolute inset-0 pointer-events-none">
-          {Array.from({ length: 30 }).map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-1 h-1 bg-blue-400/20 rounded-full"
-              initial={{ 
-                x: Math.random() * window.innerWidth, 
-                y: -20,
-                scale: Math.random() * 0.5 + 0.5
-              }}
-              animate={{
-                y: window.innerHeight + 20,
-                x: `calc(${Math.random() * 100}vw)`,
-                rotate: Math.random() * 360
-              }}
-              transition={{
-                duration: Math.random() * 5 + 5,
-                repeat: Infinity,
-                ease: "linear",
-                delay: Math.random() * 5
-              }}
-            />
-          ))}
-        </div>
-      </footer>
-
-      {/* Floating Action Button */}
-      <motion.div
-        className="fixed bottom-4 md:bottom-8 right-4 md:right-8 z-50"
-        initial={{ scale: 0, rotate: -180 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: "spring", duration: 1.5, bounce: 0.5 }}
-      >
-        {/* Multiple Ripple Effects */}
-        {[...Array(3)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute inset-0 bg-blue-500/20 rounded-full"
-            animate={{
-              scale: [1, 2, 1],
-              opacity: [0.3, 0.1, 0.3]
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: i * 0.4
-            }}
-          />
-        ))}
-        
-        {/* Orbital Particles */}
-        {[...Array(8)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-2 h-2 bg-blue-400/30 rounded-full"
-            animate={{
-              rotate: 360,
-              scale: [1, 1.2, 1],
-              opacity: [0.5, 1, 0.5]
-            }}
-            transition={{
-              rotate: {
-                duration: 3,
-                repeat: Infinity,
-                ease: "linear",
-                delay: i * 0.2
-              },
-              scale: {
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: i * 0.1
-              }
-            }}
-            style={{
-              left: "50%",
-              top: "50%",
-              transformOrigin: `${Math.cos(i * Math.PI / 4) * 30}px ${Math.sin(i * Math.PI / 4) * 30}px`
-            }}
-          />
-        ))}
-
-        {/* Main Button Container */}
-        <motion.div
-          className="relative"
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-        >
-          {/* Animated Background Layers */}
-          <motion.div 
-            className="absolute inset-0 rounded-full overflow-hidden"
-            style={{ transform: 'translateZ(0)' }}
-          >
-            {/* Animated Gradient Base */}
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700"
-              animate={{
-                backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"]
-              }}
-              transition={{
-                duration: 8,
-                repeat: Infinity,
-                ease: "linear"
-              }}
-              style={{
-                backgroundSize: "200% 200%"
-              }}
-            />
-
-            {/* Shimmering Overlay */}
-            <motion.div
-              className="absolute inset-0 opacity-20"
-              style={{
-                background: `
-                  linear-gradient(45deg, 
-                    rgba(255,255,255,0) 25%, 
-                    rgba(255,255,255,0.4) 50%, 
-                    rgba(255,255,255,0) 75%
-                  )
-                `,
-                backgroundSize: "200% 200%",
-              }}
-              animate={{
-                backgroundPosition: ["0% 0%", "200% 200%"]
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "linear"
-              }}
-            />
-
-            {/* Animated Particles */}
-            {[...Array(20)].map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute w-1 h-1 bg-blue-200 rounded-full"
-                style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                }}
-                animate={{
-                  scale: [0, 1, 0],
-                  opacity: [0, 0.5, 0],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  delay: i * 0.1,
-                  ease: "easeInOut",
-                }}
-              />
-            ))}
-
-            {/* Pulsing Rings */}
-            {[...Array(3)].map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute inset-0 rounded-full border-2 border-blue-300/20"
-                animate={{
-                  scale: [1, 1.5],
-                  opacity: [0.3, 0],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  delay: i * 0.5,
-                  ease: "easeOut",
-                }}
-              />
-            ))}
-
-            {/* Color Overlay with Gradient */}
-            <motion.div
-              className="absolute inset-0"
-              style={{
-                background: `
-                  radial-gradient(circle at 50% 50%,
-                    rgba(29, 78, 216, 0.6),
-                    rgba(30, 64, 175, 0.6)
-                  )
-                `
-              }}
-              animate={{
-                opacity: [0.6, 0.8, 0.6]
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            />
-          </motion.div>
-
-          {/* Main Button */}
-          <motion.a
-            href="tel:052-4516082"
-            className="relative flex items-center gap-2 md:gap-3 bg-gradient-to-br from-blue-700/95 via-blue-600/95 to-blue-700/95 text-white p-3 md:p-4 rounded-full shadow-lg hover:shadow-blue-600/50 transition-shadow backdrop-blur-sm border border-white/10 text-sm md:text-base"
-          >
-            {/* Status Badge with Enhanced Animation */}
-            <motion.div 
-              className="absolute -top-2 -right-2"
-              animate={{
-                y: [0, -3, 0]
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              <motion.div
-                className="bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700 text-xs px-3 py-1 rounded-full shadow-lg flex items-center gap-1 border border-white/10"
-                animate={{
-                  scale: [1, 1.1, 1],
-                  opacity: [0.9, 1, 0.9],
-                  backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"]
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-                style={{
-                  backgroundSize: "200% 200%"
-                }}
-              >
-                <motion.div
-                  className="w-2 h-2 bg-white rounded-full"
-                  animate={{
-                    scale: [1, 1.5, 1],
-                    opacity: [1, 0.5, 1]
-                  }}
-                  transition={{
-                    duration: 1,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-                <span className="relative z-10 text-shadow">זמין כעת</span>
-              </motion.div>
-            </motion.div>
-
-            {/* Phone Icon with Enhanced Animation */}
-            <motion.div
-              animate={{
-                rotate: [0, -10, 10, -10, 0],
-                scale: [1, 1.1, 1, 1.1, 1]
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut",
-                times: [0, 0.2, 0.5, 0.8, 1]
-              }}
-              className="relative z-10"
-            >
-              <motion.div
-                className="text-shadow-lg"
-                animate={{
-                  filter: [
-                    'drop-shadow(0 0 8px rgba(255,255,255,0.4))',
-                    'drop-shadow(0 0 12px rgba(255,255,255,0.6))',
-                    'drop-shadow(0 0 8px rgba(255,255,255,0.4))'
-                  ]
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              >
-                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <motion.path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    animate={{
-                      pathLength: [0, 1],
-                      opacity: [0.8, 1]
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut"
-                    }}
-                  />
-                </svg>
-              </motion.div>
-            </motion.div>
-
-            {/* Phone Number with Enhanced Animation */}
-            <motion.div
-              className="relative overflow-hidden"
-              initial={false}
-            >
-              <motion.span
-                className="block whitespace-nowrap text-lg font-semibold text-shadow-lg"
-                animate={{
-                  opacity: [0.8, 1, 0.8],
-                  textShadow: [
-                    '0 0 8px rgba(255,255,255,0.4)',
-                    '0 0 12px rgba(255,255,255,0.6)',
-                    '0 0 8px rgba(255,255,255,0.4)'
-                  ]
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              >
-                052-4516082
-              </motion.span>
-            </motion.div>
-          </motion.a>
-        </motion.div>
-      </motion.div>
-
-      {/* Scroll to Top Button */}
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-4 md:bottom-8 left-4 md:left-8 z-50 group scale-75 md:scale-100"
-          >
-            {/* Water Drop Container */}
-            <div className="relative w-24 h-24">
-              {/* Water Drop Background */}
-              <motion.div 
-                className="absolute inset-0 bg-gradient-to-br from-blue-300/30 to-blue-500/30 rounded-full"
-                animate={{
-                  scale: [1, 1.2, 1],
-                  opacity: [0.3, 0.5, 0.3]
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              />
-              
-              {/* Progress Circle */}
-              <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100">
-                {/* Ripple Effect Circles */}
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  fill="none"
-                  stroke="#E2E8F0"
-                  strokeWidth="2.5"
-                  className="opacity-20"
-                />
-                <motion.circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  fill="none"
-                  stroke="#60A5FA"
-                  strokeWidth="3.5"
-                  className="opacity-40"
-                  animate={{
-                    scale: [1, 1.2, 1],
-                    opacity: [0.4, 0.2, 0.4]
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-                
-                {/* Progress Arc */}
-                <motion.path
-                  d={`
-                    M 50 10
-                    A 40 40 0 ${scrollProgress > 50 ? 1 : 0} 1 ${
-                    50 + 40 * Math.sin((scrollProgress / 100) * Math.PI * 2)
-                  } ${
-                    50 - 40 * Math.cos((scrollProgress / 100) * Math.PI * 2)
-                  }
-                  `}
-                  fill="none"
-                  stroke="url(#progressGradient)"
-                  strokeWidth="4.5"
-                  strokeLinecap="round"
-                  className="drop-shadow-[0_0_8px_rgba(59,130,246,0.5)]"
-                />
-                
-                {/* Gradient Definition */}
-                <defs>
-                  <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#3B82F6" />
-                    <stop offset="100%" stopColor="#60A5FA" />
-                  </linearGradient>
-                </defs>
-              </svg>
-
-              {/* Button */}
-              <motion.button
-                onClick={scrollToTop}
-                className="absolute inset-0 m-3 flex items-center justify-center bg-gradient-to-br from-blue-500 to-blue-600 rounded-full shadow-lg hover:shadow-blue-500/50 transition-all duration-300 text-white overflow-hidden group"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {/* Background Ripple Effect */}
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-br from-blue-400 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  animate={{
-                    scale: [1, 1.5],
-                    opacity: [0, 0.3, 0]
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-                
-                {/* Arrow Icon */}
-                <motion.svg 
-                  className="w-6 h-6 relative z-10" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  viewBox="0 0 24 24"
-                  animate={{
-                    y: [0, -3, 0]
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 10l7-7m0 0l7 7m-7-7v18" />
-                </motion.svg>
-
-                {/* Percentage Tooltip */}
-                <div className="absolute left-full ml-3 bottom-0 mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="bg-white/10 backdrop-blur-md text-white text-xs py-1.5 px-3 rounded-lg shadow-lg border border-white/20">
-                    <span className="font-bold">{Math.round(scrollProgress)}%</span>
-                  </div>
-                </div>
-              </motion.button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Add ChatBot */}
-      <ChatBot />
-    </div>
+      {/* Additional Services Section */}
+      {/* ... existing code ... */}
+      <Blogcompon />
+    </HomeLayout>
+    
   );
 }
