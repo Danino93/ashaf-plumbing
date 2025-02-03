@@ -4,83 +4,65 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function QuickHeaterPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "quick-heater",
+    name: "התקנת חמם מהיר לדוד",
+    description: "שירות מקצועי להתקנה והחלפת חמם מהיר לדוד חשמל. מומחים בהתקנת חממים מהירים לכל סוגי הדודים. זמינות 24/7, הגעה תוך 30 דקות, אחריות מלאה ומחירים הוגנים.",
+    shortDescription: "התקנה מקצועית של חמם מהיר לדוד חשמל",
+    priceRange: "₪₪",
+    features: [
+      "התקנה מקצועית",
+      "שירות 24/7",
+      "הגעה תוך 30 דקות",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "חיסכון בחשמל",
+      "מים חמים מיידית",
+      "אורך חיים ארוך",
+      "תחזוקה מינימלית"
+    ],
+    images: [
+      {
+        url: "/images/quick-heater-service.jpg",
+        alt: "התקנת חמם מהיר לדוד חשמל",
+        width: 1200,
+        height: 800
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "חמם מהיר לדוד | התקנה ותיקון מקצועי - אשף האינסטלציה",
     description: "שירות מקצועי להתקנה והחלפת חמם מהיר לדוד חשמל. מומחים בהתקנת חממים מהירים לכל סוגי הדודים. זמינות 24/7, הגעה תוך 30 דקות, אחריות מלאה ומחירים הוגנים.",
     keywords: ["חמם מהיר לדוד", "התקנת חמם מהיר", "החלפת חמם מהיר", "תיקון חמם מהיר", "חמם מהיר לדוד חשמל", "שירות חמם מהיר"],
-    ogTitle: "חמם מהיר לדוד - התקנה מקצועית עם אחריות",
-    ogUrl: "https://ashaf-d.com/water-heaters/quick-heater",
-    ogDescription: "שירות מקצועי להתקנה והחלפת חמם מהיר לדוד. צוות מומחים, זמינות 24/7, הגעה מהירה ואחריות מלאה על העבודה.",
-    ogImage: "/images/quick-heater-service.jpg"
-  };
-
-  // Schema Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "התקנת חמם מהיר לדוד",
-    description: "שירות מקצועי להתקנה והחלפת חמם מהיר לדוד חשמל. מומחים בהתקנת חממים מהירים לכל סוגי הדודים.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://he.wikipedia.org/wiki/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://he.wikipedia.org/wiki/הקריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי התקנת חמם מהיר",
-      itemListElement: [
+    openGraph: {
+      title: "חמם מהיר לדוד - התקנה מקצועית עם אחריות",
+      description: "שירות מקצועי להתקנה והחלפת חמם מהיר לדוד. צוות מומחים, זמינות 24/7, הגעה מהירה ואחריות מלאה על העבודה.",
+      url: "https://ashaf-d.com/water-heaters/quick-heater",
+      type: "article",
+      locale: "he_IL",
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת חמם מהיר חדש",
-            description: "התקנה מקצועית של חמם מהיר חדש לדוד חשמל"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת חמם מהיר",
-            description: "החלפת חמם מהיר תקול בחדש עם אחריות מלאה"
-          }
+          url: "/images/quick-heater-service.jpg",
+          width: 1200,
+          height: 800,
+          alt: "התקנת חמם מהיר לדוד חשמל"
         }
       ]
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "180",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "התקנת חמם מהיר לדוד",
     subtitle: "שירות מקצועי 24/7",
     description: "צוות המומחים שלנו מתמחה בהתקנה והחלפה של חממים מהירים לכל סוגי הדודים. עם ניסיון של שנים, ציוד מתקדם ושירות מקצועי, אנחנו כאן בשבילכם 24/7.",
@@ -105,7 +87,7 @@ export default function QuickHeaterPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים להתקנת חמם מהיר",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה בהתקנה, החלפה ותיקון של חממים מהירים לכל סוגי הדודים",
@@ -113,45 +95,22 @@ export default function QuickHeaterPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה בהתקנת חמם מהיר"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⚡"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "👍"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות מקצועית",
-        description: "צוות מוסמך עם ניסיון רב בהתקנת חממים מהירים"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה תוך 30 דקות לכל קריאת שירות"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל העבודות והחלקים"
-      },
-      {
-        title: "מחירים הוגנים",
-        description: "תמחור שקוף וללא הפתעות"
-      }
+      "מומחיות מקצועית",
+      "שירות מהיר",
+      "אחריות מלאה",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "פתרון מהיר לכל תקלה",
+      "חיסכון בעלויות",
+      "שירות אמין ומקצועי",
+      "שקט נפשי מלא"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     {
       id: "about",
       label: "אודות השירות",
@@ -205,7 +164,7 @@ export default function QuickHeaterPage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "חמם מהיר לדוד - שירות מקצועי ואמין",
     subtitle: "התקנה והחלפה מקצועית",
     description: "אנחנו מספקים שירות מקצועי להתקנה והחלפה של חממים מהירים לכל סוגי הדודים. הצוות שלנו מגיע עם כל הציוד הנדרש ומבצע את העבודה במקצועיות ובמהירות."
@@ -214,7 +173,6 @@ export default function QuickHeaterPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

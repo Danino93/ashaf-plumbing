@@ -135,15 +135,15 @@ export default function BlogComponent() {
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    // טעינת המאמרים השמורים מה-localStorage
-    const saved = localStorage.getItem('savedPosts');
-    if (saved) {
-      setSavedPosts(JSON.parse(saved));
+    if (typeof window !== 'undefined') {
+      // טעינת המאמרים השמורים מה-localStorage
+      const saved = localStorage.getItem('savedPosts');
+      if (saved) {
+        setSavedPosts(JSON.parse(saved));
+      }
+      // הפעלת הקרוסלה האוטומטית
+      startAutoSlide();
     }
-
-    // הפעלת הקרוסלה האוטומטית
-    startAutoSlide();
-
     return () => {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
@@ -151,7 +151,6 @@ export default function BlogComponent() {
     };
   }, []);
 
-  // פונקציה להפעלת הקרוסלה האוטומטית
   const startAutoSlide = () => {
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
@@ -161,7 +160,6 @@ export default function BlogComponent() {
     }, 7000); // החלפה כל 7 שניות
   };
 
-  // פונקציה לשינוי השקופית
   const changeSlide = (direction: 'next' | 'prev') => {
     setCurrentIndex((prevIndex) => {
       const newIndex = direction === 'next'
@@ -172,7 +170,6 @@ export default function BlogComponent() {
     startAutoSlide(); // מתחיל את הטיימר מחדש
   };
 
-  // שמירת מאמר למועדפים
   const toggleSavePost = (postId: string, event: React.MouseEvent) => {
     event.preventDefault();
     const newSavedPosts = savedPosts.includes(postId)
@@ -180,13 +177,14 @@ export default function BlogComponent() {
       : [...savedPosts, postId];
     
     setSavedPosts(newSavedPosts);
-    localStorage.setItem('savedPosts', JSON.stringify(newSavedPosts));
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('savedPosts', JSON.stringify(newSavedPosts));
+    }
   };
 
-  // שיתוף מאמר
   const sharePost = async (post: BlogPost, event: React.MouseEvent) => {
     event.preventDefault();
-    
+    if (typeof window === 'undefined') return;
     const shareData = {
       title: post.title,
       text: post.description,
@@ -213,10 +211,7 @@ export default function BlogComponent() {
 
   return (
     <section className="relative py-20 px-4 md:px-8">
-      <motion.div
-        style={{ opacity }}
-        className="relative max-w-7xl mx-auto"
-      >
+      <motion.div style={{ opacity }} className="relative max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
@@ -359,7 +354,7 @@ export default function BlogComponent() {
                             )}
                             <div className="flex items-center">
                               <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h8m-8 4h8m-8 4h8" />
                               </svg>
                               {post.publishDate}
                             </div>
@@ -406,7 +401,7 @@ export default function BlogComponent() {
                               </motion.svg>
                             </div>
                             <motion.div
-                              className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500/10 to-cyan-500/10 flex items-center justify-center group-hover:from-blue-500/20 group-hover:to-cyan-500/20 transition-all duration-200"
+                              className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center group-hover:from-blue-500/20 group-hover:to-cyan-500/20 transition-all duration-200"
                               whileHover={{ scale: 1.1 }}
                               transition={{ duration: 0.2 }}
                             >
@@ -473,9 +468,7 @@ export default function BlogComponent() {
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
-                animate={{
-                  x: [0, 5, 0],
-                }}
+                animate={{ x: [0, 5, 0] }}
                 transition={{
                   duration: 1.5,
                   repeat: Infinity,

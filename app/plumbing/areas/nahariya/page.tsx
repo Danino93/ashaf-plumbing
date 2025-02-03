@@ -4,86 +4,61 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function NahariyaPlumberPage() {
+  const serviceInfo: ServiceInfo = {
+    id: "plumber-nahariya",
+    name: "שירותי אינסטלציה בנהריה",
+    description: "שירותי אינסטלציה מקצועיים בנהריה והסביבה. זמינות 24/7, מענה מהיר ומחירים הוגנים.",
+    priceRange: "₪₪",
+    images: [{ url: "/images/plumber-nahariya.jpg", width: 1000, height: 600, alt: "אינסטלטור בנהריה" }],
+    features: [
+      "מומחיות מקצועית",
+      "שירות מהיר ואמין",
+      "ציוד מתקדם",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "שירות מקצועי"
+    ]
+  };
+
+  const cityInfo: CityInfo = {
+    id: "nahariya",
+    name: "נהריה",
+    nameInEnglish: "Nahariya",
+    region: "צפון",
+    description: "נהריה היא עיר בצפון ישראל, השוכנת לחוף הים התיכון. העיר מציעה איכות חיים גבוהה ושירותים מקצועיים לתושביה.",
+    coordinates: {
+      latitude: 33.0089,
+      longitude: 35.0981
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: "אינסטלטור בנהריה | שירות 24/7 | אשף האינסטלציה",
     description: "אינסטלטור מקצועי בנהריה - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. התקשרו עכשיו 052-4516082",
-    keywords: "אינסטלטור בנהריה, שירותי אינסטלציה בנהריה, פתיחת סתימות בנהריה, תיקון נזילות בנהריה, החלפת צנרת בנהריה",
-    ogTitle: "אינסטלטור בנהריה - שירות מקצועי 24/7",
-    ogDescription: "שירותי אינסטלציה מקצועיים בנהריה והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
-    ogImage: "/images/plumber-nahariya.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - אינסטלטור בנהריה",
-    "description": "שירותי אינסטלציה מקצועיים בנהריה והסביבה. זמינות 24/7, מענה מהיר ומחירים הוגנים.",
-    "url": "https://ashaf-d.com/plumbing/areas/nahariya",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "נהריה",
-      "addressRegion": "צפון",
-      "addressCountry": "IL"
+    keywords: [
+      "אינסטלטור בנהריה",
+      "שירותי אינסטלציה בנהריה",
+      "פתיחת סתימות בנהריה",
+      "תיקון נזילות בנהריה",
+      "החלפת צנרת בנהריה"
+    ],
+    openGraph: {
+      title: "אינסטלטור בנהריה - שירות מקצועי 24/7",
+      description: "שירותי אינסטלציה מקצועיים בנהריה והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      image: "/images/plumber-nahariya.jpg",
+      url: "https://ashaf-d.com/plumbing/areas/nahariya"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 33.0089,
-      "longitude": 35.0981
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "נהריה",
-      "sameAs": "https://he.wikipedia.org/wiki/נהריה"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה בנהריה",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בנהריה",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון נזילות בנהריה",
-            "description": "איתור ותיקון נזילות מים בצנרת הבית"
-          }
-        }
-      ]
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "180",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: "https://ashaf-d.com/plumbing/areas/nahariya",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -112,32 +87,17 @@ export default function NahariyaPlumberPage() {
       src: "/images/plumber-nahariya-team.jpg",
       alt: "צוות האינסטלטורים המקצועי שלנו בנהריה"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך ומנוסה"
-      },
-      {
-        title: "זמינות",
-        description: "שירות 24/7 כולל שבתות וחגים"
-      }
+      "מקצועיות",
+      "זמינות",
+      "שירות מהיר",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "שירות מקצועי"
     ]
   };
 
@@ -206,7 +166,6 @@ export default function NahariyaPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

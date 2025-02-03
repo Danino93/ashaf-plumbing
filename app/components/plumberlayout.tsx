@@ -1,4 +1,4 @@
-// app/components/LeakDetectionPageTemplate.tsx
+// app/components/plumberlayout.tsx
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Header from '@/app/components/Header';
 import ChatBot from '@/app/components/ChatBot';
-import BotAndCall from '@/app/components/BotAndCall';
 import Footer from '@/app/components/Footer';
 import Sidebar from '@/app/components/Sidebar';
 import PlumberGallery from '@/app/components/plumbergallery';
@@ -14,102 +13,26 @@ import PlumberPrice from '@/app/components/plumberprice';
 import PlumberAreas from '@/app/components/plumberareas';   
 import PlumberServices from '@/app/components/plumberservices';
 import ErrorBoundary from '@/app/components/ErrorBoundary';
+import { PageMetadata, SchemaOrgService } from '@/lib/metadata/types';
 
-interface LeakDetectionPageTemplateProps {
+interface PlumberLayoutProps {
   // SEO Props
-  seoData: {
+  seoData: PageMetadata & {
     title: string;
     description: string;
-    keywords: string | string[];
-    ogTitle?: string;
-    ogDescription?: string;
-    ogImage?: string;
     openGraph?: {
       title: string;
       description: string;
       url: string;
-      type: string;
-      locale: string;
-      site_name: string;
-    };
-  };
-  
-  // Schema.org Props
-  schemaData: {
-    '@context'?: string;
-    '@type'?: string;
-    name: string;
-    description: string;
-    image?: string;
-    '@id'?: string;
-    url?: string;
-    telephone?: string;
-    priceRange?: string;
-    provider?: {
-      '@type'?: string;
-      name: string;
-      image?: string;
-      telephone?: string;
-      priceRange?: string;
-      address?: {
-        '@type'?: string;
-        streetAddress?: string;
-        addressLocality: string;
-        addressRegion: string;
-        postalCode?: string;
-        addressCountry?: string;
-      };
-    };
-    areaServed?: string | {
-      '@type'?: string;
-      name: string;
-      sameAs?: string;
-    } | Array<{
-      '@type'?: string;
-      name: string;
-      sameAs?: string;
-    }>;
-    openingHoursSpecification?: {
-      '@type'?: string;
-      dayOfWeek?: string[];
-      opens?: string;
-      closes?: string;
-    };
-    hasOfferCatalog?: {
-      '@type'?: string;
-      name?: string;
-      itemListElement?: Array<{
-        '@type'?: string;
-        itemOffered?: {
-          '@type'?: string;
-          name: string;
-          description: string;
-          areaServed?: {
-            '@type'?: string;
-            name: string;
-          };
-        };
-      }>;
-    };
-    review?: {
-      '@type'?: string;
-      reviewRating?: {
-        '@type'?: string;
-        ratingValue: string;
-        bestRating: string;
-      };
-      author?: {
-        '@type'?: string;
-        name: string;
-      };
-      reviewBody?: string;
-    };
-    aggregateRating?: {
-      '@type'?: string;
-      ratingValue: string;
-      reviewCount: string;
-      bestRating: string;
-      worstRating: string;
+      type?: string;
+      locale?: string;
+      site_name?: string;
+      images?: {
+        url: string;
+        width?: number;
+        height?: number;
+        alt?: string;
+      }[];
     };
   };
 
@@ -137,15 +60,8 @@ interface LeakDetectionPageTemplateProps {
       src: string;
       alt: string;
     };
-    stats: Array<{
-      value: string;
-      label: string;
-      icon: string;
-    }>;
-    features: Array<{
-      title: string;
-      description: string;
-    }>;
+    features: string[];
+    benefits: string[];
   };
 
   // Navigation Props
@@ -168,24 +84,25 @@ interface LeakDetectionPageTemplateProps {
 
 export default function LeakDetectionPageTemplate({
   seoData,
-  schemaData,
   heroData,
   expertData,
   navigationData,
   children,
   mainTitleData
-}: LeakDetectionPageTemplateProps) {
+}: PlumberLayoutProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [selectedTab, setSelectedTab] = useState(navigationData[0]?.id || '');
 
   // יצירת מערך קבוע של נקודות עם מיקומים
-  const particles = useRef(Array.from({ length: 10 }).map(() => ({
-    top: Math.random() * 100,
-    left: Math.random() * 100,
-    duration: 3 + Math.random() * 2,
-    delay: Math.random() * 2
-  })));
+  const particles = useRef(
+    Array.from({ length: 10 }).map(() => ({
+      top: Math.random() * 100,
+      left: Math.random() * 100,
+      duration: 3 + Math.random() * 2,
+      delay: Math.random() * 2
+    }))
+  );
 
   // הוספת useRef לאייקונים
   const floatingIcons = useRef([
@@ -201,23 +118,27 @@ export default function LeakDetectionPageTemplate({
   ]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-      setScrollProgress(window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    if (typeof window !== 'undefined') {
+      const handleScroll = () => {
+        setIsScrolled(window.scrollY > 50);
+        setScrollProgress(
+          (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100
+        );
+      };
+      window.addEventListener('scroll', handleScroll);
+      return () => window.removeEventListener('scroll', handleScroll);
+    }
   }, []);
 
   // SEO Optimization
   useEffect(() => {
-    document.title = seoData.title;
+    document.title = seoData.title || 'אשף האינסטלציה';
     
     const metaTags = [
       { name: 'description', content: seoData.description },
       { name: 'keywords', content: Array.isArray(seoData.keywords) ? seoData.keywords.join(', ') : seoData.keywords },
-      { property: 'og:title', content: seoData.openGraph?.title || seoData.ogTitle || seoData.title },
-      { property: 'og:description', content: seoData.openGraph?.description || seoData.ogDescription || seoData.description },
+      { property: 'og:title', content: seoData.openGraph?.title || seoData.title },
+      { property: 'og:description', content: seoData.openGraph?.description || seoData.description },
       { property: 'og:type', content: seoData.openGraph?.type || 'website' },
       { property: 'og:locale', content: seoData.openGraph?.locale || 'he_IL' },
       { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
@@ -227,50 +148,55 @@ export default function LeakDetectionPageTemplate({
       { name: 'format-detection', content: 'telephone=no' },
       { name: 'theme-color', content: '#1E40AF' },
       { property: 'og:site_name', content: seoData.openGraph?.site_name || 'אשף האינסטלציה' },
-      { property: 'og:image', content: seoData.ogImage || '/images/logo.png' },
-      { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
+      { property: 'og:image', content: seoData.openGraph?.images?.[0]?.url || '/images/logo.png' },
+      { property: 'og:image:width', content: seoData.openGraph?.images?.[0]?.width?.toString() || '1200' },
+      { property: 'og:image:height', content: seoData.openGraph?.images?.[0]?.height?.toString() || '630' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: seoData.title },
       { name: 'twitter:description', content: seoData.description }
     ];
 
+    // ניקוי meta tags קודמים
+    document.head.querySelectorAll('meta').forEach(tag => {
+      if (tag.getAttribute('data-dynamic') === 'true') {
+        tag.remove();
+      }
+    });
+
+    // הוספת meta tags חדשים
     metaTags.forEach(tag => {
       let meta = document.createElement('meta');
       Object.entries(tag).forEach(([key, value]) => {
-        meta.setAttribute(key, value);
+        if (value !== undefined && value !== null) {
+          meta.setAttribute(key, value.toString());
+        }
       });
+      meta.setAttribute('data-dynamic', 'true');
       document.head.appendChild(meta);
     });
 
     // Schema.org JSON-LD
-    const schema = {
-      '@context': schemaData['@context'] || 'https://schema.org',
-      '@type': schemaData['@type'] || 'Service',
-      ...schemaData
-    };
+    const existingScript = document.head.querySelector('script[type="application/ld+json"]');
+    if (existingScript) {
+      existingScript.remove();
+    }
 
     const scriptTag = document.createElement('script');
     scriptTag.type = 'application/ld+json';
-    scriptTag.text = JSON.stringify(schema);
+    scriptTag.text = JSON.stringify(seoData);
     document.head.appendChild(scriptTag);
 
     return () => {
-      metaTags.forEach(tag => {
-        const selector = Object.entries(tag)
-          .map(([key, value]) => `[${key}="${value}"]`)
-          .join('');
-        const element = document.querySelector(`meta${selector}`);
-        if (element) element.remove();
-      });
-      document.querySelector('script[type="application/ld+json"]')?.remove();
+      // ניקוי בעת unmount
+      document.head.querySelectorAll('meta[data-dynamic="true"]').forEach(tag => tag.remove());
+      document.head.querySelector('script[type="application/ld+json"]')?.remove();
     };
-  }, [seoData, schemaData]);
+  }, [seoData]);
 
   return (
     <ErrorBoundary>
-       <div className="min-h-screen bg-gradient-to-b from-white to-blue-50 md:overflow-x-visible overflow-x-hidden">
-       <Header isScrolled={isScrolled} />
+      <div className="min-h-screen bg-gradient-to-b from-white to-blue-50 md:overflow-x-visible overflow-x-hidden">
+        <Header isScrolled={isScrolled} />
         <ChatBot />
 
         {/* Hero Section */}
@@ -755,6 +681,7 @@ export default function LeakDetectionPageTemplate({
 
               {/* Main Content */}
               <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+                {/* Main Title Section */}
                 <div className="space-y-4 md:space-y-6">
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -916,15 +843,17 @@ export default function LeakDetectionPageTemplate({
                   key={tab.id}
                   onClick={() => {
                     setSelectedTab(tab.id);
-                    const element = document.getElementById(tab.id);
-                    if (element) {
-                      const offset = window.innerWidth < 768 ? 100 : 160;
-                      const elementPosition = element.getBoundingClientRect().top;
-                      const offsetPosition = elementPosition + window.pageYOffset - offset;
-                      window.scrollTo({
-                        top: offsetPosition,
-                        behavior: 'smooth'
-                      });
+                    if (typeof window !== 'undefined') {
+                      const element = document.getElementById(tab.id);
+                      if (element) {
+                        const offset = window.innerWidth < 768 ? 100 : 160;
+                        const elementPosition = element.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - offset;
+                        window.scrollTo({
+                          top: offsetPosition,
+                          behavior: 'smooth'
+                        });
+                      }
                     }
                   }}
                   className={`px-4 md:px-6 py-2 md:py-3 rounded-lg text-sm md:text-base font-medium whitespace-nowrap transition-all ${
@@ -984,8 +913,6 @@ export default function LeakDetectionPageTemplate({
 
         {/* Success Stories Section */}
         <PlumberGallery />
-        {/* Add BotAndCall Component */}
-        <BotAndCall />
         <Footer />
       </div>
     </ErrorBoundary>

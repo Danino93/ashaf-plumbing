@@ -2,8 +2,39 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function WaterHeaterProblemsPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "water-heater-problems",
+    name: "בעיות דוד שמש נפוצות - פתרונות מקצועיים",
+    description: "מדריך מקיף לבעיות נפוצות בדודי שמש וחשמל: נזילות, חימום לקוי, לחץ מים נמוך ועוד. פתרונות מקצועיים מאינסטלטור מוסמך עם 15 שנות ניסיון.",
+    shortDescription: "פתרונות מקצועיים לכל בעיות דודי השמש",
+    priceRange: "₪₪",
+    features: [
+      "טיפול בכל סוגי התקלות",
+      "שירות זמין 24/7",
+      "15 שנות ניסיון",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "פתרון מהיר ומקצועי",
+      "חיסכון בעלויות",
+      "הארכת חיי הדוד",
+      "שקט נפשי"
+    ],
+    images: [
+      {
+        url: "/images/water-heater-problems.jpg",
+        alt: "תיקון דוד שמש מקצועי",
+        width: 1200,
+        height: 800
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "בעיות דוד שמש נפוצות - פתרונות מקצועיים | אשף האינסטלציה",
@@ -15,87 +46,21 @@ export default function WaterHeaterProblemsPage() {
       url: "https://ashaf-d.com/water-heaters/problems",
       type: "article",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    name: "מדריך מקיף לבעיות דודי שמש ופתרונות",
-    description: "מדריך מקצועי המפרט את הבעיות הנפוצות בדודי שמש וחשמל, כולל פתרונות מעשיים וטיפים למניעת תקלות עתידיות",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://he.wikipedia.org/wiki/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://he.wikipedia.org/wiki/הקריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי תיקון דודי שמש",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון דוד שמש",
-            description: "שירות תיקון מקצועי לכל סוגי דודי השמש"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת דוד שמש",
-            description: "שירות החלפת דוד שמש כולל אחריות מלאה"
-          }
+          url: "https://ashaf-d.com/images/water-heater-problems.jpg",
+          width: 1200,
+          height: 800,
+          alt: "תיקון דוד שמש מקצועי"
         }
       ]
     },
-    review: {
-      "@type": "Review",
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: "5",
-        bestRating: "5"
-      },
-      author: {
-        "@type": "Person",
-        name: "דני כהן"
-      },
-      reviewBody: "שירות מקצועי ואמין. הגיעו במהירות ופתרו את הבעיה בדוד השמש."
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "150",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "בעיות נפוצות בדודי שמש",
     subtitle: "פתרונות מקצועיים לכל בעיה",
     description: "מדריך מקיף לאיתור ופתרון בעיות בדודי שמש וחשמל. צוות מקצועי זמין 24/7 לכל תקלה.",
@@ -120,7 +85,7 @@ export default function WaterHeaterProblemsPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לפתרון בעיות בדודי שמש",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה באיתור ופתרון כל סוגי התקלות בדודי שמש וחשמל",
@@ -128,45 +93,22 @@ export default function WaterHeaterProblemsPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מתקן דוד שמש"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות מקצועית",
-        description: "צוות מוסמך עם ניסיון רב בכל סוגי דודי השמש"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה תוך 30 דקות לכל קריאת שירות דחופה"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל העבודות והחלקים המוחלפים"
-      },
-      {
-        title: "מחירים הוגנים",
-        description: "תמחור שקוף וללא הפתעות"
-      }
+      "מומחיות מקצועית",
+      "שירות מהיר",
+      "אחריות מלאה",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "פתרון מהיר לכל תקלה",
+      "חיסכון בעלויות",
+      "שירות אמין ומקצועי",
+      "שקט נפשי מלא"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     {
       id: "common-problems",
       label: "בעיות נפוצות",
@@ -240,7 +182,7 @@ export default function WaterHeaterProblemsPage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "פתרונות מקצועיים לבעיות בדודי שמש",
     subtitle: "שירות מהיר ואמין",
     description: "צוות המומחים שלנו מספק פתרונות מקצועיים לכל סוגי התקלות בדודי שמש וחשמל. זמינים 24/7 לקריאות חירום."
@@ -249,7 +191,6 @@ export default function WaterHeaterProblemsPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

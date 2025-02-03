@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // Animation variants
 const fadeInUp = {
@@ -39,91 +41,77 @@ const scaleIn = {
 };
 
 export default function NetanyaLeakDetectionPage() {
-  // SEO Data
-  const seoData = {
-    title: 'איתור נזילות בנתניה | מומחה לאיתור נזילה בנתניה | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות בנתניה 📱 מומחה לאיתור נזילה בנתניה והסביבה ⭐ מצלמה תרמית ⭐ איתור נזילות מים בנתניה ⭐ הגעה תוך 30 דקות ⭐ מחירים הוגנים',
-    keywords: 'איתור נזילות בנתניה, איתור נזילה בנתניה, איתור נזילות מים בנתניה, מאתר נזילות בנתניה, חברה לאיתור נזילות בנתניה, בדיקת נזילות בנתניה, איתור נזילות מים בקירות נתניה, מכשיר לאיתור נזילה נתניה, איתור נזילות מים בנתניה והסביבה, שירות איתור נזילות בנתניה',
-    ogTitle: 'איתור נזילות בנתניה | שירות מקצועי 24/7 | מומחה לאיתור נזילה',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בנתניה עם מצלמה תרמית מתקדמת ⭐ מומחים באיתור נזילות בקירות ומתחת לריצוף ⭐ הגעה מהירה לכל מקום בנתניה ⭐ מחירים הוגנים',
-    ogImage: '/images/netanya-leak-detection.jpg',
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בנתניה והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות בנתניה עם מצלמה תרמית וציוד מתקדם',
+    features: [
+      'מצלמה תרמית FLIR מתקדמת',
+      'ציוד מתקדם לאיתור נזילות',
+      'צוות מקצועי ומיומן',
+      'שירות 24/7',
+      'הגעה מהירה תוך 30 דקות'
+    ],
+    benefits: [
+      'איתור מדויק של נזילות',
+      'מניעת נזקי רטיבות',
+      'חיסכון בעלויות תיקון',
+      'שירות מקצועי ואמין',
+      'אחריות על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/netanya-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בנתניה'
+      }
+    ],
+    priceRange: '₪₪₪'
   };
 
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'אשף האינסטלציה - איתור נזילות בנתניה',
-    description: 'שירות מקצועי לאיתור נזילות בנתניה והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/netanya',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'הרצל 1',
-      addressLocality: 'נתניה',
-      addressRegion: 'השרון',
-      postalCode: '4243001',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
+  const cityInfo: CityInfo = {
+    id: 'netanya',
+    name: 'נתניה',
+    nameInEnglish: 'Netanya',
+    region: 'השרון',
+    description: 'נתניה היא עיר במחוז המרכז, הממוקמת לחוף הים התיכון. העיר מאופיינת במגוון סוגי בנייה, מבניינים ותיקים ועד מגדלי יוקרה חדשים.',
+    coordinates: {
       latitude: 32.321457,
       longitude: 34.853196
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'נתניה',
-      sameAs: 'https://he.wikipedia.org/wiki/נתניה'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בנתניה',
-      itemListElement: [
+    }
+  };
+
+  // SEO Data
+  const seoData = {
+    title: 'איתור נזילות בנתניה | שירות מקצועי 24/7 | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות בנתניה ✓ מומחים באיתור נזילות בקירות ומתחת לריצוף ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
+    keywords: [
+      'איתור נזילות בנתניה',
+      'איתור נזילה בנתניה',
+      'מאתר נזילות נתניה',
+      'חברה לאיתור נזילות בנתניה',
+      'בדיקת נזילות בנתניה',
+      'איתור נזילות בקירות נתניה',
+      'איתור נזילות מתחת לריצוף נתניה',
+      'מצלמה תרמית נתניה'
+    ],
+    openGraph: {
+      title: 'איתור נזילות בנתניה | שירות מקצועי 24/7',
+      description: 'שירות מקצועי לאיתור נזילות בנתניה. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה 24/7.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/netanya',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית בנתניה',
-            description: 'איתור מדויק של נזילות באמצעות מצלמה תרמית FLIR מתקדמת בנתניה והסביבה'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף בנתניה',
-            description: 'איתור נזילות בצנרת תת רצפתית ללא הרס בנתניה'
-          }
+          url: '/images/netanya-leak-detection.jpg',
+          alt: 'איתור נזילות בנתניה'
         }
       ]
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'דני כהן'
-      },
-      reviewBody: 'שירות מעולה ומקצועי! הגיעו תוך חצי שעה ואיתרו את הנזילה במהירות. ממליץ בחום לכל תושבי נתניה.'
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/netanya'
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '89',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -152,32 +140,19 @@ export default function NetanyaLeakDetectionPage() {
       src: '/images/leak-detection-expert-netanya.jpg',
       alt: 'מומחה לאיתור נזילות בנתניה - אשף האינסטלציה'
     },
-    stats: [
-      {
-        value: '20+',
-        label: 'שנות ניסיון בנתניה',
-        icon: '🏆'
-      },
-      {
-        value: '30',
-        label: 'דקות זמן הגעה לנתניה',
-        icon: '⚡'
-      },
-      {
-        value: '100%',
-        label: 'שביעות רצון בנתניה',
-        icon: '⭐'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור מדויק של נזילות סמויות בנתניה'
-      },
-      {
-        title: 'צוות מקצועי מנתניה',
-        description: 'מומחים עם ניסיון רב באזור'
-      }
+      'שימוש במצלמה תרמית FLIR מתקדמת',
+      'איתור נזילות בקירות ומתחת לריצוף',
+      'שירות מקצועי 24/7',
+      'הגעה מהירה תוך 30 דקות',
+      'צוות מומחים עם 20+ שנות ניסיון',
+      'מחירים הוגנים וללא הפתעות'
+    ],
+    benefits: [
+      'איתור נזילות ללא הרס וקידוחים מיותרים',
+      'חיסכון בזמן וכסף על ידי איתור מדויק של הנזילה',
+      'מניעת נזקי רטיבות ועובש לטווח ארוך',
+      'שקט נפשי עם אחריות מלאה על העבודה'
     ]
   };
 
@@ -197,13 +172,19 @@ export default function NetanyaLeakDetectionPage() {
     { id: 'contact', label: 'צור קשר', href: '#contact' }
   ];
 
+  const mainTitleData = {
+    title: 'איתור נזילות מקצועי בנתניה',
+    subtitle: 'המומחים לאיתור נזילה בנתניה',
+    description: 'שירות מקצועי לאיתור נזילות בנתניה עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
+  };
+
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {/* Main Content */}
       <div className="space-y-12">

@@ -2,48 +2,82 @@
 
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function CourtReportPage() {
+  const serviceInfo: ServiceInfo = {
+    id: "court-report",
+    name: "דוחות בתי משפט ודוחות לביטוח - אשף האינסטלציה",
+    description: "שירות מקצועי להכנת דוחות בתי משפט, דוח לבית משפט, דוחות לביטוח ודוחות לחברות ביטוח. מומחים בהכנת חוות דעת מקצועית ✓ מוכר בבתי משפט ✓ מקובל בחברות ביטוח ✓ מחירים הוגנים",
+    priceRange: "₪₪₪",
+    images: [{
+      url: "/images/court-report-og.jpg",
+      width: 1200,
+      height: 630,
+      alt: "דוחות בתי משפט ודוחות לביטוח - אשף האינסטלציה"
+    }],
+    features: [
+      "דוחות מקצועיים ומקיפים",
+      "מוכר בכל בתי המשפט",
+      "מקובל בחברות הביטוח",
+      "תיעוד מצולם ותרמי"
+    ],
+    benefits: [
+      "מומחים מוסמכים",
+      "ציוד מתקדם",
+      "ניסיון רב שנים",
+      "אחוזי הצלחה גבוהים"
+    ]
+  };
+
+  const cityInfo: CityInfo = {
+    id: "israel",
+    name: "ישראל",
+    nameInEnglish: "Israel",
+    region: "כל הארץ",
+    description: "שירות ארצי להכנת דוחות בתי משפט ודוחות לביטוח",
+    coordinates: {
+      latitude: 31.7683,
+      longitude: 35.2137
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'דוחות בתי משפט | דוח לבית משפט | דוח לביטוח | חוות דעת מומחה | אשף האינסטלציה',
     description: 'שירות מקצועי להכנת דוחות בתי משפט, דוח לבית משפט, דוחות לביטוח ודוחות לחברות ביטוח. מומחים בהכנת חוות דעת מקצועית ✓ מוכר בבתי משפט ✓ מקובל בחברות ביטוח ✓ מחירים הוגנים',
-    keywords: 'דוחות בתי משפט, דוח בית משפט, דוח לבית משפט, דוח מומחה לבית משפט, דוח לביטוח, דוחות לביטוח, דוחות לחברות ביטוח, חוות דעת מומחה, חוות דעת הנדסית, דוח נזילות לבית משפט, דוח נזילות לביטוח',
-    ogTitle: 'דוחות בתי משפט ודוחות לביטוח | דוח מומחה לבית משפט | אשף האינסטלציה',
-    ogUrl: 'https://ashaf-d.com/leak-detection/court-report',
-    ogDescription: 'שירות מקצועי להכנת דוחות בתי משפט, דוחות לביטוח וחוות דעת מומחה. צוות מומחים מוסמך עם ציוד מתקדם ומוניטין רב בבתי משפט וחברות ביטוח.',
-    ogImage: '/images/court-report-og.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    name: 'דוחות בתי משפט ודוחות לביטוח - אשף האינסטלציה',
-    description: 'שירות מקצועי להכנת דוחות בתי משפט, דוחות לביטוח וחוות דעת מומחה לאיתור נזילות. מומחים מוסמכים עם ציוד מתקדם וניסיון רב בעבודה מול בתי משפט וחברות ביטוח.',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'IL'
-      }
+    keywords: [
+      'דוחות בתי משפט',
+      'דוח בית משפט',
+      'דוח לבית משפט',
+      'דוח מומחה לבית משפט',
+      'דוח לביטוח',
+      'דוחות לביטוח',
+      'דוחות לחברות ביטוח',
+      'חוות דעת מומחה',
+      'חוות דעת הנדסית',
+      'דוח נזילות לבית משפט',
+      'דוח נזילות לביטוח'
+    ],
+    openGraph: {
+      title: 'דוחות בתי משפט ודוחות לביטוח | דוח מומחה לבית משפט | אשף האינסטלציה',
+      description: 'שירות מקצועי להכנת דוחות בתי משפט, דוחות לביטוח וחוות דעת מומחה. צוות מומחים מוסמך עם ציוד מתקדם ומוניטין רב בבתי משפט וחברות ביטוח.',
+      url: 'https://ashaf-d.com/leak-detection/court-report',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      images: [
+        {
+          url: '/images/court-report-og.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'דוחות בתי משפט ודוחות לביטוח - אשף האינסטלציה'
+        }
+      ]
     },
-    areaServed: 'ישראל',
-    offers: [
-      {
-        name: 'דוח מומחה לבית משפט',
-        description: 'הכנת חוות דעת מקצועית מקיפה לבית משפט כולל תיעוד מצולם ותרמי'
-      },
-      {
-        name: 'דוח לחברת ביטוח',
-        description: 'הכנת דוח מפורט לחברות ביטוח הכולל ממצאים טכניים ותיעוד מקיף'
-      },
-      {
-        name: 'חוות דעת מומחה',
-        description: 'הכנת חוות דעת הנדסית מקצועית לצרכים משפטיים וביטוחיים'
-      }
-    ]
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/court-report',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -71,32 +105,17 @@ export default function CourtReportPage() {
       src: '/images/court-report-expert.jpg',
       alt: 'מומחה מכין דוח לבית משפט ולביטוח'
     },
-    stats: [
-      {
-        value: '1000+',
-        label: 'דוחות שהוגשו',
-        icon: '📄'
-      },
-      {
-        value: '98%',
-        label: 'הצלחה בתביעות',
-        icon: '⚖️'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      }
-    ],
     features: [
-      {
-        title: 'דוחות מקצועיים',
-        description: 'חוות דעת מקיפה ומפורטת'
-      },
-      {
-        title: 'מוכר בבתי משפט וביטוח',
-        description: 'מומחים מוסמכים ומוכרים'
-      }
+      "דוחות מקצועיים ומקיפים",
+      "מוכר בבתי משפט וביטוח",
+      "צוות מומחים מוסמך",
+      "ציוד מתקדם ומדויק"
+    ],
+    benefits: [
+      "תיעוד מצולם מקיף",
+      "צילומים תרמיים",
+      "ניתוח מקצועי",
+      "אחוזי הצלחה גבוהים"
     ]
   };
 
@@ -114,13 +133,20 @@ export default function CourtReportPage() {
     { id: 'faq', label: 'שאלות נפוצות', href: '#faq' }
   ];
 
+  // Main Title Data
+  const mainTitleData = {
+    title: "דוחות בתי משפט ודוחות לביטוח",
+    subtitle: "שירות מקצועי להכנת דוחות מומחה",
+    description: "צוות מומחים מוסמך להכנת דוחות בתי משפט, דוחות לביטוח וחוות דעת מקצועית. מוכר בכל בתי המשפט וחברות הביטוח בישראל."
+  };
+
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {/* About Section */}
       <section id="about" className="mb-16">

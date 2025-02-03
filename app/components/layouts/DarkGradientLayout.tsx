@@ -1,10 +1,10 @@
 "use client"
 
+import React from 'react';
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ReactNode, useRef } from "react";
 import Header from "../Header";
 import Footer from "../Footer";
-import BotAndCall from "../BotAndCall";
 import ErrorBoundary from "../ErrorBoundary";
 
 interface DarkGradientLayoutProps {
@@ -288,7 +288,6 @@ export default function DarkGradientLayout({
           {children}
         </div>
 
-        <BotAndCall />
         <Footer />
 
         {/* Custom styles for dropdown menus */}

@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -26,100 +28,83 @@ const fadeInScale = {
 };
 
 export default function YokneamLeakDetectionPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות ביקנעם. צוות מומחים מקומי עם ציוד מתקדם הכולל מצלמה תרמית וציוד חדשני. זמינות 24/7, תגובה מהירה ומחירים הוגנים.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות ביקנעם והסביבה',
+    features: [
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/yokneam-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות ביקנעם'
+      }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: 'yokneam',
+    name: 'יקנעם',
+    nameInEnglish: 'Yokneam',
+    region: 'צפון',
+    description: 'יקנעם היא עיר בצפון ישראל, המשלבת טכנולוגיה מתקדמת עם איכות חיים גבוהה.',
+    coordinates: {
+      latitude: 32.6559,
+      longitude: 35.1082
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור נזילות ביקנעם ⭐ מצלמה תרמית | בדיקת נזילות מים | אשף האינסטלציה',
-    description: 'מומחים לאיתור נזילות ביקנעם והסביבה 📱 מצלמה תרמית מתקדמת לבדיקת נזילות ✓ שירות 24/7 ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ איתור נזילות מים ללא הרס ביקנעם עילית ואלונים',
-    keywords: 'איתור נזילות ביקנעם, בדיקת נזילות ביקנעם, מצלמה תרמית ביקנעם, איתור נזילה ביקנעם עילית, בדיקת נזילה ביקנעם, איתור נזילות מים ביקנעם, מאתר נזילות ביקנעם, חברת איתור נזילות ביקנעם, איתור נזילות בקירות ביקנעם, איתור נזילות מתחת לריצוף ביקנעם, שירות איתור נזילות ביקנעם',
-    ogTitle: 'שירות איתור נזילות מקצועי ביקנעם | מצלמה תרמית לאיתור נזילות',
-    ogDescription: 'שירות מקצועי לאיתור נזילות ביקנעם והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף עם מצלמה תרמית FLIR מתקדמת. הגעה מהירה 24/7 ומחירים הוגנים.',
-    ogImage: '/images/yokneam-leak-detection.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'אשף האינסטלציה - איתור נזילות ביקנעם',
-    description: 'שירות מקצועי לאיתור נזילות מים ביקנעם והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
-    image: '/images/yokneam-leak-detection.jpg',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/yokneam',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'שירות בכל יקנעם והסביבה',
-      addressLocality: 'יקנעם',
-      addressRegion: 'חיפה',
-      postalCode: '2069200',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.6559,
-      longitude: 35.1082
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'יקנעם עילית, אלונים, רמת ישי והסביבה',
-      sameAs: 'https://he.wikipedia.org/wiki/יקנעם_עילית'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות ביקנעם',
-      itemListElement: [
+    description: 'מומחים לאיתור נזילות ביקנעם והסביבה 📱 מצלמה תרמית מתקדמת ✓ שירות 24/7 ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ איתור נזילות מים ללא הרס ביקנעם עילית ואלונים',
+    keywords: [
+      'איתור נזילות ביקנעם',
+      'בדיקת נזילות ביקנעם',
+      'מצלמה תרמית ביקנעם',
+      'איתור נזילה ביקנעם עילית',
+      'בדיקת נזילה ביקנעם',
+      'איתור נזילות מים ביקנעם',
+      'מאתר נזילות ביקנעם',
+      'חברת איתור נזילות ביקנעם',
+      'איתור נזילות בקירות ביקנעם',
+      'איתור נזילות מתחת לריצוף ביקנעם',
+      'שירות איתור נזילות ביקנעם'
+    ],
+    openGraph: {
+      title: 'שירות איתור נזילות מקצועי ביקנעם | מצלמה תרמית לאיתור נזילות',
+      description: 'שירות מקצועי לאיתור נזילות ביקנעם והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף עם מצלמה תרמית FLIR מתקדמת. הגעה מהירה 24/7 ומחירים הוגנים.',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית',
-            description: 'שירות איתור נזילות מקצועי באמצעות מצלמה תרמית FLIR ביקנעם'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'בדיקת נזילות מים',
-            description: 'בדיקת נזילות מקצועית ביקנעם עם ציוד מתקדם'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף',
-            description: 'איתור נזילות מקצועי מתחת לריצוף ביקנעם ללא הרס'
-          }
+          url: 'https://ashaf-d.com/images/yokneam-leak-detection.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'איתור נזילות ביקנעם'
         }
-      ]
+      ],
+      url: 'https://ashaf-d.com/leak-detection/service-areas/yokneam',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה'
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'יוסי כהן'
-      },
-      reviewBody: 'שירות מעולה! הגיעו תוך חצי שעה ואיתרו את הנזילה במהירות עם מצלמה תרמית. ממליץ בחום!'
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '89',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/yokneam',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -141,39 +126,24 @@ export default function YokneamLeakDetectionPage() {
 
   // Expert Section Data
   const expertData = {
-    title: 'מומחים לאיתור נזילות ביקנעם',
-    subtitle: 'שירות מקצועי עם מצלמה תרמית',
-    description: 'צוות המומחים שלנו ביקנעם מצויד במצלמה תרמית FLIR מתקדמת ובטכנולוגיה חדישה לאיתור נזילות. אנו מתמחים באיתור נזילות בקירות, מתחת לריצוף ובצנרת התת-קרקעית.',
+    title: 'השירות המקצועי ביותר לאיתור נזילות ביקנעם',
+    subtitle: 'מומחים באיתור נזילות ביקנעם למעלה מ-20 שנה',
+    description: 'אנו מספקים שירות מקצועי לאיתור נזילות ביקנעם והסביבה, תוך שימוש בטכנולוגיה המתקדמת ביותר. הצוות שלנו מצויד במצלמה תרמית FLIR, מכשור מתקדם לאיתור נזילות וציוד מקצועי נוסף לשירות מושלם ביקנעם.',
     image: {
-      src: '/images/leak-detection-expert.jpg',
-      alt: 'מומחה לאיתור נזילות ביקנעם עם מצלמה תרמית'
+      src: '/images/yokneam-expert.jpg',
+      alt: 'מומחה לאיתור נזילות ביקנעם'
     },
-    stats: [
-      {
-        value: '30',
-        label: 'דקות זמן הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '100%',
-        label: 'שביעות רצון',
-        icon: '⭐'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות',
-        icon: '🕒'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית FLIR',
-        description: 'איתור מדויק של נזילות סמויות'
-      },
-      {
-        title: 'ציוד מתקדם',
-        description: 'טכנולוגיה חדישה לבדיקת נזילות'
-      }
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
     ]
   };
 
@@ -192,10 +162,10 @@ export default function YokneamLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={heroData}
     >
       {/* Local Content Sections */}
       <motion.section 

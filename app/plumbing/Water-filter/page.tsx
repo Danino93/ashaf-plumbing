@@ -1,7 +1,41 @@
+"use client";
+
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function WaterFilterPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "water-filter-installation",
+    name: "התקנת מסנני מים",
+    description: "שירות מקצועי להתקנת מסנני מים לבית ולעסק. מומחים בהתקנה, תחזוקה והחלפת פילטרים. התקנת מערכות סינון מים מתקדמות עם אחריות מלאה.",
+    shortDescription: "התקנה מקצועית של מסנני מים לבית ולעסק",
+    features: [
+      "התקנת מסנן מים תחת כיור",
+      "התקנת מסנן מים על הברז",
+      "התקנת מערכת סינון מרכזית",
+      "החלפת פילטרים",
+      "תחזוקה שוטפת"
+    ],
+    benefits: [
+      "מים נקיים ובריאים",
+      "חיסכון כלכלי",
+      "שירות מקצועי",
+      "אחריות מלאה"
+    ],
+    priceRange: "₪₪",
+    images: [
+      {
+        url: "/images/water-filter-installation.jpg",
+        alt: "התקנת מסנן מים מקצועית",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
   // נתוני SEO
   const seoData = {
     title: "התקנת מסנני מים | מומחה מסנני מים בפריסה ארצית | אשף האינסטלציה",
@@ -13,67 +47,21 @@ export default function WaterFilterPage() {
       url: "https://ashaf-d.com/plumbing/water-filter",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // נתוני Schema.org
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "התקנת מסנני מים מקצועית",
-    description: "שירות מקצועי להתקנת מסנני מים לבית ולעסק. כולל התקנה, תחזוקה והחלפת פילטרים עם אחריות מלאה.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והצפון",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://he.wikipedia.org/wiki/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://he.wikipedia.org/wiki/הקריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי התקנת מסנני מים",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת מסנן מים תחת כיור",
-            description: "התקנה מקצועית של מערכת סינון מים תחת הכיור"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת מסנן מים על הברז",
-            description: "התקנת פילטר מים ישירות על ברז המים"
-          }
+          url: "/images/water-filter-installation.jpg",
+          width: 800,
+          height: 600,
+          alt: "התקנת מסנן מים מקצועית"
         }
       ]
-    }
-  };
+    },
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // נתוני Hero
-  const heroData = {
+  const heroData: HeroData = {
     title: "התקנת מסנני מים מקצועית",
     subtitle: "מים נקיים ובריאים בכל בית",
     description: "שירות מקצועי להתקנת מסנני מים עם אחריות מלאה. צוות מומחים מנוסה, זמינות 24/7 ומחירים הוגנים.",
@@ -89,7 +77,7 @@ export default function WaterFilterPage() {
   };
 
   // נתוני מומחיות
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים להתקנת מסנני מים",
     subtitle: "איכות ומקצועיות ללא פשרות",
     description: "צוות המומחים שלנו מתמחה בהתקנת מערכות סינון מים מתקדמות לבתים ועסקים",
@@ -97,23 +85,22 @@ export default function WaterFilterPage() {
       src: "/images/water-filter-expert.jpg",
       alt: "מומחה התקנת מסנני מים"
     },
-    stats: [
-      {
-        value: "1000+",
-        label: "התקנות מוצלחות",
-        icon: "🏆"
-      }
-    ],
     features: [
-      {
-        title: "מערכות מתקדמות",
-        description: "התקנת מערכות סינון חדישות"
-      }
+      "התקנה מקצועית",
+      "שירות מהיר",
+      "אחריות מלאה",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "מים נקיים ובריאים",
+      "חיסכון כלכלי משמעותי",
+      "שירות 24/7",
+      "מומחיות וניסיון"
     ]
   };
 
   // נתוני ניווט
-  const navigation = [
+  const navigationData: NavigationItem[] = [
     { id: "filter-types", label: "סוגי מסננים", href: "#filter-types" },
     { id: "water-quality", label: "איכות המים", href: "#water-quality" },
     { id: "savings-calculator", label: "מחשבון חיסכון", href: "#savings-calculator" },
@@ -123,11 +110,11 @@ export default function WaterFilterPage() {
     { id: "emergency-guide", label: "מדריך חירום", href: "#emergency-guide" },
     { id: "price-comparison", label: "השוואת מחירים", href: "#price-comparison" },
     { id: "standards", label: "תקנים ותקנות", href: "#standards" },
-    { id: "business-solutions", label: "פתרונות לעסקים", href: "#business-solutions" },
+    { id: "business-solutions", label: "פתרונות לעסקים", href: "#business-solutions" }
   ];
 
   // נתוני כותרת ראשית
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "התקנת מסנני מים מקצועית",
     subtitle: "מים נקיים לכל המשפחה",
     description: "אנחנו מספקים שירות מקצועי להתקנת מסנני מים, כולל ייעוץ מקצועי, התקנה מהירה ואחריות מלאה על העבודה."
@@ -136,10 +123,9 @@ export default function WaterFilterPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
-      navigationData={navigation}
+      navigationData={navigationData}
       mainTitleData={mainTitleData}
     >
       {/* תוכן הדף */}

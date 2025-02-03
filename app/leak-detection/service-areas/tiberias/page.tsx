@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -41,91 +43,80 @@ const slideFromLeft = {
 const sectionHeaderClasses = "text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center";
 
 export default function TiberiasLeakDetectionPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בטבריה. צוות מומחים מקומי עם ציוד מתקדם הכולל מצלמה תרמית וציוד חדשני. זמינות 24/7, תגובה מהירה ומחירים הוגנים.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות בטבריה והסביבה',
+    features: [
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/tiberias-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בטבריה'
+      }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: 'tiberias',
+    name: 'טבריה',
+    nameInEnglish: 'Tiberias',
+    region: 'צפון',
+    description: 'טבריה היא עיר בצפון ישראל השוכנת לחופי הכנרת. העיר מציעה שירותים מתקדמים ואיכות חיים גבוהה לתושביה.',
+    coordinates: {
+      latitude: 32.7940,
+      longitude: 35.5320
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בטבריה | מומחה לאיתור נזילה בטבריה | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בטבריה ✓ מומחים באיתור נזילות בקירות בטבריה ✓ איתור נזילה מתחת לריצוף בטבריה ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
-    keywords: 'איתור נזילות בטבריה, איתור נזילה בטבריה, מאתר נזילות בטבריה, חברת איתור נזילות בטבריה, איתור נזילות מים בטבריה, איתור נזילות בקירות בטבריה, איתור נזילה מתחת לריצוף בטבריה, מצלמה תרמית טבריה',
-    ogTitle: 'איתור נזילות בטבריה | מומחה מקצועי לאיתור נזילה בטבריה', 
-    ogDescription: 'שירות מקצועי לאיתור נזילות בטבריה. צוות מומחים עם ציוד מתקדם לאיתור נזילות בקירות, מתחת לריצוף ובצנרת בטבריה. הגעה מהירה 24/7.',
-    ogImage: '/images/tiberias-leak-detection.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'אשף האינסטלציה - איתור נזילות בטבריה',
-    description: 'שירות מקצועי לאיתור נזילות בטבריה והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/tiberias',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'טבריה',
-      addressLocality: 'טבריה',
-      addressRegion: 'צפון',
-      postalCode: '14100',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.7940,
-      longitude: 35.5320
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'טבריה',
-      sameAs: 'https://he.wikipedia.org/wiki/טבריה'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בטבריה',
-      itemListElement: [
+    keywords: [
+      'איתור נזילות בטבריה',
+      'איתור נזילה בטבריה',
+      'מאתר נזילות בטבריה',
+      'חברת איתור נזילות בטבריה',
+      'איתור נזילות מים בטבריה',
+      'איתור נזילות בקירות בטבריה',
+      'איתור נזילה מתחת לריצוף בטבריה',
+      'מצלמה תרמית טבריה'
+    ],
+    openGraph: {
+      title: 'איתור נזילות בטבריה | מומחה מקצועי לאיתור נזילה בטבריה',
+      description: 'שירות מקצועי לאיתור נזילות בטבריה. צוות מומחים עם ציוד מתקדם לאיתור נזילות בקירות, מתחת לריצוף ובצנרת בטבריה. הגעה מהירה 24/7.',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות בקירות בטבריה',
-            description: 'שירות מקצועי לאיתור נזילות בקירות בטבריה באמצעות מצלמה תרמית FLIR'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף בטבריה',
-            description: 'איתור נזילות מדויק מתחת לריצוף בטבריה ללא הרס'
-          }
+          url: '/images/tiberias-leak-detection.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'איתור נזילות בטבריה'
         }
-      ]
+      ],
+      url: 'https://ashaf-d.com/leak-detection/service-areas/tiberias',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה'
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'יוסי כהן'
-      },
-      reviewBody: 'שירות מעולה ומקצועי. איתרו את הנזילה בקיר בדירה שלי בטבריה במהירות וללא הרס.'
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '89',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/tiberias',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -154,32 +145,17 @@ export default function TiberiasLeakDetectionPage() {
       src: '/images/tiberias-expert.jpg',
       alt: 'מומחה לאיתור נזילות בטבריה עם מצלמה תרמית'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'הצלחה באיתור נזילות בטבריה',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות הגעה לכל מקום בטבריה',
-        icon: '⚡'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות בטבריה',
-        icon: '🕒'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור נזילות מדויק בטבריה ללא הרס'
-      },
-      {
-        title: 'צוות מקצועי מטבריה',
-        description: 'מומחים עם ניסיון רב באזור טבריה'
-      }
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
     ]
   };
 
@@ -198,6 +174,23 @@ export default function TiberiasLeakDetectionPage() {
     { id: 'green', label: 'פתרונות ירוקים', href: '#green' },
     { id: 'contact', label: 'צור קשר', href: '#contact' }
   ];
+
+  // Main Title Data
+  const mainTitleData = {
+    title: "איתור נזילות בטבריה",
+    subtitle: "שירות מקצועי לאיתור נזילה בכל שכונות טבריה",
+    description: "צוות מומחים עם ציוד מתקדם לאיתור נזילות מים בקירות, רצפה וצנרת. זמינות מיידית, מחירים הוגנים ושירות מהיר.",
+    mainImage: {
+      src: "/images/leak-detection-tiberias.jpg",
+      alt: "איתור נזילות בטבריה - אשף האינסטלציה"
+    },
+    breadcrumbs: [
+      { label: "דף הבית", href: "/" },
+      { label: "איתור נזילות", href: "/leak-detection" },
+      { label: "אזורי שירות", href: "/leak-detection/service-areas" },
+      { label: "טבריה", href: "/leak-detection/service-areas/tiberias" }
+    ]
+  };
 
   // Custom Content for Tiberias
   const customContent = (
@@ -865,10 +858,10 @@ export default function TiberiasLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {customContent}
     </LeakDetectionLayout>

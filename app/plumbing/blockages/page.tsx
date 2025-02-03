@@ -2,6 +2,7 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
 
 export default function BlockagesPage() {
   // נתוני SEO
@@ -9,65 +10,79 @@ export default function BlockagesPage() {
     title: "פתיחת סתימות 24/7 | שירות מקצועי ומהיר | אשף האינסטלציה",
     description: "שירות מקצועי לפתיחת סתימות בכל הארץ ⭐ זמינות 24/7 ⭐ מחירים הוגנים ⭐ צוות מקצועי ומנוסה ⭐ פתרון מהיר לכל סוגי הסתימות ⭐ התחייבות לתוצאות",
     keywords: ["פתיחת סתימות", "שירותי אינסטלציה", "פתיחת סתימות מקצועי", "אינסטלטור מומחה", "פתיחת סתימות ביוב", "שאיבת ביוב", "פתיחת סתימות בכיור", "פתיחת סתימה באמבטיה"],
-    ogTitle: "שירות מקצועי לפתיחת סתימות 24/7 | אשף האינסטלציה",
-    ogUrl: "https://ashaf-d.com/plumbing/blockages",
-    ogDescription: "שירות מקצועי ומהיר לפתיחת סתימות בכל מקום בבית. צוות מומחים זמין 24/7 לטיפול בכל סוגי הסתימות. התקשרו עכשיו!",
-    ogImage: "/images/blockages-hero.jpg"
-  };
-
-  // נתוני Schema.org
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "שירות פתיחת סתימות מקצועי",
-    "description": "שירות מקצועי לפתיחת סתימות בכל הארץ, זמין 24/7 עם צוות מומחים מנוסה",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "אשף האינסטלציה",
-      "image": "/images/logo.png",
-      "telephone": "052-4516082",
-      "priceRange": "₪₪",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "חיפה והקריות",
-        "addressRegion": "חיפה",
-        "addressCountry": "IL"
-      }
-    },
-    "areaServed": [
-      {
-        "@type": "City",
-        "name": "חיפה",
-        "sameAs": "https://he.wikipedia.org/wiki/חיפה"
-      },
-      {
-        "@type": "City",
-        "name": "קריות",
-        "sameAs": "https://he.wikipedia.org/wiki/הקריות"
-      }
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי פתיחת סתימות",
-      "itemListElement": [
+    openGraph: {
+      title: "שירות מקצועי לפתיחת סתימות 24/7 | אשף האינסטלציה",
+      url: "https://ashaf-d.com/plumbing/blockages",
+      description: "שירות מקצועי ומהיר לפתיחת סתימות בכל מקום בבית. צוות מומחים זמין 24/7 לטיפול בכל סוגי הסתימות. התקשרו עכשיו!",
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בכיור",
-            "description": "שירות מקצועי לפתיחת סתימות בכיור המטבח או האמבטיה"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בשירותים",
-            "description": "טיפול מקצועי בסתימות בשירותים עם ציוד מתקדם"
-          }
+          url: "/images/blockages-hero.jpg",
+          width: 1200,
+          height: 630,
+          alt: "שירות פתיחת סתימות מקצועי"
         }
       ]
     }
+  };
+
+  const serviceInfo = {
+    id: 'blockages',
+    name: 'פתיחת סתימות',
+    description: 'שירות מקצועי לפתיחת סתימות בכל הארץ, זמין 24/7 עם צוות מומחים מנוסה. אנו מטפלים בכל סוגי הסתימות בבית ובעסק, כולל סתימות בכיור, באמבטיה, בשירותים ובביוב.',
+    shortDescription: 'שירות מקצועי לפתיחת סתימות בכל הארץ עם זמינות 24/7',
+    features: [
+      'זמינות 24/7 לקריאות חירום',
+      'צוות מקצועי ומנוסה',
+      'ציוד מתקדם לאיתור ופתיחת סתימות',
+      'הגעה תוך 30 דקות',
+      'שירות בפריסה ארצית'
+    ],
+    benefits: [
+      'פתרון מהיר ויסודי',
+      'מחירים הוגנים ושקופים',
+      'אחריות על כל עבודה',
+      'שירות אדיב ומקצועי',
+      'ללא נזק לצנרת'
+    ],
+    priceRange: {
+      min: 200,
+      max: 1000,
+      currency: 'ILS'
+    },
+    images: [
+      {
+        url: '/images/blockages-hero.jpg',
+        width: 1200,
+        height: 800,
+        alt: 'שירות פתיחת סתימות מקצועי'
+      }
+    ],
+    equipment: [
+      'מצלמת אינסטלציה HD',
+      'מכשיר לחץ מים מתקדם',
+      'קפיץ אינסטלציה מקצועי',
+      'ציוד אבחון דיגיטלי'
+    ],
+    relatedServices: ['ביוב', 'אינסטלציה כללית']
+  };
+
+  const cityInfo = {
+    id: 'haifa',
+    name: 'חיפה',
+    nameInEnglish: 'Haifa',
+    description: 'שירותי אינסטלציה מקצועיים בחיפה והסביבה',
+    coordinates: {
+      lat: 32.794044,
+      lng: 34.989571
+    },
+    neighborhoods: [
+      'הדר',
+      'כרמל',
+      'נווה שאנן',
+      'קריית חיים',
+      'קריית שמואל'
+    ]
   };
 
   // נתוני Hero
@@ -95,36 +110,19 @@ export default function BlockagesPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה בעבודה"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "😊"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך ומנוסה עם הכשרה מתקדמת"
-      },
-      {
-        title: "טכנולוגיה",
-        description: "שימוש בציוד החדיש ביותר לאיתור ופתיחת סתימות"
-      },
-      {
-        title: "אחריות",
-        description: "אחריות מלאה על כל עבודה שאנחנו מבצעים"
-      }
+      "צוות מוסמך ומנוסה עם הכשרה מתקדמת",
+      "שימוש בציוד החדיש ביותר לאיתור ופתיחת סתימות",
+      "אחריות מלאה על כל עבודה",
+      "זמינות 24/7 לקריאות חירום",
+      "הגעה מהירה תוך 30 דקות"
+    ],
+    benefits: [
+      "פתרון מהיר ויסודי לכל סוגי הסתימות",
+      "מחירים הוגנים ושקופים ללא הפתעות",
+      "שירות אדיב ומקצועי",
+      "חיסכון בזמן וכסף",
+      "מניעת נזקים עתידיים"
     ]
   };
 
@@ -155,7 +153,6 @@ export default function BlockagesPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

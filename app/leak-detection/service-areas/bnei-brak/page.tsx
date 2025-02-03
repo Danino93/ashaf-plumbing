@@ -1,13 +1,84 @@
+"use client";
+
+import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function BneiBrakLeakDetection() {
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בבני ברק. צוות מומחים עם ציוד מתקדם לגילוי נזילות בקירות, רצפה וצנרת. זמינים 24/7 לכל קריאה.',
+    shortDescription: 'איתור מדויק של נזילות מים בבני ברק',
+    features: [
+      'איתור נזילות בקירות',
+      'גילוי נזילות תת רצפתי',
+      'שימוש במצלמה תרמית',
+      'איתור נזילות בצנרת',
+      'בדיקת נזילות ללא הרס',
+      'שירות מקצועי 24/7'
+    ],
+    benefits: [
+      'הגעה תוך 30 דקות',
+      'מחירים הוגנים',
+      '20 שנות ניסיון',
+      'ציוד מתקדם'
+    ],
+    images: [
+      {
+        url: '/images/leak-detection-bnei-brak.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בבני ברק'
+      }
+    ],
+    priceRange: '₪₪-₪₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'bnei-brak',
+    name: 'בני ברק',
+    nameInEnglish: 'Bnei Brak',
+    region: 'מרכז',
+    description: 'בני ברק היא עיר במרכז ישראל, הידועה כמרכז חרדי חשוב ובעלת מאפיינים ייחודיים של בנייה צפופה ותשתיות עירוניות מגוונות',
+    coordinates: {
+      latitude: 32.0879,
+      longitude: 34.8339
+    }
+  };
+
   const seoData = {
-    title: "איתור נזילות בבני ברק | מומחים לגילוי נזילות מים 24/7",
-    description: "שירות מקצועי לאיתור נזילות בבני ברק ⭐ מכשור מתקדם וטכנולוגיה חדישה לגילוי נזילות מים בקירות, רצפה וצנרת ⭐ מומחים בבדיקת נזילות 24/7 ⭐ התקשרו עכשיו",
-    keywords: "איתור נזילות בבני ברק, גילוי נזילות בבני ברק, בדיקת נזילות בבני ברק, חברת איתור נזילות בבני ברק, מומחה לאיתור נזילות בבני ברק",
-    ogTitle: "איתור נזילות בבני ברק | שירות מקצועי 24/7",
-    ogDescription: "שירות מקצועי לאיתור נזילות בבני ברק. צוות מומחים עם ציוד מתקדם לגילוי נזילות בקירות, רצפה וצנרת. זמינים 24/7 לכל קריאה.",
-    ogImage: "/images/leak-detection-bnei-brak.jpg"
+    title: 'איתור נזילות בבני ברק | מומחים לגילוי נזילות מים 24/7',
+    description: 'שירות מקצועי לאיתור נזילות בבני ברק ⭐ מכשור מתקדם וטכנולוגיה חדישה לגילוי נזילות מים בקירות, רצפה וצנרת ⭐ מומחים בבדיקת נזילות 24/7 ⭐ התקשרו עכשיו',
+    keywords: ['איתור נזילות בבני ברק', 'גילוי נזילות בבני ברק', 'בדיקת נזילות בבני ברק', 'חברת איתור נזילות בבני ברק', 'מומחה לאיתור נזילות בבני ברק'],
+    openGraph: {
+      title: 'איתור נזילות בבני ברק | שירות מקצועי 24/7',
+      description: 'שירות מקצועי לאיתור נזילות בבני ברק. צוות מומחים עם ציוד מתקדם לגילוי נזילות בקירות, רצפה וצנרת. זמינים 24/7 לכל קריאה.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/bnei-brak',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      images: [
+        {
+          url: '/images/leak-detection-bnei-brak.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'איתור נזילות בבני ברק'
+        }
+      ]
+    },
+    other: {
+      'format-detection': 'telephone=yes',
+      'revisit-after': '7 days'
+    },
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות בבני ברק',
+    subtitle: 'שירות מקצועי ואמין לאיתור נזילות',
+    description: 'צוות המומחים שלנו בבני ברק מספק שירות מקצועי לאיתור נזילות בבתים, בניינים ועסקים. אנו משתמשים בטכנולוגיה המתקדמת ביותר לאיתור מדויק של נזילות.'
   };
 
   const schemaData = {
@@ -128,36 +199,21 @@ export default function BneiBrakLeakDetection() {
       src: "/images/leak-detection-expert-bnei-brak.jpg",
       alt: "צוות מומחה לאיתור נזילות בבני ברק"
     },
-    stats: [
-      {
-        value: "98%",
-        label: "דיוק באיתור",
-        icon: "🎯"
-      },
-      {
-        value: "30",
-        label: "דקות זמן הגעה",
-        icon: "⚡"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "🕒"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות מקצועית",
-        description: "צוות מיומן עם ניסיון רב באיתור נזילות בבני ברק"
-      },
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בטכנולוגיה החדישה ביותר לאיתור מדויק"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה מהירה לכל נקודה בבני ברק תוך 30 דקות"
-      }
+      'מצלמה תרמית מתקדמת',
+      'גלאי רטיבות דיגיטליים',
+      'ציוד אקוסטי חדיש',
+      'מערכת סיבים אופטיים',
+      'ציוד לאיתור נזילות גז',
+      'מכשור לבדיקת לחץ מים'
+    ],
+    benefits: [
+      'דיוק מרבי באיתור',
+      'הגעה תוך 30 דקות',
+      'זמינות 24/7',
+      'שירות מקצועי',
+      'מחירים הוגנים',
+      'אחריות מלאה'
     ]
   };
 
@@ -207,10 +263,10 @@ export default function BneiBrakLeakDetection() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {/* תוכן מותאם לבני ברק */}
       <div className="space-y-16">

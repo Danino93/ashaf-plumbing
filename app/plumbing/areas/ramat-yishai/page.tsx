@@ -2,99 +2,66 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function RamatYishaiPlumber() {
+  const serviceInfo: ServiceInfo = {
+    id: "plumber-ramat-yishai",
+    name: "שירותי אינסטלציה ברמת ישי",
+    description: "שירותי אינסטלציה מקצועיים ברמת ישי והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
+    priceRange: "₪₪-₪₪₪",
+    images: [{
+      url: "/images/plumber-ramat-yishai-hero.jpg",
+      width: 1200,
+      height: 800,
+      alt: "שירותי אינסטלציה מקצועיים ברמת ישי"
+    }],
+    features: [
+      "מומחיות מקצועית",
+      "שירות מהיר ואמין",
+      "ציוד מתקדם",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "שירות מקצועי"
+    ]
+  };
+
+  const cityInfo: CityInfo = {
+    id: "ramat-yishai",
+    name: "רמת ישי",
+    nameInEnglish: "Ramat Yishai",
+    region: "צפון",
+    description: "רמת ישי היא מועצה מקומית במחוז הצפון, הממוקמת בעמק יזרעאל. המועצה מציעה שירותים מקצועיים ואיכותיים לתושביה.",
+    coordinates: {
+      latitude: 32.7046,
+      longitude: 35.1745
+    }
+  };
+
   // נתוני SEO
   const seoData = {
     title: "אינסטלטור ברמת ישי | שירותי אינסטלציה 24/7 | אשף האינסטלציה",
     description: "אינסטלטור מקצועי ברמת ישי - שירות 24/7, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב. התקשרו עכשיו 052-4516082",
-    keywords: "אינסטלטור ברמת ישי, שירותי אינסטלציה ברמת ישי, פתיחת סתימות ברמת ישי, תיקון נזילות ברמת ישי, החלפת צנרת ברמת ישי",
-    ogTitle: "אינסטלטור ברמת ישי - שירות מקצועי 24/7",
-    ogDescription: "שירותי אינסטלציה מקצועיים ברמת ישי והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
-    ogImage: "/images/plumber-ramat-yishai.jpg"
-  };
-
-  // נתוני Schema.org
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - אינסטלטור ברמת ישי",
-    "description": "שירותי אינסטלציה מקצועיים ברמת ישי והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב. זמינות 24/7.",
-    "url": "https://www.ashaf-d.com/plumbing/areas/ramat-yishai",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪-₪₪₪",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "רמת ישי",
-      "addressRegion": "צפון",
-      "addressCountry": "IL"
+    keywords: [
+      "אינסטלטור ברמת ישי",
+      "שירותי אינסטלציה ברמת ישי",
+      "פתיחת סתימות ברמת ישי",
+      "תיקון נזילות ברמת ישי",
+      "החלפת צנרת ברמת ישי"
+    ],
+    openGraph: {
+      title: "אינסטלטור ברמת ישי - שירות מקצועי 24/7",
+      description: "שירותי אינסטלציה מקצועיים ברמת ישי והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      image: "/images/plumber-ramat-yishai.jpg",
+      url: "https://ashaf-d.com/plumbing/areas/ramat-yishai"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.7046,
-      "longitude": 35.1745
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "רמת ישי",
-      "sameAs": "https://he.wikipedia.org/wiki/רמת_ישי"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה ברמת ישי",
-      "itemListElement": [
-        {
-          "@type": "OfferCatalog",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות ברמת ישי",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב"
-          }
-        },
-        {
-          "@type": "OfferCatalog",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון נזילות ברמת ישי",
-            "description": "איתור ותיקון נזילות מים בצנרת, גג ומערכות אינסטלציה"
-          }
-        }
-      ]
-    },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "יוסי כהן"
-      },
-      "reviewBody": "שירות מעולה ומקצועי! הגיע תוך 20 דקות ופתר את הבעיה במהירות. ממליץ בחום!"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: "https://ashaf-d.com/plumbing/areas/ramat-yishai",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // נתוני Hero Section
@@ -123,14 +90,17 @@ export default function RamatYishaiPlumber() {
       src: "/images/plumber-ramat-yishai-expert.jpg",
       alt: "צוות האינסטלטורים המקצועי שלנו ברמת ישי"
     },
-    stats: [
-      { value: "24/7", label: "זמינות", icon: "⏰" },
-      { value: "30", label: "דקות הגעה", icon: "🚗" },
-      { value: "100%", label: "שביעות רצון", icon: "⭐" }
-    ],
     features: [
-      { title: "מקצועיות", description: "צוות מוסמך ומנוסה" },
-      { title: "אמינות", description: "עמידה בזמנים ושקיפות מלאה" }
+      "מקצועיות וניסיון",
+      "זמינות 24/7",
+      "הגעה מהירה",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "שירות מקצועי ואמין",
+      "אחריות על כל עבודה",
+      "צוות מיומן ומנוסה",
+      "ציוד מתקדם"
     ]
   };
 
@@ -158,7 +128,6 @@ export default function RamatYishaiPlumber() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

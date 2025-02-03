@@ -2,78 +2,76 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function YokneamPlumberPage() {
+  const serviceInfo: ServiceInfo = {
+    id: "yokneam-plumber",
+    name: "אשף האינסטלציה - אינסטלטור ביוקנעם",
+    description: "שירותי אינסטלציה מקצועיים ביוקנעם והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב.",
+    priceRange: "₪₪",
+    images: [{
+      url: "/images/plumber-yokneam.png",
+      width: 1200,
+      height: 800,
+      alt: "אינסטלטור ביוקנעם"
+    }],
+    features: [
+      "שירות מקצועי ואמין",
+      "זמינות 24/7 כולל שבתות וחגים",
+      "מחירים הוגנים ושקופים",
+      "אחריות מלאה על כל עבודה"
+    ],
+    benefits: [
+      "הגעה מהירה תוך 30 דקות",
+      "צוות מקצועי ומנוסה",
+      "ציוד מתקדם",
+      "שירות אדיב ומקצועי"
+    ]
+  };
+
+  const cityInfo: CityInfo = {
+    id: "yokneam",
+    name: "יוקנעם",
+    nameInEnglish: "Yokneam",
+    region: "חיפה",
+    description: "יוקנעם היא עיר במחוז חיפה, ישראל. העיר מתחלקת ליוקנעם עילית ויוקנעם המושבה.",
+    coordinates: {
+      latitude: 32.6598,
+      longitude: 35.1093
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: "אינסטלטור ביוקנעם ⭐ שירות 24/7 ⚡ מחירים הוגנים",
     description: "אינסטלטור מקצועי ביוקנעם - שירות 24/7, הגעה תוך 30 דקות, מחירים הוגנים ושקופים. מומחים בפתיחת סתימות, תיקון נזילות, והחלפת צנרת. התקשרו עכשיו!",
-    keywords: "אינסטלטור ביוקנעם, שירותי אינסטלציה ביוקנעם, פתיחת סתימות ביוקנעם, תיקון נזילות ביוקנעם, החלפת צנרת ביוקנעם",
-    ogTitle: "אינסטלטור ביוקנעם - שירות מקצועי 24/7",
-    ogDescription: "שירותי אינסטלציה מקצועיים ביוקנעם והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ואחריות מלאה על כל עבודה.",
-    ogImage: "/images/plumber-yokneam.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "אשף האינסטלציה - אינסטלטור ביוקנעם",
-    description: "שירותי אינסטלציה מקצועיים ביוקנעם והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב.",
-    url: "https://ashaf-d.com/plumbing/areas/yokneam",
-    telephone: "052-4516082",
-    priceRange: "₪₪",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "יוקנעם",
-      addressRegion: "חיפה",
-      addressCountry: "IL"
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 32.6598,
-      longitude: 35.1093
-    },
-    areaServed: {
-      "@type": "City",
-      name: "יוקנעם",
-      sameAs: "https://he.wikipedia.org/wiki/יקנעם_עילית"
-    },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "00:00",
-      closes: "23:59"
-    },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי אינסטלציה ביוקנעם",
-      itemListElement: [
+    keywords: [
+      "אינסטלטור ביוקנעם",
+      "שירותי אינסטלציה ביוקנעם",
+      "פתיחת סתימות ביוקנעם",
+      "תיקון נזילות ביוקנעם",
+      "החלפת צנרת ביוקנעם"
+    ],
+    openGraph: {
+      title: "אינסטלטור ביוקנעם - שירות מקצועי 24/7",
+      description: "שירותי אינסטלציה מקצועיים ביוקנעם והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ואחריות מלאה על כל עבודה.",
+      url: "https://ashaf-d.com/plumbing/areas/yokneam",
+      type: "website",
+      locale: "he_IL",
+      site_name: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "פתיחת סתימות ביוקנעם",
-            description: "שירות מקצועי לפתיחת סתימות בכיור, אסלה, ביוב ומחסומים"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון נזילות ביוקנעם",
-            description: "איתור ותיקון נזילות מים בצנרת, ברזים, אסלות ודודי שמש"
-          }
+          url: "/images/plumber-yokneam.jpg",
+          width: 1200,
+          height: 630,
+          alt: "אינסטלטור מקצועי ביוקנעם"
         }
       ]
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "120",
-      bestRating: "5",
-      worstRating: "1"
-    }
+    canonicalUrl: "https://ashaf-d.com/plumbing/areas/yokneam",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -102,40 +100,17 @@ export default function YokneamPlumberPage() {
       src: "/images/plumber-yokneam-expert.jpg",
       alt: "צוות האינסטלטורים המקצועי שלנו ביוקנעם"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "😊"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⚡"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך ומנוסה"
-      },
-      {
-        title: "אמינות",
-        description: "מחירים שקופים והוגנים"
-      },
-      {
-        title: "זמינות",
-        description: "שירות 24/7 כולל שבתות וחגים"
-      },
-      {
-        title: "אחריות",
-        description: "אחריות מלאה על כל עבודה"
-      }
+      "מקצועיות וניסיון רב",
+      "זמינות 24/7",
+      "מחירים הוגנים",
+      "שירות אדיב ומקצועי"
+    ],
+    benefits: [
+      "הגעה מהירה",
+      "אחריות מלאה",
+      "ציוד מתקדם",
+      "צוות מיומן"
     ]
   };
 
@@ -158,7 +133,6 @@ export default function YokneamPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

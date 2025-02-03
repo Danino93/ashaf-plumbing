@@ -1,81 +1,67 @@
+"use client";
+
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function ShowerSewageSmellPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "shower-sewage-smell",
+    name: "טיפול בריח ביוב במקלחת",
+    description: "שירות מקצועי לטיפול בריחות ביוב במקלחת, כולל איתור מקור הריח, תיקון הבעיה ומניעת הישנותה",
+    shortDescription: "שירות מקצועי 24/7 לטיפול בריח ביוב במקלחת",
+    features: [
+      "איתור מקור הריח במהירות",
+      "שימוש בטכנולוגיות מתקדמות",
+      "פתרון מקצועי ויסודי",
+      "אחריות מלאה על העבודה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מניעת נזקים עתידיים",
+      "שקט נפשי מלא"
+    ],
+    priceRange: "₪₪₪",
+    images: [
+      {
+        url: "/images/shower-sewage-smell.jpg",
+        alt: "טיפול בריח ביוב במקלחת",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "ריח ביוב במקלחת? פתרון מקצועי מיידי | אשף האינסטלציה",
     description: "מתמודדים עם ריח ביוב במקלחת? שירות מקצועי 24/7 לטיפול בריחות ביוב, איתור מקור הריח ופתרון מהיר. מחירים הוגנים ✓ שירות מיידי ✓ אחריות מלאה ✓",
     keywords: ["ריח ביוב במקלחת", "ריח רע במקלחת", "ריח ביוב בחדר אמבטיה", "פתרון לריח ביוב", "אינסטלטור מומחה", "תיקון ריח ביוב", "סתימה בביוב מקלחת", "ריח רע מהניקוז"],
-    ogTitle: "פתרון מקצועי לריח ביוב במקלחת | שירות 24/7",
-    ogUrl: "https://ashaf-d.com/plumbing/plumbing-problems/shower-sewage-smell",
-    ogDescription: "סובלים מריח ביוב במקלחת? צוות המומחים שלנו יאתר את מקור הריח ויטפל בבעיה באופן מיידי. שירות מקצועי 24/7 עם אחריות מלאה.",
-    ogImage: "/images/shower-sewage-smell.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "טיפול בריח ביוב במקלחת",
-    "description": "שירות מקצועי לטיפול בריחות ביוב במקלחת, כולל איתור מקור הריח, תיקון הבעיה ומניעת הישנותה",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "אשף האינסטלציה",
-      "image": "/images/logo.png",
-      "telephone": "052-4516082",
-      "priceRange": "₪₪₪",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "חיפה והקריות",
-        "addressRegion": "חיפה",
-        "addressCountry": "IL"
-      }
-    },
-    "areaServed": [
-      {
-        "@type": "City",
-        "name": "חיפה"
-      },
-      {
-        "@type": "City",
-        "name": "קריות"
-      }
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי טיפול בריח ביוב",
-      "itemListElement": [
+    openGraph: {
+      title: "פתרון מקצועי לריח ביוב במקלחת | שירות 24/7",
+      description: "סובלים מריח ביוב במקלחת? צוות המומחים שלנו יאתר את מקור הריח ויטפל בבעיה באופן מיידי. שירות מקצועי 24/7 עם אחריות מלאה.",
+      url: "https://ashaf-d.com/plumbing/plumbing-problems/shower-sewage-smell",
+      type: "website",
+      locale: "he_IL",
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "איתור מקור ריח הביוב",
-            "description": "שירות מקצועי לאיתור מקור ריח הביוב במקלחת באמצעות ציוד מתקדם"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון בעיות אוורור",
-            "description": "טיפול בבעיות אוורור בצנרת הביוב למניעת ריחות"
-          }
+          url: "/images/shower-sewage-smell.jpg",
+          width: 800,
+          height: 600,
+          alt: "טיפול בריח ביוב במקלחת"
         }
       ]
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "195",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "פתרון מקצועי לריח ביוב במקלחת",
     subtitle: "שירות מקצועי 24/7",
     description: "סובלים מריח ביוב במקלחת? צוות המומחים שלנו יגיע תוך 30 דקות עם ציוד מתקדם לאיתור ופתרון הבעיה. אחריות מלאה על כל עבודה!",
@@ -92,7 +78,7 @@ export default function ShowerSewageSmellPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לטיפול בריחות ביוב",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מצויד בידע וניסיון רב בטיפול בכל סוגי בעיות ריח הביוב במקלחת",
@@ -100,19 +86,22 @@ export default function ShowerSewageSmellPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מטפל בבעיות ריח ביוב"
     },
-    stats: [
-      { value: "24/7", label: "זמינות", icon: "⏰" },
-      { value: "30", label: "דקות הגעה", icon: "🚗" },
-      { value: "100%", label: "שביעות רצון", icon: "⭐" }
-    ],
     features: [
-      { title: "איתור מקור הריח", description: "שימוש בטכנולוגיה מתקדמת לאיתור מדויק" },
-      { title: "פתרון מקצועי", description: "טיפול שורש בבעיה ומניעת הישנותה" }
+      "איתור מקור הבעיה במהירות",
+      "שימוש בטכנולוגיות מתקדמות",
+      "זמינות 24/7",
+      "אחריות מלאה על העבודה"
+    ],
+    benefits: [
+      "פתרון מהיר ויעיל",
+      "מניעת נזקים עתידיים",
+      "שירות מקצועי ואדיב",
+      "מחירים הוגנים"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "symptoms", label: "סימנים לבעיה", href: "#symptoms" },
     { id: "causes", label: "גורמים נפוצים", href: "#causes" },
     { id: "solutions", label: "פתרונות מקצועיים", href: "#solutions" },
@@ -128,7 +117,7 @@ export default function ShowerSewageSmellPage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "פתרון מקצועי לריח ביוב במקלחת",
     subtitle: "שירות מהיר ואמין",
     description: "אנחנו מספקים פתרון מקיף לבעיות ריח ביוב במקלחת, כולל איתור מקור הריח, תיקון מקצועי ומתן המלצות למניעת הישנות הבעיה"
@@ -1193,7 +1182,6 @@ export default function ShowerSewageSmellPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

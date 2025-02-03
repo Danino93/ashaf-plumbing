@@ -1,7 +1,40 @@
+"use client";
+
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function HeatingElementPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "heating-element",
+    name: "החלפת גוף חימום לדוד חשמל",
+    description: "שירות מקצועי להחלפת ותיקון גופי חימום לדודי חשמל. עבודה מקצועית עם אחריות מלאה.",
+    shortDescription: "שירות החלפת גוף חימום מקצועי לכל סוגי הדודים",
+    priceRange: "₪₪",
+    features: [
+      "צוות מוסמך עם ניסיון רב",
+      "שירות זמין 24/7",
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "חיסכון בחשבון החשמל",
+      "חימום מים מהיר ויעיל",
+      "הארכת חיי הדוד",
+      "שקט נפשי עם אחריות"
+    ],
+    images: [
+      {
+        url: "/images/heating-element-repair.jpg",
+        alt: "החלפת גוף חימום לדוד חשמל",
+        width: 1200,
+        height: 800
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "החלפת גוף חימום לדוד חשמל | תיקון גוף חימום לדוד - אשף האינסטלציה",
@@ -13,57 +46,21 @@ export default function HeatingElementPage() {
       url: "https://ashaf-d.com/water-heaters/heating-element",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "החלפת גוף חימום לדוד חשמל",
-    description: "שירות מקצועי להחלפת ותיקון גופי חימום לדודי חשמל. עבודה מקצועית עם אחריות מלאה.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי החלפת גוף חימום",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת גוף חימום לדוד חשמל",
-            description: "שירות החלפת גוף חימום מקצועי לכל סוגי הדודים"
-          }
+          url: "https://ashaf-d.com/images/heating-element-repair.jpg",
+          width: 1200,
+          height: 800,
+          alt: "החלפת גוף חימום לדוד חשמל"
         }
       ]
-    }
-  };
+    },
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "החלפת גוף חימום לדוד חשמל",
     subtitle: "שירות מקצועי 24/7",
     description: "מומחים בהחלפת גופי חימום לכל סוגי הדודים. הגעה מהירה, מחירים הוגנים ואחריות מלאה על העבודה.",
@@ -72,23 +69,14 @@ export default function HeatingElementPage() {
       alt: "החלפת גוף חימום לדוד חשמל"
     },
     breadcrumbs: [
-      {
-        label: "דף הבית",
-        href: "/"
-      },
-      {
-        label: "דודי שמש וחשמל",
-        href: "/water-heaters"
-      },
-      {
-        label: "החלפת גוף חימום",
-        href: "/water-heaters/heating-element"
-      }
+      { label: "דף הבית", href: "/" },
+      { label: "דודי שמש וחשמל", href: "/water-heaters" },
+      { label: "החלפת גוף חימום", href: "/water-heaters/heating-element" }
     ]
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "מומחים בהחלפת גופי חימום",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה בהחלפת גופי חימום לכל סוגי הדודים, עם ניסיון של שנים בתחום.",
@@ -96,100 +84,37 @@ export default function HeatingElementPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה בהחלפת גוף חימום"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "😊"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות מקצועית",
-        description: "צוות מיומן עם הכשרה מקיפה בכל סוגי הדודים וגופי החימום"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה תוך 30 דקות לכל מקום בחיפה והקריות"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על העבודה והחלקים לשקט נפשי מלא"
-      }
+      "מומחיות מקצועית בכל סוגי הדודים",
+      "זמינות 24/7 כולל שבתות וחגים",
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים ושקופים"
+    ],
+    benefits: [
+      "חיסכון משמעותי בחשבון החשמל",
+      "חימום מים מהיר ויעיל יותר",
+      "שירות מקצועי תוך 30 דקות",
+      "שקט נפשי עם אחריות מלאה"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
-    {
-      id: "about",
-      label: "אודות השירות",
-      href: "#about"
-    },
-    {
-      id: "symptoms",
-      label: "סימנים לתקלה",
-      href: "#symptoms"
-    },
-    {
-      id: "process",
-      label: "תהליך העבודה",
-      href: "#process"
-    },
-    {
-      id: "types",
-      label: "סוגי גופי חימום",
-      href: "#types"
-    },
-    {
-      id: "price-comparison",
-      label: "השוואת מחירים",
-      href: "#price-comparison"
-    },
-    {
-      id: "savings-calculator",
-      label: "מחשבון חיסכון",
-      href: "#savings-calculator"
-    },
-    {
-      id: "manufacturers",
-      label: "השוואת יצרנים",
-      href: "#manufacturers"
-    },
-    {
-      id: "self-installation",
-      label: "מדריך התקנה עצמית",
-      href: "#self-installation"
-    },
-    {
-      id: "advantages",
-      label: "למה לבחור בנו",
-      href: "#advantages"
-    },
-    {
-      id: "faq",
-      label: "שאלות נפוצות",
-      href: "#faq"
-    },
-    {
-      id: "maintenance",
-      label: "טיפים לתחזוקה",
-      href: "#maintenance"
-    }
+  const navigationData: NavigationItem[] = [
+    { id: "about", label: "אודות השירות", href: "#about" },
+    { id: "symptoms", label: "סימנים לתקלה", href: "#symptoms" },
+    { id: "process", label: "תהליך העבודה", href: "#process" },
+    { id: "types", label: "סוגי גופי חימום", href: "#types" },
+    { id: "price-comparison", label: "השוואת מחירים", href: "#price-comparison" },
+    { id: "savings-calculator", label: "מחשבון חיסכון", href: "#savings-calculator" },
+    { id: "manufacturers", label: "השוואת יצרנים", href: "#manufacturers" },
+    { id: "self-installation", label: "מדריך התקנה עצמית", href: "#self-installation" },
+    { id: "advantages", label: "למה לבחור בנו", href: "#advantages" },
+    { id: "faq", label: "שאלות נפוצות", href: "#faq" },
+    { id: "maintenance", label: "טיפים לתחזוקה", href: "#maintenance" }
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "שירות החלפת גוף חימום מקצועי",
     subtitle: "פתרון מהיר ואמין",
     description: "אנחנו מספקים שירות מקצועי להחלפת גוף חימום לדוד חשמל, עם אחריות מלאה על העבודה והחלקים. הצוות שלנו מגיע מצויד בכל הכלים והחלקים הנדרשים לביצוע העבודה במקום."
@@ -198,7 +123,6 @@ export default function HeatingElementPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

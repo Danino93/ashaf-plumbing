@@ -2,99 +2,67 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function NofHagalilPlumberPage() {
+  const serviceInfo: ServiceInfo = {
+    id: "plumber-nof-hagalil",
+    name: "שירותי אינסטלציה בנוף הגליל",
+    description: "שירותי אינסטלציה מקצועיים בנוף הגליל והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
+    priceRange: "₪₪",
+    images: [{
+      url: "/images/plumber-nof-hagalil-hero.jpg",
+      width: 1200,
+      height: 800,
+      alt: "שירותי אינסטלציה מקצועיים בנוף הגליל"
+    }],
+    features: [
+      "מומחיות מקצועית",
+      "שירות מהיר ואמין",
+      "ציוד מתקדם",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "שירות מקצועי"
+    ]
+  };
+
+  const cityInfo: CityInfo = {
+    id: "nof-hagalil",
+    name: "נוף הגליל",
+    nameInEnglish: "Nof HaGalil",
+    region: "צפון",
+    description: "נוף הגליל היא עיר במחוז הצפון, הממוקמת בגליל התחתון. העיר מציעה שירותים מקצועיים ואיכותיים לתושביה.",
+    coordinates: {
+      latitude: 32.7225,
+      longitude: 35.3354
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: "אינסטלטור בנוף הגליל | שירות 24/7 | אשף האינסטלציה",
     description: "אינסטלטור מקצועי בנוף הגליל - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. ☎ 052-4516082",
-    keywords: "אינסטלטור בנוף הגליל, שירותי אינסטלציה בנוף הגליל, פתיחת סתימות בנוף הגליל, תיקון נזילות בנוף הגליל, החלפת צנרת בנוף הגליל",
-    ogTitle: "אינסטלטור בנוף הגליל - שירות מקצועי 24/7",
-    ogDescription: "שירותי אינסטלציה מקצועיים בנוף הגליל. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
-    ogImage: "/images/plumber-nof-hagalil.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - אינסטלטור בנוף הגליל",
-    "description": "שירותי אינסטלציה מקצועיים בנוף הגליל והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
-    "url": "https://ashaf-d.com/plumbing/areas/nof-hagalil",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "נוף הגליל",
-      "addressRegion": "צפון",
-      "addressCountry": "IL"
+    keywords: [
+      "אינסטלטור בנוף הגליל",
+      "שירותי אינסטלציה בנוף הגליל",
+      "פתיחת סתימות בנוף הגליל",
+      "תיקון נזילות בנוף הגליל",
+      "החלפת צנרת בנוף הגליל",
+      "ביובית בנוף הגליל"
+    ],
+    openGraph: {
+      title: "אינסטלטור בנוף הגליל - שירות מקצועי 24/7",
+      description: "שירותי אינסטלציה מקצועיים בנוף הגליל. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      image: "/images/plumber-nof-hagalil.jpg",
+      url: "https://ashaf-d.com/plumbing/areas/nof-hagalil"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.7225,
-      "longitude": 35.3354
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "נוף הגליל",
-      "sameAs": "https://he.wikipedia.org/wiki/נוף_הגליל"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה בנוף הגליל",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בנוף הגליל",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון נזילות בנוף הגליל",
-            "description": "איתור ותיקון נזילות מים בצנרת, גגות וקירות"
-          }
-        }
-      ]
-    },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "דוד כהן"
-      },
-      "reviewBody": "שירות מעולה ומקצועי. הגיע תוך 20 דקות ופתר את הבעיה במהירות. ממליץ בחום!"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: "https://ashaf-d.com/plumbing/areas/nof-hagalil",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -123,40 +91,17 @@ export default function NofHagalilPlumberPage() {
       src: "/images/plumber-nof-hagalil-expert.jpg",
       alt: "צוות האינסטלטורים שלנו בנוף הגליל"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך ומנוסה"
-      },
-      {
-        title: "זמינות",
-        description: "שירות 24/7 כולל שבתות וחגים"
-      },
-      {
-        title: "אמינות",
-        description: "מחירים הוגנים ושקיפות מלאה"
-      },
-      {
-        title: "שירות",
-        description: "יחס אישי ואדיב"
-      }
+      "מקצועיות",
+      "זמינות",
+      "שירות מהיר",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "שירות מקצועי"
     ]
   };
 
@@ -229,7 +174,6 @@ export default function NofHagalilPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

@@ -4,6 +4,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -46,147 +48,80 @@ const slideInRight = {
 };
 
 export default function TivonLeakDetectionPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בטבעון. צוות מומחים מקומי עם ציוד מתקדם הכולל מצלמה תרמית וציוד חדשני. זמינות 24/7, תגובה מהירה ומחירים הוגנים.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות בטבעון והסביבה',
+    features: [
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/tivon-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בטבעון'
+      }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: 'tivon',
+    name: 'טבעון',
+    nameInEnglish: 'Tivon',
+    region: 'צפון',
+    description: 'קרית טבעון היא מועצה מקומית בצפון ישראל. העיר מציעה איכות חיים גבוהה ושירותים מתקדמים לתושביה.',
+    coordinates: {
+      latitude: 32.7227,
+      longitude: 35.1308
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בטבעון | מומחה לאיתור נזילות מים בקרית טבעון | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בטבעון והסביבה 24/7 ⭐ מצלמה תרמית מתקדמת ⭐ מכשור חדשני לאיתור נזילות בקירות וברצפה ⭐ מחירים הוגנים ⭐ הגעה תוך 30 דקות ⭐ מומחים באיתור נזילות בקרית טבעון',
-    keywords: 'איתור נזילות בטבעון, איתור נזילות בקרית טבעון, איתור נזילות מים בטבעון, מאתר נזילות בטבעון, בדיקת נזילות בטבעון, חברת איתור נזילות בטבעון, איתור נזילות בקירות טבעון, איתור נזילות מתחת לריצוף טבעון, איתור נזילות מים בקרית טבעון, שירות איתור נזילות בטבעון',
-    ogTitle: 'איתור נזילות בטבעון - שירות מקצועי 24/7 | מומחה לאיתור נזילות בקרית טבעון',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/tivon',
-    ogDescription: 'מומחים לאיתור נזילות בטבעון עם ציוד מתקדם ומצלמה תרמית. איתור מדויק של נזילות מים בקירות, רצפה וצנרת תת קרקעית. שירות מהיר ומקצועי 24/7 בקרית טבעון והסביבה.',
-    ogImage: '/images/tivon-leak-detection.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'אשף האינסטלציה - איתור נזילות בטבעון',
-    description: 'שירות מקצועי לאיתור נזילות בטבעון והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם. שירות 24/7 בכל קרית טבעון.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/tivon',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'קרית טבעון',
-      addressLocality: 'קרית טבעון',
-      addressRegion: 'חיפה',
-      postalCode: '3606000',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.7227,
-      longitude: 35.1308
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'קרית טבעון',
-      sameAs: 'https://he.wikipedia.org/wiki/קרית_טבעון'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בטבעון',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית בטבעון',
-            description: 'שירות איתור נזילות מקצועי באמצעות מצלמה תרמית FLIR מתקדמת בקרית טבעון'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף בטבעון',
-            description: 'איתור נזילות מדויק מתחת לריצוף ללא הרס בקרית טבעון'
-          }
-        }
-      ]
-    },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'רון כהן'
-      },
-      reviewBody: 'שירות מעולה ומקצועי! הגיעו תוך חצי שעה לקרית טבעון ואיתרו את הנזילה במהירות. ממליץ בחום!'
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '147',
-      bestRating: '5',
-      worstRating: '1'
-    }
-  };
-
-  // Hero Section Data
-  const heroData = {
-    title: 'איתור נזילות בטבעון',
-    subtitle: 'המומחים לאיתור נזילות מים בקרית טבעון והסביבה',
-    description: 'שירות מקצועי ומהיר לאיתור נזילות בטבעון. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות בקירות, רצפה וצנרת תת קרקעית. זמינים 24/7 לכל קריאה בקרית טבעון.',
-    mainImage: {
-      src: '/images/tivon-leak-detection.jpg',
-      alt: 'איתור נזילות בטבעון - אשף האינסטלציה'
-    },
-    breadcrumbs: [
-      { label: 'דף הבית', href: '/' },
-      { label: 'איתור נזילות', href: '/leak-detection' },
-      { label: 'אזורי שירות', href: '/leak-detection/service-areas' },
-      { label: 'טבעון', href: '/leak-detection/service-areas/tivon' }
-    ]
-  };
-
-  // Expert Section Data
-  const expertData = {
-    title: 'השירות המקצועי ביותר לאיתור נזילות בטבעון',
-    subtitle: 'מומחים באיתור נזילות בקרית טבעון למעלה מ-20 שנה',
-    description: 'אנו מספקים שירות מקצועי לאיתור נזילות בטבעון והסביבה, תוך שימוש בטכנולוגיה המתקדמת ביותר. הצוות שלנו מצויד במצלמה תרמית FLIR, מכשור מתקדם לאיתור נזילות וציוד מקצועי נוסף לשירות מושלם בקרית טבעון.',
-    image: {
-      src: '/images/tivon-expert.jpg',
-      alt: 'מומחה לאיתור נזילות בטבעון'
-    },
-    stats: [
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      },
-      {
-        value: '30',
-        label: 'דקות זמן הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '100%',
-        label: 'שביעות רצון',
-        icon: '🌟'
-      }
+    keywords: [
+      'איתור נזילות בטבעון',
+      'איתור נזילות בקרית טבעון',
+      'איתור נזילות מים בטבעון',
+      'מאתר נזילות בטבעון',
+      'בדיקת נזילות בטבעון',
+      'חברת איתור נזילות בטבעון',
+      'איתור נזילות בקירות טבעון',
+      'איתור נזילות מתחת לריצוף טבעון'
     ],
-    features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור מדויק של נזילות בקירות ומתחת לריצוף'
-      },
-      {
-        title: 'צוות מקצועי',
-        description: 'טכנאים מוסמכים עם ניסיון רב באיתור נזילות'
-      }
-    ]
+    openGraph: {
+      title: 'איתור נזילות בטבעון - שירות מקצועי 24/7 | מומחה לאיתור נזילות בקרית טבעון',
+      description: 'מומחים לאיתור נזילות בטבעון עם ציוד מתקדם ומצלמה תרמית. איתור מדויק של נזילות מים בקירות, רצפה וצנרת תת קרקעית. שירות מהיר ומקצועי 24/7 בקרית טבעון והסביבה.',
+      images: [
+        {
+          url: 'https://ashaf-d.com/images/tivon-leak-detection.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'איתור נזילות בטבעון'
+        }
+      ],
+      url: 'https://ashaf-d.com/leak-detection/service-areas/tivon',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה'
+    },
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/tivon',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Navigation Data
@@ -202,13 +137,53 @@ export default function TivonLeakDetectionPage() {
     { id: 'faq', label: 'שאלות נפוצות', href: '#faq' }
   ];
 
+  // Main Title Data
+  const mainTitleData = {
+    title: "איתור נזילות בטבעון",
+    subtitle: "שירות מקצועי לאיתור נזילה בכל שכונות טבעון",
+    description: "צוות מומחים עם ציוד מתקדם לאיתור נזילות מים בקירות, רצפה וצנרת. זמינות מיידית, מחירים הוגנים ושירות מהיר.",
+    mainImage: {
+      src: "/images/leak-detection-tivon.jpg",
+      alt: "איתור נזילות בטבעון - אשף האינסטלציה"
+    },
+    breadcrumbs: [
+      { label: "דף הבית", href: "/" },
+      { label: "איתור נזילות", href: "/leak-detection" },
+      { label: "אזורי שירות", href: "/leak-detection/service-areas" },
+      { label: "טבעון", href: "/leak-detection/service-areas/tivon" }
+    ]
+  };
+
+  // Expert Section Data
+  const expertData = {
+    title: 'השירות המקצועי ביותר לאיתור נזילות בטבעון',
+    subtitle: 'מומחים באיתור נזילות בקרית טבעון למעלה מ-20 שנה',
+    description: 'אנו מספקים שירות מקצועי לאיתור נזילות בטבעון והסביבה, תוך שימוש בטכנולוגיה המתקדמת ביותר. הצוות שלנו מצויד במצלמה תרמית FLIR, מכשור מתקדם לאיתור נזילות וציוד מקצועי נוסף לשירות מושלם בקרית טבעון.',
+    image: {
+      src: '/images/tivon-expert.jpg',
+      alt: 'מומחה לאיתור נזילות בטבעון'
+    },
+    features: [
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
+    ]
+  };
+
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
-      heroData={heroData}
+      heroData={mainTitleData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       <article id="about" className="prose max-w-none mb-12">
         <motion.div

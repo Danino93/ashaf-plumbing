@@ -3,6 +3,8 @@
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import Image from 'next/image';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function ThermographicPage() {
   // SEO Data
@@ -10,45 +12,80 @@ export default function ThermographicPage() {
     title: 'סקירה טרמוגרפית מקצועית | בדיקה תרמית לבית | אשף האינסטלציה',
     description: 'שירות סקירה טרמוגרפית מקצועי עם מצלמה תרמית FLIR מתקדמת. מומחים בבדיקות תרמיות לאיתור נזילות, בעיות חשמל ובידוד ✓ דוח מפורט ✓ תוצאות מדויקות',
     keywords: 'סקירה טרמוגרפית, בדיקה תרמית, צילום תרמי, מצלמה תרמית, בדיקת נזילות תרמית, איתור נזילות תרמי, בדיקת בידוד תרמי, צילום תרמוגרפי',
-    ogTitle: 'סקירה טרמוגרפית מקצועית | בדיקה תרמית לבית | אשף האינסטלציה',
-    ogUrl: 'https://ashaf-d.com/leak-detection/thermographic',
-    ogDescription: 'שירות סקירה טרמוגרפית מקצועי באמצעות מצלמה תרמית FLIR. מומחים בבדיקות תרמיות לאיתור נזילות, בעיות חשמל ובידוד. קבלו דוח מפורט ותוצאות מדויקות.',
-    ogImage: '/images/thermal-inspection.jpg'
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/thermographic',
+    openGraph: {
+
+      title: 'סקירה טרמוגרפית מקצועית | בדיקה תרמית לבית | אשף האינסטלציה',
+      url: 'https://ashaf-d.com/leak-detection/thermographic',
+      description: 'שירות סקירה טרמוגרפית מקצועי באמצעות מצלמה תרמית FLIR. מומחים בבדיקות תרמיות לאיתור נזילות, בעיות חשמל ובידוד. קבלו דוח מפורט ותוצאות מדויקות.',
+
+      image: 'https://ashaf-d.com/images/thermal-inspection.jpg'
+    }
   };
 
-  // Schema.org Data
-  const schemaData = {
-    name: 'שירות סקירה טרמוגרפית מקצועי',
+
+  // Service Info
+  const serviceInfo = {
+    id: 'thermographic-inspection',
+    name: 'סקירה טרמוגרפית מקצועית',
     description: 'שירות סקירה טרמוגרפית מקצועי באמצעות מצלמה תרמית FLIR מתקדמת. מומחים בבדיקות תרמיות לאיתור נזילות, בעיות חשמל ובידוד.',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'IL'
+    shortDescription: 'בדיקה תרמית מקצועית לאיתור נזילות ובעיות בידוד',
+    features: [
+      'סקירה טרמית מקיפה',
+      'איתור נזילות מדויק',
+      'בדיקת בידוד תרמי',
+      'דוח מפורט והמלצות'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'איתור בעיות מוקדם',
+      'מניעת נזקים עתידיים',
+      'תיעוד מקצועי מלא'
+    ],
+    equipment: [
+      'מצלמה תרמית FLIR E96',
+      'תוכנת ניתוח מתקדמת',
+      'ציוד מדידה מכויל'
+    ],
+    images: [
+      {
+        url: 'https://ashaf-insta.co.il/images/thermal-inspection.jpg',
+        alt: 'סקירה טרמוגרפית מקצועית',
+        width: 1200,
+        height: 800
       }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  // City Info
+  const cityInfo = {
+    id: 'haifa',
+    name: 'חיפה והצפון',
+    nameInEnglish: 'Haifa and the North',
+    region: 'צפון',
+    description: 'שירות סקירה טרמוגרפית מקצועי בחיפה והסביבה, כולל הקריות, עכו, והגליל המערבי',
+    coordinates: {
+      lat: 32.794044,
+      lng: 34.989571
     },
-    areaServed: 'חיפה והצפון',
-    offers: [
-      {
-        name: 'סקירה טרמוגרפית מקיפה',
-        description: 'בדיקה תרמית מקיפה של המבנה כולל דוח מפורט והמלצות'
-      },
-      {
-        name: 'בדיקת נזילות תרמית',
-        description: 'איתור נזילות מים באמצעות מצלמה תרמית מתקדמת'
-      },
-      {
-        name: 'בדיקת בידוד תרמי',
-        description: 'בדיקת איכות הבידוד התרמי בקירות וחלונות'
-      }
+    neighborhoods: [
+      'הדר',
+      'כרמל',
+      'נווה שאנן',
+      'קריית חיים',
+      'קריית ים'
+    ],
+    nearbyAreas: [
+      'קריות',
+      'עכו',
+      'טירת הכרמל',
+      'נשר'
     ]
   };
 
-  // Hero Section Data
-  const heroData = {
+  // Main Title Data
+  const mainTitleData = {
     title: 'סקירה טרמוגרפית מקצועית',
     subtitle: 'טכנולוגיה מתקדמת לאבחון מדויק',
     description: 'שירות סקירה טרמוגרפית מקצועי באמצעות מצלמה תרמית FLIR מתקדמת. מומחים בבדיקות תרמיות לאיתור נזילות, בעיות חשמל ובידוד.',
@@ -72,32 +109,15 @@ export default function ThermographicPage() {
       src: '/images/thermal-expert.jpg',
       alt: 'מומחה סקירה טרמוגרפית'
     },
-    stats: [
-      {
-        value: '0.05°C',
-        label: 'דיוק מדידה',
-        icon: '🎯'
-      },
-      {
-        value: '98%',
-        label: 'דיוק באיתור',
-        icon: '✓'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות',
-        icon: '⏰'
-      }
-    ],
     features: [
-      {
-        title: 'בדיקה מקיפה',
-        description: 'סקירה טרמוגרפית מקיפה של כל המבנה'
-      },
-      {
-        title: 'דוח מפורט',
-        description: 'דוח מפורט עם תמונות והמלצות לטיפול'
-      }
+      'בדיקה מקיפה של כל המבנה',
+      'שימוש בציוד מתקדם',
+      'צוות מקצועי ומיומן'
+    ],
+    benefits: [
+      'דיוק מרבי באיתור',
+      'חיסכון בזמן ועלויות',
+      'פתרונות מקצועיים'
     ]
   };
 
@@ -118,8 +138,8 @@ export default function ThermographicPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
-      heroData={heroData}
+      mainTitleData={mainTitleData}
+      heroData={mainTitleData}
       expertData={expertData}
       navigationData={navigationData}
     >

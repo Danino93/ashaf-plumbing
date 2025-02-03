@@ -3,10 +3,61 @@
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function InterputzPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "interputz",
+    name: "התקנת אינטרפוץ",
+    description: "שירות מקצועי להתקנת והחלפת אינטרפוץ בכל הדגמים. כולל אחריות מלאה ושירות 24/7. צוות מומחים מוסמך עם ניסיון רב בהתקנת אינטרפוץ.",
+    shortDescription: "התקנה והחלפת אינטרפוץ מקצועית",
+    features: [
+      "התקנת אינטרפוץ חדש",
+      "החלפת אינטרפוץ ישן",
+      "התקנת אינטרפוץ 3 דרך",
+      "התקנת אינטרפוץ 4 דרך",
+      "התקנת אינטרפוץ חכם",
+      "תיקון אינטרפוץ"
+    ],
+    benefits: [
+      "חיסכון במים וחשמל",
+      "שליטה מדויקת בטמפרטורה",
+      "מניעת נזילות וטחב",
+      "אחריות מלאה על העבודה",
+      "שירות מקצועי ואמין"
+    ],
+    images: [
+      {
+        url: "/images/interputz-installation.jpg",
+        width: 800,
+        height: 600,
+        alt: "התקנת אינטרפוץ מקצועית"
+      }
+    ],
+    priceRange: "₪₪"
+  };
+
   // SEO Data
-  const seoData = {
+  const seoData: PageMetadata & {
+    title: string;
+    description: string;
+    openGraph?: {
+      title: string;
+      description: string;
+      url: string;
+      type?: string;
+      locale?: string;
+      siteName?: string;
+      images?: {
+        url: string;
+        width?: number;
+        height?: number;
+        alt?: string;
+      }[];
+    };
+  } = {
     title: "התקנת אינטרפוץ מקצועית | החלפת אינטרפוץ | אשף האינסטלציה",
     description: "התקנת אינטרפוץ מקצועית ע״י אינסטלטור מוסמך ✓ החלפת אינטרפוץ בכל הדגמים ✓ שירות 24/7 ✓ אחריות מלאה ✓ מחירים הוגנים ✓ התקנה מהירה",
     keywords: ["התקנת אינטרפוץ", "החלפת אינטרפוץ", "תיקון אינטרפוץ", "אינטרפוץ למקלחת", "מחיר התקנת אינטרפוץ", "אינסטלטור מומחה לאינטרפוץ"],
@@ -16,74 +67,44 @@ export default function InterputzPage() {
       url: "https://ashaf-d.com/plumbing/interputz",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "התקנת אינטרפוץ מקצועית",
-    description: "שירות מקצועי להתקנת והחלפת אינטרפוץ בכל הדגמים. כולל אחריות מלאה ושירות 24/7.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://he.wikipedia.org/wiki/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://he.wikipedia.org/wiki/הקריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי התקנת אינטרפוץ",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת אינטרפוץ חדש",
-            description: "התקנה מקצועית של אינטרפוץ חדש כולל אחריות"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת אינטרפוץ ישן",
-            description: "החלפת אינטרפוץ ישן בחדש כולל אחריות מלאה"
-          }
+          url: "/images/interputz-installation.jpg",
+          width: 800,
+          height: 600,
+          alt: "התקנת אינטרפוץ מקצועית"
         }
       ]
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "180",
-      bestRating: "5",
-      worstRating: "1"
-    }
+    schema: createServiceSchema(serviceInfo)
+  };
+
+  // Expert Data
+  const expertData: ExpertData = {
+    title: "מומחים להתקנת אינטרפוץ",
+    subtitle: "שירות מקצועי ואמין",
+    description: "צוות המומחים שלנו מתמחה בהתקנת והחלפת אינטרפוץ בכל הדגמים והסוגים",
+    image: {
+      src: "/images/expert-plumber.jpg",
+      alt: "אינסטלטור מומחה להתקנת אינטרפוץ"
+    },
+    features: [
+      "התקנה מקצועית ובטוחה",
+      "שירות 24/7",
+      "צוות מוסמך ומנוסה",
+      "ציוד מתקדם"
+    ],
+    benefits: [
+      "חיסכון בזמן וכסף",
+      "עבודה נקייה ומסודרת",
+      "אחריות מלאה",
+      "תוצאות מובטחות"
+    ]
   };
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "התקנת אינטרפוץ מקצועית",
     subtitle: "שירות מהיר ואמין",
     description: "מומחים בהתקנת והחלפת אינטרפוץ בכל הדגמים. שירות 24/7, אחריות מלאה ומחירים הוגנים.",
@@ -98,46 +119,8 @@ export default function InterputzPage() {
     ]
   };
 
-  // Expert Section Data
-  const expertData = {
-    title: "מומחים להתקנת אינטרפוץ",
-    subtitle: "שירות מקצועי ואמין",
-    description: "צוות המומחים שלנו מתמחה בהתקנת והחלפת אינטרפוץ בכל הדגמים והסוגים",
-    image: {
-      src: "/images/expert-plumber.jpg",
-      alt: "אינסטלטור מומחה להתקנת אינטרפוץ"
-    },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
-    features: [
-      {
-        title: "התקנה מקצועית",
-        description: "התקנת אינטרפוץ בצורה מקצועית ובטוחה"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל עבודה שאנחנו מבצעים"
-      }
-    ]
-  };
-
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "history", label: "היסטוריה", href: "#history" },
     { id: "brands", label: "השוואת מותגים", href: "#brands" },
     { id: "services", label: "סוגי אינטרפוץ", href: "#services" },
@@ -148,11 +131,11 @@ export default function InterputzPage() {
     { id: "faq", label: "שאלות נפוצות", href: "#faq" },
     { id: "gallery", label: "גלריה", href: "#gallery" },
     { id: "areas", label: "אזורי שירות", href: "#areas" },
-    { id: "diy", label: "מדריך DIY", href: "#diy" },
+    { id: "diy", label: "מדריך DIY", href: "#diy" }
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "התקנה והחלפת אינטרפוץ",
     subtitle: "שירות מהיר ואמין",
     description: "אנחנו מספקים שירות מקצועי להתקנת והחלפת אינטרפוץ בכל הדגמים, כולל אחריות מלאה ומחירים הוגנים"
@@ -194,7 +177,6 @@ export default function InterputzPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

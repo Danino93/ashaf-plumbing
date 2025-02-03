@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function OrAkivaLeakDetectionPage() {
   // Animation variants
@@ -25,100 +27,76 @@ export default function OrAkivaLeakDetectionPage() {
     transition: { duration: 0.2 }
   };
 
-  // SEO Data
-  const seoData = {
-    title: 'איתור נזילות באור עקיבא | מומחה לאיתור נזילה באור עקיבה | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות באור עקיבא והסביבה 24/7 🔍 מומחים באיתור נזילה באור עקיבה ✓ מצלמה תרמית ✓ ציוד מתקדם ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
-    keywords: 'איתור נזילות באור עקיבא, איתור נזילה באור עקיבה, איתור נזילות מים באור עקיבא, מאתר נזילות באור עקיבא, בדיקת נזילות באור עקיבא, חברה לאיתור נזילות באור עקיבא, שירות איתור נזילות באור עקיבא, מומחה לאיתור נזילות באור עקיבא, איתור נזילות בקירות באור עקיבא, איתור נזילות מתחת לריצוף באור עקיבא, מצלמה תרמית אור עקיבא',
-    ogTitle: 'איתור נזילות באור עקיבא | מומחה מוסמך לאיתור נזילה באור עקיבה',
-    ogDescription: 'שירות מקצועי לאיתור נזילות באור עקיבא והסביבה 🏠 מומחים באיתור נזילה באור עקיבה עם ציוד מתקדם ומצלמה תרמית. הגעה מהירה 24/7 לכל אזור אור עקיבא והסביבה.',
-    ogImage: 'https://ashaf-d.co  m/images/or-akiva-leak-detection.jpg',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/or-akiva'
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות באור עקיבא והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות באור עקיבא עם מצלמה תרמית וציוד מתקדם',
+    features: [
+      'מצלמה תרמית FLIR מתקדמת',
+      'ציוד מתקדם לאיתור נזילות',
+      'צוות מקצועי ומיומן',
+      'שירות 24/7',
+      'הגעה מהירה תוך 30 דקות'
+    ],
+    benefits: [
+      'איתור נזילות ללא הרס וקידוחים מיותרים',
+      'חיסכון בזמן וכסף על ידי איתור מדויק של הנזילה',
+      'מניעת נזקי רטיבות ועובש לטווח ארוך',
+      'שקט נפשי עם אחריות מלאה על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/or-akiva-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות באור עקיבא'
+      }
+    ],
+    priceRange: '₪₪₪'
   };
 
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'אשף האינסטלציה - איתור נזילות באור עקיבא',
-    description: 'שירות מקצועי לאיתור נזילות באור עקיבא והסביבה. מומחים באיתור נזילה באור עקיבה עם ציוד מתקדם ומצלמה תרמית.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/or-akiva',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'אור עקיבא',
-      addressLocality: 'אור עקיבא',
-      addressRegion: 'חוף הכרמל',
-      postalCode: '3060000',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
+  const cityInfo: CityInfo = {
+    id: 'or-akiva',
+    name: 'אור עקיבא',
+    nameInEnglish: 'Or Akiva',
+    region: 'חוף הכרמל',
+    description: 'אור עקיבא היא עיר בחוף הכרמל, המשלבת שכונות חדשות וותיקות. העיר מאופיינת במגוון סוגי בנייה ומערכות אינסטלציה.',
+    coordinates: {
       latitude: 32.5006,
       longitude: 34.9165
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'אור עקיבא',
-      sameAs: 'https://he.wikipedia.org/wiki/אור_עקיבא'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות באור עקיבא',
-      itemListElement: [
+    }
+  };
+
+  // SEO Data
+  const seoData = {
+    title: 'איתור נזילות באור עקיבא | שירות מקצועי 24/7 | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות באור עקיבא ✓ מומחים באיתור נזילות בקירות ומתחת לריצוף ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
+    keywords: [
+      'איתור נזילות באור עקיבא',
+      'איתור נזילה באור עקיבא',
+      'מאתר נזילות אור עקיבא',
+      'חברה לאיתור נזילות באור עקיבא',
+      'בדיקת נזילות באור עקיבא',
+      'איתור נזילות בקירות אור עקיבא',
+      'איתור נזילות מתחת לריצוף אור עקיבא',
+      'מצלמה תרמית אור עקיבא'
+    ],
+    openGraph: {
+      title: 'איתור נזילות באור עקיבא | שירות מקצועי 24/7',
+      description: 'שירות מקצועי לאיתור נזילות באור עקיבא. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה 24/7.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/or-akiva',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית באור עקיבא',
-            description: 'שירות מקצועי לאיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית FLIR מתקדמת באור עקיבא'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילה באור עקיבה',
-            description: 'איתור נזילה מקצועי בכל אזור אור עקיבא והסביבה עם ציוד מתקדם וצוות מנוסה'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף באור עקיבא',
-            description: 'שירות מקצועי לאיתור נזילות מתחת לריצוף באור עקיבא ללא הרס'
-          }
+          url: '/images/or-akiva-leak-detection.jpg',
+          alt: 'איתור נזילות באור עקיבא'
         }
       ]
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'ישראל כהן'
-      },
-      reviewBody: 'שירות מעולה ומקצועי! הגיעו תוך 30 דקות ואיתרו את הנזילה במהירות. ממליץ בחום על השירות שלהם באור עקיבא.'
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/or-akiva'
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '89',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -141,20 +119,25 @@ export default function OrAkivaLeakDetectionPage() {
   // Expert Section Data
   const expertData = {
     title: 'המומחים לאיתור נזילות באור עקיבא',
-    subtitle: 'שירות מקצועי ואמין לאיתור נזילה באור עקיבה',
+    subtitle: 'שירות מקצועי ואמין לאיתור נזילה באור עקיבא',
     description: 'צוות המומחים שלנו באור עקיבא מצויד במיטב הטכנולוגיה לאיתור נזילות, כולל מצלמה תרמית FLIR, ציוד אלקטרוני מתקדם ומערכות גילוי חדישות.',
     image: {
       src: '/images/leak-detection-expert-or-akiva.jpg',
       alt: 'מומחה לאיתור נזילות באור עקיבא'
     },
-    stats: [
-      { value: '98%', label: 'הצלחה באיתור נזילות', icon: '🎯' },
-      { value: '30', label: 'דקות זמן הגעה', icon: '⚡' },
-      { value: '20+', label: 'שנות ניסיון', icon: '🏆' }
-    ],
     features: [
-      { title: 'מצלמה תרמית מתקדמת', description: 'איתור נזילות מדויק ללא הרס' },
-      { title: 'ציוד אלקטרוני חדיש', description: 'זיהוי נזילות תת קרקעיות' }
+      'שימוש במצלמה תרמית FLIR מתקדמת',
+      'איתור נזילות בקירות ומתחת לריצוף',
+      'שירות מקצועי 24/7',
+      'הגעה מהירה תוך 30 דקות',
+      'צוות מומחים עם 20+ שנות ניסיון',
+      'מחירים הוגנים וללא הפתעות'
+    ],
+    benefits: [
+      'איתור נזילות ללא הרס וקידוחים מיותרים',
+      'חיסכון בזמן וכסף על ידי איתור מדויק של הנזילה',
+      'מניעת נזקי רטיבות ועובש לטווח ארוך',
+      'שקט נפשי עם אחריות מלאה על העבודה'
     ]
   };
 
@@ -173,13 +156,29 @@ export default function OrAkivaLeakDetectionPage() {
     { id: 'contact', label: 'צור קשר', href: '#contact' }
   ];
 
+  const mainTitleData = {
+    title: 'איתור נזילות באור עקיבא',
+    subtitle: 'שירות מקצועי לאיתור נזילה באור עקיבא',
+    description: 'מומחים לאיתור נזילות באור עקיבא עם מצלמה תרמית וציוד מתקדם. שירות מהיר ומקצועי בכל שכונות העיר. הגעה תוך 30 דקות 24/7.',
+    mainImage: {
+      src: '/images/or-akiva-leak-detection.jpg',
+      alt: 'איתור נזילות מקצועי באור עקיבא - אשף האינסטלציה'
+    },
+    breadcrumbs: [
+      { label: 'דף הבית', href: '/' },
+      { label: 'איתור נזילות', href: '/leak-detection' },
+      { label: 'אזורי שירות', href: '/leak-detection/service-areas' },
+      { label: 'אור עקיבא', href: '/leak-detection/service-areas/or-akiva' }
+    ]
+  };
+
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       <div className="prose max-w-none">
         <h1 id="about" className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">

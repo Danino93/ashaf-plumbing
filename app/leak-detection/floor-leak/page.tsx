@@ -2,44 +2,72 @@
 
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function FloorLeakDetectionPage() {
+  const serviceInfo: ServiceInfo = {
+    id: 'floor-leak-detection',
+    name: 'איתור נזילות מתחת לריצוף',
+    description: 'שירות מקצועי לאיתור נזילות מתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם',
+    priceRange: '₪₪₪',
+    images: [
+      {
+        url: '/images/floor-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות מתחת לריצוף - אשף האינסטלציה'
+      }
+    ],
+    features: [
+      'איתור מדויק של נזילות ללא צורך בשבירת הריצוף',
+      'שימוש במצלמה תרמית FLIR E96 לאיתור מדויק',
+      'צוות מקצועי עם 20+ שנות ניסיון',
+      'הגעה מהירה תוך 30 דקות'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'מניעת נזק נוסף לרכוש',
+      'איתור מדויק ללא הרס',
+      'שירות מקצועי ואמין'
+    ]
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'all',
+    name: 'כל הארץ',
+    nameInEnglish: 'All Israel',
+    region: 'צפון והמרכז',
+    description: 'שירות איתור נזילות מתחת לריצוף בפריסה ארצית - מהצפון ועד המרכז',
+    coordinates: {
+      latitude: 32.0853,
+      longitude: 34.7818
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור נזילות מתחת לריצוף | מצלמה תרמית | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות מתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם. מומחים באיתור נזילות תת רצפתיות ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ 20 שנות ניסיון',
-    keywords: 'איתור נזילות מתחת לריצוף, איתור נזילות תת רצפתי, נזילה מתחת לריצוף, בדיקת נזילות מתחת לריצוף, איתור נזילות ברצפה, נזילה ברצפה, איתור נזילות במצלמה תרמית',
-    ogTitle: 'איתור נזילות מתחת לריצוף - שירות מקצועי עם מצלמה תרמית',
-    ogUrl: 'https://ashaf-d.com/leak-detection/floor-leak',
-    ogDescription: 'שירות מקצועי לאיתור נזילות מתחת לריצוף. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות תת רצפתיות. הגעה מהירה לכל אזור בצפון והמרכז.',
-    ogImage: 'https://ashaf-insta.co.il/images/floor-leak-detection.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    name: 'איתור נזילות מתחת לריצוף',
-    description: 'שירות מקצועי לאיתור נזילות מתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: 'https://ashaf-insta.co.il/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'צפון'
-      }
+    keywords: ['איתור נזילות מתחת לריצוף', 'איתור נזילות תת רצפתי', 'נזילה מתחת לריצוף', 'בדיקת נזילות מתחת לריצוף', 'איתור נזילות ברצפה', 'נזילה ברצפה', 'איתור נזילות במצלמה תרמית'],
+    openGraph: {
+      title: 'איתור נזילות מתחת לריצוף - שירות מקצועי עם מצלמה תרמית',
+      description: 'שירות מקצועי לאיתור נזילות מתחת לריצוף. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות תת רצפתיות. הגעה מהירה לכל אזור בצפון והמרכז.',
+      url: 'https://ashaf-d.com/leak-detection/floor-leak',
+      type: 'website',
+      locale: 'he_IL',
+      siteName: 'אשף האינסטלציה',
+      images: [
+        {
+          url: '/images/floor-leak-detection.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'איתור נזילות מתחת לריצוף - אשף האינסטלציה'
+        }
+      ]
     },
-    areaServed: 'צפון והמרכז',
-    offers: [
-      {
-        name: 'איתור נזילות מתחת לריצוף',
-        description: 'שירות מקצועי לאיתור נזילות תת רצפתיות באמצעות מצלמה תרמית'
-      },
-      {
-        name: 'בדיקת נזילות ברצפה',
-        description: 'איתור וטיפול בנזילות מים מתחת לריצוף ללא הרס'
-      }
-    ]
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/floor-leak',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -58,6 +86,12 @@ export default function FloorLeakDetectionPage() {
     ]
   };
 
+  const mainTitleData = {
+    title: 'איתור נזילות מתחת לריצוף',
+    subtitle: 'טכנולוגיה מתקדמת לאיתור מדויק',
+    description: 'שירות מקצועי לאיתור נזילות מתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
+  };
+
   // Expert Section Data
   const expertData = {
     title: 'המומחים לאיתור נזילות מתחת לריצוף',
@@ -67,32 +101,17 @@ export default function FloorLeakDetectionPage() {
       src: '/images/floor-leak-expert.jpg',
       alt: 'מומחה לאיתור נזילות מתחת לריצוף'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'דיוק באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      }
-    ],
     features: [
-      {
-        title: 'איתור ללא הרס',
-        description: 'איתור מדויק של נזילות ללא צורך בשבירת הריצוף'
-      },
-      {
-        title: 'מצלמה תרמית',
-        description: 'שימוש במצלמה תרמית FLIR E96 לאיתור מדויק'
-      }
+      'איתור מדויק של נזילות ללא צורך בשבירת הריצוף',
+      'שימוש במצלמה תרמית FLIR E96 לאיתור מדויק',
+      'צוות מקצועי עם 20+ שנות ניסיון',
+      'הגעה מהירה תוך 30 דקות'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'מניעת נזק נוסף לרכוש',
+      'איתור מדויק ללא הרס',
+      'שירות מקצועי ואמין'
     ]
   };
 
@@ -114,9 +133,9 @@ export default function FloorLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
+      mainTitleData={mainTitleData}
       navigationData={navigationData}
     >
       {/* Main Content Sections */}

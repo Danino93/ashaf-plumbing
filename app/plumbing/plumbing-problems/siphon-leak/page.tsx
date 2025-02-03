@@ -3,6 +3,8 @@
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -42,74 +44,61 @@ const item = {
 };
 
 export default function SiphonLeakPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "siphon-leak",
+    name: "תיקון נזילה בסיפון",
+    description: "שירות מקצועי לתיקון נזילות בסיפון, כולל החלפת סיפון, איטום נזילות ופתרונות מתקדמים",
+    shortDescription: "שירות מקצועי 24/7 לתיקון נזילות בסיפון",
+    features: [
+      "איתור מדויק של הנזילה",
+      "שימוש בטכנולוגיה מתקדמת",
+      "פתרון מקצועי ויסודי",
+      "אחריות מלאה על העבודה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מניעת נזקים עתידיים",
+      "שקט נפשי מלא"
+    ],
+    priceRange: "₪₪",
+    images: [
+      {
+        url: "/images/siphon-leak-repair.jpg",
+        alt: "תיקון נזילה בסיפון",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
   // נתוני SEO
   const seoData = {
     title: "נזילה בסיפון | תיקון מקצועי ומהיר 24/7 | אשף האינסטלציה",
     description: "מומחים בתיקון נזילות בסיפון ✓ שירות מקצועי 24/7 ✓ הגעה תוך 30 דקות ✓ אחריות מלאה על העבודה ✓ צוות מוסמך ומנוסה ✓ פתרון מהיר לכל סוגי הנזילות בסיפון",
     keywords: ["נזילה בסיפון", "תיקון סיפון", "החלפת סיפון", "אינסטלטור מומחה", "נזילה מהסיפון", "סיפון דולף", "תיקון נזילות"],
-    ogTitle: "תיקון נזילה בסיפון - שירות מקצועי 24/7 | אשף האינסטלציה",
-    ogUrl: "https://ashaf-d.com/plumbing/plumbing-problems/siphon-leak",
-    ogDescription: "שירות מקצועי לתיקון נזילות בסיפון. צוות מומחים מוסמך, הגעה מהירה, אחריות מלאה ומחירים הוגנים.",
-    ogImage: "/images/siphon-leak-repair.jpg",
-  };
-
-  // נתוני Schema.org
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "תיקון נזילה בסיפון",
-    description: "שירות מקצועי לתיקון נזילות בסיפון, כולל החלפת סיפון, איטום נזילות ופתרונות מתקדמים",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.google.com/maps/place/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.google.com/maps/place/קריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי תיקון נזילות בסיפון",
-      itemListElement: [
+    openGraph: {
+      title: "תיקון נזילה בסיפון - שירות מקצועי 24/7 | אשף האינסטלציה",
+      description: "שירות מקצועי לתיקון נזילות בסיפון. צוות מומחים מוסמך, הגעה מהירה, אחריות מלאה ומחירים הוגנים.",
+      url: "https://ashaf-d.com/plumbing/plumbing-problems/siphon-leak",
+      type: "website",
+      locale: "he_IL",
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון נזילה בסיפון",
-            description: "איתור ותיקון נזילות בסיפון באופן מקצועי"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת סיפון",
-            description: "החלפת סיפון ישן או פגום בחדש"
-          }
+          url: "/images/siphon-leak-repair.jpg",
+          width: 800,
+          height: 600,
+          alt: "תיקון נזילה בסיפון"
         }
       ]
-    }
-  };
+    },
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // נתוני Hero Section
-  const heroData = {
+  const heroData: HeroData = {
     title: "תיקון נזילה בסיפון",
     subtitle: "שירות מקצועי 24/7",
     description: "צוות המומחים שלנו מתמחה בתיקון כל סוגי הנזילות בסיפון. אנחנו מגיעים תוך 30 דקות עם כל הציוד הנדרש לפתרון מהיר ומקצועי.",
@@ -126,7 +115,7 @@ export default function SiphonLeakPage() {
   };
 
   // נתוני Expert Section
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לתיקון נזילות בסיפון",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו עבר הכשרה מקיפה ומצויד בכל הכלים והידע הנדרשים לטיפול בנזילות בסיפון",
@@ -134,36 +123,16 @@ export default function SiphonLeakPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מתקן נזילה בסיפון"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות בתיקון סיפונים",
-        description: "צוות מיומן עם ניסיון רב בטיפול בכל סוגי הנזילות בסיפון"
-      },
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בטכנולוגיה חדישה ובכלים מקצועיים לאיתור ותיקון נזילות"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה מהירה תוך 30 דקות לכל מקום בחיפה והקריות"
-      }
+      "מומחיות בתיקון סיפונים",
+      "שימוש בציוד מתקדם",
+      "הגעה מהירה תוך 30 דקות"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "אחריות מלאה",
+      "מחירים הוגנים",
+      "שירות מקצועי"
     ]
   };
 
@@ -183,7 +152,7 @@ export default function SiphonLeakPage() {
   ];
 
   // נתוני כותרת ראשית
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "פתרון מקצועי לנזילות בסיפון",
     subtitle: "שירות 24/7 בפריסה ארצית",
     description: "אנחנו מספקים פתרון מהיר ומקצועי לכל סוגי הנזילות בסיפון. הצוות שלנו מגיע מצויד בכל הכלים והחלקים הנדרשים לתיקון מושלם."
@@ -192,7 +161,6 @@ export default function SiphonLeakPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

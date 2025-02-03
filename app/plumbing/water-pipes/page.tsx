@@ -1,19 +1,64 @@
 "use client";
 
 import React from 'react';
-import LeakDetectionPageTemplate from '@/app/components/plumberlayout';
+import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function WaterPipesPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "water-pipes-repair",
+    name: "תיקון והחלפת צנרת מים",
+    description: "שירות מקצועי לתיקון והחלפת צנרת מים, איתור וטיפול בנזילות, שיפוץ מערכות אינסטלציה בחיפה והצפון",
+    shortDescription: "תיקון והחלפת צנרת מים מקצועי",
+    features: [
+      "תיקון נזילות מים",
+      "החלפת צנרת ישנה",
+      "איתור נזילות מתקדם",
+      "התקנת צנרת חדשה",
+      "שירות חירום 24/7"
+    ],
+    benefits: [
+      "מניעת נזקי רטיבות",
+      "חיסכון בחשבונות המים",
+      "שירות מקצועי ואמין",
+      "אחריות מלאה על העבודה"
+    ],
+    priceRange: "₪₪",
+    images: [
+      {
+        url: "/images/water-pipes-repair.jpg",
+        alt: "תיקון צנרת מים מקצועי",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "תיקון צנרת מים | שירות מקצועי 24/7 בחיפה והצפון | אשף האינסטלציה",
     description: "שירות תיקון צנרת מים מקצועי ואמין בחיפה, קריות, עכו, כרמיאל, נהריה ובכל הצפון. מומחים בתיקון נזילות, החלפת צנרת ישנה, ואיתור נזילות. זמינים 24/7 לכל קריאה. ☎ 052-4516082",
-    keywords: "תיקון צנרת מים חיפה, תיקון צנרת מים קריות, תיקון צנרת מים עכו, תיקון צנרת מים כרמיאל, תיקון צנרת מים נהריה, תיקון צנרת מים נוף הגליל, תיקון צנרת מים קרית ביאליק, תיקון צנרת מים קרית ים, תיקון צנרת מים קרית מוצקין, תיקון צנרת מים קרית אתא, תיקון צנרת מים טירת הכרמל, תיקון צנרת מים נשר, תיקון צנרת מים מעלות, תיקון צנרת מים שלומי, תיקון צנרת מים עתלית, החלפת צנרת, איתור נזילות, שירותי אינסטלציה, תיקון נזילות מים, שיפוץ צנרת, צנרת מים",
-    ogTitle: "תיקון צנרת מים - שירות מקצועי ואמין 24/7 בחיפה והצפון",
-    ogUrl: "https://ashaf-d.com/plumbing/water-pipes",
-    ogDescription: "שירות תיקון והחלפת צנרת מים מקצועי בחיפה והצפון. מומחים בתיקון נזילות ושיפוץ מערכות אינסטלציה. הגעה מהירה, אחריות מלאה ומחירים הוגנים.",
-    ogImage: "/images/water-pipes-repair.jpg"
-  };
+    keywords: ["תיקון צנרת מים חיפה", "תיקון צנרת מים קריות", "תיקון צנרת מים עכו", "תיקון צנרת מים כרמיאל", "תיקון צנרת מים נהריה", "החלפת צנרת", "איתור נזילות", "שירותי אינסטלציה"],
+    openGraph: {
+      title: "תיקון צנרת מים - שירות מקצועי ואמין 24/7 בחיפה והצפון",
+      description: "שירות תיקון והחלפת צנרת מים מקצועי בחיפה והצפון. מומחים בתיקון נזילות ושיפוץ מערכות אינסטלציה. הגעה מהירה, אחריות מלאה ומחירים הוגנים.",
+      url: "https://ashaf-d.com/plumbing/water-pipes",
+      type: "website",
+      locale: "he_IL",
+      siteName: "אשף האינסטלציה",
+      images: [
+        {
+          url: "/images/water-pipes-repair.jpg",
+          width: 800,
+          height: 600,
+          alt: "תיקון צנרת מים מקצועי"
+        }
+      ]
+    },
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Schema.org Data
   const schemaData = {
@@ -133,7 +178,7 @@ export default function WaterPipesPage() {
   };
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "תיקון צנרת מים מקצועי",
     subtitle: "שירות 24/7 בכל הארץ",
     description: "צוות המומחים שלנו מספק שירותי תיקון צנרת מים מקצועיים, עם הגעה מהירה, אחריות מלאה ומחירים הוגנים. אנחנו כאן בשבילכם 24/7.",
@@ -158,7 +203,7 @@ export default function WaterPipesPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לתיקון צנרת מים",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מביא איתו שנים של ניסיון בתיקון והחלפת צנרת מים. אנחנו משתמשים בטכנולוגיות המתקדמות ביותר ומספקים פתרונות מותאמים אישית לכל לקוח.",
@@ -166,40 +211,17 @@ export default function WaterPipesPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מתקן צנרת מים"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "😊"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך עם ניסיון רב בתחום"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה תוך 30 דקות לכל קריאה"
-      },
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בטכנולוגיה חדישה לאיתור ותיקון"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל עבודה שאנחנו מבצעים"
-      }
+      "מקצועיות וניסיון רב",
+      "שירות מהיר ואדיב",
+      "ציוד מתקדם ואיכותי",
+      "אחריות מלאה על העבודה"
+    ],
+    benefits: [
+      "הגעה מהירה תוך 30 דקות",
+      "פתרונות מותאמים אישית",
+      "מחירים הוגנים ושקופים",
+      "שירות 24/7 כולל שבתות וחגים"
     ]
   };
 
@@ -250,9 +272,8 @@ export default function WaterPipesPage() {
   };
 
   return (
-    <LeakDetectionPageTemplate
+    <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
@@ -1116,6 +1137,6 @@ export default function WaterPipesPage() {
           </div>
         </article>
       </div>
-    </LeakDetectionPageTemplate>
+    </PlumberLayout>
   );
 }

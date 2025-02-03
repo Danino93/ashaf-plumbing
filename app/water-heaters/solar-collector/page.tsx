@@ -2,87 +2,53 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function SolarCollectorPage() {
-  // SEO Data
+  const serviceInfo: ServiceInfo = {
+    id: "solar-collector",
+    name: "תיקון והחלפת קולט שמש",
+    description: "שירות מקצועי לתיקון והחלפת קולטי שמש בכל הארץ. מומחים בהתקנה, תחזוקה ותיקון של כל סוגי קולטי השמש. זמינות 24/7, אחריות מלאה ומחירים הוגנים.",
+    shortDescription: "מומחים בתיקון והחלפת קולטי שמש. שירות מקצועי 24/7 בפריסה ארצית.",
+    priceRange: "₪₪",
+    features: [
+      "תיקון מקצועי תוך שעה מקריאה",
+      "אחריות על כל העבודות והחלקים",
+      "שירות 24/7 בפריסה ארצית",
+      "מחירים הוגנים ושקיפות מלאה"
+    ],
+    benefits: [
+      "חיסכון של עד 80% בחשבון החשמל",
+      "אחריות מלאה על העבודה",
+      "טכנאים מוסמכים ומקצועיים",
+      "זמינות גבוהה וזמני הגעה מהירים"
+    ],
+    images: [
+      {
+        url: "/images/solar-collector-main.jpg",
+        alt: "תיקון קולט שמש מקצועי",
+        width: 1200,
+        height: 800
+      }
+    ]
+  };
+
   const seoData = {
     title: "תיקון והחלפת קולט שמש | מומחים בהתקנת קולטי שמש | אשף האינסטלציה",
-    description: "שירות מקצועי לתיקון והחלפת קולטי שמש בכל הארץ. מומחים בהתקנה, תחזוקה ותיקון של כל סוגי קולטי השמש. זמינות 24/7, אחריות מלאה ומחירים הוגנים.",
+    description: serviceInfo.description,
     keywords: ["קולט שמש", "תיקון קולט שמש", "החלפת קולט שמש", "התקנת קולט שמש", "שירות לקולטי שמש", "תחזוקת קולט שמש", "מחיר קולט שמש"],
-    ogTitle: "שירות מקצועי לקולטי שמש | התקנה, תיקון והחלפה",
-    ogDescription: "מומחים בתיקון והחלפת קולטי שמש. שירות מקצועי 24/7 בפריסה ארצית. קבל הצעת מחיר עכשיו!",
-    ogImage: "/images/solar-collector-main.jpg",
     openGraph: {
       title: "תיקון והחלפת קולט שמש | שירות מקצועי 24/7",
-      description: "שירות מקצועי לתיקון והחלפת קולטי שמש. מומחים בכל סוגי הקולטים, אחריות מלאה ומחירים הוגנים.",
+      description: serviceInfo.shortDescription || serviceInfo.description,
       url: "https://ashaf-d.com/water-heaters/solar-collector",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "תיקון והחלפת קולט שמש",
-    description: "שירות מקצועי לתיקון והחלפת קולטי שמש בכל הארץ. מומחים בהתקנה, תחזוקה ותיקון של כל סוגי קולטי השמש.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
+      siteName: "אשף האינסטלציה",
+      images: serviceInfo.images
     },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://he.wikipedia.org/wiki/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://he.wikipedia.org/wiki/הקריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי קולט שמש",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון קולט שמש",
-            description: "שירות תיקון מקצועי לכל סוגי קולטי השמש"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת קולט שמש",
-            description: "החלפת קולט שמש ישן בחדש כולל אחריות"
-          }
-        }
-      ]
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "180",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
   const heroData = {
@@ -107,7 +73,7 @@ export default function SolarCollectorPage() {
         href: "/water-heaters/solar-collector"
       }
     ]
-  };
+  } satisfies HeroData;
 
   // Expert Section Data
   const expertData = {
@@ -118,34 +84,9 @@ export default function SolarCollectorPage() {
       src: "/images/solar-expert.jpg",
       alt: "מומחה קולטי שמש"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⚡"
-      },
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🛠️"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "👍"
-      }
-    ],
-    features: [
-      {
-        title: "תיקון מהיר",
-        description: "תיקון מקצועי תוך שעה מקריאה"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל העבודות והחלקים"
-      }
-    ]
-  };
+    features: serviceInfo.features,
+    benefits: serviceInfo.benefits
+  } satisfies ExpertData;
 
   // Navigation Data
   const navigationData = [
@@ -219,19 +160,18 @@ export default function SolarCollectorPage() {
       label: "אחריות ושירות",
       href: "#warranty"
     }
-  ];
+  ] satisfies NavigationItem[];
 
   // Main Title Data
   const mainTitleData = {
     title: "שירות מקצועי לקולטי שמש",
     subtitle: "מומחים בתיקון והחלפה",
     description: "אנו מספקים שירות מקצועי ומקיף לכל סוגי קולטי השמש. הצוות שלנו מוסמך ומנוסה בטיפול בכל סוגי התקלות."
-  };
+  } satisfies MainTitleData;
 
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

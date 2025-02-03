@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
@@ -25,100 +27,88 @@ const slideIn = {
   transition: { duration: 0.5 }
 };
 
-export default function KarmielLeakDetectionPage() {
-  // SEO Data
-  const seoData = {
-    title: 'איתור נזילות בכרמיאל | מומחה לאיתור נזילה בכרמיאל 24/7',
-    description: 'שירות מקצועי לאיתור נזילות בכרמיאל 24/7 ⭐ מומחים באיתור נזילה בכרמיאל עם מצלמה תרמית ⭐ איתור נזילות מים בכרמיאל ללא הרס ⭐ הגעה תוך 30 דקות ⭐ מחירים הוגנים',
-    keywords: 'איתור נזילות בכרמיאל, איתור נזילה בכרמיאל, איתור נזילות מים בכרמיאל, מאתר נזילות בכרמיאל, חברת איתור נזילות בכרמיאל, בדיקת נזילות בכרמיאל, איתור נזילות בקירות כרמיאל, מצלמה תרמית כרמיאל',
-    ogTitle: 'איתור נזילות בכרמיאל | מומחה מקצועי לאיתור נזילה',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בכרמיאל. מומחים באיתור נזילה בכרמיאל עם מצלמה תרמית וציוד מתקדם. הגעה מהירה 24/7 לכל מקום בכרמיאל.',
-    ogImage: '/images/leak-detection-karmiel.jpg'
-  };
+const serviceInfo: ServiceInfo = {
+  id: 'leak-detection',
+  name: 'איתור נזילות',
+  description: 'שירות מקצועי לאיתור נזילות בכרמיאל והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
+  shortDescription: 'שירות מקצועי לאיתור נזילות בכרמיאל עם מצלמה תרמית וציוד מתקדם',
+  features: [
+    'מצלמה תרמית FLIR מתקדמת',
+    'ציוד מתקדם לאיתור נזילות',
+    'צוות מקצועי ומיומן',
+    'שירות 24/7',
+    'הגעה מהירה תוך 30 דקות'
+  ],
+  benefits: [
+    'איתור מדויק של נזילות',
+    'מניעת נזקי רטיבות',
+    'חיסכון בעלויות תיקון',
+    'שירות מקצועי ואמין',
+    'אחריות על העבודה'
+  ],
+  images: [
+    {
+      url: '/images/leak-detection-karmiel.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'איתור נזילות בכרמיאל'
+    },
+    {
+      url: '/images/leak-detection-expert-karmiel.jpg',
+      width: 800,
+      height: 600,
+      alt: 'מומחה איתור נזילות בכרמיאל'
+    }
+  ],
+  priceRange: '₪₪₪'
+};
 
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'אשף האינסטלציה - איתור נזילות בכרמיאל',
-    description: 'שירות מקצועי לאיתור נזילות בכרמיאל. מומחים באיתור נזילה בכרמיאל עם מצלמה תרמית וציוד מתקדם. שירות 24/7 עם הגעה מהירה.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/karmiel',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'כרמיאל',
-      addressLocality: 'כרמיאל',
-      addressRegion: 'צפון',
-      postalCode: '2161401',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.9167,
-      longitude: 35.3
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'כרמיאל',
-      sameAs: 'https://he.wikipedia.org/wiki/כרמיאל'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday'
-      ],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בכרמיאל',
-      itemListElement: [
+const cityInfo: CityInfo = {
+  id: 'karmiel',
+  name: 'כרמיאל',
+  nameInEnglish: 'Karmiel',
+  region: 'צפון',
+  description: 'כרמיאל היא עיר במחוז הצפון, ישראל. העיר ממוקמת בלב הגליל התחתון ומשמשת כמרכז תעשייתי ותרבותי חשוב באזור.',
+  coordinates: {
+    latitude: 32.9167,
+    longitude: 35.3
+  }
+};
+
+export default function KarmielLeakDetectionPage() {
+  const seoData = {
+    title: 'איתור נזילות בכרמיאל | מומחים לאיתור נזילות מים 24/7',
+    description: 'שירות מקצועי לאיתור נזילות בכרמיאל והסביבה 📱 זמינים 24/7 ⭐ מצלמה תרמית מתקדמת ⭐ מכשור מתקדם לגילוי נזילות ⭐ מחירים הוגנים ⭐ הגעה תוך 30 דקות',
+    keywords: [
+      'איתור נזילות בכרמיאל',
+      'איתור נזילות מים בכרמיאל',
+      'גילוי נזילות בכרמיאל',
+      'בדיקת נזילות בכרמיאל',
+      'מכשיר לאיתור נזילה בכרמיאל',
+      'חברה לאיתור נזילות בכרמיאל',
+      'מאתר נזילות בכרמיאל'
+    ],
+    openGraph: {
+      title: 'איתור נזילות בכרמיאל | שירות מקצועי 24/7',
+      description: 'שירות מקצועי לאיתור נזילות בכרמיאל. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות מים. הגעה מהירה ומחירים הוגנים.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/karmiel',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית בכרמיאל',
-            description: 'איתור מדויק של נזילות בכרמיאל באמצעות מצלמה תרמית FLIR מתקדמת'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף בכרמיאל',
-            description: 'איתור נזילות בצנרת תת רצפתית בכרמיאל ללא הרס'
-          }
+          url: '/images/leak-detection-karmiel.jpg',
+          alt: 'איתור נזילות בכרמיאל'
         }
       ]
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'דני כהן'
-      },
-      reviewBody: 'שירות מעולה ומקצועי. הגיעו תוך חצי שעה ואיתרו את הנזילה במהירות. ממליץ בחום!'
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/karmiel'
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '89',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות מקצועי בכרמיאל',
+    subtitle: 'המומחים לאיתור נזילה בכרמיאל',
+    description: 'שירות מקצועי לאיתור נזילות בכרמיאל עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
   };
 
   // Hero Section Data
@@ -147,32 +137,17 @@ export default function KarmielLeakDetectionPage() {
       src: '/images/leak-detection-expert-karmiel.jpg',
       alt: 'מומחה לאיתור נזילות בכרמיאל עם מצלמה תרמית'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'הצלחה באיתור נזילות בכרמיאל',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות הגעה לכל מקום בכרמיאל',
-        icon: '⚡'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות בכרמיאל',
-        icon: '🕒'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור מדויק של נזילות סכרמיאל'
-      },
-      {
-        title: 'צוות מקצועי מכרמיאל',
-        description: 'מומחים עם ניסיון רב באזור'
-      }
+      'מצלמה תרמית FLIR מתקדמת',
+      'ציוד אקוסטי לגילוי נזילות',
+      'צוות מקצועי עם ניסיון רב',
+      'שירות 24/7 בכל אזור כרמיאל'
+    ],
+    benefits: [
+      'איתור מדויק של נזילות ללא הרס',
+      'חיסכון בזמן ובעלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין'
     ]
   };
 
@@ -430,7 +405,7 @@ export default function KarmielLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
+      mainTitleData={mainTitleData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

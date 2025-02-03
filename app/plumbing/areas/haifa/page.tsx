@@ -4,103 +4,77 @@ import PlumberLayout from '@/app/components/plumberlayout';
 import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function HaifaPlumberPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "plumbing-haifa",
+    name: "שירותי אינסטלציה בחיפה",
+    description: "שירותי אינסטלציה מקצועיים בחיפה והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
+    features: [
+      "פתיחת סתימות מקצועית",
+      "איתור נזילות מתקדם",
+      "תיקוני צנרת",
+      "שירותי ביוב"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "אחריות מלאה"
+    ],
+    images: [{
+      url: "/images/plumber-haifa-hero.jpg",
+      width: 1920,
+      height: 1080,
+      alt: "אינסטלטור מקצועי בחיפה בעבודה"
+    }],
+    priceRange: "₪₪"
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: "haifa",
+    name: "חיפה",
+    nameInEnglish: "Haifa",
+    region: "חיפה",
+    description: "חיפה, העיר השלישית בגודלה בישראל, ידועה כעיר הנמל הגדולה ומרכז תעשייתי חשוב.",
+    coordinates: {
+      latitude: 32.8191218,
+      longitude: 34.9983856
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: "אינסטלטור בחיפה | שירות 24/7 | אשף האינסטלציה",
     description: "אינסטלטור מקצועי בחיפה - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, איתור נזילות, תיקוני צנרת ושירותי ביוב. צריכים אינסטלטור בחיפה? התקשרו עכשיו!",
-    keywords: "אינסטלטור בחיפה, שירותי אינסטלציה בחיפה, פתיחת סתימות בחיפה, איתור נזילות בחיפה, תיקון צנרת בחיפה, ביובית בחיפה",
-    ogTitle: "אינסטלטור מקצועי בחיפה - שירות 24/7 | אשף האינסטלציה",
-    ogDescription: "צריכים אינסטלטור אמין בחיפה? אשף האינסטלציה מספק שירות מקצועי 24/7 עם הגעה מהירה והתחייבות למחיר הוגן. התקשרו עכשיו!",
-    ogImage: "/images/plumber-haifa-hero.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "אשף האינסטלציה - אינסטלטור בחיפה",
-    "description": "שירותי אינסטלציה מקצועיים בחיפה והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
-    "image": "/images/plumber-haifa-hero.jpg",
-    "@id": "https://ashaf-d.com/plumbing/areas/haifa",
-    "url": "https://ashaf-d.com/plumbing/areas/haifa",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "דרך העצמאות 82",
-      "addressLocality": "חיפה",
-      "addressRegion": "חיפה",
-      "postalCode": "3542141",
-      "addressCountry": "IL"
+    keywords: [
+      "אינסטלטור בחיפה",
+      "שירותי אינסטלציה בחיפה",
+      "פתיחת סתימות בחיפה",
+      "איתור נזילות בחיפה",
+      "תיקון צנרת בחיפה",
+      "ביובית בחיפה"
+    ],
+    openGraph: {
+      title: "אינסטלטור מקצועי בחיפה - שירות 24/7 | אשף האינסטלציה",
+      description: "צריכים אינסטלטור אמין בחיפה? אשף האינסטלציה מספק שירות מקצועי 24/7 עם הגעה מהירה והתחייבות למחיר הוגן. התקשרו עכשיו!",
+      url: "https://ashaf-d.com/plumbing/areas/haifa",
+      type: "website",
+      locale: "he_IL",
+      site_name: "אשף האינסטלציה",
+      images: [{
+        url: "/images/plumber-haifa-hero.jpg",
+        width: 1920,
+        height: 1080,
+        alt: "אינסטלטור מקצועי בחיפה בעבודה"
+      }]
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.8191218,
-      "longitude": 34.9983856
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "חיפה",
-      "sameAs": "https://he.wikipedia.org/wiki/חיפה"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה בחיפה",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בחיפה",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "איתור נזילות בחיפה",
-            "description": "איתור נזילות מקצועי עם ציוד מתקדם"
-          }
-        }
-      ]
-    },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "דני כהן"
-      },
-      "reviewBody": "שירות מעולה ומקצועי. הגיע תוך 20 דקות ופתר את הבעיה במהירות. ממליץ בחום!"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: "https://ashaf-d.com/plumbing/areas/haifa",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -141,38 +115,22 @@ export default function HaifaPlumberPage() {
       src: "/images/plumber-haifa-expert.jpg",
       alt: "צוות האינסטלטורים המקצועי שלנו בחיפה"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות מקומית",
-        description: "היכרות מעמיקה עם מערכות האינסטלציה בחיפה"
-      },
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בטכנולוגיה חדישה לאיתור ותיקון תקלות"
-      }
+      "מומחיות מקומית",
+      "ציוד מתקדם",
+      "שירות מקצועי",
+      "זמינות 24/7"
+    ],
+    benefits: [
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "אחריות מלאה",
+      "שירות אדיב"
     ]
   };
 
   // Navigation Data
   const navigationData = [
-    
     {
       id: "services",
       label: "שירותים",
@@ -227,9 +185,9 @@ export default function HaifaPlumberPage() {
 
   // Main Title Data
   const mainTitleData = {
-    title: "אינסטלטור מקצועי בחיפה",
-    subtitle: "שירותי אינסטלציה מקצועיים",
-    description: "אנו מספקים שירותי אינסטלציה מקצועיים ואמינים בחיפה והסביבה 24/7. צוות האינסטלטורים המקצועי שלנו מצויד בכלים המתקדמים ביותר ומעניק פתרונות מהירים לכל בעיית אינסטלציה."
+    title: "שירותי אינסטלציה מקצועיים בחיפה",
+    subtitle: "מענה מהיר ומקצועי 24/7",
+    description: "אנו מספקים שירותי אינסטלציה מקיפים בחיפה והסביבה. הצוות המקצועי שלנו מצויד בידע, ניסיון וכלים מתקדמים לטיפול בכל בעיית אינסטלציה."
   };
 
   // Custom Content Sections
@@ -1036,7 +994,6 @@ export default function HaifaPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

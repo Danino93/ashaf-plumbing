@@ -1,9 +1,59 @@
+"use client";
+
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
+
 
 export default function WaterPressurePage() {
+  const serviceInfo: ServiceInfo = {
+    id: 'water-pressure',
+    name: 'הגברת לחץ מים',
+    description: 'שירות מקצועי להגברת לחץ מים בבית ובעסק. פתרונות מתקדמים, התקנת משאבות, טיפול בצנרת ומערכות הגברת לחץ. מומחים בתחום עם ניסיון של שנים',
+    shortDescription: 'פתרונות מקצועיים להגברת לחץ מים',
+    features: [
+      'התקנת משאבות מים',
+      'טיפול בצנרת',
+      'מערכות הגברת לחץ',
+      'פתרונות חכמים'
+    ],
+    benefits: [
+      'זרימת מים חזקה ויציבה',
+      'חיסכון בחשמל ומים',
+      'שירות מקצועי 24/7',
+      'אחריות מלאה'
+    ],
+    images: [
+      {
+        url: '/images/water-pressure-main.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'התקנת מערכת הגברת לחץ מים מקצועית'
+      }
+    ],
+    priceRange: '₪₪-₪₪₪'
+  };
+
   // SEO Data
-  const seoData = {
+  const seoData: PageMetadata & {
+    title: string;
+    description: string;
+    openGraph?: {
+      title: string;
+      description: string;
+      url: string;
+      type?: string;
+      locale?: string;
+      siteName?: string;
+      images?: {
+        url: string;
+        width?: number;
+        height?: number;
+        alt?: string;
+      }[];
+    };
+  } = {
     title: "הגברת לחץ מים | פתרונות מקצועיים להגברת לחץ מים | אשף האינסטלציה",
     description: "שירות מקצועי להגברת לחץ מים בבית ובעסק. פתרונות מתקדמים, התקנת משאבות, טיפול בצנרת ומערכות הגברת לחץ. מומחים בתחום עם ניסיון של שנים ✓ שירות 24/7 ✓ אחריות מלאה",
     keywords: ["הגברת לחץ מים", "משאבת מים", "לחץ מים חלש", "פתרונות לחץ מים", "שיפור לחץ מים", "התקנת משאבת מים", "בעיות לחץ מים", "מערכת הגברת לחץ"],
@@ -13,67 +63,21 @@ export default function WaterPressurePage() {
       url: "https://ashaf-d.com/plumbing/water-pressure",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "שירות הגברת לחץ מים",
-    description: "פתרונות מקצועיים להגברת לחץ מים בבתים ועסקים, כולל התקנת משאבות וטיפול בצנרת",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.google.com/maps/place/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.google.com/maps/place/קריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי הגברת לחץ מים",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת משאבות מים",
-            description: "התקנת משאבות מים מתקדמות להגברת לחץ המים"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "טיפול בצנרת",
-            description: "איתור ותיקון בעיות בצנרת המשפיעות על לחץ המים"
-          }
+          url: '/images/water-pressure-main.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'התקנת מערכת הגברת לחץ מים מקצועית'
         }
       ]
-    }
+    },
+    schema: createServiceSchema(serviceInfo)
   };
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "פתרונות מקצועיים להגברת לחץ מים",
     subtitle: "שירות מהיר ומקצועי 24/7",
     description: "סובלים מלחץ מים נמוך? צוות המומחים שלנו מספק פתרונות מתקדמים להגברת לחץ המים בביתכם. עם ניסיון של שנים וטכנולוגיה מתקדמת, נבטיח לכם זרימת מים חזקה ויציבה.",
@@ -98,7 +102,7 @@ export default function WaterPressurePage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים להגברת לחץ מים",
     subtitle: "פתרונות מתקדמים",
     description: "צוות המומחים שלנו מתמחה בהתקנת מערכות הגברת לחץ מים מתקדמות ופתרון בעיות לחץ מים מורכבות",
@@ -106,45 +110,22 @@ export default function WaterPressurePage() {
       src: "/images/water-pressure-expert.jpg",
       alt: "צוות מומחה בהתקנת מערכות הגברת לחץ מים"
     },
-    stats: [
-      {
-        value: "1000+",
-        label: "התקנות מוצלחות",
-        icon: "🔧"
-      },
-      {
-        value: "24/7",
-        label: "זמינות מלאה",
-        icon: "⏰"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות בהתקנת משאבות",
-        description: "צוות מקצועי עם ניסיון רב בהתקנת מגוון משאבות מים מהמותגים המובילים"
-      },
-      {
-        title: "פתרונות מותאמים אישית",
-        description: "התאמת הפתרון המושלם לצרכי הלקוח, תוך התחשבות בתשתית הקיימת ובדרישות המיוחדות"
-      },
-      {
-        title: "טכנולוגיה מתקדמת",
-        description: "שימוש במערכות החדישות ביותר להגברת לחץ מים, עם דגש על חיסכון באנרגיה ויעילות מקסימלית"
-      },
-      {
-        title: "שירות מקצועי ואמין",
-        description: "מתן שירות מקיף הכולל ייעוץ, התקנה, תחזוקה ותמיכה לאורך כל הדרך"
-      }
+      "מומחיות בהתקנת משאבות",
+      "פתרונות מותאמים אישית",
+      "טכנולוגיה מתקדמת",
+      "שירות מקצועי ואמין"
+    ],
+    benefits: [
+      "זרימת מים חזקה ויציבה",
+      "חיסכון בחשמל ומים",
+      "אחריות מלאה על העבודה",
+      "שירות 24/7"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     {
       id: "solutions",
       label: "פתרונות",
@@ -194,11 +175,11 @@ export default function WaterPressurePage() {
       id: "tips",
       label: "טיפים מקצועיים",
       href: "#tips"
-    },
+    }
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "שירות מקצועי להגברת לחץ מים",
     subtitle: "פתרונות ללחץ מים",
     description: "אנו מספקים פתרונות מקיפים לבעיות לחץ מים, כולל התקנת משאבות, טיפול בצנרת ומערכות הגברת לחץ מתקדמות. הצוות המקצועי שלנו מבטיח פתרון מותאם אישית לכל בעיה."
@@ -207,7 +188,6 @@ export default function WaterPressurePage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

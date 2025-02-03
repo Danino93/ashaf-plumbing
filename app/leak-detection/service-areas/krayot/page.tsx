@@ -4,8 +4,89 @@ import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function KrayotLeakDetectionPage() {
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בקריות והסביבה. מומחים באיתור נזילות בקרית ביאליק, מוצקין, ים ואתא באמצעות מצלמה תרמית וציוד מתקדם.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות בקריות עם מצלמה תרמית וציוד מתקדם',
+    features: [
+      'מצלמה תרמית FLIR מתקדמת',
+      'ציוד מתקדם לאיתור נזילות',
+      'צוות מקצועי ומיומן',
+      'שירות 24/7',
+      'הגעה מהירה תוך 30 דקות'
+    ],
+    benefits: [
+      'איתור מדויק של נזילות',
+      'מניעת נזקי רטיבות',
+      'חיסכון בעלויות תיקון',
+      'שירות מקצועי ואמין',
+      'אחריות על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/krayot-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בקריות'
+      }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'krayot',
+    name: 'קריות',
+    nameInEnglish: 'Krayot',
+    region: 'חיפה',
+    description: 'הקריות הן אגד ערים במטרופולין חיפה, הכולל את קרית ביאליק, קרית מוצקין, קרית ים וקרית אתא. האזור מאופיין בבנייה עירונית מגוונת ותשתיות מודרניות.',
+    coordinates: {
+      latitude: 32.8275,
+      longitude: 35.0729
+    }
+  };
+
+  const seoData = {
+    title: 'איתור נזילות בקריות | שירות 24/7 בכל הקריות | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות בקריות ✓ מומחים באיתור נזילות בקרית ביאליק, מוצקין, ים ואתא ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
+    keywords: [
+      'איתור נזילות בקריות',
+      'איתור נזילה בקריות',
+      'איתור נזילות בקרית ביאליק',
+      'איתור נזילות בקרית מוצקין',
+      'איתור נזילות בקרית ים',
+      'איתור נזילות בקרית אתא',
+      'מאתר נזילות בקריות',
+      'חברה לאיתור נזילות בקריות',
+      'בדיקת נזילות בקריות'
+    ],
+    openGraph: {
+      title: 'איתור נזילות בקריות | שירות מקצועי 24/7 בכל הקריות',
+      description: 'שירות מקצועי לאיתור נזילות בקריות. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות בקרית ביאליק, מוצקין, ים ואתא. הגעה מהירה 24/7.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/krayot',
+      images: [
+        {
+          url: '/images/krayot-leak-detection.jpg',
+          alt: 'איתור נזילות בקריות'
+        }
+      ]
+    },
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/krayot'
+    },
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות מקצועי בקריות',
+    subtitle: 'המומחים לאיתור נזילה בקריות',
+    description: 'שירות מקצועי לאיתור נזילות בקריות עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
+  };
+
   // הוספת הגדרות אנימציה
   const fadeInUp = {
     initial: { opacity: 0, y: 60 },
@@ -26,86 +107,6 @@ export default function KrayotLeakDetectionPage() {
     whileInView: { opacity: 1, x: 0 },
     viewport: { once: true },
     transition: { duration: 0.5 }
-  };
-
-  // SEO Data
-  const seoData = {
-    title: 'איתור נזילות בקריות | מירות 24/7 בכל הקריות | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות בקריות ✓ מומחים באיתור נזילות בקרית ביאליק, מוצקין, ים ואתא ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
-    keywords: 'איתור נזילות בקריות, איתור נזילה בקריות, איתור נזילות בקרית ביאליק, איתור נזילות בקרית מוצקין, איתור נזילות בקרית ים, איתור נזילות בקרית אתא, מאתר נזילות בקריות, חברה לאיתור נזילות בקריות, בדיקת נזילות בקריות',
-    ogTitle: 'איתור נזילות בקריות | מירות מקצועי 24/7 בכל הקריות',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/krayot',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בקריות. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות בקרית ביאליק, מוצקין, ים ואתא. הגעה מהירה 24/7.',
-    ogImage: '/images/krayot-leak-detection.jpg',
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    name: 'איתור נזילות בקריות - אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות בקריות והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'קריות',
-        addressRegion: 'חיפה',
-        streetAddress: 'שירות בכל הקריות'
-      },
-    },
-    areaServed: 'קרית ביאליק, קרית מוצקין, קרית ים, קרית אתא',
-    offers: [
-      {
-        name: 'איתור נזילות בקירות בקריות',
-        description: 'איתור מדויק של נזילות בקירות באמצעות מצלמה תרמית ללא הרס'
-      },
-      {
-        name: 'איתור נזילות מתחת לריצוף בקריות',
-        description: 'איתור נזילות תת רצפתיות באמצעות ציוד מתקדם'
-      },
-      {
-        name: 'איתור נזילות בצנרת בקריות',
-        description: 'איתור נזילות בצנרת המים והביוב בכל הקריות'
-      }
-    ],
-    hasOfferCatalog: {
-      name: 'שירותי איתור נזילות בקריות',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות בקרית ביאליק',
-            description: 'שירות מקצועי לאיתור נזילות בקרית ביאליק עם מצלמה תרמית'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות בקרית מוצקין',
-            description: 'שירות מקצועי לאיתור נזילות בקרית מוצקין עם מצלמה תרמית'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות בקרית ים',
-            description: 'שירות מקצועי לאיתור נזילות בקרית ים עם מצלמה תרמית'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות בקרית אתא',
-            description: 'שירות מקצועי לאיתור נזילות בקרית אתא עם מצלמה תרמית'
-          }
-        }
-      ]
-    }
   };
 
   // Hero Section Data
@@ -144,35 +145,20 @@ export default function KrayotLeakDetectionPage() {
     description: 'צוות המומחים שלנו מספק שירות איתור נזילות מקצועי בכל רחבי הקריות. אנו משתמשים בטכנולוגיה המתקדמת ביותר כולל מצלמה תרמית FLIR וציוד מתקדם נוסף לאיתור מדויק של נזילות.',
     image: {
       src: '/images/krayot-expert.jpg',
-      alt: 'מומחה לאיתור נזילות בקריות',
+      alt: 'מומחה לאיתור נזילות בקריות'
     },
-    stats: [
-      {
-        value: '30',
-        label: 'דקות זמן הגעה',
-        icon: '⚡',
-      },
-      {
-        value: '98%',
-        label: 'הצלחה באיתור',
-        icon: '🎯',
-      },
-      {
-        value: '24/7',
-        label: 'זמינות',
-        icon: '🕒',
-      },
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור מדויק של נזילות ללא הרס',
-      },
-      {
-        title: 'צוות מקצועי',
-        description: 'מומחים עם ניסיון רב בקריות',
-      },
+      'מצלמה תרמית FLIR מתקדמת',
+      'ציוד אקוסטי לגילוי נזילות',
+      'צוות מקצועי עם ניסיון רב',
+      'שירות 24/7 בכל אזור הקריות'
     ],
+    benefits: [
+      'איתור מדויק של נזילות ללא הרס',
+      'חיסכון בזמן ובעלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין'
+    ]
   };
 
   // Navigation Data
@@ -959,10 +945,10 @@ export default function KrayotLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {customContent}
     </LeakDetectionLayout>

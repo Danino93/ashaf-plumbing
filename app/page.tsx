@@ -64,23 +64,6 @@ export default function HomePage() {
         style={{ scaleX: scrollProgress / 100 }}
       />
 
-      {/* Scroll to Top Button */}
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-8 left-8 z-50 bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition-colors"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
-            </svg>
-          </motion.button>
-        )}
-      </AnimatePresence>
-
       <div className="fixed top-0 left-0 right-0 z-50">
         <Header isScrolled={isHeaderScrolled} isDarkMode={true} />
       </div>
@@ -147,7 +130,7 @@ export default function HomePage() {
         </div>
             <div className="text-center">
               <div className="flex items-center justify-center text-yellow-400 text-3xl">
-                ★★★★★
+                <span className="hidden md:inline">★★★★★</span>
                 <span className="text-blue-100 mr-2 text-4xl">4.9</span>
               </div>
               <div className="text-blue-200/80 text-lg">דירוג בגוגל</div>

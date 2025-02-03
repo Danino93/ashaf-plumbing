@@ -2,46 +2,67 @@
 
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function NonDestructiveLeakDetectionPage() {
+  const serviceInfo: ServiceInfo = {
+    id: 'non-destructive-leak-detection',
+    name: 'איתור נזילות ללא הרס',
+    description: 'שירות מקצועי לאיתור נזילות בשיטות מתקדמות ללא צורך בהרס. אנו משתמשים בטכנולוגיות חדישות כמו מצלמה תרמית, גז חנקן ומכשור אולטרסאונד לאיתור מדויק של נזילות בקירות, מתחת לריצוף ובצנרת.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות ללא הרס בשיטות מתקדמות',
+    features: [
+      'שימוש בטכנולוגיה מתקדמת',
+      'איתור מדויק ללא הרס',
+      'שירות מקצועי ואמין'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'מניעת נזק מיותר',
+      'פתרון מהיר ויעיל'
+    ],
+    equipment: [
+      'מצלמה תרמית',
+      'גז חנקן',
+      'מכשור אולטרסאונד'
+    ],
+    images: [
+      {
+        url: 'https://ashaf-d.com/images/non-destructive-leak-detection.jpg',
+        alt: 'איתור נזילות ללא הרס עם ציוד מתקדם',
+        width: 1200,
+        height: 800
+      }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'haifa',
+    name: 'חיפה והצפון',
+    nameInEnglish: 'Haifa and the North',
+    region: 'IL',
+    description: 'שירות איתור נזילות ללא הרס בחיפה והסביבה, כולל הקריות, עכו, נהריה, כרמיאל וזכרון יעקב',
+    coordinates: {
+      latitude: 32.8184,
+      longitude: 34.9885
+    },
+    neighborhoods: ['קריית אליעזר', 'הדר', 'כרמל', 'נווה שאנן'],
+    nearbyAreas: ['קריות', 'עכו', 'נהריה', 'כרמיאל', 'זכרון יעקב']
+  };
+
   const pageData = {
     seoData: {
       title: 'איתור נזילות ללא הרס | שיטות מתקדמות לאיתור נזילות | אשף האינסטלציה',
       description: 'שירות מקצועי לאיתור נזילות ללא הרס. שימוש בטכנולוגיות מתקדמות כמו מצלמה תרמית, גז חנקן ומכשור אולטרסאונד ✓ איתור מדויק ✓ ללא נזק לרכוש ✓ אחריות מלאה ✓ שירות 24/7',
       keywords: 'איתור נזילות ללא הרס, בדיקת נזילות ללא הרס, איתור נזילות מים ללא הרס, איתור נזילות בקירות ללא הרס, איתור נזילות מתחת לריצוף ללא הרס, מכשיר לאיתור נזילות ללא הרס, שיטות לאיתור נזילות ללא הרס',
-      ogTitle: 'איתור נזילות ללא הרס | טכנולוגיה מתקדמת | אשף האינסטלציה',
-      ogUrl: 'https://ashaf-d.com/leak-detection/non-destructive',
-      ogDescription: 'שירות מקצועי לאיתור נזילות ללא הרס בשיטות מתקדמות. איתור מדויק של נזילות בקירות, מתחת לריצוף ובצנרת. הגעה מהירה 24/7 לכל אזור בצפון והמרכז.',
-      ogImage: 'https://ashaf-insta.co.il/images/non-destructive-leak-detection.jpg'
-    },
-    schemaData: {
-      name: 'איתור נזילות ללא הרס',
-      description: 'שירות מקצועי לאיתור נזילות בשיטות מתקדמות ללא צורך בהרס, כולל שימוש במצלמה תרמית, גז חנקן ומכשור אולטרסאונד.',
-      provider: {
-        name: 'אשף האינסטלציה',
-        image: 'https://ashaf-insta.co.il/images/logo.png',
-        telephone: '052-4516082',
-        priceRange: '₪₪₪',
-        address: {
-          addressLocality: 'חיפה',
-          addressRegion: 'IL'
-        }
+      openGraph: {
+        title: 'איתור נזילות ללא הרס | טכנולוגיה מתקדמת | אשף האינסטלציה',
+        url: 'https://ashaf-d.com/leak-detection/non-destructive',
+        description: 'שירות מקצועי לאיתור נזילות ללא הרס בשיטות מתקדמות. איתור מדויק של נזילות בקירות, מתחת לריצוף ובצנרת. הגעה מהירה 24/7 לכל אזור בצפון והמרכז.',
+        image: 'https://ashaf-insta.co.il/images/non-destructive-leak-detection.jpg'
       },
-      areaServed: 'IL',
-      offers: [
-        {
-          name: 'איתור נזילות בקירות',
-          description: 'איתור מדויק של נזילות בקירות ללא צורך בהרס או פגיעה בקיר'
-        },
-        {
-          name: 'איתור נזילות מתחת לריצוף',
-          description: 'איתור נזילות תת רצפתיות ללא צורך בפירוק הריצוף'
-        },
-        {
-          name: 'איתור נזילות בצנרת',
-          description: 'איתור נזילות בצנרת המים והביוב ללא חציבות מיותרות'
-        }
-      ]
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/non-destructive'
     },
     heroData: {
       title: 'איתור נזילות ללא הרס',
@@ -65,32 +86,15 @@ export default function NonDestructiveLeakDetectionPage() {
         src: '/images/leak-detection-expert.jpg',
         alt: 'מומחה איתור נזילות עם ציוד מתקדם'
       },
-      stats: [
-        {
-          value: '98%',
-          label: 'דיוק באיתור',
-          icon: '🎯'
-        },
-        {
-          value: '0',
-          label: 'נזק לרכוש',
-          icon: '🏠'
-        },
-        {
-          value: '24/7',
-          label: 'זמינות',
-          icon: '⏰'
-        }
-      ],
       features: [
-        {
-          title: 'חיסכון בעלויות',
-          description: 'מניעת הרס מיותר וחסכון בעלויות תיקון ושיפוץ'
-        },
-        {
-          title: 'איתור מדויק',
-          description: 'זיהוי מדויק של מיקום הנזילה ללא צורך בניחושים'
-        }
+        'חיסכון בעלויות תיקון',
+        'איתור מדויק ומהיר',
+        'שמירה על שלמות המבנה'
+      ],
+      benefits: [
+        'מניעת נזק מיותר',
+        'חיסכון בזמן ובכסף',
+        'פתרון מקצועי ואמין'
       ]
     },
     navigationData: [
@@ -105,7 +109,14 @@ export default function NonDestructiveLeakDetectionPage() {
       { id: 'tips', label: 'טיפים לזיהוי', href: '#tips' },
       { id: 'research', label: 'מחקרים ונתונים', href: '#research' },
       { id: 'faq', label: 'שאלות נפוצות', href: '#faq' }
-    ]
+    ],
+    mainTitleData: {
+      title: 'איתור נזילות ללא הרס',
+      subtitle: 'פתרון מקצועי ומתקדם לאיתור נזילות',
+      description: 'שירות מקצועי לאיתור נזילות בשיטות מתקדמות ללא צורך בהרס. אנו משתמשים בטכנולוגיות חדישות כמו מצלמה תרמית, גז חנקן ומכשור אולטרסאונד לאיתור מדויק של נזילות בקירות, מתחת לריצוף ובצנרת.'
+    },
+    serviceInfo,
+    cityInfo
   };
 
   return (

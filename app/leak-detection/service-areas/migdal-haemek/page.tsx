@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -26,99 +28,83 @@ const slideIn = {
 };
 
 export default function MigdalHaemekLeakDetectionPage() {
-  // SEO Data
-  const seoData = {
-    title: 'איתור נזילות במגדל העמק | מומחה לאיתור נזילה במגדל העמק',
-    description: 'שירות מקצועי לאיתור נזילות במגדל העמק 24/7 🔍 מומחים באיתור נזילה בקירות ומתחת לריצוף במגדל העמק ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
-    keywords: 'איתור נזילות במגדל העמק, איתור נזילה במגדל העמק, מאתר נזילות מגדל העמק, בדיקת נזילות מגדל העמק, חברת איתור נזילות מגדל העמק, איתור נזילה מגדל העמק, נזילה במגדל העמק, נזילות מים מגדל העמק',
-    ogTitle: 'איתור נזילות במגדל העמק | מומחה מקצועי לאיתור נזילה',
-    ogDescription: 'שירות מקצועי לאיתור נזילות במגדל העמק. מומחים באיתור נזילות בכל שכונות מגדל העמק עם ציוד מתקדם ומחירים הוגנים. הגעה מהירה 24/7 לכל מקום במגדל העמק',
-    ogImage: '/images/migdal-haemek-leak-detection.jpg'
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות במגדל העמק והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות במגדל העמק עם מצלמה תרמית וציוד מתקדם',
+    features: [
+      'מצלמה תרמית FLIR מתקדמת',
+      'ציוד מתקדם לאיתור נזילות',
+      'צוות מקצועי ומיומן',
+      'שירות 24/7',
+      'הגעה מהירה תוך 30 דקות'
+    ],
+    benefits: [
+      'איתור מדויק של נזילות',
+      'מניעת נזקי רטיבות',
+      'חיסכון בעלויות תיקון',
+      'שירות מקצועי ואמין',
+      'אחריות על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/migdal-haemek-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות במגדל העמק'
+      }
+    ],
+    priceRange: '₪₪₪'
   };
 
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'אשף האינסטלציה - איתור נזילות במגדל העמק',
-    description: 'שירות מקצועי לאיתור נזילות במגדל העמק. מומחים באיתור נזילות בכל שכונות העיר עם ציוד מתקדם וטכנולוגיה חדישה.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/migdal-haemek',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'שירות בכל שכונות מגדל העמק',
-      addressLocality: 'מגדל העמק',
-      addressRegion: 'צפון',
-      postalCode: '2310001',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
+  const cityInfo: CityInfo = {
+    id: 'migdal-haemek',
+    name: 'מגדל העמק',
+    nameInEnglish: 'Migdal HaEmek',
+    region: 'צפון',
+    description: 'מגדל העמק היא עיר בעמק יזרעאל, המשלבת אזורי מגורים ותעשייה. העיר מאופיינת בבנייה מגוונת ותשתיות מודרניות.',
+    coordinates: {
       latitude: 32.675556,
       longitude: 35.241667
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'מגדל העמק',
-      sameAs: 'https://he.wikipedia.org/wiki/מגדל_העמק'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday'
-      ],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות במגדל העמק',
-      itemListElement: [
+    }
+  };
+
+  // SEO Data
+  const seoData = {
+    title: 'איתור נזילות במגדל העמק | שירות מקצועי 24/7 | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות במגדל העמק והסביבה ✓ מומחים באיתור נזילות בקירות ומתחת לריצוף ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
+    keywords: [
+      'איתור נזילות במגדל העמק',
+      'איתור נזילה במגדל העמק',
+      'מאתר נזילות מגדל העמק',
+      'חברה לאיתור נזילות במגדל העמק',
+      'בדיקת נזילות במגדל העמק',
+      'איתור נזילות בקירות מגדל העמק',
+      'איתור נזילות מתחת לריצוף מגדל העמק',
+      'מצלמה תרמית מגדל העמק'
+    ],
+    openGraph: {
+      title: 'איתור נזילות במגדל העמק | שירות מקצועי 24/7',
+      description: 'שירות מקצועי לאיתור נזילות במגדל העמק. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה 24/7.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/migdal-haemek',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצדל העמק',
-            description: 'שירות מקצועי לאיתור נזילות בכל שכונות מגדל העמק באמצעות מצלמה תרמית FLIR מתקדמת'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף במגדל העמק',
-            description: 'איתור נזילות מקצועי מתחת לריצוף בכל רחבי מגדל העמק ללא הרס'
-          }
+          url: '/images/migdal-haemek-leak-detection.jpg',
+          alt: 'איתור נזילות במגדל העמק'
         }
       ]
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'יוסי כהן'
-      },
-      reviewBody: 'שירות מעולה ומקצועי! הגיעו תוך חצי שעה למגדל העמק ואיתרו את הנזילה במהירות. ממליץ בחום!'
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/migdal-haemek'
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '89',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות מקצועי במגדל העמק',
+    subtitle: 'המומחים לאיתור נזילה במגדל העמק',
+    description: 'שירות מקצועי לאיתור נזילות במגדל העמק עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
   };
 
   // Hero Section Data
@@ -149,38 +135,25 @@ export default function MigdalHaemekLeakDetectionPage() {
   // Expert Section Data
   const expertData = {
     title: 'המומחים לאיתור נזילות במגדל העמק',
-    subtitle: 'הטכנולוגיה המתקדמת ביותר במגדל העמק',
-    description: 'צוות המומחים שלנו במגדל העמק מצויד במיטב הטכנולוגיה לאיתור נזילות. אנו משתמשים במצלמה תרמית FLIR E96 ומכשור מתקדם נוסף לאיתור מדויק של כל נזילה בעיר.',
+    subtitle: 'איתור נזילות מקצועי עם מצלמה תרמית',
+    description: 'צוות המומחים שלנו מתמחה באיתור נזילות בכל שכונות מגדל העמק. אנחנו משתמשים בטכנולוגיה המתקדמת ביותר כדי לאתר נזילות בצורה מדויקת ולא הרסנית.',
     image: {
       src: '/images/leak-detection-expert-migdal-haemek.jpg',
       alt: 'מומחה לאיתור נזילות במגדל העמק עם מצלמה תרמית'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'הצלחה באיתור במגדל העמק',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות הגעה לכל מקום בעיר',
-        icon: '⚡'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות בכל שכונות העיר',
-        icon: '🕒'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור נזילות מדויק בכל מגדל העמק'
-      },
-      {
-        title: 'צוות מקצועי מקומי',
-        description: 'מכיר כל פינה במגדל העמק'
-      }
+      'שימוש במצלמה תרמית מתקדמת',
+      'איתור נזילות בקירות ומתחת לריצוף',
+      'שירות מקצועי 24/7',
+      'הגעה מהירה תוך 30 דקות',
+      'צוות מומחים עם 20+ שנות ניסיון',
+      'מחירים הוגנים וללא הפתעות'
+    ],
+    benefits: [
+      'איתור נזילות ללא הרס וקידוחים מיותרים',
+      'חיסכון בזמן וכסף על ידי איתור מדויק של הנזילה',
+      'מניעת נזקי רטיבות ועובש לטווח ארוך',
+      'שקט נפשי עם אחריות מלאה על העבודה'
     ]
   };
 
@@ -236,10 +209,10 @@ export default function MigdalHaemekLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {/* Main Content */}
       <div className="space-y-12">

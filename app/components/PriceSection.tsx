@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 
 export default function PriceSection() {
   const particles = useRef(Array.from({ length: 30 }).map(() => ({
@@ -22,6 +22,44 @@ export default function PriceSection() {
       comprehensiveCheck: false
     }
   });
+
+  // פונקציות לעדכון המחשבון
+  const handleServiceTypeChange = (type: 'residential' | 'commercial') => {
+    setCalculatorState(prev => ({
+      ...prev,
+      serviceType: type
+    }));
+  };
+
+  const handleSizeChange = (size: number) => {
+    setCalculatorState(prev => ({
+      ...prev,
+      propertySize: size
+    }));
+  };
+
+  const handleFeatureToggle = (feature: keyof typeof calculatorState.features) => {
+    setCalculatorState(prev => ({
+      ...prev,
+      features: {
+        ...prev.features,
+        [feature]: !prev.features[feature]
+      }
+    }));
+  };
+
+  const resetCalculator = () => {
+    setCalculatorState({
+      serviceType: 'residential',
+      propertySize: 50,
+      features: {
+        urgent: false,
+        extendedReport: false,
+        videoRecording: false,
+        comprehensiveCheck: false
+      }
+    });
+  };
 
   // פונקציה לחישוב המחיר הבסיסי
   const calculateBasePrice = () => {
@@ -50,46 +88,7 @@ export default function PriceSection() {
     return calculateBasePrice() + calculateSizeAddition() + calculateExtras();
   };
 
-  // פונקציה לעדכון סוג השירות
-  const handleServiceTypeChange = (type: 'residential' | 'commercial') => {
-    setCalculatorState(prev => ({
-      ...prev,
-      serviceType: type
-    }));
-  };
-
-  // פונקציה לעדכון גודל הנכס
-  const handleSizeChange = (size: number) => {
-    setCalculatorState(prev => ({
-      ...prev,
-      propertySize: size
-    }));
-  };
-
-  // פונקציה לעדכון תכונות נוספות
-  const handleFeatureToggle = (feature: keyof typeof calculatorState.features) => {
-    setCalculatorState(prev => ({
-      ...prev,
-      features: {
-        ...prev.features,
-        [feature]: !prev.features[feature]
-      }
-    }));
-  };
-
-  // פונקציה לאיפוס המחשבון
-  const resetCalculator = () => {
-    setCalculatorState({
-      serviceType: 'residential',
-      propertySize: 50,
-      features: {
-        urgent: false,
-        extendedReport: false,
-        videoRecording: false,
-        comprehensiveCheck: false
-      }
-    });
-  };
+  const totalPrice = calculateTotal();
 
   return (
     <section className="py-24 relative">
@@ -153,7 +152,7 @@ export default function PriceSection() {
         </motion.div>
         
         <div className="grid gap-8">
-          {/* 1. חבילות מחיר */}
+          {/* 1. Price Packages */}
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
@@ -254,12 +253,12 @@ export default function PriceSection() {
                       ))}
                     </div>
 
-                    <button className={`w-full py-3 rounded-xl font-bold transition-all duration-300 relative overflow-hidden group-hover:scale-[1.02] ${
-                      plan.isPopular
-                        ? 'bg-gradient-to-r from-blue-600 to-blue-400 text-white shadow-xl shadow-blue-500/25'
-                        : 'bg-gradient-to-r from-gray-50 to-gray-100 text-gray-900 hover:from-blue-50 hover:to-blue-100'
-                    }`}
-                    onClick={() => window.location.href = 'tel:+972527979779'}>
+                    <button className="w-full py-3 rounded-xl font-bold transition-all duration-300 relative overflow-hidden group-hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/25"
+                      onClick={() => {
+                        if (typeof window !== 'undefined') {
+                          window.location.href = 'tel:+972527979779';
+                        }
+                      }}>
                       <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-20 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                       הזמן עכשיו
                     </button>
@@ -289,14 +288,14 @@ export default function PriceSection() {
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-[30px] blur-3xl transform rotate-3"></div>
                 <div className="absolute inset-0 bg-gradient-to-l from-blue-500/20 to-purple-500/20 rounded-[30px] blur-3xl transform -rotate-3"></div>
                 
-                <div className="relative bg-white/80 backdrop-blur-xl rounded-[24px] p-8 shadow-2xl shadow-blue-500/5 border border-gray-200/50">
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-white/80 to-purple-50/50 rounded-[24px]"></div>
+                <div className="relative bg-white/80 backdrop-blur-xl rounded-[30px] p-8 shadow-2xl shadow-blue-500/5 border border-gray-200/50">
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-white/80 to-purple-50/50 rounded-[30px]"></div>
                   
                   <div className="relative">
                     <div className="grid lg:grid-cols-12 gap-8">
                       {/* Calculator Form - Now with Sliders and Interactive Elements */}
                       <div className="lg:col-span-7 space-y-8">
-                        {/* Service Type Selection */}
+                        {/* סוג השירות */}
                         <div className="space-y-4">
                           <label className="block text-lg font-bold text-gray-900">סוג השירות</label>
                           <div className="grid grid-cols-2 gap-4">
@@ -323,7 +322,7 @@ export default function PriceSection() {
                           </div>
                         </div>
 
-                        {/* Property Size Slider */}
+                        {/* גודל הנכס */}
                         <div className="space-y-4">
                           <label className="block text-lg font-bold text-gray-900">גודל הנכס</label>
                           <div className="relative pt-8">
@@ -346,7 +345,7 @@ export default function PriceSection() {
                           </div>
                         </div>
 
-                        {/* Service Features */}
+                        {/* תכונות נוספות */}
                         <div className="space-y-4">
                           <label className="block text-lg font-bold text-gray-900">תכונות נוספות</label>
                           <div className="grid grid-cols-2 gap-4">
@@ -359,11 +358,11 @@ export default function PriceSection() {
                               <div
                                 key={feature.key}
                                 onClick={() => handleFeatureToggle(feature.key as keyof typeof calculatorState.features)}
-                                className={`relative group bg-gradient-to-br ${
+                                className={`relative group p-4 rounded-xl border-2 transition-all duration-300 cursor-pointer ${
                                   calculatorState.features[feature.key as keyof typeof calculatorState.features]
-                                    ? 'from-blue-50 to-blue-100/50 border-blue-200'
-                                    : 'from-gray-50 to-gray-100/50 border-gray-100'
-                                } p-4 rounded-xl border-2 hover:border-blue-200 transition-all duration-300 cursor-pointer`}
+                                    ? 'bg-blue-50 border-blue-400'
+                                    : 'bg-gradient-to-br from-gray-50 to-gray-100/50 border-gray-100 hover:border-blue-200'
+                                }`}
                               >
                                 <div className="absolute inset-0 bg-gradient-to-r from-blue-400/0 to-blue-400/0 group-hover:from-blue-400/5 group-hover:to-indigo-400/5 rounded-xl transition-all duration-500"></div>
                                 <div className="relative flex items-center justify-between">
@@ -392,7 +391,7 @@ export default function PriceSection() {
                         </div>
                       </div>
 
-                      {/* Price Summary - Now with Animation and Better Visualization */}
+                      {/* Price Summary */}
                       <div className="lg:col-span-5">
                         <div className="sticky top-8 space-y-6">
                           <div className="relative overflow-hidden rounded-2xl">
@@ -422,7 +421,6 @@ export default function PriceSection() {
                                   }}
                                 />
                               ))}
-
                             </div>
 
                             {/* Content */}
@@ -467,7 +465,11 @@ export default function PriceSection() {
                           </div>
 
                           <button className="w-full bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-700 hover:to-blue-500 text-white py-4 rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/25 relative overflow-hidden group"
-                          onClick={() => window.location.href = 'tel:+972527979779'}>
+                            onClick={() => {
+                              if (typeof window !== 'undefined') {
+                                window.location.href = 'tel:+972527979779';
+                              }
+                            }}>
                             <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-20 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                             <div className="relative flex items-center justify-center gap-2">
                               <span>הזמן בדיקה</span>
@@ -527,7 +529,7 @@ export default function PriceSection() {
                   className="group relative"
                 >
                   <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-[20px] blur opacity-0 group-hover:opacity-20 transition duration-1000 group-hover:duration-200"></div>
-                  <div className="relative bg-gradient-to-br from-gray-50 to-blue-50/30 rounded-[16px] p-6 border border-gray-100 group-hover:border-blue-200 transition-all duration-300">
+                  <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 text-gray-900 rounded-[16px] p-6 border border-gray-100 group-hover:border-blue-200 transition-all duration-300">
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <h4 className="font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors duration-300">
@@ -538,7 +540,11 @@ export default function PriceSection() {
                       <div className="text-xl font-bold text-blue-600">₪{service.price}</div>
                     </div>
                     <button className="w-full py-2 border-2 border-blue-500 text-blue-600 rounded-xl font-medium transition-all duration-300 relative overflow-hidden group-hover:bg-blue-500 group-hover:text-white"
-                    onClick={() => window.location.href = 'tel:+972527979779'}>
+                      onClick={() => {
+                        if (typeof window !== 'undefined') {
+                          window.location.href = 'tel:+972527979779';
+                        }
+                      }}>
                       <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-20 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                       הזמן שירות
                     </button>
@@ -579,4 +585,4 @@ export default function PriceSection() {
       </div>
     </section>
   );
-} 
+}

@@ -1,50 +1,85 @@
+"use client";
+
 import React from 'react';
 import Image from 'next/image';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
-export const metadata = {
-  title: 'איתור נזילות בחדרה | שירות מקצועי 24/7 | אשף אינסטלציה',
-  description: 'שירות איתור נזילות מקצועי בחדרה והסביבה. צוות מומחים עם ציוד מתקדם: מצלמה טרמית, סיב אופטי ועוד. זיהוי מדויק ומהיר של נזילות מים. התקשרו עכשיו!',
-  keywords: 'איתור נזילות בחדרה, בדיקת נזילות בחדרה, גילוי נזילות בחדרה, תיקון נזילות בחדרה, שירות איתור נזילות, מצלמה טרמית חדרה'
+const serviceInfo: ServiceInfo = {
+  id: 'leak-detection',
+  name: 'איתור נזילות',
+  description: 'שירות איתור נזילות מקצועי בחדרה והסביבה עם ציוד מתקדם: מצלמה טרמית, סיב אופטי ועוד. זיהוי מדויק ומהיר של נזילות מים.',
+  shortDescription: 'איתור נזילות מקצועי בחדרה עם ציוד מתקדם',
+  features: [
+    'שימוש במצלמה טרמית',
+    'ציוד מתקדם לאיתור נזילות',
+    'צוות מקצועי ומיומן',
+    'שירות 24/7',
+    'הגעה מהירה תוך 30 דקות'
+  ],
+  benefits: [
+    'איתור מדויק של נזילות',
+    'מניעת נזקי רטיבות',
+    'חיסכון בעלויות תיקון',
+    'שירות מקצועי ואמין',
+    'אחריות על העבודה'
+  ],
+  images: [
+    {
+      url: '/images/leak-detection-hadera.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'איתור נזילות בחדרה'
+    },
+    {
+      url: '/images/leak-detection-expert.jpg',
+      width: 800,
+      height: 600,
+      alt: 'מומחה איתור נזילות בחדרה'
+    }
+  ],
+  priceRange: '₪₪'
+};
+
+const cityInfo: CityInfo = {
+  id: 'hadera',
+  name: 'חדרה',
+  nameInEnglish: 'Hadera',
+  region: 'מרכז',
+  description: 'חדרה היא עיר במחוז חיפה, ישראל. העיר ממוקמת לחוף הים התיכון, בין נתניה לחיפה.',
+  coordinates: {
+    latitude: 32.4419,
+    longitude: 34.9197
+  }
 };
 
 export default function LeakDetectionHadera() {
   const seoData = {
     title: 'איתור נזילות בחדרה | שירות מקצועי 24/7 | אשף אינסטלציה',
     description: 'שירות איתור נזילות מקצועי בחדרה והסביבה עם ציוד מתקדם: מצלמה טרמית, סיב אופטי ועוד. זיהוי מדויק ומהיר של נזילות מים.',
-    keywords: 'איתור נזילות בחדרה, בדיקת נזילות בחדרה, גילוי נזילות בחדרה, תיקון נזילות בחדרה',
-    ogTitle: 'איתור נזילות בחדרה - שירות מקצועי 24/7',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/hadera',
-    ogDescription: 'שירות איתור נזילות מקצועי בחדרה והסביבה עם ציוד מתקדם',
-    ogImage: '/images/leak-detection-hadera.jpg'
+    keywords: ['איתור נזילות בחדרה', 'בדיקת נזילות בחדרה', 'גילוי נזילות בחדרה', 'תיקון נזילות בחדרה'],
+    openGraph: {
+      title: 'איתור נזילות בחדרה - שירות מקצועי 24/7',
+      description: 'שירות איתור נזילות מקצועי בחדרה והסביבה עם ציוד מתקדם',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/hadera',
+      images: [
+        {
+          url: '/images/leak-detection-hadera.jpg',
+          alt: 'איתור נזילות בחדרה'
+        }
+      ]
+    },
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/hadera'
+    },
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'אשף אינסטלציה - איתור נזילות בחדרה',
-    description: 'שירות איתור נזילות מקצועי בחדרה והסביבה עם ציוד מתקדם',
-    image: '/images/leak-detection-hadera.jpg',
-    telephone: '052-4516082',
-    priceRange: '₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'חדרה',
-      addressRegion: 'ישראל',
-      postalCode: '123456'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.4419,
-      longitude: 34.9197
-    },
-    areaServed: 'חדרה והסביבה',
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '00:00',
-      closes: '23:59'
-    }
+  const mainTitleData = {
+    title: 'איתור נזילות מקצועי בחדרה',
+    subtitle: 'שירות 24/7 בכל חדרה והסביבה',
+    description: 'צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות. הגעה מהירה, שירות מקצועי ומחירים הוגנים.'
   };
 
   const heroData = {
@@ -70,14 +105,15 @@ export default function LeakDetectionHadera() {
       src: '/images/leak-detection-expert.jpg',
       alt: 'מומחה איתור נזילות בחדרה'
     },
-    stats: [
-      { value: '24/7', label: 'זמינות', icon: '⚡' },
-      { value: '30', label: 'דקות הגעה', icon: '🚗' },
-      { value: '100%', label: 'שביעות רצון', icon: '⭐' }
-    ],
     features: [
-      { title: 'מצלמה טרמית', description: 'איתור נזילות נסתרות' },
-      { title: 'סיב אופטי', description: 'צילום צנרת מתקדם' }
+      'מצלמה טרמית לאיתור נזילות נסתרות',
+      'סיב אופטי לצילום צנרת מתקדם'
+    ],
+    benefits: [
+      'זיהוי מדויק של נזילות',
+      'חיסכון בזמן ובעלויות',
+      'מניעת נזקים עתידיים',
+      'פתרון מקצועי ואמין'
     ]
   };
 
@@ -99,10 +135,10 @@ export default function LeakDetectionHadera() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {/* אודות השירות */}
       <section id="about" className="py-20 bg-gradient-to-b from-blue-50 to-white">

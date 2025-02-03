@@ -1,10 +1,39 @@
 "use client";
 
 import React from 'react';
-import LeakDetectionPageTemplate from '@/app/components/plumberlayout';
+import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function ShowerRenovationPage() {
-  // SEO Data
+  const serviceInfo: ServiceInfo = {
+    id: "shower-renovation",
+    name: "שיפוץ חדר מקלחת",
+    description: "שירות מקצועי לשיפוץ ושדרוג חדרי מקלחת ואמבטיה. כולל החלפת אמבטיה, התקנת מקלחון, ריצוף וחיפוי.",
+    shortDescription: "שירותי שיפוץ חדרי מקלחת ואמבטיה מקצועיים בחיפה, קריות והצפון",
+    priceRange: "₪₪₪",
+    images: [
+      {
+        url: "/images/shower-renovation-hero.jpg",
+        alt: "שיפוץ חדר מקלחת מקצועי",
+        width: 1920,
+        height: 1080
+      }
+    ],
+    features: [
+      "תכנון מקצועי של חלל המקלחת",
+      "שימוש בחומרים איכותיים ועמידים",
+      "צוות מנוסה ומיומן",
+      "אחריות מלאה על העבודה"
+    ],
+    benefits: [
+      "שיפור ערך הנכס",
+      "מניעת נזקי רטיבות",
+      "חיסכון בצריכת מים",
+      "שיפור איכות החיים"
+    ]
+  };
+
   const seoData = {
     title: "שיפוץ חדר מקלחת | מומחים לשיפוץ חדרי אמבטיה בצפון",
     description: "שירותי שיפוץ חדרי מקלחת ואמבטיה מקצועיים בחיפה, קריות והצפון. מומחים בהתקנת מקלחונים, אמבטיות, ריצוף וחיפוי. ☎ התקשרו עכשיו לייעוץ חינם",
@@ -30,88 +59,12 @@ export default function ShowerRenovationPage() {
       url: "https://ashaf-d.com/plumbing/shower-renovation",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "שיפוץ חדר מקלחת",
-    "description": "שירות מקצועי לשיפוץ ושדרוג חדרי מקלחת ואמבטיה. כולל החלפת אמבטיה, התקנת מקלחון, ריצוף וחיפוי.",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "אשף האינסטלציה",
-      "image": "/images/logo.png",
-      "telephone": "052-4516082",
-      "priceRange": "₪₪₪",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "חיפה והקריות",
-        "addressRegion": "חיפה",
-        "addressCountry": "IL"
-      }
+      siteName: "אשף האינסטלציה"
     },
-    "areaServed": [
-      {
-        "@type": "City",
-        "name": "חיפה"
-      },
-      {
-        "@type": "City",
-        "name": "קריות"
-      }
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי שיפוץ חדר מקלחת",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "שיפוץ חדר מקלחת מלא",
-            "description": "שיפוץ מקיף הכולל החלפת אמבטיה/מקלחון, ריצוף, חיפוי וצנרת"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "התקנת מקלחון",
-            "description": "התקנה מקצועית של מקלחונים מכל הסוגים"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "החלפת אמבטיה",
-            "description": "החלפת אמבטיה כולל איטום וחיבור לצנרת"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "ריצוף וחיפוי",
-            "description": "ריצוף וחיפוי קירות בחדר המקלחת"
-          }
-        }
-      ]
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "180",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
-  // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "שיפוץ חדר מקלחת מקצועי",
     subtitle: "התמחות בחידוש חדרי אמבטיה",
     description: "שירות מקצועי ואמין לשיפוץ חדר המקלחת שלכם. צוות מנוסה, חומרים איכותיים ואחריות מלאה על כל עבודה.",
@@ -126,8 +79,7 @@ export default function ShowerRenovationPage() {
     ]
   };
 
-  // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לשיפוץ חדרי מקלחת",
     subtitle: "ניסיון של למעלה מ-20 שנה",
     description: "הצוות המקצועי שלנו מתמחה בשיפוץ חדרי מקלחת ואמבטיה, עם דגש על איכות, אסתטיקה ופונקציונליות.",
@@ -135,37 +87,21 @@ export default function ShowerRenovationPage() {
       src: "/images/bathroom-expert.jpg",
       alt: "צוות מומחים לשיפוץ חדר מקלחת"
     },
-    stats: [
-      {
-        value: "20+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "👥"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "תכנון מקצועי",
-        description: "תכנון מדויק של חלל חדר המקלחת"
-      },
-      {
-        title: "חומרים איכותיים",
-        description: "שימוש בחומרים העמידים ביותר"
-      }
+      "תכנון מקצועי של חלל המקלחת",
+      "שימוש בחומרים איכותיים",
+      "צוות מנוסה ומיומן",
+      "עמידה בלוחות זמנים"
+    ],
+    benefits: [
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים",
+      "שירות אדיב ומקצועי",
+      "זמינות גבוהה"
     ]
   };
 
-  // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "overview", label: "למה לשפץ?", href: "#overview" },
     { id: "trends", label: "טרנדים 2024", href: "#trends" },
     { id: "tile-guide", label: "מדריך אריחים", href: "#tile-guide" },
@@ -183,17 +119,15 @@ export default function ShowerRenovationPage() {
     { id: "contact", label: "צור קשר", href: "#contact" }
   ];
 
-  // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "שיפוץ חדר מקלחת מקצועי",
     subtitle: "המומחים לחידוש חדרי אמבטיה",
     description: "אנו מציעים שירות מקיף לשיפוץ חדר המקלחת שלכם, החל מתכנון ועד לביצוע. הצוות המקצועי שלנו ידאג להפוך את חדר המקלחת שלכם למרחב מודרני, יפה ופונקציונלי."
   };
 
   return (
-    <LeakDetectionPageTemplate
+    <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
@@ -1933,6 +1867,6 @@ export default function ShowerRenovationPage() {
           </div>
         </div>
       </section>
-    </LeakDetectionPageTemplate>
+    </PlumberLayout>
   );
 }

@@ -1,107 +1,85 @@
 import PlumberLayout from '@/app/components/plumberlayout';
-import { Metadata } from 'next';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata } from '@/lib/metadata/types';
+
+// Service Info
+const serviceInfo: ServiceInfo = {
+  id: "plumbing-services",
+  name: "שירותי אינסטלציה",
+  description: "שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית. מומחים בתיקון נזילות, החלפת צנרת, פתיחת סתימות ושירותי ביוב. התקשרו עכשיו לייעוץ חינם!",
+  shortDescription: "שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית",
+  features: [
+    "תיקון נזילות מקצועי",
+    "החלפת צנרת",
+    "פתיחת סתימות",
+    "שירותי ביוב",
+    "שירות 24/7",
+    "הגעה מהירה"
+  ],
+  benefits: [
+    "מומחיות וניסיון רב",
+    "זמינות מלאה",
+    "מחירים הוגנים",
+    "אחריות על העבודה",
+    "שירות מקצועי"
+  ],
+  priceRange: "₪₪-₪₪₪",
+  images: [
+    {
+      url: "/images/plumbing-services.jpg",
+      width: 800,
+      height: 600,
+      alt: "שירותי אינסטלציה מקצועיים"
+    }
+  ]
+};
 
 // SEO Metadata
-export const metadata: Metadata = {
+export const metadata = {
   title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה - מומחים בתיקון וחידוש צנרת',
-  description: 'שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית. מומחים בתיקון נזילות, החלפת צנרת, פתיחת סתימות ושירותי ביוב. התקשרו עכשיו לייעוץ חינם!',
-  keywords: ['אינסטלציה', 'שירותי אינסטלציה', 'תיקון נזילות', 'החלפת צנרת', 'פתיחת סתימות', 'שירותי ביוב', 'אינסטלטור מקצועי', 'תיקון צנרת', 'שירות 24/7', 'אינסטלטור בחיפה', 'אינסטלטור בקריות'],
+  description: serviceInfo.description,
+  keywords: [
+    'אינסטלציה',
+    'שירותי אינסטלציה',
+    'תיקון נזילות',
+    'החלפת צנרת',
+    'פתיחת סתימות',
+    'שירותי ביוב',
+    'אינסטלטור מקצועי',
+    'תיקון צנרת',
+    'שירות 24/7',
+    'אינסטלטור בחיפה',
+    'אינסטלטור בקריות'
+  ],
   openGraph: {
     title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה',
-    description: 'שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית. מומחים בתיקון נזילות, החלפת צנרת, פתיחת סתימות ושירותי ביוב.',
-    url: 'https://ashaf-inst.co.il/plumbing',
+    description: serviceInfo.shortDescription,
+    url: 'https://ashaf-d.com/plumbing',
     type: 'website',
     locale: 'he_IL',
     siteName: 'אשף האינסטלציה',
+    images: serviceInfo.images
   },
-};
+  schema: createServiceSchema(serviceInfo)
+} satisfies PageMetadata;
 
 export default function PlumbingPage() {
   // נתונים לתבנית
   const pageData = {
     seoData: {
-      title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה',
-      description: 'שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית. מומחים בתיקון נזילות, החלפת צנרת, פתיחת סתימות ושירותי ביוב.',
-      keywords: ['אינסטלציה', 'שירותי אינסטלציה', 'תיקון נזילות'],
+      title: metadata.title,
+      description: metadata.description,
+      keywords: metadata.keywords,
       openGraph: {
         title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה',
-        description: 'שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית',
-        url: 'https://ashaf-inst.co.il/plumbing',
+        description: serviceInfo.shortDescription || serviceInfo.description, // נוסיף ערך ברירת מחדל
+        url: 'https://ashaf-d.com/plumbing',
         type: 'website',
         locale: 'he_IL',
-        site_name: 'אשף האינסטלציה'
-      }
-    },
-    schemaData: {
-      '@context': 'https://schema.org',
-      '@type': 'PlumbingService',
-      name: 'אשף האינסטלציה',
-      description: 'שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית',
-      image: 'https://ashaf-inst.co.il/images/logo.png',
-      '@id': 'https://ashaf-inst.co.il/plumbing',
-      url: 'https://ashaf-inst.co.il/plumbing',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      provider: {
-        '@type': 'LocalBusiness',
-        name: 'אשף האינסטלציה',
-        image: 'https://ashaf-inst.co.il/images/logo.png',
-        telephone: '052-4516082',
-        priceRange: '₪₪₪',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'חיפה',
-          addressRegion: 'חיפה',
-          addressCountry: 'IL'
-        }
+        siteName: 'אשף האינסטלציה',
+        images: serviceInfo.images
       },
-      areaServed: [
-        {
-          '@type': 'City',
-          name: 'חיפה',
-          sameAs: 'https://he.wikipedia.org/wiki/חיפה'
-        },
-        {
-          '@type': 'City',
-          name: 'קריות',
-          sameAs: 'https://he.wikipedia.org/wiki/הקריות'
-        }
-      ],
-      openingHoursSpecification: {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '00:00',
-        closes: '23:59'
-      },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'שירותי אינסטלציה',
-        itemListElement: [
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'תיקון נזילות',
-              description: 'איתור ותיקון נזילות מקצועי בכל מערכת האינסטלציה'
-            }
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'החלפת צנרת',
-              description: 'החלפת צנרת ישנה בחדשה עם אחריות מלאה'
-            }
-          }
-        ]
-      },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '150',
-        bestRating: '5',
-        worstRating: '1'
-      }
+      schema: metadata.schema
     },
     heroData: {
       title: 'שירותי אינסטלציה מקצועיים',
@@ -124,15 +102,8 @@ export default function PlumbingPage() {
         src: '/images/plumbing-expert.jpg',
         alt: 'צוות המומחים שלנו'
       },
-      stats: [
-        { value: '15+', label: 'שנות ניסיון', icon: '🏆' },
-        { value: '1000+', label: 'לקוחות מרוצים', icon: '😊' },
-        { value: '24/7', label: 'זמינות', icon: '⚡' }
-      ],
-      features: [
-        { title: 'מקצועיות', description: 'צוות מוסמך ומקצועי' },
-        { title: 'אמינות', description: 'שירות אמין ומהיר' }
-      ]
+      features: serviceInfo.features,
+      benefits: serviceInfo.benefits
     },
     navigationData: [
       { id: 'services', label: 'שירותים מובילים', href: '#services' },

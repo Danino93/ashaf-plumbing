@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -26,107 +28,79 @@ const listItem = {
 };
 
 export default function BinyaminaLeakDetectionPage() {
-  // SEO Data - מותאם לכל הווריאציות של חיפוש בבנימינה
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בבנימינה. מומחים לאיתור נזילות בקירות ומתחת לריצוף עם מצלמה תרמית FLIR מתקדמת.',
+    shortDescription: 'איתור מדויק של נזילות מים בבנימינה',
+    features: [
+      'איתור נזילות בקירות',
+      'גילוי נזילות תת רצפתי',
+      'שימוש במצלמה תרמית',
+      'איתור נזילות בצנרת',
+      'בדיקת נזילות ללא הרס',
+      'שירות מקצועי 24/7'
+    ],
+    benefits: [
+      'הגעה תוך 30 דקות',
+      'מחירים הוגנים',
+      '20 שנות ניסיון',
+      'ציוד מתקדם'
+    ],
+    images: [
+      {
+        url: '/images/leak-detection-binyamina.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בבנימינה'
+      }
+    ],
+    priceRange: '₪₪-₪₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'binyamina',
+    name: 'בנימינה',
+    nameInEnglish: 'Binyamina',
+    region: 'חוף הכרמל',
+    description: 'בנימינה היא מושבה במועצה המקומית בנימינה-גבעת עדה, הידועה באיכות החיים הגבוהה ובתשתיות העירוניות המתקדמות',
+    coordinates: {
+      latitude: 32.5145,
+      longitude: 34.9511
+    }
+  };
+
   const seoData = {
     title: 'איתור נזילות בבנימינה | שירות מקצועי 24/7 | אשף האינסטלציה',
     description: 'מומחים לאיתור נזילות בבנימינה ✓ שירות מקצועי עם מצלמה תרמית ✓ איתור נזילה בבנימינה ללא הרס ✓ מחירים הוגנים ✓ הגעה תוך 30 דקות ✓ מומחים לאיתור נזילות מים בבנימינה',
-    keywords: 'איתור נזילות בבנימינה, איתור נזילה בבנימינה, מאתר נזילות בבנימינה, איתור נזילות מים בבנימינה, חברת איתור נזילות בבנימינה, שירות איתור נזילות בבנימינה, בדיקת נזילות בבנימינה, איתור נזילות בקירות בבנימינה, מצלמה טרמית בבנימינה, איתור נזילה מתחת לריצוף בבנימינה',
-    ogTitle: 'שירות איתור נזילות מקצועי בבנימינה | מצלמה תרמית | אשף האינסטלציה',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בבנימינה והסביבה. מומחים לאיתור נזילות בקירות ומתחת לריצוף עם מצלמה תרמית. הגעה מהירה 24/7 לכל מקום בבנימינה.',
-    ogImage: '/images/binyamina-leak-detection.jpg'
-  };
-
-  // Schema.org Data - מותאם לבנימינה
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'אשף האינסטלציה - איתור נזילות בבנימינה',
-    description: 'שירות מקצועי לאיתור נזילות בבנימינה. מומחים לאיתור נזילות בקירות ומתחת לריצוף עם מצלמה תרמית FLIR מתקדמת.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/binyamina',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'בנימינה',
-      addressLocality: 'בנימינה',
-      addressRegion: 'חוף הכרמל',
-      postalCode: '3050000',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.5145,
-      longitude: 34.9511
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'בנימינה-גבעת עדה',
-      sameAs: 'https://he.wikipedia.org/wiki/בנימינה-גבעת_עדה'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday'
-      ],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בבנימינה',
-      itemListElement: [
+    keywords: ['איתור נזילות בבנימינה', 'איתור נזילה בבנימינה', 'מאתר נזילות בבנימינה', 'איתור נזילות מים בבנימינה', 'חברת איתור נזילות בבנימינה', 'שירות איתור נזילות בבנימינה', 'בדיקת נזילות בבנימינה', 'איתור נזילות בקירות בבנימינה', 'מצלמה טרמית בבנימינה', 'איתור נזילה מתחת לריצוף בבנימינה'],
+    openGraph: {
+      title: 'שירות איתור נזילות מקצועי בבנימינה | מצלמה תרמית | אשף האינסטלציה',
+      description: 'שירות מקצועי לאיתור נזילות בבנימינה והסביבה. מומחים לאיתור נזילות בקירות ומתחת לריצוף עם מצלמה תרמית. הגעה מהירה 24/7 לכל מקום בבנימינה.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/binyamina',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית בבנימינה',
-            description: 'איתור מדויק של נזילות באמצעות מצלמה תרמית FLIR מתקדמת בבנימינה'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף בבנימינה',
-            description: 'איתור נזילות מקצועי מתחת לריצוף ללא הרס בבנימינה'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות בקירות בבנימינה',
-            description: 'איתור נזילות בקירות ללא הרס בבנימינה'
-          }
+          url: '/images/leak-detection-binyamina.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'איתור נזילות בבנימינה'
         }
       ]
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'רון כהן'
-      },
-      reviewBody: 'שירות מעולה! הגיעו תוך 20 דקות לבנימינה ואיתרו את הנזילה במהירות. ממליץ בחום על השירות המקצועי!'
+    other: {
+      'format-detection': 'telephone=yes',
+      'revisit-after': '7 days'
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '89',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות בבנימינה',
+    subtitle: 'שירות מקצועי ואמין לאיתור נזילות',
+    description: 'צוות המומחים שלנו בבנימינה מספק שירות מקצועי לאיתור נזילות בבתים, בניינים ועסקים. אנו משתמשים בטכנולוגיה המתקדמת ביותר לאיתור מדויק של נזילות.'
   };
 
   // Hero Section Data - ממוקד בבנימינה
@@ -155,32 +129,21 @@ export default function BinyaminaLeakDetectionPage() {
       src: '/images/leak-detection-expert.jpg',
       alt: 'מומחה לאיתור נזילות בבנימינה עם מצלמה תרמית'
     },
-    stats: [
-      {
-        value: '30',
-        label: 'דקות הגעה לבנימינה',
-        icon: '⚡'
-      },
-      {
-        value: '98%',
-        label: 'הצלחה באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות בבנימינה',
-        icon: '🕒'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור נזילות מדויק ללא הרס בבנימינה'
-      },
-      {
-        title: 'צוות מקצועי',
-        description: 'מומחים עם ניסיון רב בבנימינה'
-      }
+      'מצלמה תרמית מתקדמת',
+      'גלאי רטיבות דיגיטליים',
+      'ציוד אקוסטי חדיש',
+      'מערכת סיבים אופטיים',
+      'ציוד לאיתור נזילות גז',
+      'מכשור לבדיקת לחץ מים'
+    ],
+    benefits: [
+      'דיוק מרבי באיתור',
+      'הגעה תוך 30 דקות',
+      'זמינות 24/7',
+      'שירות מקצועי',
+      'מחירים הוגנים',
+      'אחריות מלאה'
     ]
   };
 
@@ -204,10 +167,10 @@ export default function BinyaminaLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       <div className="prose max-w-none">
         <motion.div 

@@ -1,11 +1,9 @@
 'use client';
 
+import React from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
-import Header from '../components/Header';
 import Image from "next/image";
-import BotAndCall from '@/app/components/BotAndCall';
-import Footer from '@/app/components/Footer';
 import Link from 'next/link';
 import ErrorBoundary from '@/app/components/ErrorBoundary';
 import DarkGradientLayout from '@/app/components/layouts/DarkGradientLayout';
@@ -795,7 +793,6 @@ export default function Gallery() {
             </div>
           </section>
 
-          <BotAndCall />
           <BlogPage />
         </div>
       </DarkGradientLayout>

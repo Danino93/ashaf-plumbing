@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function SealingLeakPage() {
   // SEO Data
@@ -11,41 +13,77 @@ export default function SealingLeakPage() {
     title: 'איתור נזילות מבעיות איטום | איתור רטיבות בקירות וגגות | אשף האינסטלציה',
     description: 'מומחים באיתור נזילות ורטיבות מבעיות איטום בקירות, גגות ומרתפים. שימוש במצלמה תרמית לאיתור מוקדי רטיבות ✓ פתרונות איטום מקצועיים ✓ 20 שנות ניסיון',
     keywords: 'איתור נזילות מאיטום, איתור רטיבות בקירות, בעיות איטום בגג, נזילות מבעיות איטום, רטיבות בקירות חיצוניים, איתור נזילות בגג, רטיבות במרתף, בדיקת איטום',
-    ogTitle: 'איתור נזילות מבעיות איטום | פתרונות לרטיבות בקירות וגגות',
-    ogUrl: 'https://ashaf-d.com/leak-detection/sealing-leak',
-    ogDescription: 'שירות מקצועי לאיתור נזילות ורטיבות מבעיות איטום. מומחים באיתור מוקדי רטיבות בקירות, גגות ומרתפים עם ציוד מתקדם ✓ פתרונות איטום מקיפים',
-    ogImage: '/images/sealing-leak-detection.jpg'
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/sealing-leak',
+    openGraph: {
+      title: 'איתור נזילות מבעיות איטום | פתרונות לרטיבות בקירות וגגות',
+      url: 'https://ashaf-d.com/leak-detection/sealing-leak',
+      description: 'שירות מקצועי לאיתור נזילות ורטיבות מבעיות איטום. מומחים באיתור מוקדי רטיבות בקירות, גגות ומרתפים עם ציוד מתקדם ✓ פתרונות איטום מקיפים',
+      image: 'https://ashaf-d.com/images/sealing-leak-detection.jpg'
+    }
   };
 
-  // Schema.org Data
-  const schemaData = {
-    name: 'איתור נזילות מבעיות איטום - אשף האינסטלציה',
+  // Service Info
+  const serviceInfo = {
+    id: 'sealing-leak-detection',
+    name: 'איתור נזילות מבעיות איטום',
     description: 'שירות מקצועי לאיתור נזילות ורטיבות הנובעות מבעיות איטום. מומחים באיתור מוקדי רטיבות בקירות, גגות ומרתפים.',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'צפון'
+    shortDescription: 'איתור מקצועי של נזילות ורטיבות מבעיות איטום',
+    features: [
+      'איתור מוקדי רטיבות',
+      'בדיקת איטום מקיפה',
+      'צילום תרמי מתקדם',
+      'פתרונות איטום מקצועיים'
+    ],
+    benefits: [
+      'מניעת נזקי רטיבות',
+      'חיסכון בעלויות תיקון',
+      'פתרון מהיר ומקצועי',
+      'מניעת נזקים עתידיים'
+    ],
+    equipment: [
+      'מצלמה תרמית',
+      'גלאי לחות מתקדם',
+      'ציוד בדיקת איטום'
+    ],
+    images: [
+      {
+        url: 'https://ashaf-insta.co.il/images/sealing-leak-detection.jpg',
+        alt: 'איתור נזילות מבעיות איטום',
+        width: 1200,
+        height: 800
       }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  // City Info
+  const cityInfo = {
+    id: 'haifa',
+    name: 'חיפה והצפון',
+    nameInEnglish: 'Haifa and the North',
+    region: 'צפון',
+    description: 'שירות איתור נזילות מבעיות איטום בחיפה והסביבה, כולל הקריות, עכו, והגליל המערבי',
+    coordinates: {
+      lat: 32.794044,
+      lng: 34.989571
     },
-    areaServed: 'צפון והמרכז',
-    offers: [
-      {
-        name: 'איתור נזילות ובעיות איטום',
-        description: 'שירות מקיף לאיתור מוקדי רטיבות ובעיות איטום'
-      },
-      {
-        name: 'בדיקת איטום מקצועית',
-        description: 'בדיקת איטום מקיפה ואיתור כשלי איטום'
-      }
+    neighborhoods: [
+      'הדר',
+      'כרמל',
+      'נווה שאנן',
+      'קריית חיים',
+      'קריית ים'
+    ],
+    nearbyAreas: [
+      'קריות',
+      'עכו',
+      'טירת הכרמל',
+      'נשר'
     ]
   };
 
-  // Hero Section Data
-  const heroData = {
+  // Main Title Data
+  const mainTitleData = {
     title: 'איתור נזילות מבעיות איטום',
     subtitle: 'מומחים באיתור רטיבות בקירות וגגות',
     description: 'שירות מקצועי לאיתור נזילות ורטיבות הנובעות מבעיות איטום. צוות מומחים עם ציוד מתקדם לאיתור מדויק של מוקדי רטיבות וכשלי איטום בקירות, גגות ומרתפים.',
@@ -69,32 +107,15 @@ export default function SealingLeakPage() {
       src: '/images/sealing-expert.jpg',
       alt: 'מומחה לאיתור נזילות מבעיות איטום'
     },
-    stats: [
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      },
-      {
-        value: '98%',
-        label: 'הצלחה באיתור',
-        icon: '📈'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות',
-        icon: '⚡'
-      }
-    ],
     features: [
-      {
-        title: 'איתור מדויק',
-        description: 'זיהוי מוקדי רטיבות ובעיות איטום'
-      },
-      {
-        title: 'פתרונות מקיפים',
-        description: 'טיפול מקצועי בבעיות איטום'
-      }
+      'איתור מדויק של נזילות',
+      'שימוש בטכנולוגיה מתקדמת',
+      'צוות מקצועי ומנוסה'
+    ],
+    benefits: [
+      'מניעת נזקי רטיבות',
+      'חיסכון בעלויות',
+      'פתרון מהיר ומקצועי'
     ]
   };
 
@@ -116,8 +137,8 @@ export default function SealingLeakPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
-      heroData={heroData}
+      mainTitleData={mainTitleData}
+      heroData={mainTitleData}
       expertData={expertData}
       navigationData={navigationData}
     >

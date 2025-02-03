@@ -4,63 +4,89 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { ServiceInfo, CityInfo, PageMetadata, LeakDetectionLayoutProps } from '@/lib/metadata/types';
+import { createServiceSchema } from '@/lib/metadata/schemas';
 
 export default function BathBlockagePage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: 'bath-blockage',
+    name: "פתיחת סתימה באמבטיה",
+    description: "שירות מקצועי לפתיחת סתימות באמבטיה עם זמינות 24/7, הגעה מהירה ואחריות מלאה",
+    shortDescription: "פתיחת סתימות באמבטיה באופן מקצועי",
+    features: [
+      "צוות מקצועי ומנוסה",
+      "ציוד מתקדם לאיתור ופתיחת סתימות",
+      "שירות מהיר ואדיב",
+      "מחירים הוגנים",
+      "אחריות על כל עבודה"
+    ],
+    benefits: [
+      "הגעה מהירה תוך 30 דקות",
+      "זמינות 24/7",
+      "שירות מקצועי ואמין",
+      "מחירים ללא תחרות",
+      "אחריות מלאה"
+    ],
+    equipment: [
+      "קפיץ אינסטלציה חשמלי",
+      "מצלמת צנרת",
+      "ציוד לחץ מים מתקדם",
+      "כלים מקצועיים"
+    ],
+    images: [{
+      url: "/images/bath-blockage-service.jpg",
+      width: 1200,
+      height: 630,
+      alt: "שירות פתיחת סתימות באמבטיה"
+    }],
+    relatedServices: ['shower-blockage', 'sink-blockage', 'toilet-blockage'],
+    priceRange: "₪₪-₪₪₪"
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: 'haifa',
+    name: "חיפה והקריות",
+    nameInEnglish: "Haifa",
+    region: "חיפה",
+    description: "שירותי אינסטלציה מקצועיים באזור חיפה והקריות",
+    coordinates: {
+      latitude: 32.794044,
+      longitude: 34.989571
+    },
+    neighborhoods: ["הדר", "כרמל", "נווה שאנן", "קריית חיים"],
+    nearbyAreas: ["קריות", "טירת כרמל", "נשר"]
+  };
+
   // SEO Data
   const seoData = {
     title: "פתיחת סתימה באמבטיה | שירות מקצועי 24/7 | אשף האינסטלציה",
     description: "שירות מקצועי לפתיחת סתימות באמבטיה ✓ זמינות 24/7 ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ צוות מקצועי ומנוסה ✓ אחריות מלאה על כל עבודה",
-    keywords: ["פתיחת סתימה באמבטיה", "שחרור סתימה באמבטיה", "אינסטלטור מקצועי", "פתיחת סתימות", "תיקון סתימה באמבטיה", "שירותי אינסטלציה"],
-    ogTitle: "פתיחת סתימה באמבטיה - שירות מקצועי 24/7",
-    ogDescription: "שירות מקצועי ומהיר לפתיחת סתימות באמבטיה. צוות מומחים, זמינות 24/7, הגעה מהירה ומחירים הוגנים.",
-    ogImage: "/images/bath-blockage-service.jpg",
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "פתיחת סתימה באמבטיה",
-    description: "שירות מקצועי לפתיחת סתימות באמבטיה עם זמינות 24/7, הגעה מהירה ואחריות מלאה",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.google.com/maps/place/Haifa"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.google.com/maps/place/Krayot"
-      }
+    keywords: [
+      "פתיחת סתימה באמבטיה",
+      "שחרור סתימה באמבטיה",
+      "אינסטלטור מקצועי",
+      "פתיחת סתימות",
+      "תיקון סתימה באמבטיה",
+      "שירותי אינסטלציה"
     ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי פתיחת סתימות באמבטיה",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "פתיחת סתימה באמבטיה",
-            description: "שירות מקצועי לפתיחת סתימות באמבטיה כולל אחריות"
-          }
-        }
-      ]
-    }
+    openGraph: {
+      title: "פתיחת סתימה באמבטיה - שירות מקצועי 24/7",
+      description: "צריכים לפתוח סתימה באמבטיה? אשף האינסטלציה מספק שירות מקצועי 24/7 עם הגעה מהירה והתחייבות למחיר הוגן. התקשרו עכשיו!",
+      url: "https://ashaf-d.com/plumbing/blockages/bath",
+      type: "website",
+      locale: "he_IL",
+      site_name: "אשף האינסטלציה",
+      images: [{
+        url: "/images/bath-blockage-hero.jpg",
+        width: 1920,
+        height: 1080,
+        alt: "פתיחת סתימה באמבטיה - שירות מקצועי"
+      }]
+    },
+    canonicalUrl: "https://ashaf-d.com/plumbing/blockages/bath",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -89,40 +115,19 @@ export default function BathBlockagePage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מטפל בסתימה באמבטיה"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "⭐"
-      },
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "👥"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך עם ניסיון רב בפתיחת סתימות"
-      },
-      {
-        title: "טכנולוגיה מתקדמת",
-        description: "שימוש בציוד החדיש ביותר לאיתור ופתיחת סתימות"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה תוך 30 דקות לכל מקום בחיפה והקריות"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל עבודה שמבוצעת"
-      }
+      "צוות מקצועי ומנוסה",
+      "ציוד מתקדם לאיתור ופתיחת סתימות",
+      "שירות מהיר ואדיב",
+      "מחירים הוגנים",
+      "אחריות על כל עבודה"
+    ],
+    benefits: [
+      "הגעה מהירה תוך 30 דקות",
+      "זמינות 24/7",
+      "שירות מקצועי ואמין",
+      "מחירים ללא תחרות",
+      "אחריות מלאה"
     ]
   };
 
@@ -152,7 +157,6 @@ export default function BathBlockagePage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

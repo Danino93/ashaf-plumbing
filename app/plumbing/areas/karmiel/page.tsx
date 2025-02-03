@@ -1,86 +1,70 @@
 "use client";
 
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function KarmielPlumberPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "plumber-karmiel",
+    name: "אינסטלטור בכרמיאל",
+    description: "שירותי אינסטלציה מקצועיים בכרמיאל והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, התקנת צנרת ושירותי ביוב. זמינות 24/7.",
+    features: [
+      "פתיחת סתימות",
+      "תיקון נזילות",
+      "התקנת צנרת",
+      "שירותי ביוב"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "אחריות מלאה"
+    ],
+    images: [{
+      url: "/images/plumber-karmiel-hero.jpg",
+      width: 1200,
+      height: 800,
+      alt: "אינסטלטור מקצועי בכרמיאל בעבודה"
+    }],
+    priceRange: "₪₪-₪₪₪"
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: "karmiel",
+    name: "כרמיאל",
+    nameInEnglish: "Karmiel",
+    region: "צפון",
+    description: "כרמיאל היא עיר במחוז הצפון של ישראל, הממוקמת בלב הגליל התחתון. העיר מציעה שירותי אינסטלציה מקצועיים לתושביה.",
+    coordinates: {
+      latitude: 32.9186,
+      longitude: 35.2957
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: "אינסטלטור בכרמיאל | שירות 24/7 | אשף האינסטלציה",
     description: "אינסטלטור מקצועי בכרמיאל - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. ☎ 052-4516082",
     keywords: "אינסטלטור בכרמיאל, שירותי אינסטלציה בכרמיאל, אינסטלטור מקצועי בכרמיאל, פתיחת סתימות בכרמיאל, תיקון נזילות בכרמיאל",
-    ogTitle: "אינסטלטור בכרמיאל - שירות מקצועי 24/7 | אשף האינסטלציה",
-    ogDescription: "שירותי אינסטלציה מקצועיים בכרמיאל והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
-    ogImage: "/images/plumber-karmiel-hero.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - אינסטלטור בכרמיאל",
-    "description": "שירותי אינסטלציה מקצועיים בכרמיאל והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, התקנת צנרת ושירותי ביוב. זמינות 24/7.",
-    "url": "https://ashaf-d.com/plumbing/areas/karmiel",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪-₪₪₪",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "כרמיאל",
-      "addressRegion": "צפון",
-      "addressCountry": "IL"
+    openGraph: {
+      title: "אינסטלטור בכרמיאל - שירות מקצועי 24/7 | אשף האינסטלציה",
+      description: "שירותי אינסטלציה מקצועיים בכרמיאל והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      url: "https://ashaf-d.com/plumbing/areas/karmiel",
+      type: "website",
+      locale: "he_IL",
+      site_name: "אשף האינסטלציה",
+      images: [{
+        url: "/images/plumber-karmiel-hero.jpg",
+        width: 1200,
+        height: 800,
+        alt: "אינסטלטור מקצועי בכרמיאל בעבודה"
+      }]
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.9186,
-      "longitude": 35.2957
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "כרמיאל",
-      "sameAs": "https://he.wikipedia.org/wiki/כרמיאל"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה בכרמיאל",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בכרמיאל",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון נזילות בכרמיאל",
-            "description": "איתור ותיקון נזילות מים בצנרת הבית והמבנה"
-          }
-        }
-      ]
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: "https://ashaf-d.com/plumbing/areas/karmiel",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -109,32 +93,17 @@ export default function KarmielPlumberPage() {
       src: "/images/plumber-karmiel-expert.jpg",
       alt: "צוות האינסטלטורים המקצועי שלנו בכרמיאל"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "פתיחת סתימות",
-        description: "טיפול מקצועי בסתימות בכיורים, אסלות וביוב"
-      },
-      {
-        title: "תיקון נזילות",
-        description: "איתור ותיקון נזילות בצנרת הבית"
-      }
+      "פתיחת סתימות",
+      "תיקון נזילות",
+      "התקנת צנרת",
+      "שירותי ביוב"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "אחריות מלאה"
     ]
   };
 
@@ -163,7 +132,6 @@ export default function KarmielPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

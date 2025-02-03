@@ -1,4 +1,6 @@
 import { Metadata } from 'next';
+import { generateMetadata } from '@/lib/metadata/generators';
+import { BUSINESS_INFO } from '@/lib/metadata/constants';
 
 // הוספת סכמה של Schema.org
 const businessSchema = {
@@ -33,31 +35,25 @@ const businessSchema = {
   ]
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateMetadata({
   title: 'אשף האינסטלציה - שירותי אינסטלציה מקצועיים 24/7 בפריסה ארצית',
   description: 'שירותי אינסטלציה מקצועיים בפריסה ארצית. מומחים באיתור נזילות, פתיחת סתימות, תיקוני צנרת והתקנות. ✓ זמינות 24/7 ✓ הגעה תוך שעה ✓ מחירים הוגנים ✓ אחריות מלאה',
-  keywords: 'אינסטלטור מקצועי, שירותי אינסטלציה, איתור נזילות, פתיחת סתימות, תיקון צנרת, התקנת דוד שמש, שרברב מומלץ, אינסטלטור בצפון, אינסטלטור במרכז',
-  openGraph: {
-    title: 'אשף האינסטלציה - שירותי אינסטלציה מקצועיים 24/7',
-    description: 'שירותי אינסטלציה מקצועיים בפריסה ארצית. צוות מומחים זמין 24/7 לכל שירותי האינסטלציה. הגעה מהירה, מחירים הוגנים ואחריות מלאה.',
-    url: 'https://ashaf-d.com',
-    siteName: 'אשף האינסטלציה',
-    images: [
-      {
-        url: '/images/plumber-hero.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'אשף האינסטלציה - שירותי אינסטלציה מקצועיים',
-      }
-    ],
-    locale: 'he_IL',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'אשף האינסטלציה - שירותי אינסטלציה מקצועיים',
-    description: 'שירותי אינסטלציה מקצועיים בפריסה ארצית. צוות מומחים זמין 24/7.',
-    images: ['/images/plumber-hero.jpg'],
+  keywords: [
+    'אינסטלטור מקצועי',
+    'שירותי אינסטלציה',
+    'איתור נזילות',
+    'פתיחת סתימות',
+    'תיקון צנרת',
+    'התקנת דוד שמש',
+    'שרברב מומלץ',
+    'אינסטלטור בצפון',
+    'אינסטלטור במרכז'
+  ],
+  images: BUSINESS_INFO.images,
+  canonical: 'https://ashaf-d.com',
+  alternates: {
+    canonical: 'https://ashaf-d.com',
+    
   },
   robots: {
     index: true,
@@ -67,37 +63,10 @@ export const metadata: Metadata = {
       follow: true,
       'max-video-preview': -1,
       'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  verification: {
-    google: 'YOUR-GOOGLE-VERIFICATION-ID',
-  },
-  alternates: {
-    canonical: 'https://ashaf-d.com',
-    languages: {
-      'en-US': 'https://ashaf-d.com/en',
-      'ar': 'https://ashaf-d.com/ar',
-      'ru': 'https://ashaf-d.com/ru',
-    },
-  },
-  authors: [{ name: 'אשף האינסטלציה', url: 'https://ashaf-d.com/about' }],
-  creator: 'אשף האינסטלציה',
-  publisher: 'אשף האינסטלציה',
-  formatDetection: {
-    telephone: true,
-    date: true,
-    address: true,
-    email: true,
+      'max-snippet': -1
+    }
   },
   other: {
-    'theme-color': '#1e3a8a',
-    'apple-mobile-web-app-capable': 'yes',
-    'apple-mobile-web-app-title': 'אשף האינסטלציה',
-    'format-detection': 'telephone=yes',
-    'revisit-after': '7 days',
-    'msapplication-TileColor': '#1e3a8a',
-    'msapplication-config': '/browserconfig.xml',
-    'schema-org': JSON.stringify(businessSchema)
+    'google-site-verification': 'YOUR-GOOGLE-VERIFICATION-ID'
   }
-}; 
+}); 

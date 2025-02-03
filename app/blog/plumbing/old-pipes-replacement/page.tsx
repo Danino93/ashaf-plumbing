@@ -3,7 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import { serialize } from 'next-mdx-remote/serialize'
 import DarkGradientLayout from '@/app/components/layouts/DarkGradientLayout'
-import MDXArticle from '@/app/components/MDXArticle'
+import MDXArticleWrapper from './MDXArticleWrapper'
 
 export default async function ArticlePage() {
   const mdxFilePath = path.join(process.cwd(), 'app/blog/plumbing/old-pipes-replacement.mdx')
@@ -44,8 +44,9 @@ export default async function ArticlePage() {
       description="מאמרים מקצועיים בתחום האינסטלציה והשיפוצים"
     >
       <div className="min-h-screen">
-        <MDXArticle 
+        <MDXArticleWrapper 
           source={mdxSource} 
+          frontmatter={frontmatter}
           navigation={navigation}
         />
       </div>

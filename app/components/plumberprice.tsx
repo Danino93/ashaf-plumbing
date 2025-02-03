@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 
 export default function PlumberPrice() {
   const particles = useRef(Array.from({ length: 30 }).map(() => ({
@@ -214,12 +214,14 @@ export default function PlumberPrice() {
                       ))}
                     </div>
 
-                    <button className={`w-full py-3 rounded-xl font-bold transition-all duration-300 relative overflow-hidden group-hover:scale-[1.02] ${
-                      plan.isPopular
-                        ? 'bg-gradient-to-r from-blue-600 to-blue-400 text-white shadow-xl shadow-blue-500/25'
-                        : 'bg-gradient-to-r from-gray-50 to-gray-100 text-gray-900 hover:from-blue-50 hover:to-blue-100'
-                    }`}
-                    onClick={() => window.location.href = 'tel:0524516082'}>
+                    <button 
+                      className={`w-full py-3 rounded-xl font-bold transition-all duration-300 relative overflow-hidden group-hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/25`}
+                      onClick={() => {
+                        if (typeof window !== 'undefined') {
+                          window.location.href = 'tel:0524516082';
+                        }
+                      }}
+                    >
                       <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-20 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                       חייג עכשיו
                     </button>
@@ -249,8 +251,8 @@ export default function PlumberPrice() {
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-[30px] blur-3xl transform rotate-3"></div>
                 <div className="absolute inset-0 bg-gradient-to-l from-blue-500/20 to-purple-500/20 rounded-[30px] blur-3xl transform -rotate-3"></div>
                 
-                <div className="relative bg-white/80 backdrop-blur-xl rounded-[24px] p-8 shadow-2xl shadow-blue-500/5 border border-gray-200/50">
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-white/80 to-purple-50/50 rounded-[24px]"></div>
+                <div className="relative bg-white/80 backdrop-blur-xl rounded-[30px] p-8 shadow-2xl shadow-blue-500/5 border border-gray-200/50">
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-white/80 to-purple-50/50 rounded-[30px]"></div>
                   
                   <div className="relative">
                     <div className="grid lg:grid-cols-12 gap-8">
@@ -419,15 +421,16 @@ export default function PlumberPrice() {
                             </div>
                           </div>
 
-                          <button className="w-full bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-700 hover:to-blue-500 text-white py-4 rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/25 relative overflow-hidden group"
-                          onClick={() => window.location.href = 'tel:0524516082'}>
+                          <button 
+                            className="w-full bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-700 hover:to-blue-500 text-white py-4 rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/25 relative overflow-hidden group"
+                            onClick={() => {
+                              if (typeof window !== 'undefined') {
+                                window.location.href = 'tel:0524516082';
+                              }
+                            }}
+                          >
                             <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-20 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
-                            <div className="relative flex items-center justify-center gap-2">
-                              <span>חייג עכשיו</span>
-                              <svg className="w-5 h-5 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                              </svg>
-                            </div>
+                            חייג עכשיו
                           </button>
 
                           <div className="text-center">
@@ -480,18 +483,24 @@ export default function PlumberPrice() {
                   className="group relative"
                 >
                   <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-[20px] blur opacity-0 group-hover:opacity-20 transition duration-1000 group-hover:duration-200"></div>
-                  <div className="relative bg-gradient-to-br from-gray-50 to-blue-50/30 rounded-[16px] p-6 border border-gray-100 group-hover:border-blue-200 transition-all duration-300">
+                  <div className="relative bg-gradient-to-br from-gray-50 to-gray-100 text-gray-900 rounded-[16px] p-6 border border-gray-100 group-hover:border-blue-200 transition-all duration-300">
                     <div className="flex justify-between items-start mb-4">
                       <div>
-                        <h4 className="font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors duration-300">
+                        <h4 className="font-bold mb-1 group-hover:text-blue-600 transition-colors duration-300">
                           {service.service}
                         </h4>
-                        <p className="text-gray-600 text-sm">{service.description}</p>
+                        <p className="text-sm text-gray-600">{service.description}</p>
                       </div>
                       <div className="text-xl font-bold text-blue-600">₪{service.price}</div>
                     </div>
-                    <button className="w-full py-2 border-2 border-blue-500 text-blue-600 rounded-xl font-medium transition-all duration-300 relative overflow-hidden group-hover:bg-blue-500 group-hover:text-white"
-                    onClick={() => window.location.href = 'tel:0524516082'}>
+                    <button 
+                      className="w-full py-2 border-2 border-blue-500 text-blue-600 rounded-xl font-medium transition-all duration-300 relative overflow-hidden group-hover:bg-blue-500 group-hover:text-white"
+                      onClick={() => {
+                        if (typeof window !== 'undefined') {
+                          window.location.href = 'tel:0524516082';
+                        }
+                      }}
+                    >
                       <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-20 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                       חייג עכשיו
                     </button>
@@ -514,7 +523,7 @@ export default function PlumberPrice() {
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
-                      המחירים הינם מחושבים לפי מחירי שוק כלליים ויכולים להישתנות בהתאם לנסיבות
+                    המחירים הינם מחושבים לפי מחירי שוק כלליים ויכולים להישתנות בהתאם לנסיבות
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>

@@ -511,150 +511,72 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                       <div className="relative">
                         <div className="max-h-[440px] overflow-y-auto custom-scrollbar">
                           {plumbingServices.map((service, index) => (
-                            <motion.div
-                              key={index}
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: 1 }}
-                              transition={{ delay: index * 0.05 }}
-                              onMouseEnter={() => service.hasNestedMenu && setActiveNestedDropdown(service.nestedKey)}
-                              onMouseLeave={() => setActiveNestedDropdown(null)}
-                              className="relative"
-                            >
+                            <div key={index}>
                               {service.isDropdownToggle ? (
                                 <button 
                                   onClick={() => setActiveProblemsDropdown(!activeProblemsDropdown)}
-                                  className="w-full block px-5 py-3 text-gray-600 transition-all duration-300 relative overflow-hidden group"
+                                  className="w-full block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors text-right flex items-center justify-between"
                                 >
-                                  <motion.div
-                                    className="absolute inset-0 bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50 opacity-0 group-hover:opacity-100 transition-all duration-300"
-                                    initial={false}
-                                    animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
-                                    transition={{ duration: 3, repeat: Infinity }}
-                                  />
-                                  <div className="relative flex items-center justify-between gap-3">
-                                    <div className="flex items-center gap-3">
-                                      <motion.div 
-                                        className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
-                                      />
-                                      <span className="relative z-10 font-medium group-hover:text-blue-700 transition-colors duration-300">
-                                        {service.text}
-                                      </span>
-                                    </div>
+                                  <span>{service.text}</span>
+                                  <motion.span
+                                    animate={activeProblemsDropdown ? { rotate: 180 } : { rotate: 0 }}
+                                    transition={{ duration: 0.3 }}
+                                    className="text-gray-400"
+                                  >
+                                    ▼
+                                  </motion.span>
+                                </button>
+                              ) : service.hasNestedMenu ? (
+                                <>
+                                  <button 
+                                    onClick={() => setActiveNestedDropdown(service.nestedKey === activeNestedDropdown ? null : service.nestedKey)}
+                                    className="w-full block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors text-right flex items-center justify-between"
+                                  >
+                                    <span>{service.text}</span>
                                     <motion.span
-                                      animate={activeProblemsDropdown ? { rotate: 180 } : { rotate: 0 }}
+                                      animate={activeNestedDropdown === service.nestedKey ? { rotate: 180 } : { rotate: 0 }}
                                       transition={{ duration: 0.3 }}
-                                      className="text-gray-400 group-hover:text-blue-600"
+                                      className="text-gray-400"
                                     >
                                       ▼
                                     </motion.span>
-                                  </div>
-                                  <motion.div
-                                    className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-200 to-transparent"
-                                    initial={{ scaleX: 0, opacity: 0 }}
-                                    whileHover={{ scaleX: 1, opacity: 1 }}
-                                    transition={{ duration: 0.3 }}
-                                  />
-                                </button>
-                              ) : service.href ? (
-                                <Link 
-                                  href={service.href}
-                                  className="block px-5 py-3 text-gray-600 transition-all duration-300 relative overflow-hidden group"
-                                >
-                                  <motion.div
-                                    className="absolute inset-0 bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50 opacity-0 group-hover:opacity-100 transition-all duration-300"
-                                    initial={false}
-                                    animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
-                                    transition={{ duration: 3, repeat: Infinity }}
-                                  />
-                                  <div className="relative flex items-center gap-3">
-                                    <motion.div 
-                                      className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
-                                    />
-                                    <span className="relative z-10 font-medium group-hover:text-blue-700 transition-colors duration-300">
-                                      {service.text}
-                                    </span>
-                                  </div>
-                                  <motion.div
-                                    className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-200 to-transparent"
-                                    initial={{ scaleX: 0, opacity: 0 }}
-                                    whileHover={{ scaleX: 1, opacity: 1 }}
-                                    transition={{ duration: 0.3 }}
-                                  />
-                                </Link>
-                              ) : null}
-
-                              <AnimatePresence>
-                                {activeProblemsDropdown && service.isDropdownToggle && (
-                                  <motion.div
-                                    initial={{ opacity: 0, height: 0, y: -20 }}
-                                    animate={{ opacity: 1, height: "auto", y: 0 }}
-                                    exit={{ opacity: 0, height: 0, y: -20 }}
-                                    transition={{ duration: 0.3, ease: "easeOut" }}
-                                    className="absolute top-full right-0 mt-1 bg-white/95 backdrop-blur-md rounded-xl shadow-xl border border-gray-100 w-full z-50 overflow-hidden"
-                                  >
-                                    <div className="p-2">
-                                      {plumbingProblems.map((problem, problemIndex) => (
-                                        <motion.div
-                                          key={problemIndex}
-                                          initial={{ opacity: 0 }}
-                                          animate={{ opacity: 1 }}
-                                          transition={{ delay: problemIndex * 0.03 }}
+                                  </button>
+                                  {activeNestedDropdown === service.nestedKey && (
+                                    <div className="bg-gray-100">
+                                      {blockageServices.map((blockage, blockageIndex) => (
+                                        <Link
+                                          key={blockageIndex}
+                                          href={blockage.href || '#'}
+                                          className="block px-12 py-2 text-gray-600 hover:bg-gray-200 transition-colors"
                                         >
-                                          <Link 
-                                            href={problem.href}
-                                            className="block px-4 py-2.5 text-gray-600 rounded-lg transition-all duration-300 relative overflow-hidden hover:bg-blue-50 group"
-                                          >
-                                            <div className="relative flex items-center gap-3">
-                                              <motion.div 
-                                                className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
-                                              />
-                                              <span className="relative z-10 font-medium group-hover:text-blue-700 transition-colors duration-300">
-                                                {problem.text}
-                                              </span>
-                                            </div>
-                                          </Link>
-                                        </motion.div>
+                                          {blockage.text}
+                                        </Link>
                                       ))}
                                     </div>
-                                  </motion.div>
-                                )}
-                              </AnimatePresence>
-
-                              {service.hasNestedMenu && activeNestedDropdown === service.nestedKey && (
-                                <motion.div
-                                  initial={{ opacity: 0, height: 0, y: -20 }}
-                                  animate={{ opacity: 1, height: "auto", y: 0 }}
-                                  exit={{ opacity: 0, height: 0, y: -20 }}
-                                  transition={{ duration: 0.3, ease: "easeOut" }}
-                                  className="absolute top-full right-0 mt-1 bg-white/95 backdrop-blur-md rounded-xl shadow-xl border border-gray-100 w-full z-50 overflow-hidden"
+                                  )}
+                                </>
+                              ) : (
+                                <Link
+                                  href={service.href || '#'}
+                                  className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
                                 >
-                                  <div className="p-2">
-                                    {blockageServices.map((blockage, blockageIndex) => (
-                                      <motion.div
-                                        key={blockageIndex}
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        transition={{ delay: blockageIndex * 0.03 }}
-                                      >
-                                        <Link 
-                                          href={blockage.href}
-                                          className="block px-4 py-2.5 text-gray-600 rounded-lg transition-all duration-300 relative overflow-hidden hover:bg-blue-50 group"
-                                        >
-                                          <div className="relative flex items-center gap-3">
-                                            <motion.div 
-                                              className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
-                                            />
-                                            <span className="relative z-10 font-medium group-hover:text-blue-700 transition-colors duration-300">
-                                              {blockage.text}
-                                            </span>
-                                          </div>
-                                        </Link>
-                                      </motion.div>
-                                    ))}
-                                  </div>
-                                </motion.div>
+                                  {service.text}
+                                </Link>
                               )}
-                            </motion.div>
+                              {service.isDropdownToggle && activeProblemsDropdown && (
+                                <div className="bg-gray-100">
+                                  {plumbingProblems.map((problem, problemIndex) => (
+                                    <Link
+                                      key={problemIndex}
+                                      href={problem.href || '#'}
+                                      className="block px-12 py-2 text-gray-600 hover:bg-gray-200 transition-colors"
+                                    >
+                                      {problem.text}
+                                    </Link>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
                           ))}
                         </div>
                         <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2 gradient-fade">
@@ -1001,12 +923,173 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
           >
             <div className="container mx-auto py-4">
               <nav className="flex flex-col gap-4">
-                <Link href="/leak-detection" className="px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
-                  איתור נזילות
-                </Link>
-                <Link href="/services" className="px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
-                  שירותים
-                </Link>
+                <div className="relative">
+                  <button 
+                    onClick={() => setActiveDropdown(activeDropdown === 'leakDetection' ? null : 'leakDetection')}
+                    className="w-full px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors text-right flex items-center justify-between"
+                  >
+                    <span>איתור נזילות</span>
+                    <motion.span
+                      animate={activeDropdown === 'leakDetection' ? { rotate: 180 } : { rotate: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="text-gray-400"
+                    >
+                      ▼
+                    </motion.span>
+                  </button>
+                  <AnimatePresence>
+                    {activeDropdown === 'leakDetection' && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="bg-gray-50 rounded-lg mt-1 overflow-hidden"
+                      >
+                        {leakDetectionItems.map((item, index) => (
+                          <Link
+                            key={index}
+                            href={item.href}
+                            className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
+                          >
+                            {item.text}
+                          </Link>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <div className="relative">
+                  <button 
+                    onClick={() => setActiveDropdown(activeDropdown === 'centralArea' ? null : 'centralArea')}
+                    className="w-full px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors text-right flex items-center justify-between"
+                  >
+                    <span>איתור נזילות במרכז</span>
+                    <motion.span
+                      animate={activeDropdown === 'centralArea' ? { rotate: 180 } : { rotate: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="text-gray-400"
+                    >
+                      ▼
+                    </motion.span>
+                  </button>
+                  <AnimatePresence>
+                    {activeDropdown === 'centralArea' && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="bg-gray-50 rounded-lg mt-1 overflow-hidden"
+                      >
+                        {centralAreaCities.map((city, index) => (
+                          <Link
+                            key={index}
+                            href={city.href}
+                            className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
+                          >
+                            {city.text}
+                          </Link>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <div className="relative">
+                  <button 
+                    onClick={() => setActiveDropdown(activeDropdown === 'services' ? null : 'services')}
+                    className="w-full px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors text-right flex items-center justify-between"
+                  >
+                    <span>אינסטלציה</span>
+                    <motion.span
+                      animate={activeDropdown === 'services' ? { rotate: 180 } : { rotate: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="text-gray-400"
+                    >
+                      ▼
+                    </motion.span>
+                  </button>
+                  <AnimatePresence>
+                    {activeDropdown === 'services' && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="bg-gray-50 rounded-lg mt-1 overflow-hidden"
+                      >
+                        {plumbingServices.map((service, index) => (
+                          <div key={index}>
+                            {service.isDropdownToggle ? (
+                              <button 
+                                onClick={() => setActiveProblemsDropdown(!activeProblemsDropdown)}
+                                className="w-full block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors text-right flex items-center justify-between"
+                              >
+                                <span>{service.text}</span>
+                                <motion.span
+                                  animate={activeProblemsDropdown ? { rotate: 180 } : { rotate: 0 }}
+                                  transition={{ duration: 0.3 }}
+                                  className="text-gray-400"
+                                >
+                                  ▼
+                                </motion.span>
+                              </button>
+                            ) : service.hasNestedMenu ? (
+                              <>
+                                <button 
+                                  onClick={() => setActiveNestedDropdown(service.nestedKey === activeNestedDropdown ? null : service.nestedKey)}
+                                  className="w-full block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors text-right flex items-center justify-between"
+                                >
+                                  <span>{service.text}</span>
+                                  <motion.span
+                                    animate={activeNestedDropdown === service.nestedKey ? { rotate: 180 } : { rotate: 0 }}
+                                    transition={{ duration: 0.3 }}
+                                    className="text-gray-400"
+                                  >
+                                    ▼
+                                  </motion.span>
+                                </button>
+                                {activeNestedDropdown === service.nestedKey && (
+                                  <div className="bg-gray-100">
+                                    {blockageServices.map((blockage, blockageIndex) => (
+                                      <Link
+                                        key={blockageIndex}
+                                        href={blockage.href || '#'}
+                                        className="block px-12 py-2 text-gray-600 hover:bg-gray-200 transition-colors"
+                                      >
+                                        {blockage.text}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                )}
+                              </>
+                            ) : (
+                              <Link
+                                href={service.href || '#'}
+                                className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
+                              >
+                                {service.text}
+                              </Link>
+                            )}
+                            {service.isDropdownToggle && activeProblemsDropdown && (
+                              <div className="bg-gray-100">
+                                {plumbingProblems.map((problem, problemIndex) => (
+                                  <Link
+                                    key={problemIndex}
+                                    href={problem.href || '#'}
+                                    className="block px-12 py-2 text-gray-600 hover:bg-gray-200 transition-colors"
+                                  >
+                                    {problem.text}
+                                  </Link>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
                 <div className="relative">
                   <button 
                     onClick={() => setActiveDropdown(activeDropdown === 'waterHeaters' ? null : 'waterHeaters')}
@@ -1042,12 +1125,79 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                     )}
                   </AnimatePresence>
                 </div>
-                <Link href="/areas" className="px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
-                  איזורי שירות
-                </Link>
-                <Link href="/about" className="px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
-                  קצת עלינו
-                </Link>
+
+                <div className="relative">
+                  <button 
+                    onClick={() => setActiveDropdown(activeDropdown === 'plumberAreas' ? null : 'plumberAreas')}
+                    className="w-full px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors text-right flex items-center justify-between"
+                  >
+                    <span>איזורי שירות</span>
+                    <motion.span
+                      animate={activeDropdown === 'plumberAreas' ? { rotate: 180 } : { rotate: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="text-gray-400"
+                    >
+                      ▼
+                    </motion.span>
+                  </button>
+                  <AnimatePresence>
+                    {activeDropdown === 'plumberAreas' && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="bg-gray-50 rounded-lg mt-1 overflow-hidden"
+                      >
+                        {plumberAreas.map((area, index) => (
+                          <Link
+                            key={index}
+                            href={area.href}
+                            className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
+                          >
+                            {area.text}
+                          </Link>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <div className="relative">
+                  <button 
+                    onClick={() => setActiveDropdown(activeDropdown === 'about' ? null : 'about')}
+                    className="w-full px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors text-right flex items-center justify-between"
+                  >
+                    <span>קצת עלינו</span>
+                    <motion.span
+                      animate={activeDropdown === 'about' ? { rotate: 180 } : { rotate: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="text-gray-400"
+                    >
+                      ▼
+                    </motion.span>
+                  </button>
+                  <AnimatePresence>
+                    {activeDropdown === 'about' && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="bg-gray-50 rounded-lg mt-1 overflow-hidden"
+                      >
+                        {aboutUsItems.map((item, index) => (
+                          <Link
+                            key={index}
+                            href={item.href}
+                            className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
+                          >
+                            {item.text}
+                          </Link>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
                 <Link href="/blog" className="px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
                   מאמרים
                 </Link>
@@ -1057,7 +1207,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                 <Link href="/pricing" className="px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
                   כמה עולה?
                 </Link>
-                <Link href="/deals" className="px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
+                <Link href="/hotdeals" className="px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
                   מבצעים והטבות
                 </Link>
                 <div className="px-4 py-2 border-t border-gray-100 mt-2">

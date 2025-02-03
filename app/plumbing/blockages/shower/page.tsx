@@ -3,6 +3,7 @@
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -26,164 +27,150 @@ const itemFadeIn = {
 };
 
 export default function ShowerBlockagePage() {
-  // נתוני SEO
-  const seoData = {
-    title: "פתיחת סתימה במקלחת | שירות מקצועי 24/7 | אשף האינסטלציה",
-    description: "שירות מקצועי לפתיחת סתימות במקלחת 24/7. מענה מהיר תוך 30 דקות, צוות מקצועי ומיומן, אחריות מלאה על העבודה. התקשרו עכשיו 052-4516082",
-    keywords: ["פתיחת סתימה במקלחת", "שחרור סתימה במקלחת", "אינסטלטור מקלחת", "פתיחת סתימות", "שירות 24/7", "אינסטלטור מומחה", "פתיחת סתימה בחיפה"],
-    ogTitle: "פתיחת סתימה במקלחת - שירות מקצועי 24/7",
-    ogDescription: "שירות מקצועי לפתיחת סתימות במקלחת. זמינות 24/7, הגעה תוך 30 דקות, מחירים הוגנים ואחריות מלאה",
-    ogImage: "/images/shower-blockage.jpg",
-    openGraph: {
-      title: "פתיחת סתימה במקלחת - שירות מקצועי 24/7",
-      description: "שירות מקצועי לפתיחת סתימות במקלחת. זמינות 24/7, הגעה תוך 30 דקות, מחירים הוגנים ואחריות מלאה",
-      url: "https://ashaf-d.com/plumbing/blockages/shower",
-      type: "website",
-      locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // נתוני Schema.org
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "פתיחת סתימה במקלחת",
-    description: "שירות מקצועי לפתיחת סתימות במקלחת 24/7. מענה מהיר, צוות מקצועי ומיומן, אחריות מלאה על העבודה.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.wikipedia.org/wiki/Haifa"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.wikipedia.org/wiki/Krayot"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי פתיחת סתימות במקלחת",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "פתיחת סתימה במקלחת",
-            description: "שירות מקצועי לפתיחת סתימות במקלחת כולל אחריות"
-          }
-        }
-      ]
-    }
-  };
-
-  // נתוני Hero
-  const heroData = {
-    title: "פתיחת סתימה במקלחת",
-    subtitle: "שירות מקצועי 24/7",
-    description: "צוות מקצועי ומיומן לפתיחת כל סוגי הסתימות במקלחת. הגעה מהירה תוך 30 דקות, מחירים הוגנים ואחריות מלאה על העבודה.",
-    mainImage: {
-      src: "/images/shower-blockage-hero.jpg",
-      alt: "פתיחת סתימה במקלחת"
-    },
-    breadcrumbs: [
-      { label: "דף הבית", href: "/" },
-      { label: "שירותי אינסטלציה", href: "/plumbing" },
-      { label: "פתיחת סתימות", href: "/plumbing/blockages" },
-      { label: "פתיחת סתימה במקלחת", href: "/plumbing/blockages/shower" }
-    ]
-  };
-
-  // נתוני Expert
-  const expertData = {
-    title: "המומחים לפתיחת סתימות במקלחת",
-    subtitle: "שירות מקצועי ואמין",
-    description: "צוות המומחים שלנו מתמחה בפתיחת סתימות במקלחת באמצעות ציוד מתקדם וטכנולוגיות חדישות",
-    image: {
-      src: "/images/expert-plumber.jpg",
-      alt: "אינסטלטור מומחה"
-    },
-    stats: [
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "👥"
-      },
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "⭐"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "🕒"
-      }
-    ],
+  const serviceInfo = {
+    id: 'shower-blockage',
+    name: 'פתיחת סתימה במקלחת',
+    description: 'שירות מקצועי לפתיחת סתימות במקלחת 24/7. מענה מהיר, צוות מקצועי ומיומן, אחריות מלאה על העבודה.',
+    shortDescription: 'שירות מקצועי לפתיחת סתימות במקלחת עם הגעה תוך 30 דקות',
     features: [
+      'ציוד מקצועי ומתקדם',
+      'צוות מיומן ומקצועי',
+      'הגעה תוך 30 דקות',
+      'שירות 24/7'
+    ],
+    benefits: [
+      'פתרון מהיר ויעיל',
+      'עבודה נקייה ומקצועית',
+      'אחריות מלאה',
+      'מחירים הוגנים'
+    ],
+    priceRange: {
+      min: 250,
+      max: 1000,
+      currency: 'ILS'
+    },
+    images: [
       {
-        title: "מומחיות בפתיחת סתימות",
-        description: "צוות מקצועי עם ניסיון רב בטיפול בכל סוגי הסתימות"
-      },
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בטכנולוגיות חדישות לאיתור ופתיחת סתימות"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה תוך 30 דקות לכל מקום"
+        url: '/images/shower-blockage-1.jpg',
+        width: 800,
+        height: 600,
+        alt: 'פתיחת סתימה במקלחת'
       }
+    ],
+    equipment: [
+      'קפיץ מקצועי',
+      'מכשיר לחץ מים',
+      'מצלמת צנרת',
+      'חומרים מקצועיים'
+    ],
+    relatedServices: [
+      'sink-blockage',
+      'toilet-blockage',
+      'bath-blockage'
     ]
   };
 
-  // נתוני ניווט
-  const navigationData = [
-    { id: "symptoms", label: "סימנים לסתימה", href: "#symptoms" },
-    { id: "solutions", label: "פתרונות מקצועיים", href: "#solutions" },
-    { id: "prevention", label: "מניעת סתימות", href: "#prevention" },
-    { id: "benefits", label: "יתרונות השירות", href: "#benefits" },
-    { id: "process", label: "תהליך העבודה", href: "#process" },
-    { id: "faq", label: "שאלות נפוצות", href: "#faq" },
-    { id: "testimonials", label: "המלצות לקוחות", href: "#testimonials" },
-    { id: "comparison", label: "השוואת שיטות", href: "#comparison" },
-    { id: "seasonal-tips", label: "טיפים עונתיים", href: "#seasonal-tips" },
-    { id: "plumber-guide", label: "מדריך לבחירת אינסטלטור", href: "#plumber-guide" },
-    { id: "myths", label: "מיתוסים ועובדות", href: "#myths" },
-    { id: "emergency", label: "מדריך חירום", href: "#emergency" },
-    { id: "safety", label: "הנחיות בטיחות", href: "#safety" },
-    { id: "contact", label: "צור קשר", href: "#contact" }
-  ];
+  const cityInfo = {
+    id: 'haifa',
+    name: 'חיפה',
+    nameInEnglish: 'Haifa',
+    description: 'שירות פתיחת סתימות במקלחת בחיפה והסביבה',
+    coordinates: {
+      lat: 32.794044,
+      lng: 34.989571
+    },
+    neighborhoods: [
+      'הדר',
+      'כרמל',
+      'נווה שאנן',
+      'קריית חיים',
+      'קריית שמואל'
+    ]
+  };
 
-  // נתוני כותרת ראשית
-  const mainTitleData = {
-    title: "שירות מקצועי לפתיחת סתימות במקלחת",
-    subtitle: "מענה מהיר 24/7",
-    description: "אנחנו מספקים שירות מקצועי לפתיחת סתימות במקלחת בכל שעות היממה. הצוות המקצועי שלנו מצויד בכלים המתקדמים ביותר ומגיע אליכם תוך 30 דקות."
+  const pageData = {
+    seoData: {
+      title: "פתיחת סתימה במקלחת | שירות מקצועי 24/7 | אשף האינסטלציה",
+      description: "שירות מקצועי לפתיחת סתימות במקלחת 24/7. מענה מהיר תוך 30 דקות, צוות מקצועי ומיומן, אחריות מלאה על העבודה. התקשרו עכשיו 052-4516082",
+      keywords: ["פתיחת סתימה במקלחת", "שחרור סתימה במקלחת", "אינסטלטור מקלחת", "פתיחת סתימות", "שירות 24/7", "אינסטלטור מומחה", "פתיחת סתימה בחיפה"],
+      openGraph: {
+        title: "פתיחת סתימה במקלחת - שירות מקצועי 24/7",
+        description: "שירות מקצועי לפתיחת סתימות במקלחת. זמינות 24/7, הגעה תוך 30 דקות, מחירים הוגנים ואחריות מלאה",
+        url: "https://ashaf-d.com/plumbing/blockages/shower",
+        type: "website",
+        locale: "he_IL",
+        siteName: "אשף האינסטלציה",
+        images: [
+          {
+            url: "/images/shower-blockage-hero.jpg",
+            width: 1200,
+            height: 630,
+            alt: "פתיחת סתימה במקלחת"
+          }
+        ]
+      }
+    },
+    heroData: {
+      title: "פתיחת סתימה במקלחת",
+      subtitle: "שירות מקצועי 24/7",
+      description: "צוות מקצועי ומיומן לפתיחת כל סוגי הסתימות במקלחת. הגעה מהירה תוך 30 דקות, מחירים הוגנים ואחריות מלאה על העבודה.",
+      mainImage: {
+        src: "/images/shower-blockage-hero.jpg",
+        alt: "פתיחת סתימה במקלחת"
+      },
+      breadcrumbs: [
+        { label: "דף הבית", href: "/" },
+        { label: "שירותי אינסטלציה", href: "/plumbing" },
+        { label: "פתיחת סתימות", href: "/plumbing/blockages" },
+        { label: "פתיחת סתימה במקלחת", href: "/plumbing/blockages/shower" }
+      ]
+    },
+    expertData: {
+      title: "המומחים לפתיחת סתימות במקלחת",
+      subtitle: "שירות מקצועי ואמין",
+      description: "צוות המומחים שלנו מתמחה בפתיחת סתימות במקלחת באמצעות ציוד מתקדם וטכנולוגיות חדישות",
+      image: {
+        src: "/images/expert-plumber.jpg",
+        alt: "אינסטלטור מומחה"
+      },
+      features: [
+        "מומחיות בפתיחת סתימות",
+        "ציוד מתקדם לאיתור ופתיחת סתימות",
+        "שירות מהיר ומקצועי",
+        "צוות מיומן ומנוסה"
+      ],
+      benefits: [
+        "הגעה מהירה תוך 30 דקות",
+        "אחריות מלאה על העבודה",
+        "מחירים הוגנים וללא הפתעות",
+        "זמינות 24/7"
+      ]
+    },
+    navigationData: [
+      { id: "symptoms", label: "סימנים לסתימה", href: "#symptoms" },
+      { id: "solutions", label: "פתרונות מקצועיים", href: "#solutions" },
+      { id: "prevention", label: "מניעת סתימות", href: "#prevention" },
+      { id: "benefits", label: "יתרונות השירות", href: "#benefits" },
+      { id: "process", label: "תהליך העבודה", href: "#process" },
+      { id: "faq", label: "שאלות נפוצות", href: "#faq" },
+      { id: "testimonials", label: "המלצות לקוחות", href: "#testimonials" },
+      { id: "comparison", label: "השוואת שיטות", href: "#comparison" },
+      { id: "seasonal-tips", label: "טיפים עונתיים", href: "#seasonal-tips" },
+      { id: "plumber-guide", label: "מדריך לבחירת אינסטלטור", href: "#plumber-guide" },
+      { id: "myths", label: "מיתוסים ועובדות", href: "#myths" },
+      { id: "emergency", label: "מדריך חירום", href: "#emergency" },
+      { id: "safety", label: "הנחיות בטיחות", href: "#safety" },
+      { id: "contact", label: "צור קשר", href: "#contact" }
+    ],
+    mainTitleData: {
+      title: "שירות מקצועי לפתיחת סתימות במקלחת",
+      subtitle: "מענה מהיר 24/7",
+      description: "אנחנו מספקים שירות מקצועי לפתיחת סתימות במקלחת בכל שעות היממה. הצוות המקצועי שלנו מצויד בכלים המתקדמים ביותר ומגיע אליכם תוך 30 דקות."
+    }
   };
 
   return (
-    <PlumberLayout
-      seoData={seoData}
-      schemaData={schemaData}
-      heroData={heroData}
-      expertData={expertData}
-      navigationData={navigationData}
-      mainTitleData={mainTitleData}
-    >
+    <PlumberLayout {...pageData}>
       {/* תוכן הדף */}
       <div className="space-y-12">
         {/* סקשן 1: סימנים לסתימה במקלחת */}

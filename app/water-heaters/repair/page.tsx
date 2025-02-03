@@ -2,83 +2,65 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function WaterHeaterRepairPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "water-heater-repair",
+    name: "תיקון דודים - אשף האינסטלציה",
+    description: "שירות תיקון דודים מקצועי הכולל תיקון דוד שמש, דוד חשמל ודוד סולארי. זמינות 24/7, הגעה מהירה ואחריות מלאה.",
+    shortDescription: "שירות תיקון דודים מקצועי ואמין בכל הארץ",
+    priceRange: "₪₪",
+    features: [
+      "תיקון כל סוגי הדודים",
+      "שירות 24/7",
+      "הגעה תוך 30 דקות",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "חיסכון בעלויות",
+      "שירות מקצועי",
+      "אמינות מוכחת",
+      "שקט נפשי"
+    ],
+    images: [
+      {
+        url: "/images/water-heater-repair-hero.jpg",
+        alt: "תיקון דודים מקצועי",
+        width: 1200,
+        height: 800
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "תיקון דודים מקצועי 24/7 | שירות מהיר בפריסה ארצית | אשף האינסטלציה",
     description: "שירות תיקון דודים מקצועי ואמין בכל הארץ. מומחים בתיקון דוד שמש, דוד חשמל ודוד סולארי. זמינות 24/7, הגעה תוך 30 דקות, אחריות מלאה על כל תיקון. ⭐ מחירים הוגנים ⭐ צוות מוסמך",
     keywords: ["תיקון דודים", "תיקון דוד שמש", "תיקון דוד חשמל", "תיקון דוד סולארי", "החלפת גוף חימום לדוד", "תיקון נזילה בדוד", "שירות דודים", "אינסטלטור דודים"],
-    ogTitle: "תיקון דודים מקצועי - שירות 24/7 בכל הארץ",
-    ogUrl: "https://ashaf-d.com/water-heaters/repair",
-    ogDescription: "שירות תיקון דודים מקצועי ואמין. מומחים בתיקון כל סוגי הדודים: שמש, חשמל וסולארי. הגעה מהירה, אחריות מלאה ומחירים הוגנים.",
-    ogImage: "/images/water-heater-repair-hero.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "תיקון דודים - אשף האינסטלציה",
-    description: "שירות תיקון דודים מקצועי הכולל תיקון דוד שמש, דוד חשמל ודוד סולארי. זמינות 24/7, הגעה מהירה ואחריות מלאה.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://he.wikipedia.org/wiki/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://he.wikipedia.org/wiki/הקריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי תיקון דודים",
-      itemListElement: [
+    openGraph: {
+      title: "תיקון דודים מקצועי - שירות 24/7 בכל הארץ",
+      description: "שירות תיקון דודים מקצועי ואמין. מומחים בתיקון כל סוגי הדודים: שמש, חשמל וסולארי. הגעה מהירה, אחריות מלאה ומחירים הוגנים.",
+      url: "https://ashaf-d.com/water-heaters/repair",
+      type: "article",
+      locale: "he_IL",
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון דוד שמש",
-            description: "תיקון מקצועי לכל סוגי דודי השמש כולל החלפת גוף חימום, תיקון נזילות ועוד"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון דוד חשמל",
-            description: "תיקון דודי חשמל מכל הסוגים והמותגים כולל החלפת חלקים ותיקון תקלות חשמל"
-          }
+          url: "/images/water-heater-repair-hero.jpg",
+          width: 1200,
+          height: 800,
+          alt: "תיקון דודים מקצועי"
         }
       ]
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "180",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "תיקון דודים מקצועי",
     subtitle: "שירות 24/7 בכל הארץ",
     description: "צוות מומחים מוסמך לתיקון כל סוגי הדודים: שמש, חשמל וסולארי. הגעה תוך 30 דקות, אחריות מלאה ומחירים הוגנים.",
@@ -94,7 +76,7 @@ export default function WaterHeaterRepairPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לתיקון דודים",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מוסמך ומנוסה בתיקון כל סוגי הדודים. אנו מעניקים שירות מקצועי, אמין ומהיר עם אחריות מלאה.",
@@ -102,33 +84,22 @@ export default function WaterHeaterRepairPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מתקן דוד"
     },
-    stats: [
-      { value: "24/7", label: "זמינות", icon: "⏰" },
-      { value: "30", label: "דקות הגעה", icon: "🚗" },
-      { value: "100%", label: "שביעות רצון", icon: "⭐" }
-    ],
     features: [
-      {
-        title: "צוות מוסמך",
-        description: "אנשי מקצוע מוסמכים עם ניסיון רב בתיקון כל סוגי הדודים"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה מהירה תוך 30 דקות לכל מקום בארץ"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל תיקון ושימוש בחלקים מקוריים"
-      },
-      {
-        title: "מחירים הוגנים",
-        description: "תעריפים תחרותיים ושקיפות מלאה במחירים"
-      }
+      "צוות מוסמך",
+      "שירות מהיר",
+      "אחריות מלאה",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "פתרון מהיר לכל תקלה",
+      "חיסכון בעלויות",
+      "שירות אמין ומקצועי",
+      "שקט נפשי מלא"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "common-issues", label: "תקלות נפוצות", href: "#common-issues" },
     { id: "our-services", label: "השירותים שלנו", href: "#our-services" },
     { id: "heaters-comparison", label: "השוואת דודים", href: "#heaters-comparison" },
@@ -144,7 +115,7 @@ export default function WaterHeaterRepairPage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "תיקון דודים מקצועי ואמין",
     subtitle: "מומחים בתיקון כל סוגי הדודים",
     description: "אנו מתמחים בתיקון דודי שמש, דודי חשמל ודודים סולאריים. צוות המומחים שלנו מעניק שירות מקצועי ואמין עם אחריות מלאה על כל תיקון."
@@ -153,7 +124,6 @@ export default function WaterHeaterRepairPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

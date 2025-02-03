@@ -2,47 +2,94 @@
 
 import React from 'react';
 import LeakDetectionPageTemplate from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function GasLeakDetectionPage() {
-  // נתונים עבור SEO
+  const serviceInfo: ServiceInfo = {
+    id: 'gas-leak-detection',
+    name: 'איתור נזילות בגז',
+    description: 'שירות מקצועי לאיתור נזילות ודליפות מים באמצעות גז. מומחים באיתור פיצוצי מים, איתור דליפות גז ובדיקת נזילות מים בצנרת',
+    priceRange: '₪₪₪',
+    images: [{
+      url: '/images/gas-leak-detection-og.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'איתור נזילות ודליפות בגז | טכנולוגיה מתקדמת | אשף האינסטלציה'
+    }],
+    features: [
+      'איתור מדויק של נזילות מים',
+      'שימוש בטכנולוגיית גז מתקדמת',
+      'צוות מקצועי ומנוסה',
+      'זמינות 24/7'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'מניעת נזקי רטיבות',
+      'איתור ללא הרס',
+      'שירות מהיר ואמין'
+    ]
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'israel',
+    name: 'ישראל',
+    nameInEnglish: 'Israel',
+    region: 'כל הארץ',
+    description: 'שירות איתור נזילות בגז מקצועי בפריסה ארצית. צוות מומחים זמין 24/7 בכל רחבי הארץ.',
+    coordinates: {
+      latitude: 31.0461,
+      longitude: 34.8516
+    }
+  };
+
   const seoData = {
     title: 'איתור נזילות בגז | איתור דליפות גז | בדיקת נזילות מים | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות ודליפות מים באמצעות גז. מומחים באיתור פיצוצי מים, איתור דליפות גז ובדיקת נזילות מים בצנרת ✓ זמינות 24/7 ✓ צוות מקצועי ✓ הגעה מהירה ✓ המחירים הטובים ביותר',
-    keywords: 'איתור נזילות מים בגז, בדיקת נזילות מים, איתור דליפות מז, איתור פיצוץ מים בגז, מכשיר לאיתור נזילות גז, חברה לאיתור נזילות, שירות איתור נזילות, בדיקת דליפות מים, איתור דליפת גז, בדיקת נזילות גז',
-    ogTitle: 'איתור נזילות ודליפות בגז | טכנולוגיה מתקדמת | אשף האינסטלציה',
-    ogUrl: 'https://ashaf-d.com/leak-detection/gas-leak',
-    ogDescription: 'שירות מקצועי לאיתור נזילות ודליפות מים באמצעות גז. איתור מדויק של דליפות מים ופיצוצי מים בעזרת טכנולוגיה מתקדמת. הגעה מהירה 24/7 לכל אזור בצפון והמרכז.',
-    ogImage: 'https://ashaf-insta.co.il/images/gas-leak-detection-og.jpg'
-  };
-
-  // נתונים עבור Schema.org
-  const schemaData = {
-    name: 'איתור נזילות מדליפות מים בגז',
-    description: 'שירות מקצועי לאיתור נזילות ודליפות מים באמצעות גז עם ציוד מתקדם וצוות מיומן. מומחים באיתור פיצוצי מים ובדיקת נזילות גז.',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: 'https://ashaf-insta.co.il/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'IL'
+    keywords: ['איתור נזילות מים בגז', 'בדיקת נזילות מים', 'איתור דליפות מז', 'איתור פיצוץ מים בגז', 'מכשיר לאיתור נזילות גז', 'חברה לאיתור נזילות', 'שירות איתור נזילות', 'בדיקת דליפות מים', 'איתור דליפת גז', 'בדיקת נזילות גז'],
+    openGraph: {
+      title: 'איתור נזילות ודליפות בגז | טכנולוגיה מתקדמת | אשף האינסטלציה',
+      description: 'שירות מקצועי לאיתור נזילות ודליפות מים באמצעות גז. איתור מדויק של דליפות מים ופיצוצי מים בעזרת טכנולוגיה מתקדמת. הגעה מהירה 24/7 לכל אזור בצפון והמרכז.',
+      url: 'https://ashaf-d.com/leak-detection/gas-leak',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      image: {
+        url: '/images/gas-leak-detection-og.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות ודליפות בגז | טכנולוגיה מתקדמת | אשף האינסטלציה'
       }
     },
-    areaServed: 'IL',
-    offers: [
-      {
-        name: 'איתור נזילות ודליפות בגז',
-        description: 'איתור מדויק של דליפות מים ופיצוצי מים בצנרת באמצעות גז'
-      },
-      {
-        name: 'בדיקת נזילות גז מתקדמת',
-        description: 'שירות מקצועי לבדיקת נזילות וזיהוי דליפות מים בבתים ומבנים'
-      },
-      {
-        name: 'איתור פיצוצי מים',
-        description: 'איתור מדויק של פיצוצי מים בצנרת באמצעות טכנולוגיית גז מתקדמת'
-      }
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/gas-leak',
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות ודליפות מים בגז',
+    subtitle: 'טכנולוגיה מתקדמת לאיתור נזילות ופיצוצי מים',
+    description: 'שירות מקצועי לאיתור נזילות, דליפות ופיצוצי מים באמצעות גז עם ציוד מתקדם וצוות מיומן. איתור מדויק ומהיר של דליפות מים בצנרת, זמינות 24/7 והגעה מהירה לכל מקום.'
+  };
+
+  const expertData = {
+    title: 'מומחים באיתור נזילות בפיצוצי מים בגז',
+    subtitle: 'שירות מקצועי 24/7',
+    description: 'צוות המומחים שלנו מצויד בטכנולוגיה המתקדמת ביותר לאיתור נזילות גדליפות מים באמצעות גז. השיטה המתקדמת מאפשרת לנו לאתר במדויק כל נזילת מים בצנרת, ללא צורך בהריסת קירות או ריצוף.',
+    image: {
+      src: '/images/gas-leak-expert.jpg',
+      alt: 'צוות מומחה באיתור נזילות מדליפות מים'
+    },
+    features: [
+      'טכנולוגיית גז מתקדמת לאיתור מדויק',
+      'צוות מקצועי ומנוסה',
+      'זמינות 24/7',
+      'הגעה מהירה לכל מקום'
+    ],
+    benefits: [
+      'איתור מדויק ללא הריס',
+      'חיסכון בעלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות אמין ומקצועי'
     ]
   };
 
@@ -59,52 +106,6 @@ export default function GasLeakDetectionPage() {
       { label: 'דף הבית', href: '/' },
       { label: 'איתור נזילות', href: '/leak-detection' },
       { label: 'איתור נזילות בגז', href: '/leak-detection/gas-leak' }
-    ]
-  };
-
-  // נתונים עבור Expert Section
-  const expertData = {
-    title: 'מומחים באיתור נזילות בפיצוצי מים בגז',
-    subtitle: 'שירות מקצועי 24/7',
-    description: 'צוות המומחים שלנו מצויד בטכנולוגיה המתקדמת ביותר לאיתור נזילות גדליפות מים באמצעות גז. השיטה המתקדמת מאפשרת לנו לאתר במדויק כל נזילת מים בצנרת, ללא צורך בהריסת קירות או ריצוף.',
-    image: {
-      src: '/images/gas-leak-expert.jpg',
-      alt: 'צוות מומחה באיתור נזילות מדליפות מים'
-    },
-    stats: [
-      {
-        value: '24/7',
-        label: 'זמינות מלאה',
-        icon: '⚡'
-      },
-      {
-        value: '99.9%',
-        label: 'דיוק באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '1000+',
-        label: 'לקוחות מרוצים',
-        icon: '😊'
-      }
-    ],
-    features: [
-      {
-        title: 'טכנולוגיית גז מתקדמת',
-        description: 'שימוש במגוון סוגי גז מיוחדים ומערכות גילוי מתקדמות לאיתור מדויק של נזילות ופיצוצי מים'
-      },
-      {
-        title: 'צוות מקצועי ומנוסה',
-        description: 'טכנאים מוסמכים עם שנים של ניסיון באיתור נזילות מדליפות מים, בעלי הסמכה לעבודה עם גז'
-      },
-      {
-        title: 'חיסכון משמעותי בעלויות',
-        description: 'מניעת נזקי רטיבות יקרים והורדת חשבון המים החודשי על ידי איתור מהיר ומדויק של נזילות ופיצוצי מים'
-      },
-      {
-        title: 'עמידה בתקנים',
-        description: 'עבודה לפי תקני הבטיחות המחמירים ביותר בשימוש בגז לאיתור נזילות מים'
-      }
     ]
   };
 
@@ -125,9 +126,9 @@ export default function GasLeakDetectionPage() {
   return (
     <LeakDetectionPageTemplate
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
+      mainTitleData={mainTitleData}
       navigationData={navigationData}
     >
       {/* תוכן ייחודי לדף איתור נזילות גז */}
@@ -404,11 +405,10 @@ export default function GasLeakDetectionPage() {
                 </div>
                 
                 <div className="grid grid-cols-3 gap-4">
-                  {expertData.stats.map((stat, index) => (
+                  {expertData.features.slice(0, 3).map((feature, index) => (
                     <div key={index} className="text-center p-4 bg-blue-50 rounded-lg transform hover:scale-105 transition-transform duration-300">
-                      <span className="text-3xl mb-2 block">{stat.icon}</span>
-                      <span className="text-2xl font-bold text-blue-600 block mb-1">{stat.value}</span>
-                      <span className="text-sm text-gray-600">{stat.label}</span>
+                      <span className="text-3xl mb-2 block">✓</span>
+                      <span className="text-lg font-bold text-blue-600 block mb-1">{feature}</span>
                     </div>
                   ))}
                 </div>
@@ -416,12 +416,11 @@ export default function GasLeakDetectionPage() {
                 <div className="space-y-6">
                   <h3 className="text-xl font-semibold text-gray-800 text-center">היתרונות שלנו:</h3>
                 <ul className="space-y-4">
-                  {expertData.features.map((feature, index) => (
+                  {expertData.benefits.map((benefit, index) => (
                       <li key={index} className="flex items-start space-x-3 rtl:space-x-reverse bg-white p-4 rounded-lg shadow-sm">
                       <span className="flex-shrink-0 w-6 h-6 text-blue-600">✓</span>
                       <div>
-                          <h4 className="font-semibold text-gray-900">{feature.title}</h4>
-                          <p className="text-gray-600 mt-1">{feature.description}</p>
+                          <p className="text-gray-600">{benefit}</p>
                       </div>
                     </li>
                   ))}

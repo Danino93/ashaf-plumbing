@@ -4,6 +4,8 @@ import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // נוסיף את האנימציות הבסיסיות שנשתמש בהן
 const fadeInUp = {
@@ -33,94 +35,74 @@ const scaleIn = {
 };
 
 export default function AfulaLeakDetectionPage() {
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בעפולה והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית',
+    shortDescription: 'איתור מדויק של נזילות מים בעפולה',
+    features: [
+      'איתור נזילות בקירות',
+      'איתור נזילות מתחת לריצוף',
+      'שימוש במצלמה תרמית',
+      'איתור נזילות בצנרת',
+      'בדיקת נזילות ללא הרס',
+      'שירות מקצועי 24/7'
+    ],
+    benefits: [
+      'הגעה תוך 30 דקות',
+      'מחירים הוגנים',
+      '20 שנות ניסיון',
+      'ציוד מתקדם'
+    ],
+    images: [
+      {
+        url: '/images/afula-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בעפולה'
+      }
+    ],
+    priceRange: '₪₪-₪₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'afula',
+    name: 'עפולה',
+    nameInEnglish: 'Afula',
+    region: 'עמק יזרעאל',
+    description: 'עפולה היא עיר במחוז הצפון, המכונה "בירת העמק" בשל מיקומה המרכזי בעמק יזרעאל',
+    coordinates: {
+      latitude: 32.6078,
+      longitude: 35.2897
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בעפולה | מומחים לאיתור נזילות מים 24/7 | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בעפולה והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ 20 שנות ניסיון',
-    keywords: 'איתור נזילות בעפולה, איתור נזילות מים בעפולה, מאתר נזילות בעפולה, בדיקת נזילות בעפולה, חברת איתור נזילות בעפולה, איתור נזילות מים בעמק יזרעאל',
-    ogTitle: 'איתור נזילות בעפולה - שירות מקצועי 24/7 | אשף האינסטלציה',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/afula',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בעפולה והסביבה. צוות מומחים עם 20 שנות ניסיון, ציוד מתקדם ומחירים הוגנים. הגעה מהירה 24/7 לכל אזור עפולה והעמק.',
-    ogImage: '/images/afula-leak-detection.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'אשף האינסטלציה - איתור נזילות בעפולה',
-    description: 'שירות מקצועי לאיתור נזילות בעפולה והסביבה. מומחים באיתור נזילות בקירות, באמבטיה ומתחת לריצוף באמצעות מצלמה תרמית.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/afula',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'עפולה',
-      addressRegion: 'העמק',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.6109,
-      longitude: 35.2876
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'עפולה',
-      sameAs: 'https://he.wikipedia.org/wiki/עפולה'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday'
-      ],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בעפולה',
-      itemListElement: [
+    keywords: ['איתור נזילות בעפולה', 'איתור נזילות מים בעפולה', 'מאתר נזילות בעפולה', 'בדיקת נזילות בעפולה', 'חברת איתור נזילות בעפולה', 'איתור נזילות מים בעמק יזרעאל'],
+    openGraph: {
+      title: 'איתור נזילות בעפולה - שירות מקצועי 24/7 | אשף האינסטלציה',
+      description: 'שירות מקצועי לאיתור נזילות בעפולה והסביבה. צוות מומחים עם 20 שנות ניסיון, ציוד מתקדם ומחירים הוגנים. הגעה מהירה 24/7 לכל אזור עפולה והעמק.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/afula',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית בעפולה',
-            description: 'שירות איתור נזילות מקצועי באמצעות מצלמה תרמית FLIR מתקדמת'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מאמבטיה בעפולה',
-            description: 'איתור נזילות מדויק באמבטיה ובחדרי רחצה'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'בדיקת נזילות מים בקירות בעפולה',
-            description: 'איתור נזילות בקירות ללא הרס'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף בעפולה',
-            description: 'איתור נזילות מדויק מתחת לריצוף ללא הרס'
-          }
+          url: '/images/afula-leak-detection.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'איתור נזילות בעפולה'
         }
       ]
-    }
+    },
+    other: {
+      'format-detection': 'telephone=yes',
+      'revisit-after': '7 days'
+    },
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -149,32 +131,21 @@ export default function AfulaLeakDetectionPage() {
       src: '/images/leak-detection-expert.jpg',
       alt: 'צוות איתור נזילות מקצועי בעפולה'
     },
-    stats: [
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      },
-      {
-        value: '30',
-        label: 'דקות זמן הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '100%',
-        label: 'שביעות רצון',
-        icon: '🌟'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור מדויק של נזילות סמויות'
-      },
-      {
-        title: 'צוות מקצועי',
-        description: 'מומחים עם הסמכות וניסיון רב'
-      }
+      'איתור נזילות באמצעות מצלמה תרמית',
+      'בדיקת נזילות ללא הרס',
+      'איתור נזילות בקירות',
+      'איתור נזילות מתחת לריצוף',
+      'שימוש בציוד מתקדם',
+      'צוות מקצועי ומיומן'
+    ],
+    benefits: [
+      'הגעה תוך 30 דקות',
+      'שירות 24/7',
+      'אחריות על העבודה',
+      'מחירים הוגנים',
+      '20 שנות ניסיון',
+      'ציוד מתקדם ביותר'
     ]
   };
 
@@ -1045,13 +1016,19 @@ export default function AfulaLeakDetectionPage() {
     );
   };
 
+  const mainTitleData = {
+    title: 'איתור נזילות בעפולה',
+    subtitle: 'שירות מקצועי ואמין לאיתור נזילות',
+    description: 'צוות המומחים שלנו בעפולה מספק שירות מקצועי לאיתור נזילות בבתים, בניינים ועסקים. אנו משתמשים בטכנולוגיה המתקדמת ביותר לאיתור מדויק של נזילות.'
+  };
+
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       <CustomContent />
     </LeakDetectionLayout>

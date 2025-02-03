@@ -2,8 +2,39 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function FlangeReplacementPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "flange-replacement",
+    name: "החלפת פלאנץ' דוד שמש",
+    description: "שירות מקצועי להחלפת פלאנץ' בדודי שמש. כולל אבחון, החלפה ואחריות מלאה על העבודה.",
+    shortDescription: "שירות החלפת פלאנץ' מקצועי לכל סוגי דודי השמש",
+    priceRange: "₪₪",
+    features: [
+      "צוות מוסמך עם ניסיון רב",
+      "שירות זמין 24/7",
+      "אחריות על העבודה",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "מניעת נזילות ואובדן לחץ",
+      "הגנה מפני קורוזיה",
+      "שמירה על יעילות אנרגטית",
+      "הארכת חיי הדוד"
+    ],
+    images: [
+      {
+        url: "/images/flange-replacement-hero.jpg",
+        alt: "החלפת פלאנץ' מקצועית לדוד שמש",
+        width: 1200,
+        height: 800
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "החלפת פלאנץ' דוד שמש | שירות מקצועי 24/7 | אשף האינסטלציה",
@@ -15,74 +46,21 @@ export default function FlangeReplacementPage() {
       url: "https://ashaf-d.com/water-heaters/flange-replacement",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "החלפת פלאנץ' דוד שמש",
-    description: "שירות מקצועי להחלפת פלאנץ' בדודי שמש. כולל אבחון, החלפה ואחריות מלאה על העבודה.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "https://ashaf-inst.co.il/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.google.com/maps/place/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.google.com/maps/place/קריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי החלפת פלאנץ'",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת פלאנץ' סטנדרטי",
-            description: "החלפת פלאנץ' לדוד שמש כולל אטם חדש ואחריות"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת פלאנץ' דוד חשמל",
-            description: "החלפת פלאנץ' לדוד חשמל כולל גוף חימום חדש לפי הצורך"
-          }
+          url: "https://ashaf-d.com/images/flange-replacement-hero.jpg",
+          width: 1200,
+          height: 800,
+          alt: "החלפת פלאנץ' מקצועית לדוד שמש"
         }
       ]
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "180",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "החלפת פלאנץ' מקצועית",
     subtitle: "שירות מקצועי 24/7",
     description: "צוות המומחים שלנו מתמחה בהחלפת פלאנץ' לכל סוגי הדודים. עם ניסיון של שנים, ציוד מתקדם ואחריות מלאה על כל עבודה.",
@@ -98,7 +76,7 @@ export default function FlangeReplacementPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "מומחים בהחלפת פלאנץ'",
     subtitle: "שירות מקצועי ואמין",
     description: "הצוות שלנו מתמחה בהחלפת פלאנץ' לכל סוגי הדודים, עם דגש על איכות, מקצועיות ושירות מעולה.",
@@ -106,41 +84,22 @@ export default function FlangeReplacementPage() {
       src: "/images/expert-flange-replacement.jpg",
       alt: "צוות מומחה בהחלפת פלאנץ'"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "1000+",
-        label: "פלאנצ'ים הוחלפו",
-        icon: "⚡"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות מקצועית",
-        description: "צוות מוסמך עם ניסיון רב בהחלפת פלאנצ'ים לכל סוגי הדודים"
-      },
-      {
-        title: "זמינות מיידית",
-        description: "שירות זמין 24/7 כולל שבתות וחגים לכל מקרה חירום"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל עבודה והחלקים למשך שנה"
-      }
+      "מומחיות מקצועית בהחלפת פלאנצ'ים",
+      "זמינות 24/7 כולל שבתות וחגים",
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים ושקופים"
+    ],
+    benefits: [
+      "מניעת נזילות ונזקי רטיבות",
+      "חיסכון בעלויות תיקון עתידיות",
+      "שירות מהיר תוך 30 דקות",
+      "שקט נפשי עם אחריות מלאה"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "about", label: "מהו פלאנץ'?", href: "#about" },
     { id: "types", label: "סוגי פלאנצ'ים", href: "#types" },
     { id: "calculator", label: "מחשבון עלויות", href: "#calculator" },
@@ -157,7 +116,7 @@ export default function FlangeReplacementPage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "החלפת פלאנץ' מקצועית לדוד שמש",
     subtitle: "שירות מהיר ואמין",
     description: "אנחנו מספקים שירות החלפת פלאנץ' מקצועי לכל סוגי הדודים. השירות כולל אבחון מקיף, החלפה מקצועית ואחריות מלאה על העבודה."
@@ -166,7 +125,6 @@ export default function FlangeReplacementPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

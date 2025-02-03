@@ -3,9 +3,40 @@
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function LowWaterPressurePage() {
-  // SEO Data
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "low-water-pressure",
+    name: "טיפול בלחץ מים נמוך",
+    description: "שירות מקצועי לטיפול בבעיות לחץ מים נמוך בבתים ובעסקים. כולל איתור הבעיה, תיקון והתקנת פתרונות להגברת לחץ המים.",
+    shortDescription: "פתרונות מקצועיים לבעיות לחץ מים נמוך",
+    features: [
+      "איתור מקור הבעיה",
+      "התקנת משאבות מים",
+      "החלפת צנרת פגומה",
+      "התקנת וסתי לחץ"
+    ],
+    benefits: [
+      "זרימת מים חזקה ויציבה",
+      "חיסכון בחשבון המים",
+      "שיפור איכות החיים",
+      "מניעת נזקים עתידיים"
+    ],
+    priceRange: "₪₪",
+    images: [
+      {
+        url: "/images/low-water-pressure.jpg",
+        alt: "טיפול בלחץ מים נמוך",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
+  // נתוני SEO
   const seoData = {
     title: "טיפול בלחץ מים נמוך | מומחים לפתרון בעיות לחץ מים | אשף האינסטלציה",
     description: "מומחים לטיפול בלחץ מים נמוך בבית ובעסק. שירות מקצועי 24/7, הגעה תוך 30 דקות, אחריות מלאה. התקשרו עכשיו 052-4516082",
@@ -27,95 +58,21 @@ export default function LowWaterPressurePage() {
       url: "https://ashaf-d.com/plumbing/plumbing-problems/low-water-pressure",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה",
-    },
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "טיפול בלחץ מים נמוך",
-    description: "שירות מקצועי לטיפול בבעיות לחץ מים נמוך בבתים ובעסקים. כולל איתור הבעיה, תיקון והתקנת פתרונות להגברת לחץ המים.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL",
-      },
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.google.com/maps/place/חיפה",
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.google.com/maps/place/קריות",
-      },
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי טיפול בלחץ מים נמוך",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "איתור ותיקון בעיות לחץ מים",
-            description: "בדיקה מקיפה של מערכת המים ואיתור מקור הבעיה",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת משאבות מים",
-            description: "התקנת משאבות להגברת לחץ המים במערכת",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת צנרת",
-            description: "החלפת צנרת ישנה או פגומה המשפיעה על לחץ המים",
-          },
-        },
-      ],
+          url: "/images/low-water-pressure.jpg",
+          width: 800,
+          height: 600,
+          alt: "טיפול בלחץ מים נמוך"
+        }
+      ]
     },
-    review: {
-      "@type": "Review",
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: "5",
-        bestRating: "5",
-      },
-      author: {
-        "@type": "Person",
-        name: "דני כהן",
-      },
-      reviewBody: "שירות מעולה ומקצועי. הגיעו מהר ופתרו את בעיית לחץ המים בבית. ממליץ בחום!",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "147",
-      bestRating: "5",
-      worstRating: "1",
-    },
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "פתרון מקצועי לבעיות לחץ מים נמוך",
     subtitle: "שירות חירום 24/7",
     description: "סובלים מלחץ מים נמוך? המומחים שלנו יאתרו את מקור הבעיה ויספקו פתרון מקצועי ומהיר. הגעה תוך 30 דקות בכל אזור חיפה והקריות.",
@@ -144,7 +101,7 @@ export default function LowWaterPressurePage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לטיפול בלחץ מים נמוך",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מצויד בידע, בניסיון ובכלים המתקדמים ביותר לטיפול בכל בעיות לחץ המים. אנו מספקים פתרונות מותאמים אישית לכל לקוח.",
@@ -152,45 +109,22 @@ export default function LowWaterPressurePage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מטפל בבעיות לחץ מים",
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰",
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗",
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "👍",
-      },
-    ],
     features: [
-      {
-        title: "איתור מקור הבעיה",
-        description: "בדיקה מקיפה של מערכת המים",
-      },
-      {
-        title: "פתרונות מתקדמים",
-        description: "שימוש בטכנולוגיות חדישות",
-      },
-      {
-        title: "אחריות מלאה",
-        description: "על כל העבודות והחלקים",
-      },
-      {
-        title: "מחירים הוגנים",
-        description: "תמורה מלאה לכספך",
-      },
+      "איתור מקור הבעיה במהירות",
+      "שימוש בטכנולוגיות מתקדמות",
+      "צוות מקצועי ומנוסה",
+      "זמינות 24/7"
     ],
+    benefits: [
+      "הגעה תוך 30 דקות",
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים וברורים",
+      "שירות אדיב ומקצועי"
+    ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     {
       id: "symptoms",
       label: "סימנים ללחץ מים נמוך",
@@ -254,10 +188,10 @@ export default function LowWaterPressurePage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "פתרון מקצועי לבעיות לחץ מים נמוך",
     subtitle: "שירות מהיר ואמין",
-    description: "אנחנו באשף האינסטלציה מתמחים בפתרון בעיות לחץ מים נמוך. צוות המומחים שלנו יאבחן את הבעיה ויציע את הפתרון המתאים ביותר עבורכם.",
+    description: "אנחנו מספקים פתרונות מקיפים לכל בעיה של לחץ מים נמוך, כולל איתור הבעיה, תיקון והתקנת פתרונות להגברת לחץ המים"
   };
 
   // Animation Variants
@@ -284,7 +218,6 @@ export default function LowWaterPressurePage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

@@ -1,98 +1,69 @@
+"use client";
+
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+
 
 export default function ShlomiPlumberPage() {
+  const serviceInfo: ServiceInfo = {
+    id: "plumber-shlomi",
+    name: "שירותי אינסטלציה בשלומי",
+    description: "שירותי אינסטלציה מקצועיים בשלומי והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
+    priceRange: "₪₪-₪₪₪",
+    images: [{
+      url: "/images/plumber-shlomi-hero.jpg",
+      width: 1200,
+      height: 800,
+      alt: "שירותי אינסטלציה מקצועיים בשלומי"
+    }],
+    features: [
+      "מומחיות מקצועית",
+      "שירות מהיר ואמין",
+      "ציוד מתקדם",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "שירות מקצועי"
+    ]
+  };
+
+  const cityInfo: CityInfo = {
+    id: "shlomi",
+    name: "שלומי",
+    nameInEnglish: "Shlomi",
+    region: "צפון",
+    description: "שלומי היא מועצה מקומית במחוז הצפון, הממוקמת בגליל המערבי. המועצה מציעה שירותים מקצועיים ואיכותיים לתושביה.",
+    coordinates: {
+      latitude: 33.0721,
+      longitude: 35.1447
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: "אינסטלטור בשלומי | שירות 24/7 | מחירים הוגנים | ⭐ אשף האינסטלציה",
     description: "אינסטלטור מקצועי בשלומי - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, איתור נזילות, תיקוני צנרת ושירותי ביוב. התקשרו עכשיו ☎️",
-    keywords: "אינסטלטור בשלומי, שירותי אינסטלציה בשלומי, פתיחת סתימות בשלומי, איתור נזילות בשלומי, תיקון צנרת בשלומי, ביובית בשלומי",
-    ogTitle: "אינסטלטור בשלומי - שירות מקצועי 24/7 | אשף האינסטלציה",
-    ogDescription: "שירותי אינסטלציה מקצועיים בשלומי והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו לייעוץ חינם!",
-    ogImage: "/images/plumber-shlomi-og.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - אינסטלטור בשלומי",
-    "description": "שירותי אינסטלציה מקצועיים בשלומי והסביבה. מומחים בפתיחת סתימות, איתור נזילות, תיקוני צנרת ושירותי ביוב.",
-    "url": "https://ashaf-d.com/plumbing/areas/shlomi",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "שלומי",
-      "addressRegion": "צפון",
-      "addressCountry": "IL"
+    keywords: [
+      "אינסטלטור בשלומי",
+      "שירותי אינסטלציה בשלומי",
+      "פתיחת סתימות בשלומי",
+      "איתור נזילות בשלומי",
+      "תיקון צנרת בשלומי",
+      "ביובית בשלומי"
+    ],
+    openGraph: {
+      title: "אינסטלטור בשלומי - שירות מקצועי 24/7 | אשף האינסטלציה",
+      description: "שירותי אינסטלציה מקצועיים בשלומי והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו לייעוץ חינם!",
+      image: "/images/plumber-shlomi-og.jpg",
+      url: "https://ashaf-d.com/plumbing/areas/shlomi"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 33.0721,
-      "longitude": 35.1447
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "שלומי",
-      "sameAs": "https://he.wikipedia.org/wiki/שלומי"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה בשלומי",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בשלומי",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "איתור נזילות בשלומי",
-            "description": "איתור נזילות מקצועי עם ציוד מתקדם"
-          }
-        }
-      ]
-    },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "דוד כהן"
-      },
-      "reviewBody": "שירות מעולה ומקצועי, הגיע תוך 20 דקות ופתר את הבעיה במהירות. ממליץ בחום!"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: "https://ashaf-d.com/plumbing/areas/shlomi",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -133,40 +104,17 @@ export default function ShlomiPlumberPage() {
       src: "/images/plumber-shlomi-expert.jpg",
       alt: "צוות האינסטלטורים המקצועי שלנו בשלומי"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות",
-        description: "צוות מקצועי ומנוסה"
-      },
-      {
-        title: "זמינות",
-        description: "שירות 24/7 כולל שבתות וחגים"
-      },
-      {
-        title: "אחריות",
-        description: "אחריות מלאה על כל עבודה"
-      },
-      {
-        title: "מחיר",
-        description: "מחירים הוגנים ושקופים"
-      }
+      "מומחיות מקצועית",
+      "זמינות 24/7",
+      "ציוד מתקדם",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "שירות מקצועי ואמין",
+      "הגעה מהירה תוך 30 דקות",
+      "אחריות על כל עבודה",
+      "מענה 24/7 כולל שבתות"
     ]
   };
 
@@ -230,7 +178,6 @@ export default function ShlomiPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

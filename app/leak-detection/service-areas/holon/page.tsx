@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
@@ -25,93 +27,90 @@ const slideIn = {
   transition: { duration: 0.5 }
 };
 
-export default function HolonLeakDetectionPage() {
-  // SEO Configuration
-  const seoData = {
-    title: 'איתור נזילות בחולון | מומחים לאיתור נזילות מים 24/7 | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות בחולון והסביבה 📱 זמינים 24/7 ⭐ מצלמה תרמית מתקדמת ⭐ מכשור מתקדם לגילוי נזילות ⭐ מחירים הוגנים ⭐ הגעה תוך 30 דקות',
-    keywords: 'איתור נזילות בחולון, איתור נזילות מים בחולון, גילוי נזילות בחולון, בדיקת נזילות בחולון, מכשיר לאיתור נזילה בחולון, חברה לאיתור נזילות בחולון, מאתר נזילות בחולון',
-    ogTitle: 'איתור נזילות בחולון | שירות מקצועי 24/7 | אשף האינסטלציה',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בחולון. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות מים. הגעה מהירה ומחירים הוגנים.',
-    ogImage: '/images/leak-detection-holon.jpg'
-  };
+const serviceInfo: ServiceInfo = {
+  id: 'leak-detection',
+  name: 'איתור נזילות',
+  description: 'שירות מקצועי לאיתור נזילות בחולון והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
+  shortDescription: 'שירות מקצועי לאיתור נזילות בחולון עם מצלמה תרמית וציוד מתקדם',
+  features: [
+    'מצלמה תרמית FLIR מתקדמת',
+    'ציוד מתקדם לאיתור נזילות',
+    'צוות מקצועי ומיומן',
+    'שירות 24/7',
+    'הגעה מהירה תוך 30 דקות'
+  ],
+  benefits: [
+    'איתור מדויק של נזילות',
+    'מניעת נזקי רטיבות',
+    'חיסכון בעלויות תיקון',
+    'שירות מקצועי ואמין',
+    'אחריות על העבודה'
+  ],
+  images: [
+    {
+      url: '/images/leak-detection-holon.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'איתור נזילות בחולון'
+    },
+    {
+      url: '/images/leak-detection-expert-holon.jpg',
+      width: 800,
+      height: 600,
+      alt: 'מומחה איתור נזילות בחולון'
+    }
+  ],
+  priceRange: '₪₪₪'
+};
 
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'אשף האינסטלציה - איתור נזילות בחולון',
-    description: 'שירות מקצועי לאיתור נזילות מים בחולון והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/holon',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'חולון',
-      addressRegion: 'מרכז',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.0167,
-      longitude: 34.7667
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'חולון',
-      sameAs: 'https://he.wikipedia.org/wiki/חולון'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בחולון',
-      itemListElement: [
+const cityInfo: CityInfo = {
+  id: 'holon',
+  name: 'חולון',
+  nameInEnglish: 'Holon',
+  region: 'מרכז',
+  description: 'חולון היא עיר במחוז תל אביב, ישראל. העיר ממוקמת דרומית לתל אביב וידועה כעיר הילדים של ישראל.',
+  coordinates: {
+    latitude: 32.0167,
+    longitude: 34.7667
+  }
+};
+
+export default function HolonLeakDetectionPage() {
+  const seoData = {
+    title: 'איתור נזילות בחולון | מומחים לאיתור נזילות מים 24/7',
+    description: 'שירות מקצועי לאיתור נזילות בחולון והסביבה 📱 זמינים 24/7 ⭐ מצלמה תרמית מתקדמת ⭐ מכשור מתקדם לגילוי נזילות ⭐ מחירים הוגנים ⭐ הגעה תוך 30 דקות',
+    keywords: [
+      'איתור נזילות בחולון',
+      'איתור נזילות מים בחולון',
+      'גילוי נזילות בחולון',
+      'בדיקת נזילות בחולון',
+      'מכשיר לאיתור נזילה בחולון',
+      'חברה לאיתור נזילות בחולון',
+      'מאתר נזילות בחולון'
+    ],
+    openGraph: {
+      title: 'איתור נזילות בחולון | שירות מקצועי 24/7',
+      description: 'שירות מקצועי לאיתור נזילות בחולון. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות מים. הגעה מהירה ומחירים הוגנים.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/holon',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית בחולון',
-            description: 'שירות איתור נזילות מקצועי באמצעות מצלמה תרמית FLIR מתקדמת'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מים בחולון',
-            description: 'איתור נזילות מים בקירות, רצפה וצנרת תת קרקעית'
-          }
+          url: '/images/leak-detection-holon.jpg',
+          alt: 'איתור נזילות בחולון'
         }
       ]
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'דני כהן'
-      },
-      reviewBody: 'שירות מעולה ומקצועי! הגיעו תוך חצי שעה ואיתרו את הנזילה במהירות. ממליץ בחום!'
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/holon'
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '147',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
-  // Hero Section Data
+  const mainTitleData = {
+    title: 'איתור נזילות מקצועי בחולון',
+    subtitle: 'המומחים לאיתור נזילה בחולון',
+    description: 'שירות מקצועי לאיתור נזילות בחולון עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
+  };
+
   const heroData = {
     title: 'איתור נזילות בחולון',
     subtitle: 'שירות מקצועי 24/7',
@@ -128,7 +127,6 @@ export default function HolonLeakDetectionPage() {
     ]
   };
 
-  // Expert Section Data
   const expertData = {
     title: 'המומחים לאיתור נזילות בחולון',
     subtitle: 'טכנולוגיה מתקדמת ושירות מקצועי',
@@ -137,32 +135,17 @@ export default function HolonLeakDetectionPage() {
       src: '/images/leak-detection-expert-holon.jpg',
       alt: 'צוות איתור נזילות מקצועי בחולון'
     },
-    stats: [
-      {
-        value: '30',
-        label: 'דקות זמן הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '98%',
-        label: 'הצלחה באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות',
-        icon: '🕒'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור נזילות מדויק ללא הרס'
-      },
-      {
-        title: 'צוות מקצועי',
-        description: 'מומחים עם ניסיון רב בחולון'
-      }
+      'מצלמה תרמית FLIR מתקדמת',
+      'ציוד אקוסטי לגילוי נזילות',
+      'צוות מקצועי עם ניסיון רב',
+      'שירות 24/7 בכל אזור חולון'
+    ],
+    benefits: [
+      'איתור מדויק של נזילות ללא הרס',
+      'חיסכון בזמן ובעלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין'
     ]
   };
 
@@ -233,7 +216,7 @@ export default function HolonLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
+      mainTitleData={mainTitleData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

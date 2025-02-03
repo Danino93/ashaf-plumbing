@@ -2,6 +2,8 @@
 
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function YardLeakDetectionPage() {
   // SEO Data
@@ -9,41 +11,86 @@ export default function YardLeakDetectionPage() {
     title: 'איתור נזילות בחצר | מומחים לאיתור נזילות מים בגינה | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בחצר ובגינה. מומחים באיתור נזילות תת קרקעיות ונזילות מים בחצר הבית ✓ ציוד מתקדם ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
     keywords: 'איתור נזילות בחצר, איתור נזילות מים בגינה, בדיקת נזילות בחצר, נזילות מים בחצר הבית, איתור נזילות תת קרקעיות, איתור נזילות בגינה, מכשיר לאיתור נזילה בחצר',
-    ogTitle: 'איתור נזילות בחצר - שירות מקצועי עם ציוד מתקדם | אשף האינסטלציה',
-    ogDescription: 'מומחים באיתור נזילות בחצר ובגינה. שימוש בטכנולוגיה מתקדמת לאיתור מדויק של נזילות תת קרקעיות. שירות מהיר, מקצועי ואמין.',
-    ogImage: '/images/yard-leak-detection.jpg',
-    ogUrl: 'https://ashaf-d.com/leak-detection/yard-leak'
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/yard-leak',
+    openGraph: {
+      title: 'איתור נזילות בחצר - שירות מקצועי עם ציוד מתקדם | אשף האינסטלציה',
+      description: 'מומחים באיתור נזילות בחצר ובגינה. שימוש בטכנולוגיה מתקדמת לאיתור מדויק של נזילות תת קרקעיות. שירות מהיר, מקצועי ואמין.',
+      image: '/images/yard-leak-detection.jpg',
+      url: 'https://ashaf-d.com/leak-detection/yard-leak'
+    }
   };
 
-  // Schema.org Data
-  const schemaData = {
-    name: 'איתור נזילות בחצר - אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות מים בחצר ובגינה. מומחים באיתור נזילות תת קרקעיות עם ציוד מתקדם וניסיון רב.',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'צפון'
-      }
-    },
-    areaServed: 'חיפה והצפון',
-    offers: [
+  const serviceInfo: ServiceInfo = {
+    id: 'yard-leak',
+    name: 'איתור נזילות בחצר',
+    shortDescription: 'שירות מקצועי לאיתור נזילות מים בחצר ובגינה באמצעות ציוד מתקדם וטכנולוגיה חדישה',
+    description: 'שירות מקצועי ומקיף לאיתור נזילות בחצר ובגינה, המשלב טכנולוגיה מתקדמת וצוות מומחים מנוסה. אנו מספקים פתרונות מדויקים ומהירים לכל סוגי הנזילות בחצר, תוך שימוש במצלמות תרמיות וציוד מתקדם לאיתור נזילות תת קרקעיות. השירות שלנו מבטיח איתור מדויק של הנזילה ללא צורך בהרס מיותר.',
+    images: [
       {
-        name: 'איתור נזילות בחצר',
-        description: 'שירות מקצועי לאיתור נזילות מים בחצר ובגינה'
+        url: '/images/yard-leak-detection.jpg',
+        alt: 'איתור נזילות בחצר',
+        width: 1200,
+        height: 800
       },
       {
-        name: 'איתור נזילות תת קרקעיות',
-        description: 'איתור מדויק של נזילות מים מתחת לאדמה'
+        url: '/images/yard-inspection.jpg',
+        alt: 'בדיקת נזילות בגינה',
+        width: 1200,
+        height: 800
+      },
+      {
+        url: '/images/yard-leak-equipment.jpg',
+        alt: 'ציוד מתקדם לאיתור נזילות בחצר',
+        width: 1200,
+        height: 800
       }
+    ],
+    features: [
+      'איתור נזילות תת קרקעיות',
+      'בדיקת מערכות השקיה',
+      'צילום תרמי לאיתור נזילות',
+      'מתן דוח מפורט ופתרונות'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'מניעת נזקי רטיבות',
+      'שמירה על הגינה',
+      'פתרון מהיר ויעיל'
+    ],
+    equipment: [
+      'מצלמה תרמית FLIR',
+      'מכשירי בדיקת לחץ',
+      'ציוד אקוסטי לאיתור נזילות',
+      'מערכת צילום תת קרקעית'
     ]
   };
 
-  // Hero Section Data
-  const heroData = {
+  const cityInfo: CityInfo = {
+    id: 'haifa',
+    name: 'חיפה והצפון',
+    nameInEnglish: 'Haifa and the North',
+    region: 'צפון',
+    description: 'שירות איתור נזילות בחצר בחיפה והסביבה, כולל הקריות, עכו, והגליל המערבי',
+    coordinates: {
+      latitude: 32.794044,
+      longitude: 34.989571
+    },
+    neighborhoods: [
+      'הדר',
+      'כרמל',
+      'נווה שאנן',
+      'קריית חיים',
+      'קריית ים'
+    ],
+    nearbyAreas: [
+      'קריית ביאליק',
+      'קריית מוצקין',
+      'טירת הכרמל',
+      'נשר'
+    ]
+  };
+
+  const mainTitleData = {
     title: 'איתור נזילות בחצר',
     subtitle: 'מומחים לאיתור נזילות מים בגינה',
     description: 'שירות מקצועי לאיתור נזילות בחצר עם ציוד מתקדם וצוות מנוסה. איתור מדויק של נזילות תת קרקעיות ללא הרס מיותר.',
@@ -67,32 +114,17 @@ export default function YardLeakDetectionPage() {
       src: '/images/yard-leak-expert.jpg',
       alt: 'מומחה לאיתור נזילות בחצר בפעולה'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'דיוק באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      }
-    ],
     features: [
-      {
-        title: 'איתור מדויק',
-        description: 'שימוש בטכנולוגיה מתקדמת לאיתור נזילות'
-      },
-      {
-        title: 'ללא הרס',
-        description: 'איתור נזילות ללא צורך בחפירות מיותרות'
-      }
+      'איתור מדויק של נזילות',
+      'שימוש בטכנולוגיה מתקדמת',
+      'צוות מקצועי ומנוסה',
+      'שירות מהיר ואמין'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'פתרון מהיר ויעיל',
+      'שירות אמין ומקצועי'
     ]
   };
 
@@ -113,12 +145,11 @@ export default function YardLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
-      heroData={heroData}
+      heroData={mainTitleData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
-      {/* Main Content */}
       <div className="space-y-12">
         {/* Signs Section */}
         <section id="signs" className="bg-white rounded-2xl p-8 shadow-lg">

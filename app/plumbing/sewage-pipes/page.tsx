@@ -2,83 +2,65 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function SewagePipesPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "sewage-pipes",
+    name: "תיקון צנרת ביוב",
+    description: "שירות מקצועי לתיקון צנרת ביוב, כולל פתיחת סתימות, החלפת צנרת ופתרונות מתקדמים",
+    shortDescription: "שירות מקצועי 24/7 לתיקון צנרת ביוב",
+    features: [
+      "פתיחת סתימות מקצועית",
+      "החלפת צנרת ביוב",
+      "איתור נזילות",
+      "שטיפת קווים"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה מהירה",
+      "אחריות מלאה",
+      "מחירים הוגנים"
+    ],
+    priceRange: "₪₪₪",
+    images: [
+      {
+        url: "/images/sewage-repair-hero.jpg",
+        alt: "תיקון צנרת ביוב מקצועי",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "תיקון צנרת ביוב | שירות מקצועי 24/7 | אשף האינסטלציה",
     description: "שירות מקצועי לתיקון צנרת ביוב, פתיחת סתימות, החלפת צנרת ביוב ופתרונות מתקדמים. זמינות 24/7, מחירים הוגנים ושירות מהיר באזור חיפה והקריות. התקשרו עכשיו!",
-    keywords: "תיקון צנרת ביוב, החלפת צנרת ביוב, שירותי ביוב, פתיחת סתימות ביוב, תיקון צנרת ביוב, החלפת צנרת ביוב, שירותי ביוב, פתיחת סתימות ביוב, תיקון נזילות ביוב, שיקום צנרת ביוב, צנרת ביוב בחיפה, צנרת ביוב בקריות, צנרת ביוב בנהריה, צנרת ביוב בעכו, צנרת ביוב ביוקנעם, צנרת ביוב בנשר, צנרת ביוב בטבעון, צנרת ביוב ברמת ישי, צנרת ביוב בכרמיאל, צנרת ביוב בטירת הכרמל, צנרת ביוב במעלות, צנרת ביוב בשלומי, צנרת ביוב בנוף הגליל, צנרת ביוב בעתלית, תיקון נזילות ביוב, שיקום צנרת ביוב",
-    ogTitle: "תיקון צנרת ביוב - שירות מקצועי ואמין 24/7",
-    ogUrl: "https://ashaf-d.com/plumbing/sewage-pipes",
-    ogDescription: "שירות מקצועי לתיקון צנרת ביוב עם אחריות מלאה. צוות מיומן, ציוד מתקדם ומחירים הוגנים. זמינים 24/7 לכל קריאה.",
-    ogImage: "/images/sewage-repair-hero.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "תיקון צנרת ביוב",
-    "description": "שירות מקצועי לתיקון צנרת ביוב, כולל פתיחת סתימות, החלפת צנרת ופתרונות מתקדמים",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "אשף האינסטלציה",
-      "image": "/images/logo.png",
-      "telephone": "052-4516082",
-      "priceRange": "₪₪₪",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "חיפה",
-        "addressRegion": "חיפה",
-        "addressCountry": "IL"
-      }
-    },
-    "areaServed": [
-      {
-        "@type": "City",
-        "name": "חיפה",
-        "sameAs": "https://www.google.com/maps/place/חיפה"
-      },
-      {
-        "@type": "City",
-        "name": "קריות",
-        "sameAs": "https://www.google.com/maps/place/קריות"
-      }
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי תיקון צנרת ביוב",
-      "itemListElement": [
+    keywords: ["תיקון צנרת ביוב", "החלפת צנרת ביוב", "שירותי ביוב", "פתיחת סתימות ביוב", "תיקון נזילות ביוב", "שיקום צנרת ביוב"],
+    openGraph: {
+      title: "תיקון צנרת ביוב - שירות מקצועי ואמין 24/7",
+      description: "שירות מקצועי לתיקון צנרת ביוב עם אחריות מלאה. צוות מיומן, ציוד מתקדם ומחירים הוגנים. זמינים 24/7 לכל קריאה.",
+      url: "https://ashaf-d.com/plumbing/sewage-pipes",
+      type: "website",
+      locale: "he_IL",
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון צנרת ביוב",
-            "description": "שירות מקצועי לתיקון כל סוגי צנרת הביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות ביוב",
-            "description": "טיפול מהיר ויעיל בסתימות ביוב קשות"
-          }
+          url: "/images/sewage-repair-hero.jpg",
+          width: 800,
+          height: 600,
+          alt: "תיקון צנרת ביוב"
         }
       ]
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "180",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "תיקון צנרת ביוב מקצועי",
     subtitle: "שירות 24/7 בפריסה ארצית",
     description: "צוות המומחים שלנו מספק פתרונות מקצועיים לכל בעיות צנרת הביוב, כולל תיקונים, החלפות ושדרוגים. עם ציוד מתקדם וניסיון רב, אנחנו מבטיחים פתרון מהיר ואיכותי.",
@@ -94,7 +76,7 @@ export default function SewagePipesPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לתיקון צנרת ביוב",
     subtitle: "שירות מקצועי ואמין",
     description: "הצוות שלנו מצויד בטכנולוגיה המתקדמת ביותר לאיתור ותיקון בעיות בצנרת הביוב",
@@ -102,14 +84,17 @@ export default function SewagePipesPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מתקן צנרת ביוב"
     },
-    stats: [
-      { value: "15+", label: "שנות ניסיון", icon: "🏆" },
-      { value: "24/7", label: "זמינות", icon: "⏰" },
-      { value: "100%", label: "שביעות רצון", icon: "⭐" }
-    ],
     features: [
-      { title: "ציוד מתקדם", description: "שימוש בטכנולוגיה חדישה" },
-      { title: "צוות מקצועי", description: "אנשי מקצוע מוסמכים" }
+      "ציוד מתקדם לאיתור תקלות",
+      "צוות מקצועי ומיומן",
+      "פתרונות מותאמים אישית",
+      "שירות מהיר ואדיב"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך שעה",
+      "אחריות מלאה",
+      "מחירים הוגנים"
     ]
   };
 
@@ -140,7 +125,6 @@ export default function SewagePipesPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

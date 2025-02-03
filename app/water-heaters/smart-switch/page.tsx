@@ -2,82 +2,65 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function SmartSwitchPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "smart-switch",
+    name: "התקנת מפסק חכם לדוד שמש",
+    description: "שירות התקנת מפסק חכם לדוד שמש הכולל התקנה מקצועית, הגדרה ותמיכה. שליטה מלאה דרך הנייד וחיסכון בחשמל.",
+    shortDescription: "התקנת מפסק חכם לדוד שמש מקצועית עם אחריות",
+    priceRange: "₪₪",
+    features: [
+      "התקנה מקצועית",
+      "שליטה מרחוק",
+      "חיסכון בחשמל",
+      "תזמון חכם"
+    ],
+    benefits: [
+      "חיסכון של עד 30% בחשמל",
+      "שליטה מלאה מהנייד",
+      "התראות בזמן אמת",
+      "התקנה תוך שעה"
+    ],
+    images: [
+      {
+        url: "/images/smart-switch-hero.jpg",
+        alt: "התקנת מפסק חכם לדוד שמש",
+        width: 1200,
+        height: 800
+      }
+    ]
+  };
+
   // נתוני SEO
   const seoData = {
     title: "התקנת מפסק חכם לדוד שמש | שליטה מרחוק בדוד - אשף האינסטלציה",
     description: "התקנת מפסק חכם לדוד שמש מקצועית ✓ שליטה מהנייד בדוד ✓ חיסכון בחשמל ✓ התקנה תוך שעה ✓ אחריות מלאה ✓ שירות 24/7 ✓ צור קשר עכשיו!",
     keywords: ["מפסק חכם לדוד", "מפסק חכם לדוד שמש", "טיימר חכם לדוד", "שליטה מרחוק בדוד", "התקנת מפסק חכם", "מפסק דוד חכם", "בקר דוד חכם"],
-    ogTitle: "התקנת מפסק חכם לדוד שמש | המומחים להתקנת מפסקים חכמים",
-    ogDescription: "התקנת מפסק חכם לדוד שמש מקצועית עם אחריות. שליטה מלאה דרך הנייד, חיסכון בחשמל והתראות בזמן אמת. התקשרו עכשיו!",
-    ogImage: "/images/smart-switch-hero.jpg",
     openGraph: {
-      title: "התקנת מפסק חכם לדוד שמש | אשף האינסטלציה",
+      title: "התקנת מפסק חכם לדוד שמש | המומחים להתקנת מפסקים חכמים",
       description: "התקנת מפסק חכם לדוד שמש מקצועית עם אחריות. שליטה מלאה דרך הנייד, חיסכון בחשמל והתראות בזמן אמת.",
       url: "https://ashaf-d.com/water-heaters/smart-switch",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // נתוני Schema.org
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "התקנת מפסק חכם לדוד שמש",
-    description: "שירות התקנת מפסק חכם לדוד שמש הכולל התקנה מקצועית, הגדרה ותמיכה. שליטה מלאה דרך הנייד וחיסכון בחשמל.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.google.com/maps/place/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.google.com/maps/place/קריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי התקנת מפסק חכם לדוד",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת מפסק חכם לדוד שמש",
-            description: "התקנה מקצועית של מפסק חכם לדוד שמש כולל הגדרה ותמיכה"
-          }
+          url: "/images/smart-switch-hero.jpg",
+          width: 1200,
+          height: 800,
+          alt: "התקנת מפסק חכם לדוד שמש"
         }
       ]
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "180",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // נתוני Hero
-  const heroData = {
+  const heroData: HeroData = {
     title: "התקנת מפסק חכם לדוד שמש",
     subtitle: "שליטה מלאה בדוד מהנייד שלך",
     description: "התקנה מקצועית של מפסק חכם לדוד שמש. שליטה מרחוק, חיסכון בחשמל והתראות בזמן אמת. צוות מקצועי עם ניסיון רב.",
@@ -93,7 +76,7 @@ export default function SmartSwitchPage() {
   };
 
   // נתוני Expert
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים למפסקים חכמים לדוד",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה בהתקנת מפסקים חכמים לדודי שמש. אנו מספקים פתרונות חכמים ומתקדמים לשליטה מלאה בדוד.",
@@ -101,37 +84,22 @@ export default function SmartSwitchPage() {
       src: "/images/smart-switch-expert.jpg",
       alt: "התקנת מפסק חכם על ידי מומחה"
     },
-    stats: [
-      {
-        value: "1000+",
-        label: "התקנות מוצלחות",
-        icon: "🔧"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      },
-      {
-        value: "5",
-        label: "שנות ניסיון",
-        icon: "📅"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך ומנוסה"
-      },
-      {
-        title: "אמינות",
-        description: "שירות אמין ומהיר"
-      }
+      "התקנה מקצועית",
+      "שירות מהיר",
+      "אחריות מלאה",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "חיסכון בחשמל",
+      "שליטה מרחוק",
+      "תמיכה 24/7",
+      "התקנה מהירה"
     ]
   };
 
   // נתוני ניווט
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "features", label: "יתרונות", href: "#features" },
     { id: "how-it-works", label: "איך זה עובד", href: "#how-it-works" },
     { id: "additional-benefits", label: "יתרונות נוספים", href: "#additional-benefits" },
@@ -148,7 +116,7 @@ export default function SmartSwitchPage() {
   ];
 
   // נתוני כותרת ראשית
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "מפסק חכם לדוד - הדור הבא של שליטה בדוד השמש",
     subtitle: "טכנולוגיה חכמה לחיסכון באנרגיה",
     description: "עם המפסק החכם לדוד תוכלו לשלוט בדוד השמש מכל מקום, בכל זמן, באמצעות אפליקציה ידידותית. חסכו בחשמל והפסיקו לדאוג אם השארתם את הדוד דלוק."
@@ -157,7 +125,6 @@ export default function SmartSwitchPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

@@ -3,7 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import { serialize } from 'next-mdx-remote/serialize'
 import DarkGradientLayout from '@/app/components/layouts/DarkGradientLayout'
-import MDXArticle from '@/app/components/MDXArticle'
+import MDXArticleWrapper from './MDXArticleWrapper'
 
 interface Frontmatter {
   title: string
@@ -95,7 +95,7 @@ export default async function ArticlePage() {
       subtitle={frontmatter.description}
       description="מאמרים מקצועיים בתחום השיפוצים והבנייה"
     >
-      <MDXArticle 
+      <MDXArticleWrapper 
         source={mdxSource} 
         frontmatter={frontmatter}
         navigation={navigation}

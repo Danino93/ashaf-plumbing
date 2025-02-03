@@ -1,9 +1,11 @@
-'use client'
+'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
+import React from 'react';
+import { motion, useAnimation, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
+import Image from 'next/image';
+import { useState, useRef, useEffect } from 'react';
 import Footer from '../Footer';
-import BotAndCall from '../BotAndCall';
+import Header from '../Header';
 import ProfessionalDictionary from '../milon';
 
 interface HomeLayoutProps {
@@ -34,19 +36,25 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
   const springConfig = { stiffness: 100, damping: 30, mass: 0.5 };
   const scale = useSpring(1, springConfig);
   
+  // Handle mouse move with check for window existence
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-      mouseX.set(clientX);
-      mouseY.set(clientY);
-    };
+    if (typeof window !== 'undefined') {
+      const handleMouseMove = (e: MouseEvent) => {
+        const { clientX, clientY } = e;
+        mouseX.set(clientX);
+        mouseY.set(clientY);
+      };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+      window.addEventListener("mousemove", handleMouseMove);
+      return () => window.removeEventListener("mousemove", handleMouseMove);
+    }
   }, []);
 
-  // Calculate fluid movement
+  // Calculate fluid movement with safety check
   const calculateFluidPosition = (x: number, y: number, index: number) => {
+    if (typeof window === 'undefined') {
+      return { x: 0, y: 0 };
+    }
     const speed = 0.1;
     const xPos = (mouseX.get() - window.innerWidth / 2) * speed;
     const yPos = (mouseY.get() - window.innerHeight / 2) * speed;
@@ -163,7 +171,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
             למה לבחור בנו?
           </h4>
           <ul className="space-y-3">
-            {[
+            {[ 
               { icon: "⚡", text: "זמינות 24/7" },
               { icon: "🛠️", text: "צוות מקצועי ומנוסה" },
               { icon: "💰", text: "מחירים הוגנים" },
@@ -260,7 +268,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
 
         {/* Decorative Line */}
         <motion.div 
-          className="absolute right-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500/0 via-blue-500/50 to-blue-500/0"
+          className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500/0 via-blue-500/50 to-blue-500/0"
           initial={{ height: 0 }}
           animate={{ height: "100%" }}
           transition={{ delay: 1, duration: 0.5 }}
@@ -324,7 +332,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
             <div className="flex-shrink-0">
               <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center">
                 <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
               </div>
             </div>
@@ -349,9 +357,8 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
         {children}
       </div>
 
-      <BotAndCall />
       <ProfessionalDictionary />
       <Footer />
     </div>
   );
-} 
+}

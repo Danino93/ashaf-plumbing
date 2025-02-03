@@ -4,148 +4,116 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 const SmartSolarHeaterPage = () => {
-  const pageData = {
-    seoData: {
-      title: 'דוד שמש חכם - התקנה, תיקון וחידוש | אשף האינסטלציה',
-      description: 'מומחים בהתקנה, תיקון וחידוש דודי שמש חכמים. שירות מקצועי 24/7, אחריות מלאה ומחירים הוגנים. התקשרו עכשיו לייעוץ חינם!',
-      keywords: ['דוד שמש חכם', 'התקנת דוד שמש חכם', 'תיקון דוד שמש חכם', 'חידוש דוד שמש'],
-      openGraph: {
-        title: 'דוד שמש חכם - שירותי התקנה ותיקון מקצועיים',
-        description: 'מומחים בהתקנה, תיקון וחידוש דודי שמש חכמים. שירות מקצועי 24/7',
-        url: 'https://ashaf-d.com/water-heaters/smart-solar',
-        type: 'website',
-        locale: 'he_IL',
-        site_name: 'אשף האינסטלציה'
-      }
-    },
-    schemaData: {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'שירותי דוד שמש חכם',
-      description: 'התקנה, תיקון וחידוש דודי שמש חכמים עם אחריות מלאה',
-      provider: {
-        '@type': 'LocalBusiness',
-        name: 'אשף האינסטלציה',
-        image: 'https://ashaf-inst.co.il/images/logo.png',
-        telephone: '052-4516082',
-        priceRange: '₪₪₪',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'חיפה והקריות',
-          addressRegion: 'חיפה',
-          addressCountry: 'IL'
-        }
-      },
-      areaServed: [
-        {
-          '@type': 'City',
-          name: 'חיפה',
-          sameAs: 'https://www.wikidata.org/wiki/Q41782'
-        },
-        {
-          '@type': 'City',
-          name: 'קריות',
-          sameAs: 'https://www.wikidata.org/wiki/Q1153080'
-        }
-      ],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'שירותי דוד שמש חכם',
-        itemListElement: [
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'התקנת דוד שמש חכם',
-              description: 'התקנה מקצועית של דודי שמש חכמים כולל אחריות'
-            }
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'תיקון דוד שמש חכם',
-              description: 'תיקון מהיר ומקצועי של תקלות בדודי שמש חכמים'
-            }
-          }
-        ]
-      },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '120',
-        bestRating: '5',
-        worstRating: '1'
-      }
-    },
-    heroData: {
-      title: 'דוד שמש חכם',
-      subtitle: 'התקנה, תיקון וחידוש',
-      description: 'שירות מקצועי ואמין לדודי שמש חכמים. זמינות 24/7, אחריות מלאה ומחירים הוגנים.',
-      mainImage: {
-        src: '/images/smart-solar-heater.jpg',
-        alt: 'דוד שמש חכם - התקנה ותיקון מקצועי'
-      },
-      breadcrumbs: [
-        { label: 'דף הבית', href: '/' },
-        { label: 'דודי שמש', href: '/water-heaters' },
-        { label: 'דוד שמש חכם', href: '/water-heaters/smart-solar' }
-      ]
-    },
-    expertData: {
-      title: 'המומחים לדודי שמש חכמים',
-      subtitle: 'ניסיון של שנים בתחום',
-      description: 'צוות המומחים שלנו מתמחה בהתקנה, תיקון וחידוש של דודי שמש חכמים. אנו מספקים פתרונות מתקדמים וחסכוניים.',
-      image: {
-        src: '/images/smart-heater-expert.jpg',
-        alt: 'מומחה דודי שמש חכמים'
-      },
-      stats: [
-        {
-          value: '15+',
-          label: 'שנות ניסיון',
-          icon: '🏆'
-        },
-        {
-          value: '1000+',
-          label: 'התקנות מוצלחות',
-          icon: '⚡'
-        },
-        {
-          value: '24/7',
-          label: 'זמינות מלאה',
-          icon: '🕒'
-        }
-      ],
-      features: [
-        {
-          title: 'מומחיות מקצועית',
-          description: 'צוות מיומן עם הסמכות מקצועיות והכשרה מתקדמת'
-        },
-        {
-          title: 'שירות מהיר',
-          description: 'הגעה תוך 30 דקות לכל קריאת שירות דחופה'
-        },
-        {
-          title: 'אחריות מלאה',
-          description: 'אחריות על כל העבודות והחלקים שאנו מתקינים'
-        }
-      ]
-    },
-    navigationData: [
-      { id: 'benefits', label: 'יתרונות', href: '#benefits' },
-      { id: 'services', label: 'שירותים', href: '#services' },
-      { id: 'technology', label: 'טכנולוגיה', href: '#technology' },
-      { id: 'pricing', label: 'מחירים', href: '#pricing' },
-      { id: 'faq', label: 'שאלות נפוצות', href: '#faq' }
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "smart-solar-heater",
+    name: "שירותי דוד שמש חכם",
+    description: "התקנה, תיקון וחידוש דודי שמש חכמים עם אחריות מלאה",
+    shortDescription: "מומחים בהתקנה, תיקון וחידוש דודי שמש חכמים",
+    priceRange: "₪₪₪",
+    features: [
+      "התקנה מקצועית",
+      "תיקון מהיר",
+      "חידוש מערכות",
+      "שירות 24/7"
     ],
-    mainTitleData: {
-      title: 'דוד שמש חכם - הפתרון המושלם לחיסכון באנרגיה',
-      subtitle: 'טכנולוגיה מתקדמת לחיסכון מקסימלי',
-      description: 'דוד שמש חכם מאפשר לכם לחסוך בהוצאות החשמל תוך שמירה על נוחות מקסימלית. עם מערכת בקרה חכמה ואפליקציה ייעודית, תוכלו לשלוט בדוד מכל מקום ובכל זמן.'
-    }
+    benefits: [
+      "חיסכון באנרגיה",
+      "שליטה מרחוק",
+      "אמינות גבוהה",
+      "תחזוקה קלה"
+    ],
+    images: [
+      {
+        url: "/images/smart-solar-heater.jpg",
+        alt: "דוד שמש חכם - התקנה ותיקון מקצועי",
+        width: 1200,
+        height: 800
+      }
+    ]
+  };
+
+  // SEO Data
+  const seoData = {
+    title: "דוד שמש חכם - התקנה, תיקון וחידוש | אשף האינסטלציה",
+    description: "מומחים בהתקנה, תיקון וחידוש דודי שמש חכמים. שירות מקצועי 24/7, אחריות מלאה ומחירים הוגנים. התקשרו עכשיו לייעוץ חינם!",
+    keywords: ["דוד שמש חכם", "התקנת דוד שמש חכם", "תיקון דוד שמש חכם", "חידוש דוד שמש"],
+    openGraph: {
+      title: "דוד שמש חכם - שירותי התקנה ותיקון מקצועיים",
+      description: "מומחים בהתקנה, תיקון וחידוש דודי שמש חכמים. שירות מקצועי 24/7",
+      url: "https://ashaf-d.com/water-heaters/smart-solar",
+      type: "article",
+      locale: "he_IL",
+      siteName: "אשף האינסטלציה",
+      images: [
+        {
+          url: "/images/smart-solar-heater.jpg",
+          width: 1200,
+          height: 800,
+          alt: "דוד שמש חכם - התקנה ותיקון מקצועי"
+        }
+      ]
+    },
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
+
+  // Hero Section Data
+  const heroData: HeroData = {
+    title: "דוד שמש חכם",
+    subtitle: "התקנה, תיקון וחידוש",
+    description: "שירות מקצועי ואמין לדודי שמש חכמים. זמינות 24/7, אחריות מלאה ומחירים הוגנים.",
+    mainImage: {
+      src: "/images/smart-solar-heater.jpg",
+      alt: "דוד שמש חכם - התקנה ותיקון מקצועי"
+    },
+    breadcrumbs: [
+      { label: "דף הבית", href: "/" },
+      { label: "דודי שמש", href: "/water-heaters" },
+      { label: "דוד שמש חכם", href: "/water-heaters/smart-solar" }
+    ]
+  };
+
+  // Expert Section Data
+  const expertData: ExpertData = {
+    title: "המומחים לדודי שמש חכמים",
+    subtitle: "ניסיון של שנים בתחום",
+    description: "צוות המומחים שלנו מתמחה בהתקנה, תיקון וחידוש של דודי שמש חכמים. אנו מספקים פתרונות מתקדמים וחסכוניים.",
+    image: {
+      src: "/images/smart-heater-expert.jpg",
+      alt: "מומחה דודי שמש חכמים"
+    },
+    features: [
+      "מומחיות מקצועית",
+      "שירות מהיר",
+      "אחריות מלאה",
+      "פתרונות מתקדמים"
+    ],
+    benefits: [
+      "חיסכון משמעותי",
+      "שירות מקצועי",
+      "טכנולוגיה מתקדמת",
+      "שקט נפשי"
+    ]
+  };
+
+  // Navigation Data
+  const navigationData: NavigationItem[] = [
+    { id: "benefits", label: "יתרונות", href: "#benefits" },
+    { id: "services", label: "שירותים", href: "#services" },
+    { id: "technology", label: "טכנולוגיה", href: "#technology" },
+    { id: "pricing", label: "מחירים", href: "#pricing" },
+    { id: "faq", label: "שאלות נפוצות", href: "#faq" }
+  ];
+
+  // Main Title Data
+  const mainTitleData: MainTitleData = {
+    title: "דוד שמש חכם - הפתרון המושלם לחיסכון באנרגיה",
+    subtitle: "טכנולוגיה מתקדמת לחיסכון מקסימלי",
+    description: "דוד שמש חכם מאפשר לכם לחסוך בהוצאות החשמל תוך שמירה על נוחות מקסימלית. עם מערכת בקרה חכמה ואפליקציה ייעודית, תוכלו לשלוט בדוד מכל מקום ובכל זמן."
   };
 
   const MainContent = () => {
@@ -1172,12 +1140,11 @@ const SmartSolarHeaterPage = () => {
 
   return (
     <PlumberLayout
-      seoData={pageData.seoData}
-      schemaData={pageData.schemaData}
-      heroData={pageData.heroData}
-      expertData={pageData.expertData}
-      navigationData={pageData.navigationData}
-      mainTitleData={pageData.mainTitleData}
+      seoData={seoData}
+      heroData={heroData}
+      expertData={expertData}
+      navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       <MainContent />
     </PlumberLayout>

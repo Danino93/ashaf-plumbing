@@ -1,12 +1,10 @@
-// app/components/LeakDetectionPageTemplate.tsx
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Header from '@/app/components/Header';
 import ChatBot from '@/app/components/ChatBot';
-import BotAndCall from '@/app/components/BotAndCall';
 import Footer from '@/app/components/Footer';
 import Sidebar from '@/app/components/Sidebar';
 import PriceSection from '@/app/components/PriceSection';
@@ -14,84 +12,66 @@ import ServiceAreasSection from '@/app/components/ServiceAreasSection';
 import ServicesSection from '@/app/components/ServicesSection';
 import LeakDetectionGallery from '@/app/components/LeakDetectionGallery';
 import ErrorBoundary from '@/app/components/ErrorBoundary';
+import { PageMetadata, SchemaOrgService } from '@/lib/metadata/types';
 
-interface LeakDetectionPageTemplateProps {
+/* 
+  פונקציה ליצירת ערך אקראי דטרמיניסטי לפי זריעה קבועה.
+  בהינתן seed קבוע, Math.sin ו־Math.floor הם דטרמיניסטיים.
+*/
+function seededRandom(seed: number): number {
+  const x = Math.sin(seed) * 10000;
+  return x - Math.floor(x);
+}
+
+// מספר החלקיקים ואייקונים – ניתן לשנות במידת הצורך
+const NUM_PARTICLES = 10;
+
+// מחשבים את מערך החלקיקים בצורה דטרמיניסטית
+const particlesArray = Array.from({ length: NUM_PARTICLES }).map((_, i) => {
+  const r1 = seededRandom(i * 10 + 1);
+  const r2 = seededRandom(i * 10 + 2);
+  const r3 = seededRandom(i * 10 + 3);
+  const r4 = seededRandom(i * 10 + 4);
+  return {
+    // מעגלים לשתי ספרות
+    top: parseFloat((r1 * 100).toFixed(2)),
+    left: parseFloat((r2 * 100).toFixed(2)),
+    duration: 3 + parseFloat((r3 * 2).toFixed(2)),
+    delay: parseFloat((r4 * 2).toFixed(2))
+  };
+});
+
+// מחשבים מערך של אייקונים צפים – דטרמיניסטי גם כאן
+const floatingIconsArray = [
+  { icon: "🔧", size: "text-2xl", top: parseFloat((seededRandom(100) * 100).toFixed(2)), left: parseFloat((seededRandom(101) * 100).toFixed(2)), duration: 5 + parseFloat((seededRandom(102) * 2).toFixed(2)) },
+  { icon: "💧", size: "text-3xl", top: parseFloat((seededRandom(103) * 100).toFixed(2)), left: parseFloat((seededRandom(104) * 100).toFixed(2)), duration: 5 + parseFloat((seededRandom(105) * 2).toFixed(2)) },
+  { icon: "🚰", size: "text-2xl", top: parseFloat((seededRandom(106) * 100).toFixed(2)), left: parseFloat((seededRandom(107) * 100).toFixed(2)), duration: 5 + parseFloat((seededRandom(108) * 2).toFixed(2)) },
+  { icon: "🏠", size: "text-3xl", top: parseFloat((seededRandom(109) * 100).toFixed(2)), left: parseFloat((seededRandom(110) * 100).toFixed(2)), duration: 5 + parseFloat((seededRandom(111) * 2).toFixed(2)) },
+  { icon: "⚡", size: "text-2xl", top: parseFloat((seededRandom(112) * 100).toFixed(2)), left: parseFloat((seededRandom(113) * 100).toFixed(2)), duration: 5 + parseFloat((seededRandom(114) * 2).toFixed(2)) },
+  { icon: "🛠️", size: "text-2xl", top: parseFloat((seededRandom(115) * 100).toFixed(2)), left: parseFloat((seededRandom(116) * 100).toFixed(2)), duration: 5 + parseFloat((seededRandom(117) * 2).toFixed(2)) },
+  { icon: "🔎", size: "text-3xl", top: parseFloat((seededRandom(118) * 100).toFixed(2)), left: parseFloat((seededRandom(119) * 100).toFixed(2)), duration: 5 + parseFloat((seededRandom(120) * 2).toFixed(2)) },
+  { icon: "🌊", size: "text-2xl", top: parseFloat((seededRandom(121) * 100).toFixed(2)), left: parseFloat((seededRandom(122) * 100).toFixed(2)), duration: 5 + parseFloat((seededRandom(123) * 2).toFixed(2)) },
+  { icon: "📹", size: "text-2xl", top: parseFloat((seededRandom(124) * 100).toFixed(2)), left: parseFloat((seededRandom(125) * 100).toFixed(2)), duration: 5 + parseFloat((seededRandom(126) * 2).toFixed(2)) }
+];
+
+interface LeakDetectionLayoutProps {
   // SEO Props
-  seoData: {
+  seoData: PageMetadata & {
     title: string;
     description: string;
-    keywords: string;
-    ogTitle: string;
-    ogDescription: string;
-    ogImage: string;
-  };
-  
-  // Schema.org Props
-  schemaData: {
-    '@context'?: string;
-    '@type'?: string;
-    name: string;
-    description: string;
-    image?: string;
-    '@id'?: string;
-    url?: string;
-    telephone?: string;
-    priceRange?: string;
-    address?: {
-      '@type'?: string;
-      streetAddress?: string;
-      addressLocality: string;
-      addressRegion: string;
-      postalCode?: string;
-      addressCountry?: string;
-    };
-    geo?: {
-      '@type'?: string;
-      latitude?: number;
-      longitude?: number;
-    };
-    areaServed: string | {
-      '@type'?: string;
-      name: string;
-      sameAs?: string;
-    };
-    openingHoursSpecification?: {
-      '@type'?: string;
-      dayOfWeek?: string[];
-      opens?: string;
-      closes?: string;
-    };
-    hasOfferCatalog?: {
-      '@type'?: string;
-      name?: string;
-      itemListElement?: Array<{
-        '@type'?: string;
-        itemOffered?: {
-          '@type'?: string;
-          name: string;
-          description: string;
-        };
-      }>;
-    };
-    review?: {
-      '@type'?: string;
-      reviewRating?: {
-        '@type'?: string;
-        ratingValue: string;
-        bestRating: string;
-      };
-      author?: {
-        '@type'?: string;
-        name: string;
-      };
-      reviewBody?: string;
-    };
-    aggregateRating?: {
-      '@type'?: string;
-      ratingValue: string;
-      reviewCount: string;
-      bestRating: string;
-      worstRating: string;
+    openGraph?: {
+      title: string;
+      description: string;
+      url: string;
+      type?: string;
+      locale?: string;
+      site_name?: string;
+      images?: {
+        url: string;
+        width?: number;
+        height?: number;
+        alt?: string;
+      }[];
     };
   };
 
@@ -119,15 +99,8 @@ interface LeakDetectionPageTemplateProps {
       src: string;
       alt: string;
     };
-    stats: Array<{
-      value: string;
-      label: string;
-      icon: string;
-    }>;
-    features: Array<{
-      title: string;
-      description: string;
-    }>;
+    features: string[];
+    benefits: string[];
   };
 
   // Navigation Props
@@ -139,107 +112,102 @@ interface LeakDetectionPageTemplateProps {
 
   // Main Content Props
   children?: React.ReactNode;
+
+  // Main Title Section Props
+  mainTitleData: {
+    title: string;
+    subtitle: string;
+    description: string;
+  };
 }
 
-export default function LeakDetectionPageTemplate({
+export default function LeakDetectionLayout({
   seoData,
-  schemaData,
   heroData,
   expertData,
   navigationData,
-  children
-}: LeakDetectionPageTemplateProps) {
+  children,
+  mainTitleData
+}: LeakDetectionLayoutProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [selectedTab, setSelectedTab] = useState(navigationData[0]?.id || '');
 
-  // יצירת מערך קבוע של נקודות עם מיקומים
-  const particles = useRef(Array.from({ length: 10 }).map(() => ({
-    top: Math.random() * 100,
-    left: Math.random() * 100,
-    duration: 3 + Math.random() * 2,
-    delay: Math.random() * 2
-  })));
-
-  // הוספת useRef לאייקונים
-  const floatingIcons = useRef([
-    { icon: "🔧", size: "text-2xl", top: Math.random() * 100, left: Math.random() * 100, duration: 5 + Math.random() * 2 },
-    { icon: "💧", size: "text-3xl", top: Math.random() * 100, left: Math.random() * 100, duration: 5 + Math.random() * 2 },
-    { icon: "🚰", size: "text-2xl", top: Math.random() * 100, left: Math.random() * 100, duration: 5 + Math.random() * 2 },
-    { icon: "🏠", size: "text-3xl", top: Math.random() * 100, left: Math.random() * 100, duration: 5 + Math.random() * 2 },
-    { icon: "⚡", size: "text-2xl", top: Math.random() * 100, left: Math.random() * 100, duration: 5 + Math.random() * 2 },
-    { icon: "🛠️", size: "text-2xl", top: Math.random() * 100, left: Math.random() * 100, duration: 5 + Math.random() * 2 },
-    { icon: "🔎", size: "text-3xl", top: Math.random() * 100, left: Math.random() * 100, duration: 5 + Math.random() * 2 },
-    { icon: "🌊", size: "text-2xl", top: Math.random() * 100, left: Math.random() * 100, duration: 5 + Math.random() * 2 },
-    { icon: "📹", size: "text-2xl", top: Math.random() * 100, left: Math.random() * 100, duration: 5 + Math.random() * 2 }
-  ]);
-
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-      setScrollProgress(window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    if (typeof window !== 'undefined') {
+      const handleScroll = () => {
+        setIsScrolled(window.scrollY > 50);
+        setScrollProgress(
+          (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100
+        );
+      };
+      window.addEventListener('scroll', handleScroll);
+      return () => window.removeEventListener('scroll', handleScroll);
+    }
   }, []);
 
   // SEO Optimization
   useEffect(() => {
-    document.title = seoData.title;
+    document.title = seoData.title || 'אשף האינסטלציה';
     
     const metaTags = [
       { name: 'description', content: seoData.description },
-      { name: 'keywords', content: seoData.keywords },
-      { property: 'og:title', content: seoData.ogTitle },
-      { property: 'og:description', content: seoData.ogDescription },
-      { property: 'og:type', content: 'website' },
-      { property: 'og:locale', content: 'he_IL' },
+      { name: 'keywords', content: Array.isArray(seoData.keywords) ? seoData.keywords.join(', ') : seoData.keywords },
+      { property: 'og:title', content: seoData.openGraph?.title || seoData.title },
+      { property: 'og:description', content: seoData.openGraph?.description || seoData.description },
+      { property: 'og:type', content: seoData.openGraph?.type || 'website' },
+      { property: 'og:locale', content: seoData.openGraph?.locale || 'he_IL' },
       { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
       { name: 'author', content: 'אשף האינסטלציה' },
       { name: 'geo.region', content: 'IL' },
       { name: 'geo.placename', content: 'Haifa' },
       { name: 'format-detection', content: 'telephone=no' },
       { name: 'theme-color', content: '#1E40AF' },
-      { property: 'og:site_name', content: 'אשף האינסטלציה' },
-      { property: 'og:image', content: seoData.ogImage },
-      { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
+      { property: 'og:site_name', content: seoData.openGraph?.site_name || 'אשף האינסטלציה' },
+      { property: 'og:image', content: seoData.openGraph?.images?.[0]?.url || '/images/logo.png' },
+      { property: 'og:image:width', content: seoData.openGraph?.images?.[0]?.width?.toString() || '1200' },
+      { property: 'og:image:height', content: seoData.openGraph?.images?.[0]?.height?.toString() || '630' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: seoData.title },
       { name: 'twitter:description', content: seoData.description }
     ];
 
+    // ניקוי meta tags קודמים
+    document.head.querySelectorAll('meta').forEach(tag => {
+      if (tag.getAttribute('data-dynamic') === 'true') {
+        tag.remove();
+      }
+    });
+
+    // הוספת meta tags חדשים
     metaTags.forEach(tag => {
       let meta = document.createElement('meta');
       Object.entries(tag).forEach(([key, value]) => {
-        meta.setAttribute(key, value);
+        if (value !== undefined && value !== null) {
+          meta.setAttribute(key, value.toString());
+        }
       });
+      meta.setAttribute('data-dynamic', 'true');
       document.head.appendChild(meta);
     });
 
     // Schema.org JSON-LD
-    const schema = {
-      '@context': schemaData['@context'] || 'https://schema.org',
-      '@type': schemaData['@type'] || 'Service',
-      ...schemaData
-    };
+    const existingScript = document.head.querySelector('script[type="application/ld+json"]');
+    if (existingScript) {
+      existingScript.remove();
+    }
 
     const scriptTag = document.createElement('script');
     scriptTag.type = 'application/ld+json';
-    scriptTag.text = JSON.stringify(schema);
+    scriptTag.text = JSON.stringify(seoData);
     document.head.appendChild(scriptTag);
 
     return () => {
-      metaTags.forEach(tag => {
-        const selector = Object.entries(tag)
-          .map(([key, value]) => `[${key}="${value}"]`)
-          .join('');
-        const element = document.querySelector(`meta${selector}`);
-        if (element) element.remove();
-      });
-      document.querySelector('script[type="application/ld+json"]')?.remove();
+      // ניקוי בעת unmount
+      document.head.querySelectorAll('meta[data-dynamic="true"]').forEach(tag => tag.remove());
+      document.head.querySelector('script[type="application/ld+json"]')?.remove();
     };
-  }, [seoData, schemaData]);
+  }, [seoData]);
 
   return (
     <ErrorBoundary>
@@ -254,7 +222,7 @@ export default function LeakDetectionPageTemplate({
             <div className="absolute inset-0 bg-[url('/images/circuit-pattern.png')] opacity-5" />
             
             {/* Animated Particles */}
-            {particles.current.map((particle, i) => (
+            {particlesArray.map((particle, i) => (
               <motion.div
                 key={i}
                 className="absolute w-1 h-1 bg-blue-200 rounded-full"
@@ -276,7 +244,7 @@ export default function LeakDetectionPageTemplate({
             ))}
 
             {/* Floating Icons */}
-            {floatingIcons.current.map((item, i) => (
+            {floatingIconsArray.map((item, i) => (
               <motion.div
                 key={`icon-${i}`}
                 className={`absolute ${item.size} opacity-20`}
@@ -734,15 +702,17 @@ export default function LeakDetectionPageTemplate({
                   key={tab.id}
                   onClick={() => {
                     setSelectedTab(tab.id);
-                    const element = document.getElementById(tab.id);
-                    if (element) {
-                      const offset = 160;
-                      const elementPosition = element.getBoundingClientRect().top;
-                      const offsetPosition = elementPosition + window.pageYOffset - offset;
-                      window.scrollTo({
-                        top: offsetPosition,
-                        behavior: 'smooth'
-                      });
+                    if (typeof window !== 'undefined') {
+                      const element = document.getElementById(tab.id);
+                      if (element) {
+                        const offset = 160;
+                        const elementPosition = element.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - offset;
+                        window.scrollTo({
+                          top: offsetPosition,
+                          behavior: 'smooth'
+                        });
+                      }
                     }
                   }}
                   className={`px-6 py-3 rounded-lg font-medium whitespace-nowrap transition-all ${
@@ -803,8 +773,6 @@ export default function LeakDetectionPageTemplate({
         {/* Success Stories Section */}
         <LeakDetectionGallery />
 
-        {/* Add BotAndCall Component */}
-        <BotAndCall />
         <Footer />
       </div>
     </ErrorBoundary>

@@ -4,6 +4,8 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // הוספת variants לאנימציות
 const containerVariants = {
@@ -54,84 +56,66 @@ const fadeInVariants = {
 };
 
 export default function KrayotPlumberPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "plumber-krayot",
+    name: "אינסטלטור בקריות",
+    description: "שירותי אינסטלציה מקצועיים בקריות והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, התקנת צנרת ושירותי ביוב. זמינות 24/7.",
+    features: [
+      "פתיחת סתימות",
+      "תיקון נזילות",
+      "התקנת צנרת",
+      "שירותי ביוב"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "אחריות מלאה"
+    ],
+    images: [{
+      url: "/images/plumber-krayot-hero.jpg",
+      width: 1200,
+      height: 800,
+      alt: "אינסטלטור מקצועי בקריות בעבודה"
+    }],
+    priceRange: "₪₪-₪₪₪"
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: "krayot",
+    name: "הקריות",
+    nameInEnglish: "Krayot",
+    region: "צפון",
+    description: "הקריות הן אגד ערים במטרופולין חיפה הכולל את קריית ביאליק, קריית מוצקין, קריית ים וקריית אתא. האזור מציע שירותי אינסטלציה מקצועיים לכל התושבים.",
+    coordinates: {
+      latitude: 32.8275,
+      longitude: 35.0729
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: "אינסטלטור בקריות 24/7 🛠️ | שירות מקצועי ומהיר | אשף האינסטלציה",
     description: "אינסטלטור מקצועי בקריות - שירות 24/7, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והחלפת צנרת. ✓ מחירים הוגנים ✓ אחריות מלאה ✓ שירות מקצועי",
-    keywords: "אינסטלטור בקריות, שרברב בקריות, אינסטלטור בקריית ביאליק, אינסטלטור בקריית מוצקין, אינסטלטור בקריית ים, תיקון נזילות בקריות, פתיחת סתימות בקריות",
-    ogTitle: "אינסטלטור בקריות - שירות מקצועי 24/7 | אשף האינסטלציה",
-    ogDescription: "שירותי אינסטלציה מקצועיים בקריות - זמינות 24/7, הגעה מהירה, מחירים הוגנים ואחריות מלאה על כל עבודה",
-    ogImage: "/images/plumber-krayot-hero.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - אינסטלטור בקריות",
-    "description": "שירותי אינסטלציה מקצועיים בקריות והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
-    "url": "https://ashaf-d.com/plumbing/areas/krayot",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "קריות",
-      "addressRegion": "חיפה והצפון",
-      "addressCountry": "IL"
+    keywords: ["אינסטלטור בקריות", "שרברב בקריות", "אינסטלטור בקריית ביאליק", "אינסטלטור בקריית מוצקין", "אינסטלטור בקריית ים", "תיקון נזילות בקריות", "פתיחת סתימות בקריות"],
+    openGraph: {
+      title: "אינסטלטור בקריות - שירות מקצועי 24/7 | אשף האינסטלציה",
+      description: "שירותי אינסטלציה מקצועיים בקריות - זמינות 24/7, הגעה מהירה, מחירים הוגנים ואחריות מלאה על כל עבודה",
+      url: "https://ashaf-d.com/plumbing/areas/krayot",
+      type: "website",
+      locale: "he_IL",
+      site_name: "אשף האינסטלציה",
+      images: [{
+        url: "/images/plumber-krayot-hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "אינסטלטור מקצועי בקריות"
+      }]
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.8275,
-      "longitude": 35.0729
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "קריות",
-      "sameAs": "https://he.wikipedia.org/wiki/הקריות"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה בקריות",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בקריות",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון נזילות בקריות",
-            "description": "איתור ותיקון נזילות מים בצנרת, גג, וקירות"
-          }
-        }
-      ]
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "180",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: "https://ashaf-d.com/plumbing/areas/krayot",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -160,36 +144,17 @@ export default function KrayotPlumberPage() {
       src: "/images/plumber-expert-krayot.jpg",
       alt: "צוות האינסטלטורים המקצועי שלנו בקריות"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך ומנוסה"
-      },
-      {
-        title: "זמינות",
-        description: "שירות 24/7 כולל שבתות וחגים"
-      },
-      {
-        title: "אחריות",
-        description: "אחריות מלאה על כל עבודה"
-      }
+      "פתיחת סתימות",
+      "תיקון נזילות",
+      "התקנת צנרת",
+      "שירותי ביוב"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "אחריות מלאה"
     ]
   };
 
@@ -262,7 +227,6 @@ export default function KrayotPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

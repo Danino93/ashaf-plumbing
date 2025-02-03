@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -334,7 +334,11 @@ export default function AccessibilityPage() {
           </div>
 
           <motion.button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => {
+              if (typeof window !== 'undefined') {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
             whileHover={{ scale: 1.1 }}
             className="fixed bottom-8 left-8 bg-blue-500/20 p-3 rounded-full border border-white/10 text-blue-400 hover:bg-blue-500/30 transition-all duration-300"
           >
@@ -346,4 +350,4 @@ export default function AccessibilityPage() {
       <Footer />
     </div>
   );
-} 
+}

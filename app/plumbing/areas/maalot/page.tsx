@@ -2,86 +2,77 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function MaalotPlumberPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "maalot-plumbing",
+    name: "אשף האינסטלציה - שירותי אינסטלציה במעלות תרשיחא",
+    description: "שירותי אינסטלציה מקצועיים במעלות תרשיחא. מתמחים בפתיחת סתימות, איתור נזילות, תיקוני צנרת ושירותי ביוב. זמינות 24/7 ומחירים הוגנים.",
+    priceRange: "₪₪",
+    images: [{
+      url: "/images/plumber-maalot.jpg",
+      width: 800,
+      height: 600,
+      alt: "שירותי אינסטלציה במעלות תרשיחא"
+    }],
+    features: [
+      "פתיחת סתימות מקצועית",
+      "איתור נזילות מתקדם",
+      "תיקוני צנרת",
+      "שירותי ביוב"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "אחריות מלאה"
+    ]
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: "maalot",
+    name: "מעלות תרשיחא",
+    nameInEnglish: "Maalot-Tarshiha",
+    region: "צפון",
+    description: "מעלות תרשיחא היא עיר בצפון ישראל המשלבת אוכלוסייה יהודית וערבית. העיר מציעה איכות חיים גבוהה ושירותים מקצועיים לתושביה.",
+    coordinates: {
+      latitude: 33.0167,
+      longitude: 35.2833
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: "אינסטלטור במעלות תרשיחא | שירות 24/7 | אשף האינסטלציה",
     description: "אינסטלטור מקצועי במעלות תרשיחא - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, איתור נזילות, תיקוני צנרת ושירותי ביוב. ☎ התקשרו עכשיו!",
-    keywords: "אינסטלטור במעלות, אינסטלטור במעלות תרשיחא, שירותי אינסטלציה במעלות, פתיחת סתימות במעלות, איתור נזילות במעלות, תיקון צנרת במעלות",
-    ogTitle: "אינסטלטור במעלות תרשיחא - שירות מקצועי 24/7",
-    ogDescription: "שירותי אינסטלציה מקצועיים במעלות תרשיחא. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו לייעוץ חינם!",
-    ogImage: "/images/plumber-maalot.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - אינסטלטור במעלות תרשיחא",
-    "description": "שירותי אינסטלציה מקצועיים במעלות תרשיחא. מתמחים בפתיחת סתימות, איתור נזילות, תיקוני צנרת ושירותי ביוב. זמינות 24/7 ומחירים הוגנים.",
-    "url": "https://ashaf-d.com/plumbing/areas/maalot",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "areaServed": {
-      "@type": "City",
-      "name": "מעלות תרשיחא",
-      "sameAs": "https://he.wikipedia.org/wiki/מעלות-תרשיחא"
+    keywords: [
+      "אינסטלטור במעלות",
+      "אינסטלטור במעלות תרשיחא",
+      "שירותי אינסטלציה במעלות",
+      "פתיחת סתימות במעלות",
+      "איתור נזילות במעלות",
+      "תיקון צנרת במעלות"
+    ],
+    openGraph: {
+      title: "אינסטלטור במעלות תרשיחא - שירות מקצועי 24/7",
+      description: "שירותי אינסטלציה מקצועיים במעלות תרשיחא. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו לייעוץ חינם!",
+      url: "https://ashaf-d.com/plumbing/areas/maalot",
+      type: "website",
+      locale: "he_IL",
+      site_name: "אשף האינסטלציה",
+      images: [{
+        url: "/images/plumber-maalot.jpg",
+        width: 800,
+        height: 600,
+        alt: "שירותי אינסטלציה במעלות תרשיחא"
+      }]
     },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "מעלות תרשיחא",
-      "addressRegion": "צפון",
-      "addressCountry": "IL"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 33.0167,
-      "longitude": 35.2833
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה במעלות",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות במעלות",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "איתור נזילות במעלות",
-            "description": "איתור נזילות מקצועי עם ציוד מתקדם"
-          }
-        }
-      ]
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: "https://ashaf-d.com/plumbing/areas/maalot",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -122,40 +113,17 @@ export default function MaalotPlumberPage() {
       src: "/images/plumber-maalot-expert.jpg",
       alt: "צוות האינסטלטורים שלנו במעלות"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות מקצועית",
-        description: "צוות מוסמך עם ניסיון רב בכל סוגי עבודות האינסטלציה"
-      },
-      {
-        title: "שירות מהיר ואמין",
-        description: "הגעה תוך 30 דקות לכל מקום במעלות תרשיחא"
-      },
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בטכנולוגיות חדישות לאיתור וטיפול בבעיות"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל עבודה למשך שנה"
-      }
+      "מומחיות מקצועית",
+      "שירות מהיר ואמין",
+      "ציוד מתקדם",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "שירות מקצועי"
     ]
   };
 
@@ -229,7 +197,6 @@ export default function MaalotPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

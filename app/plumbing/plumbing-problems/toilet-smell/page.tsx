@@ -3,6 +3,8 @@
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -26,79 +28,61 @@ const fadeInScale = {
 };
 
 export default function ToiletSmellPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "toilet-smell",
+    name: "טיפול בריח רע בשירותים",
+    description: "שירות מקצועי לטיפול בריחות רעים בשירותים, כולל איתור מקור הריח, תיקון תשתיות ופתרונות מתקדמים",
+    shortDescription: "שירות מקצועי 24/7 לטיפול בריח רע בשירותים",
+    features: [
+      "איתור מדויק של מקור הריח",
+      "שימוש בטכנולוגיה מתקדמת",
+      "פתרון שורש הבעיה",
+      "שירות מקצועי ואדיב"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה מהירה",
+      "אחריות מלאה",
+      "מחירים הוגנים"
+    ],
+    priceRange: "₪₪",
+    images: [
+      {
+        url: "/images/toilet-smell-service.jpg",
+        alt: "טיפול מקצועי בריח רע בשירותים",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "טיפול בריח רע בשירותים | אשף האינסטלציה - מומחים לפתרון ריחות",
     description: "מתמודדים עם ריח רע בשירותים? המומחים של אשף האינסטלציה יטפלו בבעיה במהירות ובמקצועיות. שירות 24/7, הגעה תוך 30 דקות, אחריות מלאה על כל עבודה",
     keywords: ["ריח רע בשירותים", "ריח ביוב בשירותים", "איך להעלים ריח רע מהשירותים", "סתימה בשירותים עם ריח", "אינסטלטור מומחה לריחות", "תיקון ריח רע בשירותים", "פתרון לריח שירותים", "ריח ביוב בבית"],
-    ogTitle: "פתרון מקצועי לריח רע בשירותים | שירות מהיר 24/7",
-    ogUrl: "https://ashaf-d.com/plumbing/plumbing-problems/toilet-smell",
-    ogDescription: "סובלים מריח רע בשירותים? צוות המומחים שלנו יאבחן את מקור הריח ויטפל בבעיה באופן מקצועי. הגעה מהירה, מחירים הוגנים ואחריות מלאה",
-    ogImage: "/images/toilet-smell-service.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "טיפול בריח רע בשירותים",
-    "description": "שירות מקצועי לטיפול בריחות רעים בשירותים, כולל איתור מקור הריח, תיקון תשתיות ופתרונות מתקדמים",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "אשף האינסטלציה",
-      "image": "/images/logo.png",
-      "telephone": "052-4516082",
-      "priceRange": "₪₪",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "חיפה והקריות",
-        "addressRegion": "חיפה",
-        "addressCountry": "IL"
-      }
-    },
-    "areaServed": [
-      {
-        "@type": "City",
-        "name": "חיפה"
-      },
-      {
-        "@type": "City",
-        "name": "קריות"
-      }
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי טיפול בריח רע בשירותים",
-      "itemListElement": [
+    openGraph: {
+      title: "פתרון מקצועי לריח רע בשירותים | שירות מהיר 24/7",
+      description: "סובלים מריח רע בשירותים? צוות המומחים שלנו יאבחן את מקור הריח ויטפל בבעיה באופן מקצועי. הגעה מהירה, מחירים הוגנים ואחריות מלאה",
+      url: "https://ashaf-d.com/plumbing/plumbing-problems/toilet-smell",
+      type: "website",
+      locale: "he_IL",
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "איתור מקור הריח",
-            "description": "שימוש בציוד מתקדם לאיתור מקור הריח ופתרון שורש הבעיה"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון אטימות",
-            "description": "תיקון אטימות בצנרת הביוב למניעת ריחות"
-          }
+          url: "/images/toilet-smell-service.jpg",
+          width: 800,
+          height: 600,
+          alt: "טיפול בריח רע בשירותים"
         }
       ]
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "180",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "פתרון מקצועי לריח רע בשירותים",
     subtitle: "שירות מהיר 24/7",
     description: "סובלים מריח רע בשירותים? צוות המומחים שלנו יגיע תוך 30 דקות עם הציוד המתקדם ביותר לאיתור וטיפול בבעיה. אחריות מלאה על כל עבודה.",
@@ -115,7 +99,7 @@ export default function ToiletSmellPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לטיפול בריחות רעים",
     subtitle: "צוות מקצועי ומנוסה",
     description: "הצוות שלנו מצויד בטכנולוגיה המתקדמת ביותר לאיתור וטיפול בריחות רעים בשירותים",
@@ -123,41 +107,22 @@ export default function ToiletSmellPage() {
       src: "/images/expert-plumber.jpg",
       alt: "צוות מקצועי של אשף האינסטלציה"
     },
-    stats: [
-      {
-        value: "98%",
-        label: "שביעות רצון לקוחות",
-        icon: "⭐"
-      },
-      {
-        value: "24/7",
-        label: "זמינות מלאה",
-        icon: "🕒"
-      },
-      {
-        value: "+1000",
-        label: "לקוחות מרוצים",
-        icon: "👥"
-      }
-    ],
     features: [
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בטכנולוגיה החדישה ביותר לאיתור וטיפול בריחות"
-      },
-      {
-        title: "צוות מקצועי",
-        description: "אנשי מקצוע מנוסים עם הכשרה מתקדמת"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל עבודה שאנחנו מבצעים"
-      }
+      "איתור מדויק של מקור הריח",
+      "שימוש בטכנולוגיה מתקדמת",
+      "פתרון שורש הבעיה",
+      "שירות מקצועי ואדיב"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה מהירה",
+      "אחריות מלאה",
+      "מחירים הוגנים"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "symptoms", label: "סימנים לבעיה", href: "#symptoms" },
     { id: "causes", label: "סיבות עיקריות", href: "#causes" },
     { id: "process", label: "תהליך הטיפול", href: "#process" },
@@ -169,7 +134,7 @@ export default function ToiletSmellPage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "פתרון מקצועי לריח רע בשירותים",
     subtitle: "שירות מהיר ואמין",
     description: "אנחנו מספקים פתרון מקיף לבעיית ריח רע בשירותים, כולל איתור מקור הבעיה, תיקון מקצועי ומתן המלצות למניעת הישנות הבעיה"
@@ -178,7 +143,6 @@ export default function ToiletSmellPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

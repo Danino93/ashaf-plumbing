@@ -3,8 +3,39 @@
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import Link from 'next/link';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function PressureReliefValvePage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "pressure-relief",
+    name: "החלפת פורק לחץ לדוד שמש ודוד חשמל",
+    description: "שירות מקצועי להחלפת והתקנת פורקי לחץ לכל סוגי הדודים. כולל אחריות מלאה ושירות 24/7.",
+    shortDescription: "שירות החלפת פורק לחץ מקצועי לכל סוגי הדודים",
+    priceRange: "₪₪",
+    features: [
+      "צוות מוסמך עם ניסיון רב",
+      "שירות זמין 24/7",
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "בטיחות מקסימלית למערכת",
+      "מניעת נזקי לחץ לדוד",
+      "חיסכון בעלויות תחזוקה",
+      "שקט נפשי עם אחריות"
+    ],
+    images: [
+      {
+        url: "/images/pressure-relief-valve.jpg",
+        alt: "החלפת פורק לחץ לדוד",
+        width: 1200,
+        height: 800
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "החלפת פורק לחץ לדוד שמש ודוד חשמל | אשף האינסטלציה",
@@ -16,65 +47,21 @@ export default function PressureReliefValvePage() {
       url: "https://ashaf-d.com/water-heaters/pressure-relief",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "החלפת פורק לחץ לדוד",
-    description: "שירות מקצועי להחלפת והתקנת פורקי לחץ לכל סוגי הדודים. כולל אחריות מלאה ושירות 24/7.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי החלפת פורק לחץ",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת פורק לחץ לדוד שמש",
-            description: "שירות החלפת פורק לחץ מקצועי לדוד שמש כולל אחריות"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת פורק לחץ לדוד חשמל",
-            description: "שירות החלפת פורק לחץ מקצועי לדוד חשמל כולל אחריות"
-          }
+          url: "https://ashaf-d.com/images/pressure-relief-valve.jpg",
+          width: 1200,
+          height: 800,
+          alt: "החלפת פורק לחץ לדוד"
         }
       ]
-    }
-  };
+    },
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "החלפת פורק לחץ לדוד",
     subtitle: "שירות מקצועי 24/7",
     description: "שירות מקצועי להחלפת פורק לחץ לכל סוגי הדודים. צוות מיומן, הגעה מהירה, ואחריות מלאה על העבודה.",
@@ -83,23 +70,14 @@ export default function PressureReliefValvePage() {
       alt: "החלפת פורק לחץ לדוד"
     },
     breadcrumbs: [
-      {
-        label: "דף הבית",
-        href: "/"
-      },
-      {
-        label: "דוד שמש",
-        href: "/water-heaters"
-      },
-      {
-        label: "פורק לחץ",
-        href: "/water-heaters/pressure-relief"
-      }
+      { label: "דף הבית", href: "/" },
+      { label: "דוד שמש", href: "/water-heaters" },
+      { label: "פורק לחץ", href: "/water-heaters/pressure-relief" }
     ]
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "מומחים בהחלפת פורק לחץ",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה בהחלפת פורקי לחץ לכל סוגי הדודים",
@@ -107,41 +85,22 @@ export default function PressureReliefValvePage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה"
     },
-    stats: [
-      {
-        value: "10+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "😊"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך עם ניסיון רב בהחלפת פורקי לחץ"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה תוך 30 דקות לכל קריאת חירום"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל עבודה והחלפים שאנו מתקינים"
-      }
+      "מומחיות בכל סוגי פורקי הלחץ",
+      "זמינות 24/7 כולל שבתות וחגים",
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים ושקופים"
+    ],
+    benefits: [
+      "התקנה מקצועית ובטוחה",
+      "שירות מהיר תוך 30 דקות",
+      "חיסכון בעלויות תחזוקה",
+      "שקט נפשי עם אחריות מלאה"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: 'info', label: 'מידע כללי', href: '#info' },
     { id: 'prices', label: 'השוואת מחירים', href: '#prices' },
     { id: 'maintenance', label: 'מדריך תחזוקה', href: '#maintenance' },
@@ -152,11 +111,11 @@ export default function PressureReliefValvePage() {
     { id: 'faq', label: 'שאלות נפוצות', href: '#faq' },
     { id: 'areas', label: 'אזורי שירות', href: '#areas' },
     { id: 'types', label: 'סוגי דודים', href: '#types' },
-    { id: 'emergency', label: 'מדריך חירום', href: '#emergency' },
+    { id: 'emergency', label: 'מדריך חירום', href: '#emergency' }
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "החלפת פורק לחץ לדוד - שירות מקצועי ואמין",
     subtitle: "מומחים בהחלפת פורקי לחץ",
     description: "אנו מספקים שירות מקצועי להחלפת פורק לחץ לכל סוגי הדודים, כולל דוד שמש ודוד חשמל. השירות כולל אבחון מקצועי, החלפה מהירה ואחריות מלאה."
@@ -165,7 +124,6 @@ export default function PressureReliefValvePage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

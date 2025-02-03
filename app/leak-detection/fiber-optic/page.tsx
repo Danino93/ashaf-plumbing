@@ -2,44 +2,77 @@
 
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function FiberOpticLeakDetectionPage() {
+  const serviceInfo: ServiceInfo = {
+    id: "fiber-optic",
+    name: "איתור נזילות סיב אופטי - אשף האינסטלציה",
+    description: "שירות מקצועי לאיתור נזילות באמצעות מצלמת סיב אופטי מתקדמת. מומחים בבדיקת צנרת ביוב, ניקוזים ומרזבים ✓ ציוד חדשני ✓ שירות 24/7 ✓ מחירים הוגנים",
+    priceRange: "₪₪₪",
+    images: [{
+      url: "/images/fiber-optic-inspection.jpg",
+      width: 1200,
+      height: 630,
+      alt: "איתור נזילות סיב אופטי - בדיקת צנרת מתקדמת"
+    }],
+    features: [
+      "צילום צנרת HD",
+      "מיפוי דיגיטלי",
+      "איתור מדויק",
+      "תיעוד מקצועי"
+    ],
+    benefits: [
+      "ללא הרס",
+      "חיסכון בזמן",
+      "דיוק מרבי",
+      "פתרון מהיר"
+    ]
+  };
+
+  const cityInfo: CityInfo = {
+    id: "israel",
+    name: "ישראל",
+    nameInEnglish: "Israel",
+    region: "כל הארץ",
+    description: "שירות ארצי לאיתור נזילות בסיב אופטי",
+    coordinates: {
+      latitude: 31.7683,
+      longitude: 35.2137
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור נזילות סיב אופטי | בדיקת צנרת מתקדמת | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות באמצעות מצלמת סיב אופטי מתקדמת. מומחים בבדיקת צנרת ביוב, ניקוזים ומרזבים ✓ ציוד חדשני ✓ שירות 24/7 ✓ מחירים הוגנים',
-    keywords: 'איתור נזילות סיב אופטי, בדיקת צנרת, מצלמת סיב אופטי, צילום צנרת, בדיקת ביוב, איתור נזילות מתקדם, צילום קווי ביוב, מצלמת רובוט לצנרת',
-    ogTitle: 'איתור נזילות סיב אופטי - בדיקת צנרת מתקדמת עם מצלמת רובוט',
-    ogUrl: 'https://ashaf-d.com/leak-detection/fiber-optic',
-    ogDescription: 'שירות מקצועי לאיתור נזילות וצילום צנרת באמצעות מצלמת סיב אופטי מתקדמת. פתרון מהיר ומדויק לבעיות בצנרת ביוב וניקוזים.',
-    ogImage: '/images/fiber-optic-inspection.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    name: 'איתור נזילות סיב אופטי',
-    description: 'שירות מקצועי לאיתור נזילות וצילום צנרת באמצעות מצלמת סיב אופטי מתקדמת. מומחים בבדיקת צנרת ביוב, ניקוזים ומרזבים.',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'צפון'
-      }
+    keywords: [
+      'איתור נזילות סיב אופטי',
+      'בדיקת צנרת',
+      'מצלמת סיב אופטי',
+      'צילום צנרת',
+      'בדיקת ביוב',
+      'איתור נזילות מתקדם',
+      'צילום קווי ביוב',
+      'מצלמת רובוט לצנרת'
+    ],
+    openGraph: {
+      title: 'איתור נזילות סיב אופטי - בדיקת צנרת מתקדמת עם מצלמת רובוט',
+      description: 'שירות מקצועי לאיתור נזילות וצילום צנרת באמצעות מצלמת סיב אופטי מתקדמת. פתרון מהיר ומדויק לבעיות בצנרת ביוב וניקוזים.',
+      url: 'https://ashaf-d.com/leak-detection/fiber-optic',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      images: [{
+        url: '/images/fiber-optic-inspection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות סיב אופטי - בדיקת צנרת מתקדמת'
+      }]
     },
-    areaServed: 'חיפה והצפון',
-    offers: [
-      {
-        name: 'צילום צנרת במצלמת סיב אופטי',
-        description: 'בדיקה מקיפה של מערכת הצנרת באמצעות מצלמת רובוט מתקדמת'
-      },
-      {
-        name: 'איתור נזילות בצנרת תת קרקעית',
-        description: 'איתור מדויק של נזילות ובעיות בצנרת תת קרקעית ללא חפירה'
-      }
-    ]
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/fiber-optic',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -67,33 +100,25 @@ export default function FiberOpticLeakDetectionPage() {
       src: '/images/fiber-optic-expert.jpg',
       alt: 'מומחה איתור נזילות עם מצלמת סיב אופטי'
     },
-    stats: [
-      {
-        value: '99.9%',
-        label: 'דיוק באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות',
-        icon: '⏰'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      }
-    ],
     features: [
-      {
-        title: 'צילום צנרת HD',
-        description: 'איכות תמונה גבוהה לזיהוי מדויק של בעיות'
-      },
-      {
-        title: 'מיפוי דיגיטלי',
-        description: 'מיפוי מדויק של מערכת הצנרת והבעיות'
-      }
+      "צילום צנרת HD",
+      "מיפוי דיגיטלי מתקדם",
+      "איתור מדויק ומהיר",
+      "תיעוד מקצועי מלא"
+    ],
+    benefits: [
+      "ללא צורך בהרס",
+      "חיסכון משמעותי בזמן",
+      "דיוק מרבי באיתור",
+      "פתרון מהיר לבעיה"
     ]
+  };
+
+  // Main Title Data
+  const mainTitleData = {
+    title: "איתור נזילות סיב אופטי",
+    subtitle: "טכנולוגיה מתקדמת לאיתור בעיות",
+    description: "שירות מקצועי לאיתור נזילות וצילום צנרת באמצעות מצלמת סיב אופטי מתקדמת. פתרון מהיר ומדויק לבעיות בצנרת ביוב וניקוזים."
   };
 
   // Navigation Data
@@ -113,9 +138,9 @@ export default function FiberOpticLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
+      mainTitleData={mainTitleData}
       navigationData={navigationData}
     >
       {/* Main Content Sections */}

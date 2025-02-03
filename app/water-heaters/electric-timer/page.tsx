@@ -1,73 +1,63 @@
+"use client";
+
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function ElectricTimerPage() {
-  // SEO Data
+  const serviceInfo: ServiceInfo = {
+    id: 'electric-timer',
+    name: 'התקנת שעון לדוד חשמל',
+    description: 'שירות מקצועי להתקנה והחלפת שעון לדוד חשמל, כולל אחריות מלאה ומחירים הוגנים',
+    shortDescription: 'התקנה מקצועית של שעון דוד חשמלי על ידי טכנאי מוסמך',
+    features: [
+      'התקנת שעון דוד מכל הסוגים',
+      'התקנה מהירה תוך 30 דקות',
+      'אחריות מלאה על העבודה',
+      'שירות 24/7 כולל שבתות וחגים'
+    ],
+    benefits: [
+      'חיסכון בחשבון החשמל',
+      'תכנות מדויק של זמני ההפעלה',
+      'שקט נפשי עם אחריות מלאה',
+      'התקנה מקצועית ובטוחה'
+    ],
+    images: [
+      {
+        url: '/images/electric-timer-og.jpg',
+        width: 1200,
+        height: 800,
+        alt: 'התקנת שעון לדוד חשמל'
+      },
+      {
+        url: '/images/expert-timer.jpg',
+        width: 800,
+        height: 600,
+        alt: 'טכנאי מומחה בהתקנת שעון דוד'
+      }
+    ],
+    priceRange: '₪₪'
+  };
+
   const seoData = {
     title: "שעון לדוד חשמל | התקנה ותיקון מקצועי - אשף האינסטלציה",
     description: "התקנה והחלפת שעון לדוד חשמל ⭐ שירות מקצועי 24/7 ⭐ טכנאים מוסמכים ⭐ אחריות מלאה ⭐ מחירים הוגנים ⭐ זמין בכל הארץ ⭐ התקשרו עכשיו 052-4516082",
     keywords: ["שעון לדוד חשמל", "טיימר לדוד", "החלפת שעון דוד", "תיקון שעון דוד", "התקנת טיימר לדוד", "מפסק שעון לדוד", "שעון דוד דיגיטלי", "שעון שבת לדוד"],
-    ogTitle: "התקנה מקצועית של שעון לדוד חשמל - שירות 24/7",
-    ogUrl: "https://ashaf-d.com/water-heaters/electric-timer",
-    ogDescription: "שירות מקצועי להתקנה והחלפת שעון לדוד חשמל. מגיעים תוך 30 דקות, עם אחריות מלאה ומחירים הוגנים.",
-    ogImage: "/images/electric-timer-og.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "התקנת שעון לדוד חשמל",
-    description: "שירות מקצועי להתקנה והחלפת שעון לדוד חשמל, כולל אחריות מלאה ומחירים הוגנים",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
+    openGraph: {
+      title: "התקנה מקצועית של שעון לדוד חשמל - שירות 24/7",
+      description: "שירות מקצועי להתקנה והחלפת שעון לדוד חשמל. מגיעים תוך 30 דקות, עם אחריות מלאה ומחירים הוגנים.",
+      url: "https://ashaf-d.com/water-heaters/electric-timer",
+      type: "website",
+      locale: "he_IL",
+      siteName: "אשף האינסטלציה",
+      images: serviceInfo.images
     },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי התקנת שעון דוד",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת שעון דוד חדש",
-            description: "התקנה מקצועית של שעון דוד חשמלי חדש"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת שעון דוד קיים",
-            description: "החלפת שעון דוד ישן בחדש כולל אחריות"
-          }
-        }
-      ]
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "התקנת שעון לדוד חשמל",
     subtitle: "שירות מקצועי 24/7",
     description: "שירות מקצועי להתקנה והחלפת שעון לדוד חשמל. צוות מיומן, אחריות מלאה ומחירים הוגנים. מגיעים תוך 30 דקות!",
@@ -76,23 +66,14 @@ export default function ElectricTimerPage() {
       alt: "התקנת שעון לדוד חשמל"
     },
     breadcrumbs: [
-      {
-        label: "דף הבית",
-        href: "/"
-      },
-      {
-        label: "דוד חשמל",
-        href: "/water-heaters"
-      },
-      {
-        label: "שעון לדוד חשמל",
-        href: "/water-heaters/electric-timer"
-      }
+      { label: "דף הבית", href: "/" },
+      { label: "דוד חשמל", href: "/water-heaters" },
+      { label: "שעון לדוד חשמל", href: "/water-heaters/electric-timer" }
     ]
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים להתקנת שעון דוד",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה בהתקנה והחלפה של שעוני דוד חשמליים. אנו מספקים שירות מקצועי, אמין ומהיר.",
@@ -100,114 +81,38 @@ export default function ElectricTimerPage() {
       src: "/images/expert-timer.jpg",
       alt: "מומחה בהתקנת שעון דוד"
     },
-    stats: [
-      {
-        value: "1,500+",
-        label: "התקנות מוצלחות",
-        icon: "🔧"
-      },
-      {
-        value: "98%",
-        label: "שביעות רצון לקוחות",
-        icon: "⭐"
-      },
-      {
-        value: "24/7",
-        label: "זמינות לקריאות",
-        icon: "🕒"
-      },
-      {
-        value: "30",
-        label: "דקות זמן הגעה",
-        icon: "⚡"
-      }
-    ],
     features: [
-      {
-        title: "טכנאים מוסמכים",
-        description: "כל הטכנאים שלנו מוסמכים ובעלי ניסיון של שנים בתחום"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל התקנה למשך שנה, כולל חלקים ועבודה"
-      },
-      {
-        title: "מחירים הוגנים",
-        description: "תעריפים שקופים וללא הפתעות, עם אפשרויות תשלום נוחות"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה מהירה לכל מקום, עם כל הציוד הנדרש להתקנה מושלמת"
-      }
+      "טכנאים מוסמכים ומנוסים",
+      "שירות מקצועי ואמין",
+      "זמינות 24/7",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "חיסכון בחשבון החשמל",
+      "אחריות מלאה על העבודה",
+      "הגעה מהירה תוך 30 דקות",
+      "התקנה מקצועית ובטוחה"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
-    {
-      id: "info",
-      label: "מידע כללי",
-      href: "#info"
-    },
-    {
-      id: "types",
-      label: "סוגי שעונים",
-      href: "#types"
-    },
-    {
-      id: "savings",
-      label: "חיסכון בחשמל",
-      href: "#savings"
-    },
-    {
-      id: "comparison",
-      label: "השוואת מחירים",
-      href: "#comparison"
-    },
-    {
-      id: "safety",
-      label: "בטיחות",
-      href: "#safety"
-    },
-    {
-      id: "installation",
-      label: "מדריך התקנה",
-      href: "#installation"
-    },
-    {
-      id: "myths",
-      label: "מיתוסים ועובדות",
-      href: "#myths"
-    },
-    {
-      id: "process",
-      label: "תהליך העבודה",
-      href: "#process"
-    },
-    {
-      id: "faq",
-      label: "שאלות נפוצות",
-      href: "#faq"
-    },
-    {
-      id: "tips",
-      label: "טיפים מקצועיים",
-      href: "#tips"
-    },
-    {
-      id: "issues",
-      label: "סימני תקלה",
-      href: "#issues"
-    },
-    {
-      id: "areas",
-      label: "אזורי שירות",
-      href: "#areas"
-    }
+  const navigationData: NavigationItem[] = [
+    { id: "info", label: "מידע כללי", href: "#info" },
+    { id: "types", label: "סוגי שעונים", href: "#types" },
+    { id: "savings", label: "חיסכון בחשמל", href: "#savings" },
+    { id: "comparison", label: "השוואת מחירים", href: "#comparison" },
+    { id: "safety", label: "בטיחות", href: "#safety" },
+    { id: "installation", label: "מדריך התקנה", href: "#installation" },
+    { id: "myths", label: "מיתוסים ועובדות", href: "#myths" },
+    { id: "process", label: "תהליך העבודה", href: "#process" },
+    { id: "faq", label: "שאלות נפוצות", href: "#faq" },
+    { id: "tips", label: "טיפים מקצועיים", href: "#tips" },
+    { id: "issues", label: "סימני תקלה", href: "#issues" },
+    { id: "areas", label: "אזורי שירות", href: "#areas" }
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "שעון דוד חשמלי מקצועי",
     subtitle: "התקנה מהירה ואמינה",
     description: "אנו מספקים שירות מקצועי להתקנה והחלפה של שעוני דוד חשמליים. הצוות שלנו מיומן ומנוסה, ומספק שירות מהיר ואמין עם אחריות מלאה."
@@ -216,7 +121,6 @@ export default function ElectricTimerPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

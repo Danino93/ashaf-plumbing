@@ -4,83 +4,84 @@ import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function KfarVradimLeakDetection() {
-  // SEO Data
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בכפר ורדים והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות בכפר ורדים עם מצלמה תרמית וציוד מתקדם',
+    features: [
+      'מצלמה תרמית FLIR מתקדמת',
+      'ציוד מתקדם לאיתור נזילות',
+      'צוות מקצועי ומיומן',
+      'שירות 24/7',
+      'הגעה מהירה תוך 30 דקות'
+    ],
+    benefits: [
+      'איתור מדויק של נזילות',
+      'מניעת נזקי רטיבות',
+      'חיסכון בעלויות תיקון',
+      'שירות מקצועי ואמין',
+      'אחריות על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/kfar-vradim-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בכפר ורדים'
+      }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'kfar-vradim',
+    name: 'כפר ורדים',
+    nameInEnglish: 'Kfar Vradim',
+    region: 'צפון',
+    description: 'כפר ורדים הוא יישוב קהילתי במחוז הצפון, ישראל. היישוב ידוע באיכות החיים הגבוהה ובאופיו הירוק והמטופח.',
+    coordinates: {
+      latitude: 33.0209,
+      longitude: 35.2792
+    }
+  };
+
   const seoData = {
     title: 'איתור נזילות בכפר ורדים | מצלמה תרמית | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בכפר ורדים והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
-    keywords: 'איתור נזילות בכפר ורדים, מאתר נזילות בכפר ורדים, חברת איתור נזילות בכפר ורדים, שירות איתור נזילות בכפר ורדים, איתור נזילות מים בכפר ורדים, בדיקת נזילות בכפר ורדים',
-    ogTitle: 'איתור נזילות בכפר ורדים | מצלמה תרמית מתקדמת | אשף האינסטלציה',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בכפר ורדים. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית. הגעה מהירה 24/7 לכל אזור כפר ורדים והסביבה.',
-    ogImage: '/images/kfar-vradim-leak-detection.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'אשף האינסטלציה - איתור נזילות בכפר ורדים',
-    description: 'שירות מקצועי לאיתור נזילות בכפר ורדים והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם. הגעה מהירה 24/7 לכל אזור כפר ורדים.',
-    image: 'https://ashaf-d.com/images/kfar-vradim-leak-detection.jpg',
-    '@id': 'https://ashaf-d.com/leak-detection/service-areas/kfar-vradim',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/kfar-vradim',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'כפר ורדים',
-      addressLocality: 'כפר ורדים',
-      addressRegion: 'צפון',
-      postalCode: '2514700',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 33.0209,
-      longitude: 35.2792
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'כפר ורדים',
-      sameAs: 'https://he.wikipedia.org/wiki/כפר_ורדים'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday'
-      ],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בכפר ורדים',
-      itemListElement: [
+    keywords: [
+      'איתור נזילות בכפר ורדים',
+      'מאתר נזילות בכפר ורדים',
+      'חברת איתור נזילות בכפר ורדים',
+      'שירות איתור נזילות בכפר ורדים',
+      'איתור נזילות מים בכפר ורדים',
+      'בדיקת נזילות בכפר ורדים'
+    ],
+    openGraph: {
+      title: 'איתור נזילות בכפר ורדים | מצלמה תרמית מתקדמת | אשף האינסטלציה',
+      description: 'שירות מקצועי לאיתור נזילות בכפר ורדים. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית. הגעה מהירה 24/7 לכל אזור כפר ורדים והסביבה.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/kfar-vradim',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית בכפר ורדים',
-            description: 'שירות איתור נזילות מקצועי באמצעות מצלמה תרמית FLIR מתקדמת בכפר ורדים והסביבה'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף בכפר ורדים',
-            description: 'איתור נזילות מקצועי מתחת לריצוף ללא הרס בכפר ורדים'
-          }
+          url: '/images/kfar-vradim-leak-detection.jpg',
+          alt: 'איתור נזילות בכפר ורדים'
         }
       ]
-    }
+    },
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/kfar-vradim'
+    },
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות מקצועי בכפר ורדים',
+    subtitle: 'המומחים לאיתור נזילה בכפר ורדים',
+    description: 'שירות מקצועי לאיתור נזילות בכפר ורדים עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
   };
 
   // Hero Section Data
@@ -121,32 +122,17 @@ export default function KfarVradimLeakDetection() {
       src: '/images/leak-detection-expert.jpg',
       alt: 'מומחה לאיתור נזילות בכפר ורדים'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'הצלחה באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות',
-        icon: '🕒'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור מדויק של נזילות סמויות'
-      },
-      {
-        title: 'צוות מקצועי',
-        description: 'מומחים עם ניסיון רב באזור כפר ורדים'
-      }
+      'מצלמה תרמית FLIR מתקדמת',
+      'ציוד אלקטרוני חדיש',
+      'צוות מקצועי עם ניסיון רב',
+      'שירות 24/7 בכל אזור כפר ורדים'
+    ],
+    benefits: [
+      'איתור מדויק של נזילות ללא הרס',
+      'חיסכון בזמן ובעלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין'
     ]
   };
 
@@ -197,7 +183,7 @@ export default function KfarVradimLeakDetection() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
+      mainTitleData={mainTitleData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

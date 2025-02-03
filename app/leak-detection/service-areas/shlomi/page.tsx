@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -20,85 +22,72 @@ const staggerChildren = {
 };
 
 export default function LeakDetectionShlomiPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בשלומי. צוות מומחים מקומי עם ציוד מתקדם הכולל מצלמה טרמית וציוד חדשני. זמינות 24/7, תגובה מהירה ומחירים הוגנים.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות בשלומי והסביבה',
+    features: [
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/shlomi-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בשלומי'
+      }
+    ],
+    priceRange: '₪₪'
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: 'shlomi',
+    name: 'שלומי',
+    nameInEnglish: 'Shlomi',
+    region: 'צפון',
+    description: 'שלומי היא מועצה מקומית בגליל המערבי, המציעה איכות חיים גבוהה ושירותים מתקדמים לתושביה.',
+    coordinates: {
+      latitude: 33.0721,
+      longitude: 35.1447
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בשלומי | מומחים לאיתור נזילות מים 24/7 | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בשלומי והסביבה. מצלמה תרמית מתקדמת, סיב אופטי וציוד חדשני לאיתור נזילות בקירות וצנרת תת קרקעית. הגעה תוך 30 דקות 24/7 ✓ מחירים הוגנים ✓ 100% הצלחה',
-    keywords: 'איתור נזילות בשלומי, איתור נזילות מים בשלומי, מאתר נזילות בשלומי, בדיקת נזילות בשלומי, חברת איתור נזילות בשלומי, שירות איתור נזילות בשלומי, מומחה לאיתור נזילות בשלומי',
-    ogTitle: 'איתור נזילות בשלומי - שירות מקצועי 24/7 | אשף האינסטלציה',
-    ogDescription: 'מומחים לאיתור נזילות בשלומי עם ציוד מתקדם ומצלמה תרמית. איתור נזילות בקירות, מרצפות וצנרת תת קרקעית. שירות מקצועי ואמין עם אחריות מלאה.',
-    ogImage: '/images/shlomi-leak-detection.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'איתור נזילות בשלומי - אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות בשלומי. מומחים באיתור נזילה בשלומי, איתור נזילות מים בשלומי ובדיקת נזילות בשלומי עם מצלמה תרמית וציוד מתקדם.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/shlomi',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    areaServed: {
-      '@type': 'City',
-      name: 'שלומי',
-      sameAs: 'https://he.wikipedia.org/wiki/שלומי'
+    keywords: [
+      'איתור נזילות בשלומי',
+      'איתור נזילות מים בשלומי',
+      'מאתר נזילות בשלומי',
+      'בדיקת נזילות בשלומי',
+      'חברת איתור נזילות בשלומי',
+      'שירות איתור נזילות בשלומי',
+      'מומחה לאיתור נזילות בשלומי'
+    ],
+    openGraph: {
+      title: 'איתור נזילות בשלומי - שירות מקצועי 24/7 | אשף האינסטלציה',
+      description: 'מומחים לאיתור נזילות בשלומי עם ציוד מתקדם ומצלמה תרמית. איתור נזילות בקירות, מרצפות וצנרת תת קרקעית. שירות מקצועי ואמין עם אחריות מלאה.',
+      images: [{ url: '/images/shlomi-leak-detection.jpg' }],
+      url: 'https://ashaf-d.com/leak-detection/service-areas/shlomi',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה'
     },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'שלומי',
-      addressRegion: 'צפון',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 33.0721,
-      longitude: 35.1447
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday'
-      ],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בשלומי',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות בקירות בשלומי',
-            description: 'שירות מקצועי לאיתור נזילות בקירות באמצעות מצלמה תרמית FLIR מתקדמת'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מים בשלומי',
-            description: 'איתור נזילות מים בשלומי מתחת לריצוף ובקירות ללא הרס'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'בדיקת נזילות בשלומי',
-            description: 'בדיקת נזילות מקצועית בשלומי עם ציוד מתקדם ומצלמה תרמית'
-          }
-        }
-      ]
-    }
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/shlomi',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -157,14 +146,16 @@ export default function LeakDetectionShlomiPage() {
       }
     ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור מדויק של נזילות סמויות'
-      },
-      {
-        title: 'צוות מקצועי',
-        description: 'מומחים עם ניסיון רב באיתור נזילות'
-      }
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
     ]
   };
 
@@ -232,13 +223,29 @@ export default function LeakDetectionShlomiPage() {
     }
   ];
 
+  const mainTitleData = {
+    title: "איתור נזילות בשלומי",
+    subtitle: "שירות מקצועי לאיתור נזילה בכל שכונות שלומי",
+    description: "צוות מומחים עם ציוד מתקדם לאיתור נזילות מים בקירות, רצפה וצנרת. זמינות מיידית, מחירים הוגנים ושירות מהיר.",
+    mainImage: {
+      src: "/images/leak-detection-shlomi.jpg",
+      alt: "איתור נזילות בשלומי - אשף האינסטלציה"
+    },
+    breadcrumbs: [
+      { label: "דף הבית", href: "/" },
+      { label: "איתור נזילות", href: "/leak-detection" },
+      { label: "אזורי שירות", href: "/leak-detection/service-areas" },
+      { label: "שלומי", href: "/leak-detection/service-areas/shlomi" }
+    ]
+  };
+
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
-      heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
+      heroData={heroData}
     >
       {/* Main Content */}
       <div className="space-y-12">

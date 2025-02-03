@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function RainLeakDetectionPage() {
   // SEO Data
@@ -11,41 +13,80 @@ export default function RainLeakDetectionPage() {
     title: 'איתור חדירת מי גשמים | בדיקת נזילות גשם בגג ובקירות | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור חדירת מי גשמים בגגות, קירות ומרפסות. מומחים באיתור נזילות גשם עם ציוד מתקדם ✓ הגעה מהירה ✓ פתרון מקצועי ✓ מחירים הוגנים',
     keywords: 'איתור חדירת מי גשמים, בדיקת נזילות גשם, איתור נזילות בגג, חדירת מים מהגג, נזילות מי גשמים, תיקון נזילות גשם, איטום נגד גשם, בעיות רטיבות בחורף',
-    ogTitle: 'איתור חדירת מי גשמים מקצועי | פתרון מהיר לנזילות גשם',
-    ogUrl: 'https://ashaf-d.com/leak-detection/rain-leak',
-    ogDescription: 'שירות מקצועי לאיתור חדירת מי גשמים בגגות וקירות. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נקודות החדירה. הגעה מהירה לכל אזור בצפון והמרכז.',
-    ogImage: '/images/rain-leak-detection.jpg'
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/rain-leak',
+    openGraph: {
+
+      title: 'איתור חדירת מי גשמים מקצועי | פתרון מהיר לנזילות גשם',
+      url: 'https://ashaf-d.com/leak-detection/rain-leak',
+      description: 'שירות מקצועי לאיתור חדירת מי גשמים בגגות וקירות. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נקודות החדירה. הגעה מהירה לכל אזור בצפון והמרכז.',
+
+      image: 'https://ashaf-d.com/images/rain-leak-detection.jpg'
+    }
   };
 
-  // Schema.org Data
-  const schemaData = {
+
+  // Service Info
+  const serviceInfo = {
+    id: 'rain-leak-detection',
     name: 'איתור חדירת מי גשמים',
     description: 'שירות מקצועי לאיתור חדירת מי גשמים בגגות, קירות ומרפסות באמצעות ציוד מתקדם',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'צפון'
+    shortDescription: 'איתור מדויק של נקודות חדירת מי גשמים בגגות וקירות',
+    features: [
+      'איתור מדויק של נקודות חדירה',
+      'בדיקת גגות ומרפסות',
+      'צילום תרמי מתקדם',
+      'פתרונות איטום מקצועיים'
+    ],
+    benefits: [
+      'מניעת נזקי רטיבות',
+      'חיסכון בעלויות תיקון',
+      'פתרון מהיר ומקצועי',
+      'מניעת התפתחות עובש'
+    ],
+    equipment: [
+      'מצלמה תרמית',
+      'גלאי לחות מתקדם',
+      'ציוד איתור מקצועי'
+    ],
+    images: [
+      {
+        url: 'https://ashaf-insta.co.il/images/rain-leak-detection.jpg',
+        alt: 'איתור חדירת מי גשמים מקצועי',
+        width: 1200,
+        height: 800
       }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  // City Info
+  const cityInfo = {
+    id: 'haifa',
+    name: 'חיפה והצפון',
+    nameInEnglish: 'Haifa and the North',
+    region: 'צפון',
+    description: 'שירות איתור חדירת מי גשמים בחיפה והסביבה, כולל הקריות, עכו, והגליל המערבי',
+    coordinates: {
+      lat: 32.794044,
+      lng: 34.989571
     },
-    areaServed: 'צפון והמרכז',
-    offers: [
-      {
-        name: 'איתור חדירת מי גשמים בגג',
-        description: 'איתור מדויק של נקודות חדירת מי גשמים בגגות שטוחים ומשופעים'
-      },
-      {
-        name: 'בדיקת נזילות בקירות חיצוניים',
-        description: 'איתור נקודות חדירת מים בקירות חיצוניים וחלונות בעונת הגשמים'
-      }
+    neighborhoods: [
+      'הדר',
+      'כרמל',
+      'נווה שאנן',
+      'קריית חיים',
+      'קריית ים'
+    ],
+    nearbyAreas: [
+      'קריות',
+      'עכו',
+      'טירת הכרמל',
+      'נשר'
     ]
   };
 
-  // Hero Section Data
-  const heroData = {
+  // Main Title Data
+  const mainTitleData = {
     title: 'איתור חדירת מי גשמים',
     subtitle: 'פתרון מקצועי לנזילות גשם',
     description: 'שירות מקצועי לאיתור חדירת מי גשמים בגגות, קירות ומרפסות. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נקודות החדירה.',
@@ -69,32 +110,15 @@ export default function RainLeakDetectionPage() {
       src: '/images/rain-leak-expert.jpg',
       alt: 'מומחה לאיתור חדירת מי גשמים'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'הצלחה באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות זמן הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      }
-    ],
     features: [
-      {
-        title: 'איתור מדויק',
-        description: 'זיהוי מדויק של נקודות חדירת המים'
-      },
-      {
-        title: 'פתרון מקיף',
-        description: 'טיפול מקיף בבעיית חדירת המים'
-      }
+      'איתור מדויק של נקודות חדירה',
+      'שימוש בטכנולוגיה מתקדמת',
+      'צוות מקצועי ומנוסה'
+    ],
+    benefits: [
+      'מניעת נזקי רטיבות',
+      'חיסכון בעלויות',
+      'פתרון מהיר ומקצועי'
     ]
   };
 
@@ -115,8 +139,8 @@ export default function RainLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
-      heroData={heroData}
+      mainTitleData={mainTitleData}
+      heroData={mainTitleData}
       expertData={expertData}
       navigationData={navigationData}
     >

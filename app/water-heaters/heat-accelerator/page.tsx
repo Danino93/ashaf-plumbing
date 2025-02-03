@@ -2,8 +2,39 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function HeatAcceleratorPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "heat-accelerator",
+    name: "התקנת והחלפת מאיץ חום לדוד חשמל",
+    description: "שירות מקצועי להחלפת והתקנת מאיץ חום בדוד חשמל. כולל אבחון, החלפה, התקנה ואחריות מלאה על העבודה.",
+    shortDescription: "שירות החלפת והתקנת מאיץ חום לדוד חשמל מקצועי ואמין",
+    priceRange: "₪₪",
+    features: [
+      "צוות מוסמך עם ניסיון רב",
+      "שירות זמין 24/7",
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "חיסכון בחשבון החשמל",
+      "חימום מים מהיר ויעיל",
+      "הארכת חיי הדוד",
+      "שקט נפשי עם אחריות"
+    ],
+    images: [
+      {
+        url: "/images/heat-accelerator-main.jpg",
+        alt: "התקנת מאיץ חום לדוד חשמל",
+        width: 1200,
+        height: 800
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "מאיץ חום לדוד חשמל | התקנה ותיקון מאיץ חימום מקצועי - אשף האינסטלציה",
@@ -15,74 +46,21 @@ export default function HeatAcceleratorPage() {
       url: "https://ashaf-d.com/water-heaters/heat-accelerator",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "התקנת והחלפת מאיץ חום לדוד חשמל",
-    description: "שירות מקצועי להחלפת והתקנת מאיץ חום בדוד חשמל. כולל אבחון, החלפה, התקנה ואחריות מלאה על העבודה.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.google.com/maps/place/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.google.com/maps/place/קריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי מאיץ חום לדוד",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת מאיץ חום לדוד חשמל",
-            description: "שירות החלפת מאיץ חום מקצועי כולל אחריות"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת מאיץ חום חדש",
-            description: "התקנת מאיץ חום חדש ואיכותי לדוד החשמל"
-          }
+          url: "https://ashaf-d.com/images/heat-accelerator-main.jpg",
+          width: 1200,
+          height: 800,
+          alt: "התקנת מאיץ חום לדוד חשמל"
         }
       ]
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "120",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "מאיץ חום לדוד חשמל",
     subtitle: "שירות מקצועי 24/7",
     description: "שירות החלפת והתקנת מאיץ חום לדוד חשמל מקצועי ואמין. צוות מומחים עם ניסיון רב בכל סוגי הדודים, אחריות מלאה ומחירים הוגנים.",
@@ -91,23 +69,14 @@ export default function HeatAcceleratorPage() {
       alt: "התקנת מאיץ חום לדוד חשמל"
     },
     breadcrumbs: [
-      {
-        label: "דף הבית",
-        href: "/"
-      },
-      {
-        label: "דוד חשמל",
-        href: "/water-heaters"
-      },
-      {
-        label: "מאיץ חום לדוד",
-        href: "/water-heaters/heat-accelerator"
-      }
+      { label: "דף הבית", href: "/" },
+      { label: "דוד חשמל", href: "/water-heaters" },
+      { label: "מאיץ חום לדוד", href: "/water-heaters/heat-accelerator" }
     ]
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "מומחים במאיצי חום לדוד",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה בהתקנה והחלפה של מאיצי חום לכל סוגי הדודים. אנו מספקים שירות מקצועי, אמין ומהיר.",
@@ -115,100 +84,37 @@ export default function HeatAcceleratorPage() {
       src: "/images/expert-heat-accelerator.jpg",
       alt: "מומחה בהתקנת מאיץ חום לדוד"
     },
-    stats: [
-      {
-        value: "1000+",
-        label: "התקנות מוצלחות",
-        icon: "🔧"
-      },
-      {
-        value: "24/7",
-        label: "זמינות לקריאות",
-        icon: "⏰"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות מקצועית",
-        description: "צוות מוסמך עם ניסיון רב בכל סוגי מאיצי החום"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה מהירה והחלפה מקצועית תוך שעה"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על העבודה והחלקים למשך שנה"
-      }
+      "מומחיות בכל סוגי מאיצי החום",
+      "זמינות 24/7 כולל שבתות וחגים",
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים ושקופים"
+    ],
+    benefits: [
+      "חיסכון משמעותי בחשבון החשמל",
+      "חימום מים מהיר ויעיל יותר",
+      "שירות מקצועי תוך שעה",
+      "שקט נפשי עם אחריות מלאה"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
-    {
-      id: "about",
-      label: "אודות השירות",
-      href: "#about"
-    },
-    {
-      id: "types",
-      label: "סוגי מאיצים",
-      href: "#types"
-    },
-    {
-      id: "price-comparison",
-      label: "השוואת מחירים",
-      href: "#price-comparison"
-    },
-    {
-      id: "standards",
-      label: "תקנים ובטיחות",
-      href: "#standards"
-    },
-    {
-      id: "symptoms",
-      label: "סימני תקלה",
-      href: "#symptoms"
-    },
-    {
-      id: "process",
-      label: "תהליך העבודה",
-      href: "#process"
-    },
-    {
-      id: "maintenance",
-      label: "טיפים לתחזוקה",
-      href: "#maintenance"
-    },
-    {
-      id: "green-savings",
-      label: "חיסכון ירוק",
-      href: "#green-savings"
-    },
-    {
-      id: "advantages",
-      label: "למה לבחור בנו",
-      href: "#advantages"
-    },
-    {
-      id: "faq",
-      label: "שאלות נפוצות",
-      href: "#faq"
-    },
-    {
-      id: "contact",
-      label: "צור קשר",
-      href: "#contact"
-    }
+  const navigationData: NavigationItem[] = [
+    { id: "about", label: "אודות השירות", href: "#about" },
+    { id: "types", label: "סוגי מאיצים", href: "#types" },
+    { id: "price-comparison", label: "השוואת מחירים", href: "#price-comparison" },
+    { id: "standards", label: "תקנים ובטיחות", href: "#standards" },
+    { id: "symptoms", label: "סימני תקלה", href: "#symptoms" },
+    { id: "process", label: "תהליך העבודה", href: "#process" },
+    { id: "maintenance", label: "טיפים לתחזוקה", href: "#maintenance" },
+    { id: "green-savings", label: "חיסכון ירוק", href: "#green-savings" },
+    { id: "advantages", label: "למה לבחור בנו", href: "#advantages" },
+    { id: "faq", label: "שאלות נפוצות", href: "#faq" },
+    { id: "contact", label: "צור קשר", href: "#contact" }
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "שירות החלפת מאיץ חום לדוד חשמל",
     subtitle: "מומחים בהתקנת מאיצי חימום",
     description: "אנו מספקים שירות מקצועי ומהיר להחלפת והתקנת מאיץ חום בדוד החשמל שלכם. הצוות שלנו מנוסה בכל סוגי הדודים ומספק אחריות מלאה על העבודה."
@@ -217,7 +123,6 @@ export default function HeatAcceleratorPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

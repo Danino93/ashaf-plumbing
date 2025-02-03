@@ -2,90 +2,79 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function ConcealedTankPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "concealed-tank",
+    name: "תיקון ניאגרה סמויה",
+    description: "שירות מקצועי לתיקון והתקנת ניאגרה סמויה. מומחים בכל סוגי הניאגרות הסמויות כולל גרואה וגבריט.",
+    features: [
+      "תיקון נזילות בניאגרה סמויה",
+      "התקנת ניאגרה סמויה חדשה",
+      "החלפת חלקים ומנגנונים",
+      "טיפול בכל סוגי הניאגרות הסמויות",
+      "שירות חירום 24/7"
+    ],
+    benefits: [
+      "הגעה מהירה תוך 30 דקות",
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים וללא הפתעות",
+      "צוות מקצועי ומנוסה",
+      "שימוש בחלקים מקוריים"
+    ],
+    images: [{
+      url: "/images/concealed-tank-repair.jpg",
+      width: 1200,
+      height: 800,
+      alt: "תיקון ניאגרה סמויה מקצועי"
+    }],
+    priceRange: "₪₪"
+  };
+
   // SEO Data
-  const seoData = {
+  const seoData: PageMetadata & {
+    title: string;
+    description: string;
+    openGraph?: {
+      title: string;
+      description: string;
+      url: string;
+      type?: string;
+      locale?: string;
+      siteName?: string;
+      images?: Array<{
+        url: string;
+        width?: number;
+        height?: number;
+        alt?: string;
+      }>;
+    };
+  } = {
     title: "תיקון ניאגרה סמויה | שירות מקצועי 24/7 | אשף האינסטלציה",
     description: "שירות מקצועי לתיקון והתקנת ניאגרה סמויה. מומחים בכל סוגי הניאגרות הסמויות: גרואה, גבריט ועוד. זמינות 24/7, הגעה תוך 30 דקות ואחריות מלאה על העבודה.",
     keywords: ["תיקון ניאגרה סמויה", "התקנת ניאגרה סמויה", "החלפת ניאגרה סמויה", "ניאגרה נסתרת", "תיקון מיכל הדחה סמוי", "שירות ניאגרות", "אינסטלטור מקצועי", "תיקון נזילות בניאגרה"],
-    ogTitle: "תיקון ניאגרה סמויה - שירות מקצועי עם אחריות",
-    ogDescription: "שירות מקצועי לתיקון והתקנת ניאגרה סמויה. מומחים בכל סוגי הניאגרות הסמויות. זמינות 24/7 והגעה מהירה.",
-    ogImage: "/images/concealed-tank-repair.jpg",
     openGraph: {
       title: "תיקון ניאגרה סמויה - שירות מקצועי עם אחריות",
       description: "שירות מקצועי לתיקון והתקנת ניאגרה סמויה. מומחים בכל סוגי הניאגרות הסמויות. זמינות 24/7 והגעה מהירה.",
       url: "https://ashaf-d.com/plumbing/concealed-tank",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "תיקון ניאגרה סמויה",
-    description: "שירות מקצועי לתיקון והתקנת ניאגרה סמויה. מומחים בכל סוגי הניאגרות הסמויות כולל גרואה וגבריט.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
+      siteName: "אשף האינסטלציה",
+      images: [{
+        url: "/images/concealed-tank-repair.jpg",
+        width: 1200,
+        height: 800,
+        alt: "תיקון ניאגרה סמויה מקצועי"
+      }]
     },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://he.wikipedia.org/wiki/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://he.wikipedia.org/wiki/הקריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי תיקון ניאגרה סמויה",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון ניאגרה סמויה",
-            description: "שירות תיקון מקצועי לכל סוגי הניאגרות הסמויות"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת ניאגרה סמויה",
-            description: "התקנה מקצועית של ניאגרות סמויות מכל הסוגים"
-          }
-        }
-      ]
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "180",
-      bestRating: "5",
-      worstRating: "1"
-    }
+    schema: createServiceSchema(serviceInfo)
   };
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "תיקון ניאגרה סמויה",
     subtitle: "שירות מקצועי 24/7",
     description: "צוות המומחים שלנו מתמחה בתיקון והתקנה של ניאגרות סמויות מכל הסוגים. עם ניסיון של שנים וידע מקצועי נרחב, אנחנו מבטיחים פתרון מהיר ואיכותי לכל בעיה.",
@@ -110,7 +99,7 @@ export default function ConcealedTankPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לתיקון ניאגרה סמויה",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו עבר הכשרה מקיפה בתיקון והתקנה של ניאגרות סמויות מכל היצרנים המובילים.",
@@ -118,41 +107,24 @@ export default function ConcealedTankPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מתקן ניאגרה סמויה"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "😊"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות בכל סוגי הניאגרות",
-        description: "ניסיון עשיר בתיקון והתקנה של כל סוגי הניאגרות הסמויות מהמותגים המובילים"
-      },
-      {
-        title: "שירות מקצועי ואמין",
-        description: "צוות מיומן ומקצועי שעבר הכשרות מקיפות ומתמחה בפתרון כל סוגי התקלות"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אנו מעניקים אחריות מלאה על כל עבודה שאנו מבצעים"
-      }
+      "מומחיות בכל סוגי הניאגרות",
+      "שירות מקצועי ואמין",
+      "אחריות מלאה",
+      "זמינות 24/7",
+      "הגעה מהירה"
+    ],
+    benefits: [
+      "ניסיון של שנים בתחום",
+      "צוות מיומן ומקצועי",
+      "שימוש בחלקים מקוריים",
+      "מחירים הוגנים",
+      "שירות אדיב ומקצועי"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     {
       id: "about",
       label: "מידע כללי",
@@ -211,7 +183,7 @@ export default function ConcealedTankPage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "תיקון ניאגרה סמויה מקצועי",
     subtitle: "פתרונות מתקדמים לכל סוגי הניאגרות",
     description: "אנחנו מספקים שירות מקיף לתיקון והתקנה של ניאגרות סמויות, כולל טיפול בנזילות, החלפת חלקים ושדרוג מערכות קיימות. השירות שלנו כולל אחריות מלאה ומחירים הוגנים."
@@ -220,7 +192,6 @@ export default function ConcealedTankPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // Animation variants
 const fadeInUp = {
@@ -41,90 +43,79 @@ const slideInFromRight = {
 const sectionTitleClasses = "text-3xl md:text-[2.5rem] lg:text-[4rem] font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4 text-center mx-auto leading-[1.1]";
 
 export default function TelAvivLeakDetectionPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בתל אביב. צוות מומחים מקומי עם ציוד מתקדם הכולל מצלמה תרמית וציוד חדשני. זמינות 24/7, תגובה מהירה ומחירים הוגנים.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות בתל אביב והסביבה',
+    features: [
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/tel-aviv-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בתל אביב'
+      }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: 'tel-aviv',
+    name: 'תל אביב',
+    nameInEnglish: 'Tel Aviv',
+    region: 'מרכז',
+    description: 'תל אביב היא העיר השנייה בגודלה בישראל ומרכז כלכלי ותרבותי. העיר מציעה שירותים מתקדמים ואיכות חיים גבוהה לתושביה.',
+    coordinates: {
+      latitude: 32.0853,
+      longitude: 34.7818
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בתל אביב | מצלמה תרמית | שירות 24/7 | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בתל אביב והסביבה ✓ מצלמה תרמית מתקדמת ✓ איתור נזילות בקירות ומתחת לריצוף ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ צוות מקצועי 24/7',
-    keywords: 'איתור נזילות בתל אביב, איתור נזילות מים בתל אביב, מאתר נזילות בתל אביב, חברה לאיתור נזילות בתל אביב, איתור נזילות בקירות תל אביב, מצלמה תרמית תל אביב, איתור נזילות מתחת לריצוף תל אביב',
-    ogTitle: 'איתור נזילות בתל אביב | מומחים לאיתור נזילות מים',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בתל אביב עם מצלמה תרמית. מומחים באיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה 24/7 לכל שכונות תל אביב.',
-    ogImage: 'https://ashaf-d.com/images/tel-aviv-leak-detection.jpg',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/tel-aviv'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'אשף האינסטלציה - איתור נזילות בתל אביב',
-    description: 'שירות מקצועי לאיתור נזילות בתל אביב והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/tel-aviv',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'תל אביב',
-      addressRegion: 'תל אביב',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.0853,
-      longitude: 34.7818
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'תל אביב',
-      sameAs: 'https://he.wikipedia.org/wiki/תל_אביב-יפו'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בתל אביב',
-      itemListElement: [
+    keywords: [
+      'איתור נזילות בתל אביב',
+      'איתור נזילות מים בתל אביב',
+      'מאתר נזילות בתל אביב',
+      'חברה לאיתור נזילות בתל אביב',
+      'איתור נזילות בקירות תל אביב',
+      'מצלמה תרמית תל אביב',
+      'איתור נזילות מתחת לריצוף תל אביב'
+    ],
+    openGraph: {
+      title: 'איתור נזילות בתל אביב | מומחים לאיתור נזילות מים',
+      description: 'שירות מקצועי לאיתור נזילות בתל אביב עם מצלמה תרמית. מומחים באיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה 24/7 לכל שכונות תל אביב.',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית בתל אביב',
-            description: 'שירות איתור נזילות מקצועי בתל אביב באמצעות מצלמה תרמית FLIR מתקדמת'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף בתל אביב',
-            description: 'איתור נזילות מקצועי מתחת לריצוף בתל אביב ללא הרס'
-          }
+          url: 'https://ashaf-d.com/images/tel-aviv-leak-detection.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'איתור נזילות בתל אביב'
         }
-      ]
+      ],
+      url: 'https://ashaf-d.com/leak-detection/service-areas/tel-aviv',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה'
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'רון כהן'
-      },
-      reviewBody: 'שירות מעולה ומקצועי! הגיעו תוך חצי שעה לדירה שלי בתל אביב, איתרו את הנזילה במהירות ובמקצועיות. ממליץ בחום!'
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '147',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/tel-aviv',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -153,32 +144,17 @@ export default function TelAvivLeakDetectionPage() {
       src: '/images/tel-aviv-expert.jpg',
       alt: 'מומחה לאיתור נזילות בתל אביב'
     },
-    stats: [
-      {
-        value: '30',
-        label: 'דקות זמן הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות',
-        icon: '🕒'
-      }
-    ],
     features: [
-      {
-        title: 'שירות בכל שכונות תל אביב',
-        description: 'מהצפון הישן ועד יפו, מפלורנטין ועד רמת אביב'
-      },
-      {
-        title: 'ציוד מתקדם',
-        description: 'מצלמה תרמית FLIR, גלאי רטיבות וציוד מתקדם נוסף'
-      }
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
     ]
   };
 
@@ -199,13 +175,30 @@ export default function TelAvivLeakDetectionPage() {
     { id: 'contact', label: 'צור קשר', href: '#contact' }
   ];
 
+  // Main Title Data
+  const mainTitleData = {
+    title: "איתור נזילות בתל אביב",
+    subtitle: "שירות מקצועי לאיתור נזילה בכל שכונות תל אביב",
+    description: "צוות מומחים עם ציוד מתקדם לאיתור נזילות מים בקירות, רצפה וצנרת. זמינות מיידית, מחירים הוגנים ושירות מהיר.",
+    mainImage: {
+      src: "/images/tel-aviv-leak-detection.jpg",
+      alt: "איתור נזילות בתל אביב - אשף האינסטלציה"
+    },
+    breadcrumbs: [
+      { label: "דף הבית", href: "/" },
+      { label: "איתור נזילות", href: "/leak-detection" },
+      { label: "אזורי שירות", href: "/leak-detection/service-areas" },
+      { label: "תל אביב", href: "/leak-detection/service-areas/tel-aviv" }
+    ]
+  };
+
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       <div className="space-y-16">
         {/* About Section */}

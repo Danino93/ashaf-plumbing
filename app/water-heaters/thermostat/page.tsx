@@ -1,86 +1,57 @@
+"use client";
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function ThermostatPage() {
+  const serviceInfo: ServiceInfo = {
+    id: "thermostat",
+    name: "החלפת טרמוסטט לדוד חשמל ודוד שמש",
+    description: "שירות החלפת טרמוסטט לדוד חשמל ודוד שמש מקצועי ומהיר. מומחים בתיקון והחלפת טרמוסטטים לכל סוגי הדודים. זמינים 24/7 בפריסה ארצית.",
+    shortDescription: "שירות החלפת ותיקון טרמוסטט לדוד חשמל ודוד שמש. צוות מקצועי, שירות מהיר, אחריות מלאה ומחירים הוגנים.",
+    priceRange: "₪₪",
+    features: [
+      "מומחיות מקצועית בהחלפת טרמוסטטים",
+      "שירות מהיר תוך 30 דקות",
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים ושקופים"
+    ],
+    benefits: [
+      "חיסכון בצריכת החשמל",
+      "בטיחות מירבית",
+      "שליטה מדויקת בטמפרטורה",
+      "הארכת חיי הדוד"
+    ],
+    images: [
+      {
+        url: "/images/thermostat-repair.jpg",
+        alt: "החלפת טרמוסטט לדוד חשמל ודוד שמש",
+        width: 1200,
+        height: 800
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "החלפת טרמוסטט לדוד חשמל | תיקון טרמוסטט לדוד שמש - אשף האינסטלציה",
-    description: "שירות החלפת טרמוסטט לדוד חשמל ודוד שמש מקצועי ומהיר. מומחים בתיקון והחלפת טרמוסטטים לכל סוגי הדודים. זמינים 24/7 בפריסה ארצית. ☎ 052-4516082",
+    description: serviceInfo.description,
     keywords: ["טרמוסטט לדוד", "החלפת טרמוסטט לדוד", "תיקון טרמוסטט לדוד שמש", "טרמוסטט לדוד חשמל", "החלפת טרמוסטט", "מחיר החלפת טרמוסטט לדוד"],
     openGraph: {
       title: "החלפת טרמוסטט לדוד - שירות מקצועי 24/7 | אשף האינסטלציה",
-      description: "שירות החלפת ותיקון טרמוסטט לדוד חשמל ודוד שמש. צוות מקצועי, שירות מהיר, אחריות מלאה ומחירים הוגנים.",
+      description: serviceInfo.shortDescription || serviceInfo.description,
       url: "https://ashaf-d.com/water-heaters/thermostat",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "החלפת טרמוסטט לדוד חשמל ודוד שמש",
-    description: "שירות מקצועי להחלפת ותיקון טרמוסטטים בכל סוגי הדודים. כולל אחריות מלאה ושירות 24/7.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
+      siteName: "אשף האינסטלציה",
+      images: serviceInfo.images
     },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.google.com/maps/place/Haifa"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.google.com/maps/place/Krayot"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי החלפת טרמוסטט",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת טרמוסטט לדוד חשמל",
-            description: "שירות החלפת טרמוסטט מקצועי לדוד חשמל כולל אחריות"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון טרמוסטט לדוד שמש",
-            description: "שירות תיקון והחלפת טרמוסטט לדוד שמש"
-          }
-        }
-      ]
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "195",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "החלפת טרמוסטט לדוד",
     subtitle: "שירות מקצועי 24/7",
     description: "שירות החלפת טרמוסטט מקצועי לכל סוגי הדודים. צוות מומחים מנוסה, הגעה מהירה, אחריות מלאה ומחירים הוגנים.",
@@ -96,7 +67,7 @@ export default function ThermostatPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "מומחים בהחלפת טרמוסטט",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה בהחלפת טרמוסטטים לכל סוגי הדודים, עם ניסיון של שנים בתחום.",
@@ -104,33 +75,12 @@ export default function ThermostatPage() {
       src: "/images/expert-plumber.jpg",
       alt: "מומחה בהחלפת טרמוסטט לדוד"
     },
-    stats: [
-      { value: "24/7", label: "זמינות", icon: "⏰" },
-      { value: "30", label: "דקות הגעה", icon: "🚗" },
-      { value: "100%", label: "שביעות רצון", icon: "⭐" }
-    ],
-    features: [
-      {
-        title: "מומחיות מקצועית",
-        description: "צוות מוסמך עם ניסיון רב בהחלפת טרמוסטטים לכל סוגי הדודים"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה תוך 30 דקות לכל מקום בחיפה והקריות"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על העבודה והחלקים למשך שנה"
-      },
-      {
-        title: "מחירים הוגנים",
-        description: "תמחור שקוף וללא הפתעות, כולל הצעת מחיר מראש"
-      }
-    ]
+    features: serviceInfo.features,
+    benefits: serviceInfo.benefits
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "about", label: "מידע כללי", href: "#about" },
     { id: "advantages", label: "יתרונות השירות", href: "#advantages" },
     { id: "process", label: "תהליך העבודה", href: "#process" },
@@ -147,7 +97,7 @@ export default function ThermostatPage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "החלפת טרמוסטט לדוד בצורה מקצועית",
     subtitle: "שירות מהיר ואמין",
     description: "אנחנו מספקים שירות החלפת טרמוסטט מקצועי לכל סוגי הדודים, כולל דוד שמש ודוד חשמל. השירות כולל אבחון מקצועי, החלפה מהירה ואחריות מלאה."
@@ -156,7 +106,6 @@ export default function ThermostatPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

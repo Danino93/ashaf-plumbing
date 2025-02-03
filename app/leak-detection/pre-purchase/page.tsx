@@ -1,5 +1,10 @@
+"use client";
+
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+
 
 export default function PrePurchasePage() {
   // SEO Data
@@ -7,41 +12,96 @@ export default function PrePurchasePage() {
     title: 'בדיקת צנרת לפני קנייה | בדיקת אינסטלציה לפני רכישת דירה | אשף האינסטלציה',
     description: 'שירות מקצועי לבדיקת צנרת לפני קניית דירה. כולל בדיקה מקיפה של מערכת האינסטלציה, איתור נזילות סמויות ודוח מפורט. מנעו הפתעות לא נעימות ✓ מומחים מוסמכים ✓ ציוד מתקדם',
     keywords: 'בדיקת צנרת לפני קנייה, בדיקת אינסטלציה לפני רכישת דירה, בדיקת צנרת לדירה, בדיקת אינסטלציה בדירה, בדיקת נזילות לפני קנייה',
-    ogTitle: 'בדיקת צנרת מקצועית לפני קניית דירה | אשף האינסטלציה',
-    ogUrl: 'https://ashaf-d.com/leak-detection/pre-purchase',
-    ogDescription: 'שירות מקצועי ומקיף לבדיקת מערכת האינסטלציה לפני רכישת דירה. מומחים בבדיקת צנרת וזיהוי בעיות פוטנציאליות.',
-    ogImage: '/images/pre-purchase-inspection.jpg'
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/pre-purchase',
+    openGraph: {
+
+      title: 'בדיקת צנרת מקצועית לפני קניית דירה | אשף האינסטלציה',
+      url: 'https://ashaf-d.com/leak-detection/pre-purchase',
+      description: 'שירות מקצועי ומקיף לבדיקת מערכת האינסטלציה לפני רכישת דירה. מומחים בבדיקת צנרת וזיהוי בעיות פוטנציאליות.',
+
+      image: 'https://ashaf-d.com/images/pre-purchase-inspection.jpg'
+    }
   };
 
-  // Schema.org Data
-  const schemaData = {
-    name: 'בדיקת צנרת לפני קנייה',
-    description: 'שירות מקצועי לבדיקת מערכת האינסטלציה לפני רכישת דירה, כולל איתור נזילות סמויות ובדיקת תקינות הצנרת',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'צפון'
-      }
+
+  // Hero Data
+  const heroData = {
+    title: 'בדיקת צנרת לפני קנייה',
+    subtitle: 'הגנה על ההשקעה שלכם',
+    description: 'בדיקה מקצועית ומקיפה של מערכת האינסטלציה בנכס לפני הרכישה. מונעים הפתעות לא נעימות ומצילים אלפי שקלים בעלויות עתידיות.',
+    mainImage: {
+      src: '/images/pre-purchase-inspection.jpg',
+      alt: 'בדיקת צנרת מקצועית לפני קניית דירה'
     },
-    areaServed: 'חיפה והצפון',
-    offers: [
-      {
-        name: 'בדיקת צנרת מקיפה',
-        description: 'בדיקה מקצועית של כל מערכת האינסטלציה בנכס לפני הרכישה'
-      },
-      {
-        name: 'איתור נזילות סמויות',
-        description: 'שימוש במצלמה תרמית ומכשור מתקדם לאיתור נזילות נסתרות'
-      }
+    breadcrumbs: [
+      { label: 'דף הבית', href: '/' },
+      { label: 'איתור נזילות', href: '/leak-detection' },
+      { label: 'בדיקת צנרת לפני קנייה', href: '/leak-detection/pre-purchase' }
     ]
   };
 
-  // Hero Section Data
-  const heroData = {
+  // Service Info
+  const serviceInfo = {
+    id: 'pre-purchase-inspection',
+    name: 'בדיקת צנרת לפני קנייה',
+    description: 'שירות מקצועי לבדיקת מערכת האינסטלציה לפני רכישת דירה, כולל איתור נזילות סמויות ובדיקת תקינות הצנרת',
+    shortDescription: 'בדיקה מקיפה של מערכת האינסטלציה לפני רכישת דירה',
+    features: [
+      'בדיקת לחץ מים מקצועית',
+      'איתור נזילות סמויות',
+      'בדיקת תקינות צנרת',
+      'צילום תרמי מקיף'
+    ],
+    benefits: [
+      'מניעת הפתעות לא נעימות',
+      'חיסכון בעלויות עתידיות',
+      'קבלת החלטה מושכלת',
+      'שקט נפשי בעסקה'
+    ],
+    equipment: [
+      'מצלמה תרמית',
+      'מד לחץ דיגיטלי',
+      'גלאי נזילות מתקדם'
+    ],
+    images: [
+      {
+        url: 'https://ashaf-insta.co.il/images/pre-purchase-inspection.jpg',
+        alt: 'בדיקת צנרת מקצועית לפני קניית דירה',
+        width: 1200,
+        height: 800
+      }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  // City Info
+  const cityInfo = {
+    id: 'haifa',
+    name: 'חיפה והצפון',
+    nameInEnglish: 'Haifa and the North',
+    region: 'צפון',
+    description: 'שירות בדיקת צנרת לפני קנייה בחיפה והסביבה, כולל הקריות, עכו, והגליל המערבי',
+    coordinates: {
+      lat: 32.794044,
+      lng: 34.989571
+    },
+    neighborhoods: [
+      'הדר',
+      'כרמל',
+      'נווה שאנן',
+      'קריית חיים',
+      'קריית ים'
+    ],
+    nearbyAreas: [
+      'קריות',
+      'עכו',
+      'טירת הכרמל',
+      'נשר'
+    ]
+  };
+
+  // Main Title Data
+  const mainTitleData = {
     title: 'בדיקת צנרת לפני קנייה',
     subtitle: 'הגנה על ההשקעה שלכם',
     description: 'בדיקה מקצועית ומקיפה של מערכת האינסטלציה בנכס לפני הרכישה. מונעים הפתעות לא נעימות ומצילים אלפי שקלים בעלויות עתידיות.',
@@ -63,34 +123,19 @@ export default function PrePurchasePage() {
     description: 'צוות המומחים שלנו מבצע בדיקה מקיפה של מערכת האינסטלציה בנכס, כולל איתור נזילות סמויות ובדיקת תקינות הצנרת. אנו מספקים דוח מפורט עם המלצות וממצאים.',
     image: {
       src: '/images/expert-inspection.jpg',
-      alt: 'מומחה בודק צנרת עם ציוד מתקדם'
+      alt: 'מומחה בודק צנרת עם ציוד מתקדם',
+      width: 1200,
+      height: 800
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'דיוק באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '⭐'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות',
-        icon: '⏰'
-      }
-    ],
     features: [
-      {
-        title: 'בדיקה מקיפה',
-        description: 'בדיקת כל מערכת האינסטלציה בנכס'
-      },
-      {
-        title: 'ציוד מתקדם',
-        description: 'שימוש במכשור טכנולוגי מתקדם'
-      }
+      'בדיקה מקיפה של כל מערכת האינסטלציה',
+      'שימוש בטכנולוגיה מתקדמת',
+      'צוות מקצועי ומנוסה'
+    ],
+    benefits: [
+      'חיסכון בעלויות עתידיות',
+      'מניעת נזקים מיותרים',
+      'קבלת החלטה מושכלת'
     ]
   };
 
@@ -105,14 +150,14 @@ export default function PrePurchasePage() {
     { id: 'legal', label: 'מידע משפטי', href: '#legal' },
     { id: 'health-index', label: 'מדד בריאות הצנרת', href: '#health-index' },
     { id: 'environmental', label: 'השפעה סביבתית', href: '#environmental' },
-    { id: 'faq', label: 'שאלות נפוצות', href: '#faq' },
+    { id: 'faq', label: 'שאלות נפוצות', href: '#faq' }
   ];
 
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
+      mainTitleData={mainTitleData}
       expertData={expertData}
       navigationData={navigationData}
     >

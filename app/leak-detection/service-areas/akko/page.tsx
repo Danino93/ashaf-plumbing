@@ -4,6 +4,8 @@ import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function AkkoLeakDetectionPage() {
   // Animation variants
@@ -31,110 +33,74 @@ export default function AkkoLeakDetectionPage() {
     animate: { opacity: 1, x: 0 }
   };
 
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בעכו והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת.',
+    shortDescription: 'איתור מדויק של נזילות מים בעכו',
+    features: [
+      'איתור נזילות בקירות',
+      'איתור נזילות מתחת לריצוף',
+      'שימוש במצלמה תרמית',
+      'איתור נזילות בצנרת',
+      'בדיקת נזילות ללא הרס',
+      'שירות מקצועי 24/7'
+    ],
+    benefits: [
+      'הגעה תוך 30 דקות',
+      'מחירים הוגנים',
+      '20 שנות ניסיון',
+      'ציוד מתקדם'
+    ],
+    images: [
+      {
+        url: '/images/akko-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בעכו'
+      }
+    ],
+    priceRange: '₪₪-₪₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'akko',
+    name: 'עכו',
+    nameInEnglish: 'Akko',
+    region: 'צפון',
+    description: 'עכו היא עיר נמל עתיקה בצפון ישראל, המשלבת היסטוריה עשירה עם חיי היומיום המודרניים',
+    coordinates: {
+      latitude: 32.9281,
+      longitude: 35.0820
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בעכו | מצלמה תרמית | שומחה לאיתור נזילה בעכו',
     description: '✓ איתור נזילות בעכו ✓ מצלמה תרמית בעכו ✓ מומחה לאיתור נזילה בעכו ✓ איתור נזילות מים בעכו ✓ בדיקת נזילות בעכו ✓ הגעה תוך 30 דקות 📱 שירות 24/7 ⭐ מחירים הוגנים',
-    keywords: 'איתור נזילות בעכו, איתור נזילה בעכו, מצלמה תרמית בעכו, איתור נזילות מים בעכו, בדיקת נזילות בעכו, מאתר נזילות בעכו, חברת איתור נזילות בעכו, איתור נזילות בקירות בעכו, איתור נזילות מתחת לריצוף בעכו, שירות איתור נזילות בעכו, מומחה לאיתור נזילות בעכו',
-    ogTitle: 'איתור נזילות בעכו | מצלמה תרמית | מומחה מקצועי לאיתור נזילה',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/akko',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בעכו. מומחים עם מצלמה תרמית מתקדמת לאיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה לכל מקום בעכו תוך 30 דקות 24/7.',
-    ogImage: '/images/akko-leak-detection.jpg',
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'איתור נזילות בעכו - אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות בעכו והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת.',
-    image: '/images/logo.png',
-    '@id': 'https://ashaf-insta.co.il/leak-detection/service-areas/akko',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/akko',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'עכו',
-      addressLocality: 'עכו',
-      addressRegion: 'צפון',
-      postalCode: '2450000',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.9281,
-      longitude: 35.0820
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'עכו',
-      sameAs: 'https://he.wikipedia.org/wiki/עכו'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday'
-      ],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בעכו',
-      itemListElement: [
+    keywords: ['איתור נזילות בעכו', 'איתור נזילה בעכו', 'מצלמה תרמית בעכו', 'איתור נזילות מים בעכו', 'בדיקת נזילות בעכו', 'מאתר נזילות בעכו', 'חברת איתור נזילות בעכו', 'איתור נזילות בקירות בעכו', 'איתור נזילות מתחת לריצוף בעכו'],
+    openGraph: {
+      title: 'איתור נזילות בעכו | מצלמה תרמית | מומחה מקצועי לאיתור נזילה',
+      description: 'שירות מקצועי לאיתור נזילות בעכו. מומחים עם מצלמה תרמית מתקדמת לאיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה לכל מקום בעכו תוך 30 דקות 24/7.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/akko',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות בקירות בעכו',
-            description: 'שירות מקצועי לאיתור נזילות בקירות באמצעות מצלמה תרמית ללא הרס'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף בעכו',
-            description: 'איתור מדויק של נזילות מתחת לריצוף באמצעות ציוד מתקדם'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'מצלמה תרמית לאיתור נזילות בעכו',
-            description: 'שימוש במצלמה תרמית FLIR מתקדמת לאיתור מדויק של נזילות'
-          }
+          url: '/images/akko-leak-detection.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'איתור נזילות בעכו'
         }
       ]
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'יוסי כהן'
-      },
-      reviewBody: 'שירות מעולה ומקצועי! הגיעו תוך 30 דקות ואיתרו את הנזילה במהירות. ממליץ בחום!'
+    other: {
+      'format-detection': 'telephone=yes',
+      'revisit-after': '7 days'
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '89',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -161,35 +127,30 @@ export default function AkkoLeakDetectionPage() {
     description: 'צוות המומחים שלנו בעכו מצויד במיטב הטכנולוגיה לאיתור נזילות, כולל מצלמה תרמית FLIR מתקדמת, מכשור אלקטרוני לגילוי נזילות וציוד מתקדם נוסף.',
     image: {
       src: '/images/akko-expert.jpg',
-      alt: 'צוות המומחים לאיתור נזילות בעכו',
+      alt: 'צוות המומחים לאיתור נזילות בעכו'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'הצלחה באיתור נזילות',
-        icon: '🎯',
-      },
-      {
-        value: '30',
-        label: 'דקות זמן הגעה לעכו',
-        icon: '⚡',
-      },
-      {
-        value: '24/7',
-        label: 'זמינות לקריאות חירום',
-        icon: '🕒',
-      },
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור נזילות מדויק ללא הרס',
-      },
-      {
-        title: 'צוות מקצועי ומנוסה',
-        description: 'מומחים עם ניסיון רב בעכו והסביבה',
-      },
+      'איתור נזילות באמצעות מצלמה תרמית',
+      'בדיקת נזילות ללא הרס',
+      'איתור נזילות בקירות',
+      'איתור נזילות מתחת לריצוף',
+      'שימוש בציוד מתקדם',
+      'צוות מקצועי ומיומן'
     ],
+    benefits: [
+      'הגעה תוך 30 דקות',
+      'שירות 24/7',
+      'אחריות על העבודה',
+      'מחירים הוגנים',
+      '20 שנות ניסיון',
+      'ציוד מתקדם ביותר'
+    ]
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות בעכו',
+    subtitle: 'שירות מקצועי ואמין לאיתור נזילות',
+    description: 'צוות המומחים שלנו בעכו מספק שירות מקצועי לאיתור נזילות בבתים, בניינים ועסקים. אנו משתמשים בטכנולוגיה המתקדמת ביותר לאיתור מדויק של נזילות.'
   };
 
   // Navigation Data
@@ -208,10 +169,10 @@ export default function AkkoLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {/* Main Content */}
       <div className="space-y-12">

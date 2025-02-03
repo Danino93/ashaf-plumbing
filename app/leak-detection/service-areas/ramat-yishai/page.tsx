@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
@@ -27,112 +29,81 @@ const scaleIn = {
 };
 
 export default function RamatYishaiLeakDetection() {
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות ברמת ישי. צוות מומחים מקומי עם ציוד מתקדם הכולל מצלמה טרמית וציוד חדשני. זמינות 24/7, תגובה מהירה ומחירים הוגנים.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות ברמת ישי והסביבה',
+    features: [
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/leak-detection-ramat-yishai.jpg',
+        width: 1200,
+        height: 800,
+        alt: 'איתור נזילות ברמת ישי - אשף האינסטלציה'
+      }
+    ],
+    priceRange: '₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'ramat-yishai',
+    name: 'רמת ישי',
+    nameInEnglish: 'Ramat Yishai',
+    region: 'צפון',
+    description: 'רמת ישי היא מועצה מקומית בעמק יזרעאל, המציעה איכות חיים גבוהה ושירותים מתקדמים לתושביה.',
+    coordinates: {
+      latitude: 32.704192,
+      longitude: 35.174242
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור נזילות ברמת ישי | איתור נזילה ברמת ישי | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות ברמת ישי. מומחים באיתור נזילה בקירות ומתחת לריצוף ברמת ישי ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
-    keywords: 'איתור נזילות ברמת ישי, איתור נזילה ברמת ישי, איתור נזילות מים ברמת ישי, איתור נזילה בקירות רמת ישי, מאתר נזילות רמת ישי, בדיקת נזילות רמת ישי, חברת איתור נזילות ברמת ישי, שירות איתור נזילות ברמת ישי',
-    ogTitle: 'איתור נזילות ברמת ישי | שירות מקצועי עם מצלמה תרמית',
-    ogDescription: 'שירות מקצועי לאיתור נזילות ברמת ישי. צוות מומחים מקומי עם ציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. שירות מהיר ומקצועי לתושבי רמת ישי.',
-    ogImage: 'https://ashaf-d.com/images/leak-detection-ramat-yishai.jpg',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/ramat-yishai'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'איתור נזילות ברמת ישי - אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות ברמת ישי. צוות מומחים מקומי המתמחה באיתור נזילה בקירות, איתור נזילות מתחת לריצוף ואיתור נזילות בצנרת ברמת ישי. שימוש במצלמה תרמית FLIR מתקדמת והגעה מהירה תוך 30 דקות.',
-    image: 'https://ashaf-d.com/images/leak-detection-ramat-yishai.jpg',
-    '@id': 'https://ashaf-d.com/leak-detection/service-areas/ramat-yishai',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/ramat-yishai',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'רמת ישי',
-      addressLocality: 'רמת ישי',
-      addressRegion: 'צפון',
-      postalCode: '3009500',
-      addressCountry: 'IL'
+    keywords: [
+      'איתור נזילות ברמת ישי',
+      'איתור נזילה ברמת ישי',
+      'איתור נזילות מים ברמת ישי',
+      'איתור נזילה בקירות רמת ישי',
+      'מאתר נזילות רמת ישי',
+      'בדיקת נזילות רמת ישי',
+      'חברת איתור נזילות ברמת ישי',
+      'שירות איתור נזילות ברמת ישי'
+    ],
+    openGraph: {
+      title: 'איתור נזילות ברמת ישי | שירות מקצועי עם מצלמה תרמית',
+      description: 'שירות מקצועי לאיתור נזילות ברמת ישי. צוות מומחים מקומי עם ציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. שירות מהיר ומקצועי לתושבי רמת ישי.',
+      images: [{ url: 'https://ashaf-d.com/images/leak-detection-ramat-yishai.jpg' }],
+      url: 'https://ashaf-d.com/leak-detection/service-areas/ramat-yishai',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה'
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.704192,
-      longitude: 35.174242
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'רמת ישי',
-      sameAs: 'https://he.wikipedia.org/wiki/רמת_ישי'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday'
-      ],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות ברמת ישי',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות בקירות ברמת ישי',
-            description: 'שירות מקצועי לאיתור נזילה בקירות ברמת ישי באמצעות מצלמה תרמית FLIR מתקדמת'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף ברמת ישי',
-            description: 'איתור נזילות מקצועי מתחת לריצוף ברמת ישי ללא צורך בהרס'
-          }
-        }
-      ]
-    },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'יוסי כהן'
-      },
-      reviewBody: 'השירות הטוב ביותר לאיתור נזילות ברמת ישי! הגיעו תוך חצי שעה ואיתרו את הנזילה במהירות. ממליץ בחום!'
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '89',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/ramat-yishai',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
   const heroData = {
     title: 'איתור נזילות ברמת ישי',
-    subtitle: 'שירות מקצועי לתושבי רמת ישי 24/7',
-    description: 'שירות מקצועי לאיתור נזילות ברמת ישי. צוות מומחים מקומי עם ציוד מתקדם לאיתור נזילות בקירות, מתחת לריצוף ובצנרת. הגעה מהירה תוך 30 דקות לכל מקום ברמת ישי.',
+    subtitle: 'שירות מקצועי לאיתור נזילה בכל שכונות רמת ישי',
+    description: 'צוות מומחים עם ציוד מתקדם לאיתור נזילות מים בקירות, רצפה וצנרת. זמינות מיידית, מחירים הוגנים ושירות מהיר.',
     mainImage: {
       src: '/images/leak-detection-ramat-yishai.jpg',
-      alt: 'איתור נזילות ברמת ישי - צוות מקצועי עם מצלמה תרמית'
+      alt: 'איתור נזילות ברמת ישי - אשף האינסטלציה'
     },
     breadcrumbs: [
       {
@@ -163,32 +134,17 @@ export default function RamatYishaiLeakDetection() {
       src: '/images/leak-detection-expert-ramat-yishai.jpg',
       alt: 'צוות איתור נזילות מקצועי ברמת ישי'
     },
-    stats: [
-      {
-        value: '30',
-        label: 'דקות הגעה לרמת ישי',
-        icon: '⚡'
-      },
-      {
-        value: '98%',
-        label: 'הצלחה באיתור נזילות',
-        icon: '🎯'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות לתושבי רמת ישי',
-        icon: '🕒'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור מדויק של נזילות סרמת ישי'
-      },
-      {
-        title: 'צוות מקומי מקצועי',
-        description: 'מומחים עם ניסיון רב ברמת ישי'
-      }
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
     ]
   };
 
@@ -196,7 +152,7 @@ export default function RamatYishaiLeakDetection() {
   const navigationData = [
     {
       id: 'about',
-      label: 'אודות השירות',
+      label: 'אודות',
       href: '#about'
     },
     {
@@ -246,13 +202,29 @@ export default function RamatYishaiLeakDetection() {
     },
   ];
 
+  const mainTitleData = {
+    title: "איתור נזילות ברמת ישי",
+    subtitle: "שירות מקצועי לאיתור נזילה בכל שכונות רמת ישי",
+    description: "צוות מומחים עם ציוד מתקדם לאיתור נזילות מים בקירות, רצפה וצנרת. זמינות מיידית, מחירים הוגנים ושירות מהיר.",
+    mainImage: {
+      src: "/images/leak-detection-ramat-yishai.jpg",
+      alt: "איתור נזילות ברמת ישי - אשף האינסטלציה"
+    },
+    breadcrumbs: [
+      { label: "דף הבית", href: "/" },
+      { label: "איתור נזילות", href: "/leak-detection" },
+      { label: "אזורי שירות", href: "/leak-detection/service-areas" },
+      { label: "רמת ישי", href: "/leak-detection/service-areas/ramat-yishai" }
+    ]
+  };
+
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
-      heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
+      heroData={heroData}
     >
       <section className="space-y-12 max-w-7xl mx-auto px-4">
         {/* מידע מקומי על רמת ישי */}

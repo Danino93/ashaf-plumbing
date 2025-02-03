@@ -4,6 +4,8 @@ import React, { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // קומפוננטת עטיפה לאנימציות
 const AnimatedSection = ({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) => {
@@ -60,50 +62,82 @@ const AnimatedListItem = ({ children, index = 0 }: { children: ReactNode; index?
 // עדכון סגנון לכל הכותרות בדף
 const sectionHeaderClasses = "text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center mx-auto max-w-4xl md:max-w-3xl";
 
+const serviceInfo: ServiceInfo = {
+  id: 'leak-detection',
+  name: 'איתור נזילות',
+  description: 'שירות מקצועי לאיתור נזילות בחיפה באמצעות מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון באיתור נזילות בחיפה, הגעה מהירה 24/7 ומחירים הוגנים.',
+  shortDescription: 'שירות מקצועי לאיתור נזילות בחיפה עם מצלמה תרמית וציוד מתקדם',
+  features: [
+    'מצלמה תרמית מתקדמת',
+    'ציוד מתקדם לאיתור נזילות',
+    'צוות מקצועי ומיומן',
+    'שירות 24/7',
+    'הגעה מהירה תוך 30 דקות'
+  ],
+  benefits: [
+    'איתור מדויק של נזילות',
+    'מניעת נזקי רטיבות',
+    'חיסכון בעלויות תיקון',
+    'שירות מקצועי ואמין',
+    'אחריות על העבודה'
+  ],
+  images: [
+    {
+      url: '/images/leak-detection-haifa.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'איתור נזילות בחיפה'
+    },
+    {
+      url: '/images/leak-detection-expert-haifa.jpg',
+      width: 800,
+      height: 600,
+      alt: 'מומחה איתור נזילות בחיפה'
+    }
+  ],
+  priceRange: '₪₪₪'
+};
+
+const cityInfo: CityInfo = {
+  id: 'haifa',
+  name: 'חיפה',
+  nameInEnglish: 'Haifa',
+  region: 'צפון',
+  description: 'חיפה היא העיר השלישית בגודלה בישראל והעיר הגדולה ביותר בצפון המדינה. העיר שוכנת לחופי הים התיכון ועל מורדות הר הכרמל.',
+  coordinates: {
+    latitude: 32.7940,
+    longitude: 34.9896
+  }
+};
+
 export default function LeakDetectionHaifaPage() {
-  // SEO Data
   const seoData = {
     title: 'איתור נזילות בחיפה | מומחה לאיתור נזילה בחיפה | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בחיפה ✓ מומחים באיתור נזילה בקירות בחיפה ✓ איתור נזילות מים בחיפה ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
-    keywords: 'איתור נזילות בחיפה, איתור נזילה בחיפה, איתור נזילות מים בחיפה, מאתר נזילות בחיפה, בדיקת נזילות בחיפה, איתור נזילות בקירות בחיפה, איתור נזילות מתחת לריצוף בחיפה, חברה לאיתור נזילות בחיפה',
-    ogTitle: 'איתור נזילות בחיפה | מומחה מקצועי לאיתור נזילה בחיפה',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בחיפה. צוות מומחים עם 20+ שנות ניסיון באיתור נזילות בחיפה, ציוד מתקדם ומחירים הוגנים. הגעה מהירה 24/7 לכל מקום בחיפה.',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/haifa',
-    ogImage: '/images/leak-detection-haifa.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    name: 'איתור נזילות בחיפה - אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות מחיפה. מומחים באיתור נזילות בקירות ומתחת לריצוף בחיפה באמצעות מצלמה תרמית וציוד מתקדם.',
-    provider: {
-      name: 'אשף האינסטלציה - איתור נזילות בחיפה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'חיפה'
-      }
+    keywords: ['איתור נזילות בחיפה', 'איתור נזילה בחיפה', 'איתור נזילות מים בחיפה', 'מאתר נזילות בחיפה', 'בדיקת נזילות בחיפה', 'איתור נזילות בקירות בחיפה', 'איתור נזילות מתחת לריצוף בחיפה', 'חברה לאיתור נזילות בחיפה'],
+    openGraph: {
+      title: 'איתור נזילות בחיפה | מומחה מקצועי לאיתור נזילה בחיפה',
+      description: 'שירות מקצועי לאיתור נזילות בחיפה. צוות מומחים עם 20+ שנות ניסיון באיתור נזילות בחיפה, ציוד מתקדם ומחירים הוגנים. הגעה מהירה 24/7 לכל מקום בחיפה.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/haifa',
+      images: [
+        {
+          url: '/images/leak-detection-haifa.jpg',
+          alt: 'איתור נזילות בחיפה'
+        }
+      ]
     },
-    areaServed: 'חיפה',
-    offers: [
-      {
-        name: 'איתור נזילות בחיפה',
-        description: 'שירות מקצועי לאיתור נזילות מים בחיפה באמצעות מצלמה תרמית וציוד מתקדם'
-      },
-      {
-        name: 'איתור נזילה בקירות בחיפה',
-        description: 'איתור נזילות בקירות בחיפה ללא הרס עם מצלמה תרמית'
-      },
-      {
-        name: 'איתור נזילות מתחת לריצוף בחיפה',
-        description: 'איתור מדויק של נזילות מתחת לריצוף בחיפה'
-      }
-    ]
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/haifa'
+    },
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
-  // Hero Section Data
+  const mainTitleData = {
+    title: 'איתור נזילות מקצועי בחיפה',
+    subtitle: 'המומחים לאיתור נזילה בחיפה',
+    description: 'שירות מקצועי לאיתור נזילות בחיפה באמצעות מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון באיתור נזילות בחיפה, הגעה מהירה 24/7 ומחירים הוגנים.'
+  };
+
   const heroData = {
     title: 'איתור נזילות בחיפה',
     subtitle: 'המומחים לאיתור נזילה בחיפה',
@@ -113,26 +147,13 @@ export default function LeakDetectionHaifaPage() {
       alt: 'איתור נזילות בחיפה - אשף האינסטלציה'
     },
     breadcrumbs: [
-      {
-        label: 'דף הבית',
-        href: '/'
-      },
-      {
-        label: 'איתור נזילות',
-        href: '/leak-detection'
-      },
-      {
-        label: 'אזורי שירות',
-        href: '/leak-detection/service-areas'
-      },
-      {
-        label: 'איתור נזילות בחיפה',
-        href: '/leak-detection/service-areas/haifa'
-      }
+      { label: 'דף הבית', href: '/' },
+      { label: 'איתור נזילות', href: '/leak-detection' },
+      { label: 'אזורי שירות', href: '/leak-detection/service-areas' },
+      { label: 'איתור נזילות בחיפה', href: '/leak-detection/service-areas/haifa' }
     ]
   };
 
-  // Expert Section Data
   const expertData = {
     title: 'המומחים לאיתור נזילות בחיפה',
     subtitle: 'שירות מקצועי ואמין בחיפה',
@@ -141,32 +162,15 @@ export default function LeakDetectionHaifaPage() {
       src: '/images/leak-detection-expert-haifa.jpg',
       alt: 'מומחה לאיתור נזילות בחיפה'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'הצלחה באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות הגעה בחיפה',
-        icon: '⚡'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור מדויק של נזילות סמויות בחיפה'
-      },
-      {
-        title: 'צוות מקצועי',
-        description: 'מומחים מוסמכים עם ניסיון רב בחיפה'
-      }
+      'מצלמה תרמית מתקדמת לאיתור מדויק',
+      'צוות מקצועי עם ניסיון רב בחיפה'
+    ],
+    benefits: [
+      'זיהוי מדויק של נזילות',
+      'חיסכון בזמן ובעלויות',
+      'מניעת נזקים עתידיים',
+      'פתרון מקצועי ואמין'
     ]
   };
 
@@ -227,10 +231,10 @@ export default function LeakDetectionHaifaPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {/* Main Content Sections */}
       <div className="space-y-16">

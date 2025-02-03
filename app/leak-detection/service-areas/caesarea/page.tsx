@@ -3,6 +3,8 @@
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
@@ -26,107 +28,79 @@ const staggerChildren = {
 };
 
 export default function CaesareaLeakDetectionPage() {
-  // SEO Data
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בקיסריה. מומחים באיתור נזילה בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת. שירות מהיר ומקצועי 24/7.',
+    shortDescription: 'איתור מדויק של נזילות מים בקיסריה',
+    features: [
+      'איתור נזילות בקירות',
+      'גילוי נזילות תת רצפתי',
+      'שימוש במצלמה תרמית',
+      'איתור נזילות בצנרת',
+      'בדיקת נזילות ללא הרס',
+      'שירות מקצועי 24/7'
+    ],
+    benefits: [
+      'הגעה תוך 30 דקות',
+      'מחירים הוגנים',
+      '20 שנות ניסיון',
+      'ציוד מתקדם'
+    ],
+    images: [
+      {
+        url: '/images/leak-detection-caesarea.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בקיסריה'
+      }
+    ],
+    priceRange: '₪₪-₪₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'caesarea',
+    name: 'קיסריה',
+    nameInEnglish: 'Caesarea',
+    region: 'חוף הכרמל',
+    description: 'קיסריה היא עיר עתיקה ומודרנית המשלבת היסטוריה עשירה עם סטנדרטים גבוהים של מגורים ותשתיות מתקדמות',
+    coordinates: {
+      latitude: 32.5186,
+      longitude: 34.9019
+    }
+  };
+
   const seoData = {
     title: 'איתור נזילות בקיסריה | מומחה לאיתור נזילה בקיסריה | אשף האינסטלציה',
     description: 'מומחים לאיתור נזילות בקיסריה 📱 שירות מקצועי לאיתור נזילה בקיסריה והסביבה ⭐ מצלמה תרמית מתקדמת ✓ איתור נזילות בקירות ומתחת לריצוף ✓ מאתר נזילות מוסמך בקיסריה ✓ הגעה תוך 30 דקות',
-    keywords: 'איתור נזילות בקיסריה, איתור נזילה בקיסריה, מאתר נזילות בקיסריה, חברה לאיתור נזילות בקיסריה, בדיקת נזילות בקיסריה, איתור נזילות מים בקיסריה, מומחה לאיתור נזילות בקיסריה, שירות איתור נזילות בקיסריה, איתור נזילות בקירות בקיסריה, איתור נזילות מתחת לריצוף בקיסריה',
-    ogTitle: 'איתור נזילות בקיסריה | מומחה מוסמך לאיתור נזילה | אשף האינסטלציה',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בקיסריה. מומחים באיתור נזילה בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת. הגעה מהירה 24/7 לכל מקום בקיסריה.',
-    ogImage: 'https://ashaf-d.com/images/leak-detection-caesarea.jpg',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/caesarea'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'אשף האינסטלציה - איתור נזילות בקיסריה',
-    description: 'שירות מקצועי לאיתור נזילות בקיסריה. מומחים באיתור נזילה בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת. שירות מהיר ומקצועי 24/7.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/caesarea',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'קיסריה',
-      addressRegion: 'חוף הכרמל',
-      addressCountry: 'IL',
-      streetAddress: 'קיסריה'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.5186,
-      longitude: 34.9019
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'קיסריה',
-      sameAs: 'https://he.wikipedia.org/wiki/קיסריה'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday'
-      ],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בקיסריה',
-      itemListElement: [
+    keywords: ['איתור נזילות בקיסריה', 'איתור נזילה בקיסריה', 'מאתר נזילות בקיסריה', 'חברה לאיתור נזילות בקיסריה', 'בדיקת נזילות בקיסריה', 'איתור נזילות מים בקיסריה', 'מומחה לאיתור נזילות בקיסריה', 'שירות איתור נזילות בקיסריה', 'איתור נזילות בקירות בקיסריה', 'איתור נזילות מתחת לריצוף בקיסריה'],
+    openGraph: {
+      title: 'איתור נזילות בקיסריה | מומחה מוסמך לאיתור נזילה | אשף האינסטלציה',
+      description: 'שירות מקצועי לאיתור נזילות בקיסריה. מומחים באיתור נזילה בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת. הגעה מהירה 24/7 לכל מקום בקיסריה.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/caesarea',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית בקיסריה',
-            description: 'איתור מדויק של נזילות באמצעות מצלמה תרמית FLIR מתקדמת בקיסריה'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף בקיסריה',
-            description: 'איתור נזילות בצנרת תת רצפתית ללא הרס בקיסריה'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות בקירות בקיסריה',
-            description: 'איתור נזילות בקירות באמצעות מכשור מתקדם בקיסריה'
-          }
+          url: '/images/leak-detection-caesarea.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'איתור נזילות בקיסריה'
         }
       ]
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'רון כהן'
-      },
-      reviewBody: 'שירות מעולה! הגיעו תוך 30 דקות לקיסריה ואיתרו את הנזילה במהירות. ממליץ בחום על השירות המקצועי!'
+    other: {
+      'format-detection': 'telephone=yes',
+      'revisit-after': '7 days'
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '147',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות בקיסריה',
+    subtitle: 'שירות מקצועי ואמין לאיתור נזילות',
+    description: 'צוות המומחים שלנו בקיסריה מספק שירות מקצועי לאיתור נזילות בבתים, בניינים ועסקים. אנו משתמשים בטכנולוגיה המתקדמת ביותר לאיתור מדויק של נזילות.'
   };
 
   // Hero Section Data
@@ -155,32 +129,21 @@ export default function CaesareaLeakDetectionPage() {
       src: '/images/leak-detection-expert-caesarea.jpg',
       alt: 'מומחה לאיתור נזילות בקיסריה'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'הצלחה באיתור נזילות בקיסריה',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות זמן הגעה לקיסריה',
-        icon: '⚡'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון באיתור נזילות',
-        icon: '🏆'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'שימוש במצלמה תרמית FLIR E96 לאיתור מדויק בקיסריה'
-      },
-      {
-        title: 'צוות מקצועי',
-        description: 'טכנאים מוסמכים עם ניסיון רב בקיסריה'
-      }
+      'מצלמה תרמית מתקדמת',
+      'גלאי רטיבות דיגיטליים',
+      'ציוד אקוסטי חדיש',
+      'מערכת סיבים אופטיים',
+      'ציוד לאיתור נזילות גז',
+      'מכשור לבדיקת לחץ מים'
+    ],
+    benefits: [
+      'דיוק מרבי באיתור',
+      'הגעה תוך 30 דקות',
+      'זמינות 24/7',
+      'שירות מקצועי',
+      'מחירים הוגנים',
+      'אחריות מלאה'
     ]
   };
 
@@ -681,10 +644,10 @@ export default function CaesareaLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {caesareaContent}
     </LeakDetectionLayout>

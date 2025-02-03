@@ -4,6 +4,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function LeakDetectionNahariyaPage() {
   // אנימציות בסיסיות
@@ -46,46 +48,83 @@ export default function LeakDetectionNahariyaPage() {
     }
   };
 
-  // SEO Data
-  const seoData = {
-    title: 'איתור נזילות בנהריה | מומחה לאיתור נזילות מים בנהריה | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות בנהריה ✓ מומחים באיתור נזילות מים בנהריה ✓ איתור נזילות בקירות ומתחת לריצוף ✓ הגעה תוך 30 דקות לכל מקום בנהריה ✓ מחירים הוגנים',
-    keywords: 'איתור נזילות בנהריה, איתור נזילה בנהריה, מאתר נזילות בנהריה, איתור נזילות מים בנהריה, חברת איתור נזילות בנהריה, שירות איתור נזילות בנהריה, בדיקת נזילות בנהריה, נזילות מים בנהריה',
-    ogTitle: 'איתור נזילות בנהריה | שירות מקצועי 24/7 לתושבי נהריה | אשף האינסטלציה',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/nahariya',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בנהריה. מומחים באיתור נזילות בקירות ומתחת לריצוף בנהריה. הגעה מהירה תוך 30 דקות לכל שכונה בנהריה - עין שרה, קריית נורדאו, גבעת טרומפלדור ועוד.',
-    ogImage: '/images/nahariya-leak-detection.jpg',
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בנהריה והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות בנהריה עם מצלמה תרמית וציוד מתקדם',
+    features: [
+      'מצלמה תרמית FLIR מתקדמת',
+      'ציוד מתקדם לאיתור נזילות',
+      'צוות מקצועי ומיומן',
+      'שירות 24/7',
+      'הגעה מהירה תוך 30 דקות'
+    ],
+    benefits: [
+      'איתור מדויק של נזילות',
+      'מניעת נזקי רטיבות',
+      'חיסכון בעלויות תיקון',
+      'שירות מקצועי ואמין',
+      'אחריות על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/nahariya-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בנהריה'
+      }
+    ],
+    priceRange: '₪₪₪'
   };
 
-  // Schema.org Data
-  const schemaData = {
-    name: 'איתור נזילות בנהריה - אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות מים בנהריה. צוות מומחים עם ציוד מתקדם לאיתור נזילות בקירות, רצפה וצנרת תת קרקעית בכל שכונות נהריה.',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'נהריה',
-        addressRegion: 'צפון'
-      }
+  const cityInfo: CityInfo = {
+    id: 'nahariya',
+    name: 'נהריה',
+    nameInEnglish: 'Nahariya',
+    region: 'צפון',
+    description: 'נהריה היא עיר חוף בצפון ישראל, המשלבת אזורי מגורים, תיירות ומסחר. העיר מאופיינת בבנייה מגוונת ותשתיות מודרניות.',
+    coordinates: {
+      latitude: 33.005859,
+      longitude: 35.098152
+    }
+  };
+
+  // SEO Data
+  const seoData = {
+    title: 'איתור נזילות בנהריה | שירות מקצועי 24/7 | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות בנהריה והסביבה ✓ מומחים באיתור נזילות בקירות ומתחת לריצוף ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
+    keywords: [
+      'איתור נזילות בנהריה',
+      'איתור נזילה בנהריה',
+      'מאתר נזילות נהריה',
+      'חברה לאיתור נזילות בנהריה',
+      'בדיקת נזילות בנהריה',
+      'איתור נזילות בקירות נהריה',
+      'איתור נזילות מתחת לריצוף נהריה',
+      'מצלמה תרמית נהריה'
+    ],
+    openGraph: {
+      title: 'איתור נזילות בנהריה | שירות מקצועי 24/7',
+      description: 'שירות מקצועי לאיתור נזילות בנהריה. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה 24/7.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/nahariya',
+      images: [
+        {
+          url: '/images/nahariya-leak-detection.jpg',
+          alt: 'איתור נזילות בנהריה'
+        }
+      ]
     },
-    areaServed: 'נהריה',
-    offers: [
-      {
-        name: 'איתור נזילות מים בנהריה',
-        description: 'שירות מקצועי לאיתור נזילות מים בבתים ועסקים בנהריה'
-      },
-      {
-        name: 'איתור נזילות בקירות בנהריה',
-        description: 'איתור מדויק של נזילות בקירות באמצעות מצלמה תרמית בנהריה'
-      },
-      {
-        name: 'איתור נזילות מתחת לריצוף בנהריה',
-        description: 'איתור נזילות תת רצפתיות ללא הרס בנהריה'
-      }
-    ]
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/nahariya'
+    },
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות מקצועי בנהריה',
+    subtitle: 'המומחים לאיתור נזילה בנהריה',
+    description: 'שירות מקצועי לאיתור נזילות בנהריה עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
   };
 
   // Hero Section Data
@@ -108,39 +147,26 @@ export default function LeakDetectionNahariyaPage() {
   // Expert Section Data
   const expertData = {
     title: 'המומחים לאיתור נזילות בנהריה',
-    subtitle: 'שירות מקצועי ומהיר לתושבי נהריה',
-    description: 'צוות המומחים שלנו בנהריה מצויד במיטב הטכנולוגיה לאיתור נזילות, כולל מצלמה תרמית FLIR מתקדמת. אנחנו מכירים את נהריה על בוריה ומגיעים במהירות לכל נקודה בעיר.',
+    subtitle: 'איתור נזילות מקצועי עם מצלמה תרמית',
+    description: 'צוות המומחים שלנו מתמחה באיתור נזילות בכל שכונות נהריה. אנחנו משתמשים בטכנולוגיה המתקדמת ביותר כדי לאתר נזילות בצורה מדויקת ולא הרסנית.',
     image: {
-      src: '/images/leak-detection-expert.jpg',
-      alt: 'מומחה לאיתור נזילות בנהריה בפעולה',
+      src: '/images/leak-detection-expert-nahariya.jpg',
+      alt: 'מומחה לאיתור נזילות בנהריה עם מצלמה תרמית'
     },
-    stats: [
-      {
-        value: '30',
-        label: 'דקות הגעה לכל מקום בנהריה',
-        icon: '⚡',
-      },
-      {
-        value: '100%',
-        label: 'שביעות רצון תושבי נהריה',
-        icon: '⭐',
-      },
-      {
-        value: '24/7',
-        label: 'זמינות בנהריה',
-        icon: '🕒',
-      },
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור מדויק של נזילות סמויות בנהריה',
-      },
-      {
-        title: 'צוות מקומי מנהריה',
-        description: 'מומחים עם היכרות מעמיקה של העיר',
-      },
+      'שימוש במצלמה תרמית מתקדמת',
+      'איתור נזילות בקירות ומתחת לריצוף',
+      'שירות מקצועי 24/7',
+      'הגעה מהירה תוך 30 דקות',
+      'צוות מומחים עם 20+ שנות ניסיון',
+      'מחירים הוגנים וללא הפתעות'
     ],
+    benefits: [
+      'איתור נזילות ללא הרס וקידוחים מיותרים',
+      'חיסכון בזמן וכסף על ידי איתור מדויק של הנזילה',
+      'מניעת נזקי רטיבות ועובש לטווח ארוך',
+      'שקט נפשי עם אחריות מלאה על העבודה'
+    ]
   };
 
   // Navigation Data
@@ -160,10 +186,10 @@ export default function LeakDetectionNahariyaPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {/* Main Content Sections */}
       <div className="space-y-16">

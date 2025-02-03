@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -26,103 +28,75 @@ const fadeInScale = {
 };
 
 export default function RamatGanLeakDetection() {
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור וגילוי נזילות ברמת גן. צוות מומחים עם ציוד מתקדם הכולל מצלמה טרמית וציוד חדשני. זמינות 24/7, תגובה מהירה ומחירים הוגנים.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות ברמת גן והסביבה',
+    features: [
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/leak-detection-ramat-gan.jpg',
+        width: 1200,
+        height: 800,
+        alt: 'איתור נזילות ברמת גן - אשף האינסטלציה'
+      }
+    ],
+    priceRange: '₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'ramat-gan',
+    name: 'רמת גן',
+    nameInEnglish: 'Ramat Gan',
+    region: 'מרכז',
+    description: 'רמת גן היא עיר במחוז תל אביב, הידועה בפארק הלאומי, מתחם הבורסה ומגוון שכונות מגורים.',
+    coordinates: {
+      latitude: 32.0684,
+      longitude: 34.8248
+    }
+  };
+
   const seoData = {
     title: "איתור נזילות ברמת גן | מומחים לגילוי נזילות 24/7 | אשף האינסטלציה",
     description: "שירות מקצועי לאיתור וגילוי נזילות ברמת גן ⭐ צוות מומחים עם ציוד מתקדם 🔍 מצלמה טרמית וציוד חדשני ✅ זמינות 24/7 ✅ תגובה מהירה ✅ מחירים הוגנים",
-    keywords: "איתור נזילות ברמת גן, גילוי נזילות ברמת גן, בדיקת נזילות ברמת גן, חברת איתור נזילות ברמת גן, מומחה לאיתור נזילות ברמת גן",
-    ogTitle: "איתור נזילות ברמת גן | שירות מקצועי 24/7",
-    ogDescription: "שירות מקצועי לאיתור נזילות ברמת גן עם ציוד מתקדם ומצלמה טרמית. מומחים בגילוי נזילות בבתים, בניינים ועסקים. זמינות 24/7 ומחירים הוגנים.",
-    ogImage: "/images/leak-detection-ramat-gan.jpg"
-  };
-
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "אשף האינסטלציה - איתור נזילות ברמת גן",
-    "description": "שירות מקצועי לאיתור וגילוי נזילות ברמת גן. צוות מומחים עם ציוד מתקדם הכולל מצלמה טרמית וציוד חדשני. זמינות 24/7, תגובה מהירה ומחירים הוגנים.",
-    "url": "https://ashaf-d.com/leak-detection/service-areas/ramat-gan",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "רמת גן",
-      "addressRegion": "מרכז",
-      "addressCountry": "IL"
+    keywords: [
+      "איתור נזילות ברמת גן",
+      "גילוי נזילות ברמת גן",
+      "בדיקת נזילות ברמת גן",
+      "חברת איתור נזילות ברמת גן",
+      "מומחה לאיתור נזילות ברמת גן",
+      "איתור נזילות מים ברמת גן",
+      "שירות איתור נזילות ברמת גן",
+      "מחיר איתור נזילות ברמת גן"
+    ],
+    openGraph: {
+      title: "איתור נזילות ברמת גן | שירות מקצועי 24/7",
+      description: "שירות מקצועי לאיתור נזילות ברמת גן עם ציוד מתקדם ומצלמה טרמית. מומחים בגילוי נזילות בבתים, בניינים ועסקים. זמינות 24/7 ומחירים הוגנים.",
+      url: 'https://ashaf-d.com/leak-detection/service-areas/ramat-gan',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      images: [{
+        url: '/images/leak-detection-ramat-gan.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות ברמת גן - אשף האינסטלציה'
+      }]
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.0684,
-      "longitude": 34.8248
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "רמת גן",
-      "sameAs": "https://he.wikipedia.org/wiki/רמת_גן"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי איתור נזילות ברמת גן",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "איתור נזילות מים בקירות",
-            "description": "שירות מקצועי לאיתור נזילות מים בקירות באמצעות מצלמה טרמית וציוד מתקדם"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "גילוי נזילות מים ברצפה",
-            "description": "איתור מדויק של נזילות מים ברצפה באמצעות ציוד חדשני ומתקדם"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "בדיקת נזילות בצנרת",
-            "description": "בדיקה מקיפה של מערכת הצנרת לאיתור נזילות באמצעות ציוד מתקדם"
-          }
-        }
-      ]
-    },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "דני כהן"
-      },
-      "reviewBody": "שירות מעולה ומקצועי! הגיעו במהירות ואיתרו את הנזילה בדיוק רב. ממליץ בחום!"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/ramat-gan',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   const heroData = {
@@ -161,32 +135,33 @@ export default function RamatGanLeakDetection() {
       src: "/images/leak-detection-expert.jpg",
       alt: "צוות מומחה לאיתור נזילות ברמת גן"
     },
-    stats: [
-      {
-        value: "98%",
-        label: "דיוק באיתור",
-        icon: "🎯"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "⚡"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "🕒"
-      }
-    ],
     features: [
-      {
-        title: "מצלמה טרמית מתקדמת",
-        description: "איתור נזילות בקירות ללא הרס"
-      },
-      {
-        title: "גלאי רטיבות דיגיטליים",
-        description: "זיהוי מדויק של מקור הנזילה"
-      }
+      'איתור נזילות בקירות ללא הרס',
+      'זיהוי מדויק של מיקום הנזילה',
+      'מדידת רמת הרטיבות בקירות',
+      'צילום פנים הצנרת לאיתור בעיות'
+    ],
+    benefits: [
+      'חיסכון בזמן ועלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין',
+      'אחריות מלאה על העבודה'
+    ]
+  };
+
+  const mainTitleData = {
+    title: "איתור נזילות ברמת גן",
+    subtitle: "שירות מקצועי לאיתור נזילה בכל שכונות רמת גן",
+    description: "צוות מומחים עם ציוד מתקדם לאיתור נזילות מים בקירות, רצפה וצנרת. זמינות מיידית, מחירים הוגנים ושירות מהיר.",
+    mainImage: {
+      src: "/images/leak-detection-ramat-gan.jpg",
+      alt: "איתור נזילות ברמת גן - אשף האינסטלציה"
+    },
+    breadcrumbs: [
+      { label: "דף הבית", href: "/" },
+      { label: "איתור נזילות", href: "/leak-detection" },
+      { label: "אזורי שירות", href: "/leak-detection/service-areas" },
+      { label: "רמת גן", href: "/leak-detection/service-areas/ramat-gan" }
     ]
   };
 
@@ -261,10 +236,10 @@ export default function RamatGanLeakDetection() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       <motion.div 
         className="space-y-16"

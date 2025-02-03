@@ -4,16 +4,84 @@ import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function BatYamLeakDetection() {
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בבת ים והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת.',
+    shortDescription: 'איתור מדויק של נזילות מים בבת ים',
+    features: [
+      'איתור נזילות בקירות',
+      'איתור נזילות מתחת לריצוף',
+      'שימוש במצלמה תרמית',
+      'איתור נזילות בצנרת',
+      'בדיקת נזילות ללא הרס',
+      'שירות מקצועי 24/7'
+    ],
+    benefits: [
+      'הגעה תוך 30 דקות',
+      'מחירים הוגנים',
+      '20 שנות ניסיון',
+      'ציוד מתקדם'
+    ],
+    images: [
+      {
+        url: '/images/bat-yam-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בבת ים'
+      }
+    ],
+    priceRange: '₪₪-₪₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'bat-yam',
+    name: 'בת ים',
+    nameInEnglish: 'Bat Yam',
+    region: 'מרכז',
+    description: 'בת ים היא עיר חוף במרכז ישראל, הידועה בחופי הים היפים שלה ובמבנים הוותיקים המאפיינים אותה',
+    coordinates: {
+      latitude: 32.017136,
+      longitude: 34.745441
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בבת ים | מצלמה תרמית | שירות 24/7 | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בבת ים והסביבה 📱 זמינות 24/7 ⭐ מצלמה תרמית מתקדמת ⭐ מעל 20 שנות ניסיון ⭐ הגעה תוך 30 דקות ⭐ מחירים הוגנים ⭐ התקשרו עכשיו 052-4516082',
-    keywords: 'איתור נזילות בבת ים, איתור נזילות מים בבת ים, מאתר נזילות בבת ים, חברת איתור נזילות בבת ים, בדיקת נזילות בבת ים, מכשיר לאיתור נזילה בבת ים, איתור נזילות מים מתחת לריצוף בבת ים, נזילות בבניינים ישנים בבת ים, איתור נזילות בדירות בבת ים',
-    ogTitle: 'איתור נזילות בבת ים | מומחים לאיתור נזילות מים | אשף האינסטלציה',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בבת ים. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
-    ogImage: '/images/bat-yam-leak-detection.jpg',
+    keywords: ['איתור נזילות בבת ים', 'איתור נזילות מים בבת ים', 'מאתר נזילות בבת ים', 'חברת איתור נזילות בבת ים', 'בדיקת נזילות בבת ים', 'מכשיר לאיתור נזילה בבת ים', 'איתור נזילות מים מתחת לריצוף בבת ים', 'נזילות בבניינים ישנים בבת ים', 'איתור נזילות בדירות בבת ים'],
+    openGraph: {
+      title: 'איתור נזילות בבת ים | מומחים לאיתור נזילות מים | אשף האינסטלציה',
+      description: 'שירות מקצועי לאיתור נזילות בבת ים. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/bat-yam',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      images: [
+        {
+          url: '/images/bat-yam-leak-detection.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'איתור נזילות בבת ים'
+        }
+      ]
+    },
+    other: {
+      'format-detection': 'telephone=yes',
+      'revisit-after': '7 days'
+    },
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות בבת ים',
+    subtitle: 'שירות מקצועי ואמין לאיתור נזילות',
+    description: 'צוות המומחים שלנו בבת ים מספק שירות מקצועי לאיתור נזילות בבתים, בניינים ועסקים. אנו משתמשים בטכנולוגיה המתקדמת ביותר לאיתור מדויק של נזילות.'
   };
 
   // Schema.org Data
@@ -137,32 +205,21 @@ export default function BatYamLeakDetection() {
       src: '/images/leak-detection-expert.jpg',
       alt: 'מומחה לאיתור נזילות בבת ים'
     },
-    stats: [
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      },
-      {
-        value: '30',
-        label: 'דקות זמן הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '100%',
-        label: 'שביעות רצון',
-        icon: '⭐'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'מצלמה תרמית FLIR E96 לאיתור מדויק'
-      },
-      {
-        title: 'צוות מומחים',
-        description: 'טכנאים מוסמכים עם התמחות בבת ים'
-      }
+      'איתור נזילות באמצעות מצלמה תרמית',
+      'בדיקת נזילות ללא הרס',
+      'איתור נזילות בקירות',
+      'איתור נזילות מתחת לריצוף',
+      'שימוש בציוד מתקדם',
+      'צוות מקצועי ומיומן'
+    ],
+    benefits: [
+      'הגעה תוך 30 דקות',
+      'שירות 24/7',
+      'אחריות על העבודה',
+      'מחירים הוגנים',
+      '20 שנות ניסיון',
+      'ציוד מתקדם ביותר'
     ]
   };
 
@@ -1327,10 +1384,10 @@ export default function BatYamLeakDetection() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {mainContent}
     </LeakDetectionLayout>

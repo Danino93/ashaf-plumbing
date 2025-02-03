@@ -2,87 +2,92 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
 
 export default function ToiletBlockagePage() {
+  const serviceInfo = {
+    id: 'toilet-blockage',
+    name: 'פתיחת סתימה באסלה',
+    description: 'שירות מקצועי לפתיחת סתימות באסלה. זמינות 24/7, הגעה תוך 30 דקות, מחירים הוגנים ואחריות מלאה. צוות מקצועי ומיומן עם ניסיון רב בפתיחת סתימות.',
+    shortDescription: 'שירות מקצועי לפתיחת סתימות באסלה עם הגעה תוך 30 דקות',
+    features: [
+      'ציוד מקצועי ומתקדם',
+      'צוות מיומן ומקצועי',
+      'הגעה תוך 30 דקות',
+      'שירות 24/7'
+    ],
+    benefits: [
+      'פתרון מהיר ויעיל',
+      'עבודה נקייה ומקצועית',
+      'אחריות מלאה',
+      'מחירים הוגנים'
+    ],
+    priceRange: '₪200-800',
+    images: [
+      {
+        url: '/images/toilet-blockage-1.jpg',
+        width: 800,
+        height: 600,
+        alt: 'פתיחת סתימה באסלה'
+      }
+    ],
+    equipment: [
+      'קפיץ מקצועי',
+      'מכשיר לחץ מים',
+      'מצלמת צנרת',
+      'חומרים מקצועיים'
+    ],
+    relatedServices: [
+      'shower-blockage',
+      'sink-blockage',
+      'bath-blockage'
+    ]
+  };
+
+  const cityInfo = {
+    id: 'haifa',
+    name: 'חיפה',
+    nameInEnglish: 'Haifa',
+    description: 'שירות פתיחת סתימות באסלה בחיפה והסביבה',
+    region: 'צפון',
+    coordinates: {
+      latitude: 32.794044,
+      longitude: 34.989571
+    },
+    neighborhoods: [
+      'הדר',
+      'כרמל',
+      'נווה שאנן',
+      'קריית חיים',
+      'קריית שמואל'
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "פתיחת סתימה באסלה | שירות מקצועי 24/7 | אשף האינסטלציה",
     description: "שירות מקצועי לפתיחת סתימות באסלה ✓ זמינות 24/7 ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ צוות מקצועי ומנוסה ✓ ציוד מתקדם ✓ אחריות מלאה",
     keywords: ["פתיחת סתימה באסלה", "שחרור סתימה בשירותים", "אינסטלטור מקצועי", "פתיחת סתימות", "תיקון אסלה סתומה", "שירותי אינסטלציה", "אינסטלטור 24/7"],
-    ogTitle: "פתיחת סתימה באסלה - שירות מקצועי 24/7",
-    ogDescription: "שירות מקצועי לפתיחת סתימות באסלה. הגעה מהירה, מחיר הוגן ואחריות מלאה על העבודה. התקשרו עכשיו!",
-    ogImage: "/images/toilet-blockage-service.jpg",
     openGraph: {
       title: "פתיחת סתימה באסלה - שירות מקצועי 24/7",
       description: "שירות מקצועי לפתיחת סתימות באסלה. הגעה מהירה, מחיר הוגן ואחריות מלאה על העבודה. התקשרו עכשיו!",
       url: "https://ashaf-d.com/plumbing/blockages/toilet",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
+      siteName: "אשף האינסטלציה",
+      images: [
+        {
+          url: "/images/toilet-blockage-service.jpg",
+          width: 1200,
+          height: 630,
+          alt: "שירות פתיחת סתימות באסלה"
+        }
+      ]
     }
   };
 
   // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "פתיחת סתימה באסלה",
-    description: "שירות מקצועי לפתיחת סתימות באסלה הכולל אבחון מהיר, טיפול יסודי ומתן פתרונות מונעים",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.google.com/maps/place/Haifa"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.google.com/maps/place/Krayot"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי פתיחת סתימות באסלה",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "פתיחת סתימה באסלה - שירות בסיסי",
-            description: "טיפול מהיר בסתימות קלות באסלה כולל שימוש בציוד מקצועי"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "טיפול בסתימות קשות",
-            description: "פתיחת סתימות עמוקות וקשות באסלה באמצעות ציוד מתקדם"
-          }
-        }
-      ]
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "195",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+  const schemaData = createServiceSchema(serviceInfo, cityInfo);
 
   // Hero Section Data
   const heroData = {
@@ -122,32 +127,17 @@ export default function ToiletBlockagePage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה בפתיחת סתימות"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "👍"
-      }
-    ],
     features: [
-      {
-        title: "אבחון מקצועי",
-        description: "זיהוי מדויק של מקור הסתימה"
-      },
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בטכנולוגיה חדישה"
-      }
+      "אבחון מקצועי ומדויק",
+      "שימוש בטכנולוגיה מתקדמת",
+      "צוות מיומן ומנוסה",
+      "שירות אדיב ומקצועי"
+    ],
+    benefits: [
+      "פתרון מהיר ויעיל",
+      "מחירים הוגנים ושקופים",
+      "אחריות על העבודה",
+      "זמינות 24/7"
     ]
   };
 
@@ -225,7 +215,6 @@ export default function ToiletBlockagePage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

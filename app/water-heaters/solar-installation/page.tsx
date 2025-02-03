@@ -2,90 +2,57 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function SolarInstallationPage() {
+  const serviceInfo: ServiceInfo = {
+    id: "solar-installation",
+    name: "התקנת דודי שמש מקצועית",
+    description: "שירות התקנת דודי שמש מקצועי על ידי מומחים מוסמכים. אחריות מלאה, שירות 24/7, מחירים הוגנים והתקנה מהירה ומקצועית.",
+    shortDescription: "התקנת דודי שמש מקצועית עם אחריות מלאה. צוות מומחים מוסמך, זמינות 24/7, והתחייבות למחיר הוגן.",
+    priceRange: "₪₪",
+    features: [
+      "התקנה מקצועית תוך 24 שעות",
+      "אחריות מלאה על העבודה והחלקים",
+      "שירות 24/7 בפריסה ארצית",
+      "מחירים הוגנים ושקיפות מלאה"
+    ],
+    benefits: [
+      "חיסכון של עד 80% בחשבון החשמל",
+      "אחריות מלאה על העבודה",
+      "טכנאים מוסמכים ומקצועיים",
+      "זמינות גבוהה וזמני הגעה מהירים"
+    ],
+    images: [
+      {
+        url: "/images/solar-heater-installation.jpg",
+        alt: "התקנת דוד שמש מקצועית",
+        width: 1200,
+        height: 800
+      }
+    ]
+  };
+
   // נתוני SEO
   const seoData = {
     title: "התקנת דודי שמש מקצועית | שירות 24/7 | אשף האינסטלציה",
-    description: "התקנת דודי שמש מקצועית על ידי מומחים מוסמכים ✓ אחריות מלאה ✓ שירות 24/7 ✓ מחירים הוגנים ✓ התקנה מהירה ומקצועית ✓ התקשרו עכשיו 052-4516082",
+    description: serviceInfo.description,
     keywords: ["התקנת דודי שמש", "התקנת דוד שמש", "החלפת דוד שמש", "תיקון דוד שמש", "שירות דודי שמש", "התקנת קולטי שמש", "דוד שמש חדש"],
-    ogTitle: "התקנת דודי שמש מקצועית - שירות מהיר ואמין",
-    ogDescription: "שירות התקנת דודי שמש מקצועי עם אחריות מלאה. צוות מומחים מוסמך, זמינות 24/7, והתחייבות למחיר הוגן.",
-    ogImage: "/images/solar-heater-installation.jpg",
     openGraph: {
-      title: "התקנת דודי שמש מקצועית | אשף האינסטלציה",
-      description: "התקנת דודי שמש מקצועית על ידי מומחים מוסמכים. שירות 24/7, אחריות מלאה ומחירים הוגנים.",
+      title: "התקנת דודי שמש מקצועית - שירות מהיר ואמין",
+      description: serviceInfo.shortDescription || serviceInfo.description,
       url: "https://ashaf-d.com/water-heaters/solar-installation",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // נתוני Schema.org
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "התקנת דודי שמש מקצועית",
-    description: "שירות התקנת דודי שמש מקצועי הכולל התקנה, החלפה ותיקון של דודי שמש וקולטים. שירות 24/7 עם אחריות מלאה.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
+      siteName: "אשף האינסטלציה",
+      images: serviceInfo.images
     },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://he.wikipedia.org/wiki/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://he.wikipedia.org/wiki/הקריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי התקנת דודי שמש",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת דוד שמש חדש",
-            description: "התקנה מקצועית של דוד שמש חדש כולל קולטים ואחריות"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת דוד שמש ישן",
-            description: "החלפת דוד שמש ישן בחדש כולל פירוק והתקנה מחדש"
-          }
-        }
-      ]
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "180",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // נתוני Hero
-  const heroData = {
+  const heroData: HeroData = {
     title: "התקנת דודי שמש מקצועית",
     subtitle: "שירות מהיר ואמין 24/7",
     description: "צוות מומחים מוסמך עם ניסיון של שנים בהתקנת דודי שמש. אחריות מלאה, מחירים הוגנים וזמינות מיידית.",
@@ -101,7 +68,7 @@ export default function SolarInstallationPage() {
   };
 
   // נתוני מומחיות
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים להתקנת דודי שמש",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה בהתקנת כל סוגי דודי השמש, עם דגש על איכות, בטיחות ושירות מעולה.",
@@ -109,37 +76,12 @@ export default function SolarInstallationPage() {
       src: "/images/expert-solar-installation.jpg",
       alt: "צוות מומחה בהתקנת דודי שמש"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "1000+",
-        label: "התקנות מוצלחות",
-        icon: "⭐"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "👍"
-      }
-    ],
-    features: [
-      {
-        title: "התקנה מקצועית",
-        description: "התקנה בטוחה ומקצועית של דודי שמש"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל העבודה והחלקים"
-      }
-    ]
+    features: serviceInfo.features,
+    benefits: serviceInfo.benefits
   };
 
   // נתוני ניווט
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     {
       id: "about",
       label: "למה דוד שמש",
@@ -208,7 +150,7 @@ export default function SolarInstallationPage() {
   ];
 
   // נתוני כותרת ראשית
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "התקנת דודי שמש מקצועית",
     subtitle: "שירות מהיר ואמין",
     description: "אנחנו מספקים שירות מקצועי ואמין של התקנת דודי שמש, עם דגש על איכות, בטיחות ושביעות רצון מלאה של הלקוח."
@@ -217,7 +159,6 @@ export default function SolarInstallationPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

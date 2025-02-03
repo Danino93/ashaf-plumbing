@@ -2,9 +2,44 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function ElectricWaterHeaterInstallation() {
-  // SEO Data
+  const serviceInfo: ServiceInfo = {
+    id: 'electric-water-heater',
+    name: 'התקנת דודי חשמל',
+    description: 'שירות התקנת דודי חשמל מקצועי הכולל אחריות מלאה, זמינות 24/7 ומחירים הוגנים',
+    shortDescription: 'התקנה מקצועית של דודי חשמל על ידי אינסטלטור מוסמך',
+    features: [
+      'התקנת דודי חשמל מכל הסוגים והגדלים',
+      'התקנה מהירה תוך שעה',
+      'אחריות מלאה על העבודה',
+      'שירות 24/7 כולל שבתות וחגים'
+    ],
+    benefits: [
+      'חיסכון בחשבון החשמל',
+      'מים חמים זמינים 24/7',
+      'שקט נפשי עם אחריות מלאה',
+      'התקנה מקצועית ובטוחה'
+    ],
+    images: [
+      {
+        url: '/images/electric-heater-installation.jpg',
+        width: 1200,
+        height: 800,
+        alt: 'התקנת דוד חשמל מקצועית'
+      },
+      {
+        url: '/images/expert-plumber.jpg',
+        width: 800,
+        height: 600,
+        alt: 'אינסטלטור מומחה בהתקנת דודי חשמל'
+      }
+    ],
+    priceRange: '₪₪'
+  };
+
   const seoData = {
     title: "התקנת דוד חשמל מקצועית | שירות 24/7 | אשף האינסטלציה",
     description: "התקנת דודי חשמל מקצועית על ידי אינסטלטור מוסמך ✓ התקנה מהירה תוך שעה ✓ אחריות מלאה ✓ מחירים הוגנים ✓ שירות 24/7 ✓ התקשרו עכשיו 052-4516082",
@@ -15,69 +50,14 @@ export default function ElectricWaterHeaterInstallation() {
       url: "https://ashaf-d.com/water-heaters/electric-installation",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "התקנת דודי חשמל - אשף האינסטלציה",
-    description: "שירות התקנת דודי חשמל מקצועי הכולל אחריות מלאה, זמינות 24/7 ומחירים הוגנים",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
+      siteName: "אשף האינסטלציה",
+      images: serviceInfo.images
     },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות"
-      },
-      {
-        "@type": "City",
-        name: "נשר"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי התקנת דודי חשמל",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת דוד חשמל חדש",
-            description: "התקנה מקצועית של דוד חשמל חדש כולל אחריות"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת דוד חשמל ישן",
-            description: "החלפת דוד חשמל ישן בחדש כולל פירוק והתקנה"
-          }
-        }
-      ]
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "התקנת דודי חשמל מקצועית",
     subtitle: "שירות מקצועי 24/7",
     description: "התקנה מהירה ומקצועית של דודי חשמל על ידי אינסטלטור מוסמך. כולל אחריות מלאה ומחירים הוגנים.",
@@ -93,7 +73,7 @@ export default function ElectricWaterHeaterInstallation() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "מומחים בהתקנת דודי חשמל",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה בהתקנת דודי חשמל מכל הסוגים והגדלים",
@@ -101,41 +81,22 @@ export default function ElectricWaterHeaterInstallation() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה בהתקנת דודי חשמל"
     },
-    stats: [
-      {
-        value: "1000+",
-        label: "התקנות מוצלחות",
-        icon: "🔧"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך עם ניסיון רב בהתקנת דודי חשמל"
-      },
-      {
-        title: "אמינות",
-        description: "עמידה בזמנים ואחריות מלאה על כל עבודה"
-      },
-      {
-        title: "שירות",
-        description: "ליווי מקצועי ותמיכה לאורך כל הדרך"
-      }
+      "התקנה מקצועית ומהירה",
+      "צוות מוסמך ומנוסה",
+      "שירות אדיב ומקצועי",
+      "זמינות 24/7"
+    ],
+    benefits: [
+      "חיסכון משמעותי בחשבון החשמל",
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים וללא הפתעות",
+      "שירות חירום זמין 24/7"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "about", label: "אודות השירות", href: "#about" },
     { id: "benefits", label: "יתרונות", href: "#benefits" },
     { id: "process", label: "תהליך העבודה", href: "#process" },
@@ -147,7 +108,7 @@ export default function ElectricWaterHeaterInstallation() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "התקנת דודי חשמל מקצועית",
     subtitle: "שירות מהיר ואמין",
     description: "אנו מספקים שירות התקנת דודי חשמל מקצועי, מהיר ואמין. הצוות שלנו מוסמך ומנוסה בהתקנת כל סוגי דודי החשמל."
@@ -156,7 +117,6 @@ export default function ElectricWaterHeaterInstallation() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

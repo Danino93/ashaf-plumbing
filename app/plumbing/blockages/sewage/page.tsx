@@ -1,79 +1,84 @@
+"use client";
+
 import PlumberLayout from '@/app/components/plumberlayout';
 import Image from 'next/image';
-import { Metadata } from 'next';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { metadata } from './metadata';
 
-export const metadata: Metadata = {
-  title: 'פתיחת סתימות ביוב | שירות מקצועי 24/7 | אשף האינסטלציה',
-  description: 'שירות מקצועי לפתיחת סתימות ביוב 24/7. צוות מומחים עם ציוד מתקדם, הגעה תוך 30 דקות, מחירים הוגנים ואחריות מלאה. התקשרו עכשיו 052-4516082',
-  keywords: ['פתיחת סתימות ביוב', 'שחרור סתימות', 'אינסטלטור מומחה', 'פתיחת סתימות מקצועי', 'שירותי ביוב', 'תיקון סתימות', 'ביובית', 'פתיחת סתימות בלחץ מים'],
-  openGraph: {
-    title: 'פתיחת סתימות ביוב | שירות מקצועי 24/7',
-    description: 'שירות מקצועי לפתיחת סתימות ביוב 24/7. צוות מומחים, ציוד מתקדם והגעה מהירה',
-    url: 'https://ashaf-inst.co.il/plumbing/blockages/sewage',
-    type: 'website',
-    locale: 'he_IL',
-    siteName: 'אשף האינסטלציה',
+const serviceInfo: ServiceInfo = {
+  id: "sewage-blockage",
+  name: "פתיחת סתימות ביוב",
+  description: "שירות מקצועי לפתיחת סתימות ביוב 24/7. צוות מומחים עם ציוד מתקדם, הגעה תוך 30 דקות, מחירים הוגנים ואחריות מלאה.",
+  shortDescription: "שירות מקצועי לפתיחת סתימות ביוב 24/7 עם ציוד מתקדם והגעה מהירה",
+  features: [
+    "פתיחת סתימות ביוב מקצועית",
+    "שימוש בציוד מתקדם",
+    "הגעה תוך 30 דקות",
+    "שירות 24/7",
+    "מחירים הוגנים"
+  ],
+  benefits: [
+    "טיפול מהיר ויעיל",
+    "מניעת נזקים עתידיים",
+    "שירות מקצועי ואמין",
+    "אחריות על העבודה",
+    "ניקיון מושלם בסיום"
+  ],
+  equipment: [
+    "ביובית מקצועית",
+    "קפיץ חשמלי",
+    "מצלמת ביוב",
+    "ציוד לחץ מים"
+  ],
+  images: [
+    {
+      url: "/images/sewage-blockage-hero.jpg",
+      width: 1200,
+      height: 630,
+      alt: "פתיחת סתימות ביוב מקצועית"
+    }
+  ],
+  relatedServices: [
+    "צילום צנרת",
+    "שטיפת קווים",
+    "ביובית"
+  ],
+  priceRange: "₪₪-₪₪₪"
+};
+
+const cityInfo: CityInfo = {
+  id: "haifa",
+  name: "חיפה",
+  nameInEnglish: "Haifa",
+  region: "חיפה והצפון",
+  description: "שירות פתיחת סתימות ביוב בחיפה והסביבה, כולל הקריות, טירת הכרמל ונשר",
+  coordinates: {
+    latitude: 32.794044,
+    longitude: 34.989571
   },
+  neighborhoods: [
+    "הדר",
+    "כרמל",
+    "נווה שאנן",
+    "קריית חיים",
+    "קריית שמואל"
+  ]
 };
 
 export default function SewageBlockagePage() {
   const pageData = {
     seoData: {
       title: 'פתיחת סתימות ביוב | שירות מקצועי 24/7',
-      description: 'שירות מקצועי לפתיחת סתימות ביוב 24/7. צוות מומחים עם ציוד מתקדם, הגעה תוך 30 דקות',
-      keywords: ['פתיחת סתימות ביוב', 'שחרור סתימות', 'אינסטלטור מומחה'],
+      description: 'שירות מקצועי לפתיחת סתימות ביוב 24/7. צוות מומחים עם ציוד מתקדם, הגעה תוך 30 דקות, מחירים הוגנים ואחריות מלאה. התקשרו עכשיו 052-4516082',
+      keywords: ['פתיחת סתימות ביוב', 'שחרור סתימות', 'אינסטלטור מומחה', 'פתיחת סתימות מקצועי', 'שירותי ביוב', 'תיקון סתימות', 'ביובית', 'פתיחת סתימות בלחץ מים'],
       openGraph: {
         title: 'פתיחת סתימות ביוב | שירות מקצועי 24/7',
-        description: 'שירות מקצועי לפתיחת סתימות ביוב 24/7',
+        description: 'שירות מקצועי לפתיחת סתימות ביוב 24/7. צוות מומחים, ציוד מתקדם והגעה מהירה',
         url: 'https://ashaf-d.com/plumbing/blockages/sewage',
         type: 'website',
         locale: 'he_IL',
-        site_name: 'אשף האינסטלציה',
-      },
-    },
-    schemaData: {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'פתיחת סתימות ביוב - אשף האינסטלציה',
-      description: 'שירות מקצועי לפתיחת סתימות ביוב 24/7. צוות מומחים עם ציוד מתקדם',
-      provider: {
-        '@type': 'LocalBusiness',
-        name: 'אשף האינסטלציה',
-        image: 'https://ashaf-inst.co.il/images/logo.png',
-        telephone: '052-4516082',
-        priceRange: '₪₪',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'חיפה והקריות',
-          addressRegion: 'חיפה',
-          addressCountry: 'IL',
-        },
-      },
-      areaServed: [
-        {
-          '@type': 'City',
-          name: 'חיפה',
-          sameAs: 'https://www.wikidata.org/wiki/Q41782',
-        },
-        {
-          '@type': 'City',
-          name: 'קריות',
-          sameAs: 'https://www.wikidata.org/wiki/Q1153924',
-        },
-      ],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'שירותי פתיחת סתימות ביוב',
-        itemListElement: [
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'פתיחת סתימות ביוב',
-              description: 'שירות מקצועי לפתיחת סתימות ביוב כולל שימוש בציוד מתקדם',
-            },
-          },
-        ],
+        siteName: 'אשף האינסטלציה',
       },
     },
     heroData: {
@@ -82,7 +87,7 @@ export default function SewageBlockagePage() {
       description: 'צוות מומחים מקצועי עם ציוד מתקדם לפתיחת כל סוגי הסתימות בביוב. עבודה מהירה, נקייה ואיכותית עם אחריות מלאה.',
       mainImage: {
         src: '/images/sewage-blockage-hero.jpg',
-        alt: 'פתיחת סתימות ביוב מקצועית',
+        alt: 'פתיחת סתימות ביוב מקצועית'
       },
       breadcrumbs: [
         { label: 'דף הבית', href: '/' },
@@ -97,17 +102,20 @@ export default function SewageBlockagePage() {
       description: 'צוות המומחים שלנו מצויד בידע, ניסיון וטכנולוגיה מתקדמת לטיפול בכל סוגי הסתימות בביוב',
       image: {
         src: '/images/expert-plumber.jpg',
-        alt: 'אינסטלטור מומחה בפתיחת סתימות',
+        alt: 'אינסטלטור מומחה בפתיחת סתימות'
       },
-      stats: [
-        { value: '15+', label: 'שנות ניסיון', icon: '🏆' },
-        { value: '24/7', label: 'זמינות', icon: '⏰' },
-        { value: '30', label: 'דקות הגעה', icon: '🚗' },
-      ],
       features: [
-        { title: 'ציוד מתקדם', description: 'שימוש בטכנולוגיה חדישה' },
-        { title: 'מחיר הוגן', description: 'תמחור שקוף ללא הפתעות' },
+        "ציוד מתקדם לפתיחת סתימות",
+        "צוות מקצועי ומיומן",
+        "שירות אדיב ומהיר",
+        "מחירים הוגנים"
       ],
+      benefits: [
+        "פתרון מהיר ויעיל",
+        "עבודה נקייה ומקצועית",
+        "אחריות על כל עבודה",
+        "זמינות 24/7"
+      ]
     },
     navigationData: [
       { id: 'about', label: 'מידע על סתימות', href: '#about' },

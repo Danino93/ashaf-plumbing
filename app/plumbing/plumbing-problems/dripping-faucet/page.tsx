@@ -3,6 +3,8 @@
 import React from 'react';
 import LeakDetectionPageTemplate from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -48,88 +50,80 @@ const slideFromLeft = {
 };
 
 export default function DrippingFaucetPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "dripping-faucet",
+    name: "תיקון ברז מטפטף",
+    description: "שירות מקצועי לתיקון ברז מטפטף, כולל איתור נזילות, החלפת אטמים, תיקון ושדרוג ברזים. זמינות 24/7 עם הגעה מהירה.",
+    shortDescription: "תיקון מקצועי לברזים מטפטפים עם אחריות מלאה",
+    features: [
+      "איתור ותיקון נזילות בכל סוגי הברזים",
+      "החלפת אטמים וחלקי חילוף",
+      "תיקון מנגנוני פתיחה וסגירה",
+      "טיפול בבעיות לחץ מים",
+      "שדרוג ברזים ישנים"
+    ],
+    benefits: [
+      "חיסכון משמעותי בחשבון המים",
+      "מניעת נזקי רטיבות ועובש",
+      "הארכת חיי הברז",
+      "שקט נפשי עם אחריות מלאה",
+      "שירות מקצועי ואמין"
+    ],
+    images: [
+      {
+        url: "/images/dripping-faucet-repair.jpg",
+        width: 800,
+        height: 600,
+        alt: "תיקון ברז מטפטף על ידי אינסטלטור מקצועי"
+      }
+    ],
+    priceRange: "₪₪"
+  };
+
   // SEO Data
   const seoData = {
     title: "תיקון ברז מטפטף | אשף האינסטלציה - מומחים בתיקון נזילות",
     description: "שירות מקצועי לתיקון ברז מטפטף ✓ זמינות 24/7 ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ אחריות מלאה על כל תיקון ✓ צוות מקצועי ומנוסה",
     keywords: ["ברז מטפטף", "תיקון ברז", "נזילה בברז", "אינסטלטור מומחה", "תיקון נזילות", "החלפת ברז", "שירותי אינסטלציה", "תיקון ברזים"],
-    ogTitle: "תיקון ברז מטפטף - שירות מקצועי עם אחריות | אשף האינסטלציה",
-    ogDescription: "מתמודדים עם ברז מטפטף? צוות המומחים שלנו יגיע תוך 30 דקות לתיקון מקצועי. שירות 24/7, מחירים הוגנים ואחריות מלאה.",
-    ogImage: "/images/dripping-faucet-repair.jpg",
     openGraph: {
       title: "תיקון ברז מטפטף - שירות מקצועי עם אחריות | אשף האינסטלציה",
       description: "מתמודדים עם ברז מטפטף? צוות המומחים שלנו יגיע תוך 30 דקות לתיקון מקצועי. שירות 24/7, מחירים הוגנים ואחריות מלאה.",
       url: "https://ashaf-d.com/plumbing/plumbing-problems/dripping-faucet",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "תיקון ברז מטפטף - אשף האינסטלציה",
-    description: "שירות מקצועי לתיקון ברז מטפטף, כולל איתור נזילות, החלפת אטמים, תיקון ושדרוג ברזים. זמינות 24/7 עם הגעה מהירה.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.wikipedia.org/wiki/Haifa"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.wikipedia.org/wiki/Krayot"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי תיקון ברז מטפטף",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון נזילות בברז",
-            description: "איתור ותיקון נזילות בכל סוגי הברזים"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת אטמים וחלקי חילוף",
-            description: "החלפת חלקים פגומים באיכות גבוהה"
-          }
+          url: "/images/dripping-faucet-repair.jpg",
+          width: 800,
+          height: 600,
+          alt: "תיקון ברז מטפטף על ידי אינסטלטור מקצועי"
         }
       ]
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "180",
-      bestRating: "5",
-      worstRating: "1"
-    }
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata & {
+    title: string;
+    description: string;
+    openGraph?: {
+      title: string;
+      description: string;
+      url: string;
+      type?: string;
+      locale?: string;
+      siteName?: string;
+      images?: {
+        url: string;
+        width: number;
+        height: number;
+        alt: string;
+      }[];
+    };
   };
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "תיקון ברז מטפטף",
     subtitle: "שירות מקצועי 24/7",
     description: "סובלים מברז מטפטף? צוות המומחים שלנו יגיע אליכם תוך 30 דקות לתיקון מקצועי ומהיר. אנחנו מציעים פתרונות מקיפים לכל סוגי הנזילות בברזים, עם אחריות מלאה ומחירים הוגנים.",
@@ -145,8 +139,8 @@ export default function DrippingFaucetPage() {
     ]
   };
 
-  // Expert Section Data with required stats and features
-  const expertData = {
+  // Expert Section Data
+  const expertData: ExpertData = {
     title: "המומחים לתיקון ברזים",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה בתיקון כל סוגי הברזים, עם ניסיון של שנים בענף. אנחנו מציעים פתרונות מותאמים אישית לכל בעיה, תוך שימוש בחלקי חילוף איכותיים ומתן אחריות מלאה.",
@@ -154,32 +148,19 @@ export default function DrippingFaucetPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מתקן ברז"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות מקצועית",
-        description: "צוות מיומן עם הכשרה מקיפה בתיקון כל סוגי הברזים"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה תוך 30 דקות לכל מקום בחיפה והקריות"
-      }
+      "צוות מיומן עם הכשרה מקיפה",
+      "זמינות 24/7 לקריאות דחופות",
+      "שימוש בחלקי חילוף מקוריים",
+      "מחירים הוגנים ושקופים",
+      "שירות מקצועי ואדיב"
+    ],
+    benefits: [
+      "חיסכון בזמן וכסף",
+      "פתרון מהיר ויעיל",
+      "מניעת נזקים עתידיים",
+      "שקט נפשי מלא",
+      "תוצאות מובטחות"
     ]
   };
 
@@ -202,7 +183,7 @@ export default function DrippingFaucetPage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "פתרון מקצועי לברז מטפטף",
     subtitle: "שירות מהיר ואמין",
     description: "אנחנו מספקים שירות מקצועי לתיקון ברזים מטפטפים בכל אזור חיפה והקריות. הצוות שלנו מצויד בכל הכלים והידע הנדרשים לטפל בכל סוגי הנזילות, מהקלות ועד המורכבות ביותר."
@@ -211,7 +192,6 @@ export default function DrippingFaucetPage() {
   return (
     <LeakDetectionPageTemplate
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

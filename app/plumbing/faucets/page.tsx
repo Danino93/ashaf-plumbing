@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
@@ -27,8 +29,58 @@ const scaleIn = {
 };
 
 export default function FaucetsPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "faucets",
+    name: "התקנת ברזים",
+    description: "שירות מקצועי להתקנת ברזים, החלפת ברזים ותיקון נזילות. מומחים בהתקנת ברזי מטבח, אמבטיה וחצר. זמינות 24/7, הגעה תוך 30 דקות.",
+    shortDescription: "התקנה מקצועית של ברזים מכל הסוגים",
+    features: [
+      "התקנת ברזי מטבח",
+      "התקנת ברזי אמבטיה",
+      "התקנת ברזי חצר",
+      "החלפת ברזים ישנים",
+      "תיקון נזילות",
+      "שדרוג מערכות קיימות"
+    ],
+    benefits: [
+      "חיסכון במים",
+      "מניעת נזקי רטיבות",
+      "שיפור זרימת המים",
+      "אסתטיקה משופרת",
+      "בטיחות מקסימלית",
+      "חיסכון בעלויות ארוכות טווח"
+    ],
+    images: [
+      {
+        url: "/images/faucet-installation.jpg",
+        width: 1200,
+        height: 800,
+        alt: "התקנת ברז מקצועית"
+      }
+    ],
+    priceRange: "₪₪"
+  };
+
   // SEO Data
-  const seoData = {
+  const seoData: PageMetadata & {
+    title: string;
+    description: string;
+    openGraph?: {
+      title: string;
+      description: string;
+      url: string;
+      type?: string;
+      locale?: string;
+      site_name?: string;
+      images?: Array<{
+        url: string;
+        width?: number;
+        height?: number;
+        alt?: string;
+      }>;
+    }
+  } = {
     title: "התקנת ברזים בחיפה והקריות | מומחה להתקנה ותיקון ברזים 24/7",
     description: "שירות מקצועי להתקנת ברזים, החלפת ברזים ותיקון נזילות. מומחים בהתקנת ברזי מטבח, אמבטיה וחצר. זמינות 24/7, הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ אחריות מלאה",
     keywords: ["התקנת ברזים", "החלפת ברז", "תיקון ברזים", "ברז נוזל", "אינסטלטור ברזים", "התקנת ברז מטבח", "החלפת ברז אמבטיה", "תיקון נזילה בברז"],
@@ -38,67 +90,21 @@ export default function FaucetsPage() {
       url: "https://ashaf-d.com/plumbing/faucets",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "התקנת ברזים מקצועית",
-    description: "שירות מקצועי להתקנת ברזים, החלפת ברזים ותיקון נזילות. מומחים בהתקנת ברזי מטבח, אמבטיה וחצר.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://he.wikipedia.org/wiki/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://he.wikipedia.org/wiki/הקריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי התקנת ברזים",
-      itemListElement: [
+      site_name: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת ברז מטבח",
-            description: "התקנה מקצועית של ברזי מטבח מכל הסוגים"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "החלפת ברז אמבטיה",
-            description: "החלפת ברזי אמבטיה ומקלחת"
-          }
+          url: "/images/faucet-installation.jpg",
+          width: 1200,
+          height: 800,
+          alt: "התקנת ברז מקצועית"
         }
       ]
-    }
+    },
+    schema: createServiceSchema(serviceInfo)
   };
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "התקנת ברזים מקצועית",
     subtitle: "שירות 24/7 בכל הארץ",
     description: "צוות המומחים שלנו מתמחה בהתקנה, החלפה ותיקון של כל סוגי הברזים. עם ניסיון של שנים ומאות לקוחות מרוצים, אנחנו מבטיחים עבודה מקצועית, מחיר הוגן ושירות מעולה.",
@@ -114,7 +120,7 @@ export default function FaucetsPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים להתקנת ברזים",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו עבר הכשרה מקיפה ומחזיק בכל ההסמכות הנדרשות להתקנת ברזים מקצועית.",
@@ -122,37 +128,24 @@ export default function FaucetsPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מתקין ברז"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות",
-        description: "צוות מקצועי ומיומן"
-      },
-      {
-        title: "אחריות",
-        description: "אחריות מלאה על כל עבודה"
-      }
+      "מומחיות בכל סוגי הברזים",
+      "צוות מקצועי ומיומן",
+      "שירות 24/7",
+      "הגעה מהירה",
+      "ציוד מתקדם"
+    ],
+    benefits: [
+      "חיסכון בזמן וכסף",
+      "עבודה נקייה ומקצועית",
+      "אחריות מלאה",
+      "שקט נפשי",
+      "תוצאות מובטחות"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "about", label: "אודות השירות", href: "#about" },
     { id: "services", label: "סוגי ברזים", href: "#services" },
     { id: "troubleshooting", label: "זיהוי תקלות", href: "#troubleshooting" },
@@ -169,7 +162,7 @@ export default function FaucetsPage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "התקנת ברזים מקצועית",
     subtitle: "שירות מהיר ואמין",
     description: "אנחנו מספקים שירות מקצועי להתקנת ברזים מכל הסוגים, כולל ברזי מטבח, אמבטיה, מקלחת וחצר. הצוות שלנו מגיע מצויד בכל הכלים והחלקים הנדרשים לביצוע העבודה במקצועיות ובמהירות."
@@ -178,7 +171,6 @@ export default function FaucetsPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

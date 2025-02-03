@@ -37,7 +37,7 @@ class ErrorBoundary extends Component<Props, State> {
             stack: error.stack,
           },
           errorInfo: errorInfo,
-          url: window.location.href,
+          url: typeof window !== 'undefined' ? window.location.href : '',
           timestamp: new Date().toISOString(),
         }),
       });
@@ -63,7 +63,7 @@ class ErrorBoundary extends Component<Props, State> {
 
   private handleReload = () => {
     // ניסיון לנקות את ה-cache לפני הרענון
-    if ('caches' in window) {
+    if (typeof window !== 'undefined' && 'caches' in window) {
       caches.keys().then((names) => {
         names.forEach((name) => {
           caches.delete(name);
@@ -72,11 +72,15 @@ class ErrorBoundary extends Component<Props, State> {
     }
     
     // רענון הדף
-    window.location.reload();
+    if (typeof window !== 'undefined') {
+      window.location.reload();
+    }
   };
 
   private handleGoHome = () => {
-    window.location.href = '/';
+    if (typeof window !== 'undefined') {
+      window.location.href = '/';
+    }
   };
 
   public render() {
@@ -177,4 +181,4 @@ class ErrorBoundary extends Component<Props, State> {
   }
 }
 
-export default ErrorBoundary; 
+export default ErrorBoundary;

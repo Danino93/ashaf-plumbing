@@ -3,6 +3,8 @@
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
@@ -41,8 +43,56 @@ const scaleIn = {
 };
 
 export default function SPPipePage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "sp-pipes",
+    name: "החלפת צנרת SP",
+    description: "שירות מקצועי להחלפת וחידוש צנרת בשיטת SP המתקדמת. כולל אחריות מלאה ומחירים הוגנים.",
+    shortDescription: "החלפת צנרת בשיטת SP המתקדמת",
+    features: [
+      "התקנה ללא הרס קירות",
+      "שימוש בטכנולוגיה מתקדמת",
+      "אחריות ל-10 שנים",
+      "צוות מקצועי ומוסמך",
+      "שירות מהיר ואמין"
+    ],
+    benefits: [
+      "חיסכון משמעותי בעלויות",
+      "מניעת נזקי רטיבות עתידיים",
+      "העלאת ערך הנכס",
+      "שקט נפשי לטווח ארוך",
+      "תוצאות מיידיות"
+    ],
+    images: [
+      {
+        url: "/images/sp-pipe-replacement.jpg",
+        width: 800,
+        height: 600,
+        alt: "החלפת צנרת SP מקצועית"
+      }
+    ],
+    priceRange: "₪₪₪"
+  };
+
   // SEO Data
-  const seoData = {
+  const seoData: PageMetadata & {
+    title: string;
+    description: string;
+    openGraph?: {
+      title: string;
+      description: string;
+      url: string;
+      type?: string;
+      locale?: string;
+      siteName?: string;
+      images?: {
+        url: string;
+        width?: number;
+        height?: number;
+        alt?: string;
+      }[];
+    };
+  } = {
     title: "החלפת צנרת SP | שיטת SP המתקדמת לחידוש צנרת | אשף האינסטלציה",
     description: "מומחים בהחלפת צנרת בשיטת SP המתקדמת. שירות מקצועי, אחריות מלאה ומחירים הוגנים. התקשרו עכשיו לייעוץ חינם ✓ זמינות 24/7 ✓ שירות מהיר ✓ צוות מוסמך",
     keywords: ["החלפת צנרת SP", "חידוש צנרת SP", "תיקון צנרת SP", "שיטת SP", "שרוול צנרת", "חידוש צנרת בניין", "החלפת צנרת מים", "שיקום צנרת"],
@@ -52,8 +102,17 @@ export default function SPPipePage() {
       url: "https://ashaf-d.com/plumbing/faucets-sp",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
+      siteName: "אשף האינסטלציה",
+      images: [
+        {
+          url: "/images/sp-pipe-replacement.jpg",
+          width: 800,
+          height: 600,
+          alt: "החלפת צנרת SP מקצועית"
+        }
+      ]
+    },
+    schema: createServiceSchema(serviceInfo)
   };
 
   // Schema.org Data
@@ -112,7 +171,7 @@ export default function SPPipePage() {
   };
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "החלפת צנרת SP",
     subtitle: "הפתרון המתקדם לחידוש צנרת",
     description: "שירות מקצועי להחלפת וחידוש צנרת בשיטת SP המתקדמת. אחריות מלאה, מחירים הוגנים וצוות מוסמך.",
@@ -128,7 +187,7 @@ export default function SPPipePage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים להחלפת צנרת SP",
     subtitle: "הצוות המקצועי שלנו",
     description: "צוות המומחים שלנו מוסמך ומנוסה בהחלפת צנרת בשיטת SP המתקדמת",
@@ -136,41 +195,24 @@ export default function SPPipePage() {
       src: "/images/sp-expert-team.jpg",
       alt: "צוות המומחים שלנו בפעולה"
     },
-    stats: [
-      {
-        value: "1000+",
-        label: "פרויקטים מוצלחים",
-        icon: "🏆"
-      },
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "⭐"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "👍"
-      }
-    ],
     features: [
-      {
-        title: "צוות מוסמך",
-        description: "צוות המומחים שלנו מוסמך ועבר הכשרה מקיפה בשיטת SP"
-      },
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בטכנולוגיה החדישה ביותר להחלפת צנרת"
-      },
-      {
-        title: "שירות מקצועי",
-        description: "ליווי מקצועי ואישי לאורך כל תהליך העבודה"
-      }
+      "מומחיות בכל סוגי הצנרת",
+      "צוות מקצועי ומיומן",
+      "שירות 24/7",
+      "הגעה מהירה",
+      "ציוד מתקדם"
+    ],
+    benefits: [
+      "חיסכון בזמן וכסף",
+      "עבודה נקייה ומקצועית",
+      "אחריות מלאה",
+      "שקט נפשי",
+      "תוצאות מובטחות"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "process", label: "תהליך העבודה", href: "#process" },
     { id: "comparison", label: "השוואת שיטות", href: "#comparison" },
     { id: "building-committee", label: "מדריך לוועדי בתים", href: "#building-committee" },
@@ -193,7 +235,6 @@ export default function SPPipePage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

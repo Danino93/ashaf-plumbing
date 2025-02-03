@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // Animation variants
 const fadeInUp = {
@@ -39,100 +41,76 @@ const scaleIn = {
 };
 
 export default function NofHagilLeakDetectionPage() {
-  // SEO Data
-  const seoData = {
-    title: 'איתור נזילות בנוף הגליל | מומחה לאיתור נזילה בנוף הגליל',
-    description: 'מומחים לאיתור נזילות בנוף הגליל 24/7 🔍 איתור נזילה בקירות ומתחת לריצוף בנוף הגליל ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות מקצועי בכל שכונות נוף הגליל',
-    keywords: 'איתור נזילות בנוף הגליל, איתור נזילה בנוף הגליל, מאתר נזילות בנוף הגליל, בדיקת נזילות בנוף הגליל, חברה לאיתור נזילות בנוף הגליל, איתור נזילות מים בנוף הגליל, נזילה בקיר בנוף הגליל, נזילה מתחת לריצוף בנוף הגליל, איתור נזילות בהר יונה, איתור נזילות ברמת יזרעאל',
-    ogTitle: 'איתור נזילות בנוף הגליל | שירות מקצועי 24/7 | אשף האינסטלציה',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בנוף הגליל 🔍 מומחים לאיתור נזילות בקירות ומתחת לריצוף בכל שכונות נוף הגליל. שימוש במצלמה תרמית וציוד מתקדם. הגעה מהירה 24/7.',
-    ogImage: 'https://ashaf-d.com/images/leak-detection-nof-hagalil.jpg',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/nof-hagalil'
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בנוף הגליל והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות בנוף הגליל עם מצלמה תרמית וציוד מתקדם',
+    features: [
+      'מצלמה תרמית FLIR מתקדמת',
+      'ציוד מתקדם לאיתור נזילות',
+      'צוות מקצועי ומיומן',
+      'שירות 24/7',
+      'הגעה מהירה תוך 30 דקות'
+    ],
+    benefits: [
+      'איתור נזילות ללא הרס וקידוחים מיותרים',
+      'חיסכון בזמן וכסף על ידי איתור מדויק של הנזילה',
+      'מניעת נזקי רטיבות ועובש לטווח ארוך',
+      'שקט נפשי עם אחריות מלאה על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/leak-detection-nof-hagalil.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בנוף הגליל'
+      }
+    ],
+    priceRange: '₪₪₪'
   };
 
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'אשף האינסטלציה - איתור נזילות בנוף הגליל',
-    description: 'שירות מקצועי לאיתור נזילות בנוף הגליל. מומחים לאיתור נזילות בקירות ומתחת לריצוף בכל שכונות נוף הגליל כולל הר יונה, רמת יזרעאל ורמות יצחק.',
-    url: 'https://ashaf-insta.co.il/leak-detection/service-areas/nof-hagalil',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'שירות בכל שכונות נוף הגליל',
-      addressLocality: 'נוף הגליל',
-      addressRegion: 'צפון',
-      postalCode: '1784000',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
+  const cityInfo: CityInfo = {
+    id: 'nof-hagalil',
+    name: 'נוף הגליל',
+    nameInEnglish: 'Nof HaGalil',
+    region: 'צפון',
+    description: 'נוף הגליל היא עיר בצפון ישראל, המשלבת שכונות חדשות וותיקות. העיר מאופיינת במגוון סוגי בנייה ומערכות אינסטלציה.',
+    coordinates: {
       latitude: 32.7023,
       longitude: 35.3333
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'נוף הגליל',
-      sameAs: 'https://he.wikipedia.org/wiki/נוף_הגליל'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday'
-      ],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בנוף הגליל',
-      itemListElement: [
+    }
+  };
+
+  // SEO Data
+  const seoData = {
+    title: 'איתור נזילות בנוף הגליל | שירות מקצועי 24/7 | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות בנוף הגליל ✓ מומחים באיתור נזילות בקירות ומתחת לריצוף ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
+    keywords: [
+      'איתור נזילות בנוף הגליל',
+      'איתור נזילה בנוף הגליל',
+      'מאתר נזילות נוף הגליל',
+      'חברה לאיתור נזילות בנוף הגליל',
+      'בדיקת נזילות בנוף הגליל',
+      'איתור נזילות בקירות נוף הגליל',
+      'איתור נזילות מתחת לריצוף נוף הגליל',
+      'מצלמה תרמית נוף הגליל'
+    ],
+    openGraph: {
+      title: 'איתור נזילות בנוף הגליל | שירות מקצועי 24/7',
+      description: 'שירות מקצועי לאיתור נזילות בנוף הגליל. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה 24/7.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/nof-hagalil',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית',
-            description: 'איתור מדויק של נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית FLIR'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות בסיב אופטי',
-            description: 'איתור נזילות בצנרת באמצעות סיב אופטי מתקדם'
-          }
+          url: '/images/leak-detection-nof-hagalil.jpg',
+          alt: 'איתור נזילות בנוף הגליל'
         }
       ]
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'יוסי כהן'
-      },
-      reviewBody: 'שירות מעולה ומקצועי! הגיעו תוך חצי שעה ואיתרו את הנזילה במהירות. ממליץ בחום!'
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/nof-hagalil'
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '147',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -161,32 +139,19 @@ export default function NofHagilLeakDetectionPage() {
       src: '/images/leak-detection-expert-nof-hagalil.jpg',
       alt: 'צוות איתור נזילות מקצועי בנוף הגליל'
     },
-    stats: [
-      {
-        value: '30',
-        label: 'דקות זמן הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '98%',
-        label: 'הצלחה באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות',
-        icon: '🕒'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור מדויק של נזילות סמויות'
-      },
-      {
-        title: 'צוות מקצועי',
-        description: 'מומחים עם ניסיון רב באזור'
-      }
+      'שימוש במצלמה תרמית FLIR מתקדמת',
+      'איתור נזילות בקירות ומתחת לריצוף',
+      'שירות מקצועי 24/7',
+      'הגעה מהירה תוך 30 דקות',
+      'צוות מומחים עם 20+ שנות ניסיון',
+      'מחירים הוגנים וללא הפתעות'
+    ],
+    benefits: [
+      'איתור נזילות ללא הרס וקידוחים מיותרים',
+      'חיסכון בזמן וכסף על ידי איתור מדויק של הנזילה',
+      'מניעת נזקי רטיבות ועובש לטווח ארוך',
+      'שקט נפשי עם אחריות מלאה על העבודה'
     ]
   };
 
@@ -204,13 +169,30 @@ export default function NofHagilLeakDetectionPage() {
     { id: 'contact', label: 'צור קשר', href: '#contact' }
   ];
 
+  // Main Title Data
+  const mainTitleData = {
+    title: 'איתור נזילות בנוף הגליל',
+    subtitle: 'שירות מקצועי לאיתור נזילה בכל שכונות נוף הגליל',
+    description: 'מומחים לאיתור נזילות בנוף הגליל עם מצלמה תרמית וציוד מתקדם. שירות מהיר ומקצועי בכל שכונות העיר: הר יונה, רמת יזרעאל, רמות יצחק ועוד. הגעה תוך 30 דקות 24/7.',
+    mainImage: {
+      src: '/images/leak-detection-nof-hagalil.jpg',
+      alt: 'איתור נזילות מקצועי בנוף הגליל - אשף האינסטלציה'
+    },
+    breadcrumbs: [
+      { label: 'דף הבית', href: '/' },
+      { label: 'איתור נזילות', href: '/leak-detection' },
+      { label: 'אזורי שירות', href: '/leak-detection/service-areas' },
+      { label: 'נוף הגליל', href: '/leak-detection/service-areas/nof-hagalil' }
+    ]
+  };
+
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {/* Main Content */}
       <div className="space-y-12">

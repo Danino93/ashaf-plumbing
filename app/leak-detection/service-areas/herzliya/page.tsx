@@ -3,6 +3,8 @@
 import React, { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // קומפוננטת אנימציה לגלילה
 interface ScrollAnimationProps {
@@ -74,102 +76,82 @@ const CardAnimation: React.FC<CardAnimationProps> = ({ children, index = 0 }) =>
   );
 };
 
+const serviceInfo: ServiceInfo = {
+  id: 'leak-detection',
+  name: 'איתור נזילות',
+  description: 'שירות מקצועי לאיתור נזילות בהרצליה והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
+  shortDescription: 'שירות מקצועי לאיתור נזילות בהרצליה עם מצלמה תרמית וציוד מתקדם',
+  features: [
+    'מצלמה תרמית FLIR מתקדמת',
+    'ציוד מתקדם לאיתור נזילות',
+    'צוות מקצועי ומיומן',
+    'שירות 24/7',
+    'הגעה מהירה תוך 30 דקות'
+  ],
+  benefits: [
+    'איתור מדויק של נזילות',
+    'מניעת נזקי רטיבות',
+    'חיסכון בעלויות תיקון',
+    'שירות מקצועי ואמין',
+    'אחריות על העבודה'
+  ],
+  images: [
+    {
+      url: '/images/herzliya-leak-detection.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'איתור נזילות בהרצליה'
+    },
+    {
+      url: '/images/leak-detection-expert-herzliya.jpg',
+      width: 800,
+      height: 600,
+      alt: 'מומחה איתור נזילות בהרצליה'
+    }
+  ],
+  priceRange: '₪₪₪'
+};
+
+const cityInfo: CityInfo = {
+  id: 'herzliya',
+  name: 'הרצליה',
+  nameInEnglish: 'Herzliya',
+  region: 'מרכז',
+  description: 'הרצליה היא עיר במחוז תל אביב, ישראל. העיר ידועה בחופי הים שלה, באזור התעשייה המפותח ובשכונת הרצליה פיתוח היוקרתית.',
+  coordinates: {
+    latitude: 32.1646,
+    longitude: 34.8447
+  }
+};
+
 export default function HerzliyaLeakDetectionPage() {
-  // SEO Data
   const seoData = {
     title: 'איתור נזילות בהרצליה | מצלמה תרמית | שירות 24/7 | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בהרצליה והסביבה 📱 זמינות 24/7 ⭐ מצלמה תרמית מתקדמת ✓ מחירים הוגנים ✓ הגעה תוך 30 דקות ✓ צוות מקצועי ומנוסה',
-    keywords: 'איתור נזילות בהרצליה, איתור נזילות הרצליה פיתוח, מאתר נזילות בהרצליה, חברת איתור נזילות בהרצליה, בדיקת נזילות בהרצליה, איתור נזילות מים בהרצליה',
-    ogTitle: 'איתור נזילות בהרצליה | מומחים לאיתור נזילות מים',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בהרצליה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם. הגעה מהירה 24/7 לכל אזור הרצליה והסביבה.',
-    ogUrl: 'https://ashaf-d.com/leak-detection/service-areas/herzliya',
-    ogImage: 'https://ashaf-d.com/images/herzliya-leak-detection.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'אשף האינסטלציה - איתור נזילות בהרצליה',
-    description: 'שירות מקצועי לאיתור נזילות בהרצליה והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/herzliya',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'הרצליה',
-      addressRegion: 'מחוז תל אביב',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 32.1646,
-      longitude: 34.8447
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'הרצליה',
-      sameAs: 'https://he.wikipedia.org/wiki/הרצליה'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Sunday',
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday'
-      ],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות בהרצליה',
-      itemListElement: [
+    keywords: ['איתור נזילות בהרצליה', 'איתור נזילות הרצליה פיתוח', 'מאתר נזילות בהרצליה', 'חברת איתור נזילות בהרצליה', 'בדיקת נזילות בהרצליה', 'איתור נזילות מים בהרצליה'],
+    openGraph: {
+      title: 'איתור נזילות בהרצליה | מומחים לאיתור נזילות מים',
+      description: 'שירות מקצועי לאיתור נזילות בהרצליה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם. הגעה מהירה 24/7 לכל אזור הרצליה והסביבה.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/herzliya',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית בהרצליה',
-            description: 'שירות איתור נזילות מקצועי באמצעות מצלמה תרמית FLIR מתקדמת באזור הרצליה'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף בהרצליה',
-            description: 'איתור נזילות מדויק מתחת לריצוף ללא הרס באזור הרצליה והסביבה'
-          }
+          url: '/images/herzliya-leak-detection.jpg',
+          alt: 'איתור נזילות בהרצליה'
         }
       ]
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'רון כהן'
-      },
-      reviewBody: 'שירות מעולה ומקצועי! הגיעו תוך חצי שעה ואיתרו את הנזילה במהירות. ממליץ בחום!'
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/herzliya'
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '147',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
-  // Hero Section Data
+  const mainTitleData = {
+    title: 'איתור נזילות מקצועי בהרצליה',
+    subtitle: 'המומחים לאיתור נזילה בהרצליה',
+    description: 'שירות מקצועי לאיתור נזילות בהרצליה עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
+  };
+
   const heroData = {
     title: 'איתור נזילות בהרצליה',
     subtitle: 'מומחים לאיתור נזילות בהרצליה והסביבה',
@@ -186,7 +168,6 @@ export default function HerzliyaLeakDetectionPage() {
     ]
   };
 
-  // Expert Section Data
   const expertData = {
     title: 'השירות המקצועי ביותר לאיתור נזילות בהרצליה',
     subtitle: 'מומחים לאיתור נזילות בהרצליה',
@@ -195,32 +176,15 @@ export default function HerzliyaLeakDetectionPage() {
       src: '/images/leak-detection-expert-herzliya.jpg',
       alt: 'מומחה לאיתור נזילות בהרצליה'
     },
-    stats: [
-      {
-        value: '30',
-        label: 'דקות זמן הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      },
-      {
-        value: '5,000+',
-        label: 'לקוחות מרוצים',
-        icon: '😊'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'שימוש במצלמה תרמית FLIR E96 לאיתור מדויק'
-      },
-      {
-        title: 'צוות מקצועי',
-        description: 'טכנאים מוסמכים עם ניסיון רב באזור הרצליה'
-      }
+      'מצלמה תרמית FLIR מתקדמת לאיתור מדויק',
+      'צוות מקצועי עם ניסיון רב בהרצליה'
+    ],
+    benefits: [
+      'זיהוי מדויק של נזילות',
+      'חיסכון בזמן ובעלויות',
+      'מניעת נזקים עתידיים',
+      'פתרון מקצועי ואמין'
     ]
   };
 
@@ -244,10 +208,10 @@ export default function HerzliyaLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       <div className="prose max-w-none">
         <ScrollAnimation>

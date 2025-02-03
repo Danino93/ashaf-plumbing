@@ -1,99 +1,68 @@
 "use client";
 
+import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function NesherPlumberPage() {
+  const serviceInfo: ServiceInfo = {
+    id: "plumber-nesher",
+    name: "שירותי אינסטלציה בנשר",
+    description: "שירותי אינסטלציה מקצועיים בנשר והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב.",
+    priceRange: "₪₪",
+    images: [{
+      url: "/images/plumber-nesher-hero.jpg",
+      width: 1200,
+      height: 800,
+      alt: "שירותי אינסטלציה מקצועיים בנשר"
+    }],
+    features: [
+      "מומחיות מקצועית",
+      "שירות מהיר ואמין",
+      "ציוד מתקדם",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "שירות מקצועי"
+    ]
+  };
+
+  const cityInfo: CityInfo = {
+    id: "nesher",
+    name: "נשר",
+    nameInEnglish: "Nesher",
+    region: "חיפה",
+    description: "נשר היא עיר במחוז חיפה, הממוקמת על רכס הכרמל. העיר מציעה שירותים מקצועיים ואיכותיים לתושביה.",
+    coordinates: {
+      latitude: 32.7644,
+      longitude: 35.0484
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: "אינסטלטור בנשר | שירותי אינסטלציה מקצועיים 24/7 | אשף האינסטלציה",
     description: "אינסטלטור מקצועי בנשר - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. ☎ 052-4516082",
-    keywords: "אינסטלטור בנשר, שירותי אינסטלציה בנשר, פתיחת סתימות בנשר, תיקון נזילות בנשר, החלפת צנרת בנשר, ביובית בנשר",
-    ogTitle: "אינסטלטור בנשר - שירות מקצועי 24/7 | אשף האינסטלציה",
-    ogDescription: "שירותי אינסטלציה מקצועיים בנשר והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
-    ogImage: "/images/plumber-nesher-hero.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - אינסטלטור בנשר",
-    "description": "שירותי אינסטלציה מקצועיים בנשר והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב.",
-    "url": "https://ashaf-d.com/plumbing/areas/nesher",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "נשר",
-      "addressRegion": "חיפה",
-      "addressCountry": "IL"
+    keywords: [
+      "אינסטלטור בנשר",
+      "שירותי אינסטלציה בנשר",
+      "פתיחת סתימות בנשר",
+      "תיקון נזילות בנשר",
+      "החלפת צנרת בנשר",
+      "ביובית בנשר"
+    ],
+    openGraph: {
+      title: "אינסטלטור בנשר - שירות מקצועי 24/7 | אשף האינסטלציה",
+      description: "שירותי אינסטלציה מקצועיים בנשר והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      image: "/images/plumber-nesher-hero.jpg",
+      url: "https://ashaf-d.com/plumbing/areas/nesher"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.7644,
-      "longitude": 35.0484
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "נשר",
-      "sameAs": "https://he.wikipedia.org/wiki/נשר_(עיר)"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה בנשר",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בנשר",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון נזילות בנשר",
-            "description": "איתור ותיקון נזילות מים בצנרת, גג ומערכות אינסטלציה"
-          }
-        }
-      ]
-    },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "דני כהן"
-      },
-      "reviewBody": "שירות מעולה ומקצועי! הגיע תוך 20 דקות ופתר את הבעיה במהירות. ממליץ בחום!"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: "https://ashaf-d.com/plumbing/areas/nesher",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -115,47 +84,24 @@ export default function NesherPlumberPage() {
 
   // Expert Section Data
   const expertData = {
-    title: "למה לבחור באשף האינסטלציה בנשר?",
-    subtitle: "המומחים שלנו לשירותכם",
-    description: "צוות האינסטלטורים המקצועי שלנו בנשר מספק שירות מהיר, אמין ומקצועי. אנחנו מתחייבים לאיכות, שקיפות ושירות ללא פשרות.",
+    title: "אינסטלטור מומחה בנשר",
+    subtitle: "שירות מקצועי ואמין",
+    description: "צוות האינסטלטורים המקצועי שלנו בנשר מספק שירותי אינסטלציה מקיפים לכל סוגי התקלות",
     image: {
-      src: "/images/plumber-nesher-expert.jpg",
+      src: "/images/plumber-nesher-team.jpg",
       alt: "צוות האינסטלטורים המקצועי שלנו בנשר"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך ומנוסה"
-      },
-      {
-        title: "זמינות",
-        description: "שירות 24/7 כולל שבתות וחגים"
-      },
-      {
-        title: "אחריות",
-        description: "אחריות מלאה על כל עבודה"
-      },
-      {
-        title: "מחיר",
-        description: "מחירים הוגנים ושקיפות מלאה"
-      }
+      "מקצועיות",
+      "זמינות",
+      "שירות מהיר",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "שירות מקצועי"
     ]
   };
 
@@ -223,7 +169,6 @@ export default function NesherPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

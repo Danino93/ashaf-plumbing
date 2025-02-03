@@ -6,86 +6,86 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { FaExclamationTriangle, FaPhoneVolume, FaWater, FaTools, FaShieldAlt, FaFileContract } from 'react-icons/fa';
 import { WiDaySunny, WiNightClear, WiRain, WiStrongWind } from 'react-icons/wi';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function AkkoPlumberPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: 'plumbing',
+    name: 'שירותי אינסטלציה',
+    description: 'שירותי אינסטלציה מקצועיים בעכו והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב 24/7.',
+    shortDescription: 'שירותי אינסטלציה מקצועיים בעכו והסביבה',
+    features: [
+      'פתיחת סתימות מקצועית',
+      'תיקון נזילות מים',
+      'החלפת צנרת',
+      'שירותי ביוב וניקוז'
+    ],
+    benefits: [
+      'זמינות 24/7',
+      'הגעה תוך 30 דקות',
+      'מחירים הוגנים',
+      'אחריות על כל עבודה'
+    ],
+    images: [
+      {
+        url: '/images/plumber-akko-hero.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'אינסטלטור מקצועי בעכו'
+      }
+    ],
+    priceRange: '₪₪'
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: 'akko',
+    name: 'עכו',
+    nameInEnglish: 'Akko',
+    region: 'צפון',
+    description: 'עכו היא עיר נמל עתיקה בצפון ישראל, המשלבת היסטוריה עשירה עם התפתחות מודרנית.',
+    coordinates: {
+      latitude: 32.9281,
+      longitude: 35.0820
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: "אינסטלטור בעכו | שירותי אינסטלציה מקצועיים 24/7 | אשף האינסטלציה",
     description: "אינסטלטור מקצועי בעכו - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. התקשרו עכשיו ✆ 052-4516082",
-    keywords: "אינסטלטור בעכו, שירותי אינסטלציה בעכו, פתיחת סתימות בעכו, תיקון נזילות בעכו, החלפת צנרת בעכו, ביובית בעכו",
-    ogTitle: "אינסטלטור בעכו - שירות מקצועי 24/7 | אשף האינסטלציה",
-    ogDescription: "שירותי אינסטלציה מקצועיים בעכו והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
-    ogImage: "/images/plumber-akko-hero.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - אינסטלטור בעכו",
-    "description": "שירותי אינסטלציה מקצועיים בעכו והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב 24/7.",
-    "url": "https://ashaf-d.com/plumbing/areas/akko",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "עכו",
-      "addressRegion": "צפון",
-      "addressCountry": "IL"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.9281,
-      "longitude": 35.0820
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "עכו",
-      "sameAs": "https://he.wikipedia.org/wiki/עכו"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה בעכו",
-      "itemListElement": [
+    keywords: [
+      'אינסטלטור בעכו',
+      'שירותי אינסטלציה בעכו',
+      'פתיחת סתימות בעכו',
+      'תיקון נזילות בעכו',
+      'החלפת צנרת בעכו',
+      'ביובית בעכו',
+      'שירותי ביוב בעכו',
+      'אינסטלטור מקצועי בעכו',
+      'תיקון אינסטלציה בעכו',
+      'שירות אינסטלציה 24/7 בעכו'
+    ],
+    openGraph: {
+      title: "אינסטלטור בעכו - שירות מקצועי 24/7 | אשף האינסטלציה",
+      description: "שירותי אינסטלציה מקצועיים בעכו והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      images: [
         {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בעכו",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון נזילות בעכו",
-            "description": "איתור ותיקון נזילות מים בצנרת, גג ומערכות אינסטלציה"
-          }
+          url: 'https://ashaf-d.com/images/plumber-akko-hero.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'אינסטלטור מקצועי בעכו'
         }
-      ]
+      ],
+      url: 'https://ashaf-d.com/plumbing/areas/akko',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה'
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "180",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: 'https://ashaf-d.com/plumbing/areas/akko',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -114,32 +114,17 @@ export default function AkkoPlumberPage() {
       src: "/images/plumber-akko-expert.jpg",
       alt: "צוות האינסטלטורים המקצועי שלנו בעכו"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "פתיחת סתימות",
-        description: "טיפול מקצועי בסתימות בכיור, אסלה וביוב"
-      },
-      {
-        title: "תיקון נזילות",
-        description: "איתור ותיקון נזילות בצנרת ובמערכת המים"
-      }
+      'פתיחת סתימות מקצועית',
+      'תיקון נזילות מים',
+      'החלפת צנרת',
+      'שירותי ביוב וניקוז'
+    ],
+    benefits: [
+      'זמינות 24/7',
+      'הגעה תוך 30 דקות',
+      'מחירים הוגנים',
+      'אחריות על כל עבודה'
     ]
   };
 
@@ -217,7 +202,6 @@ export default function AkkoPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

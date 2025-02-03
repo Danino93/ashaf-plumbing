@@ -1,10 +1,10 @@
 'use client';
 
+import React from 'react';
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import Header from '../components/Header';
 import Image from "next/image";
-import BotAndCall from '../components/BotAndCall';
 import Footer from '../components/Footer';
 import Head from 'next/head';
 import CountUp from 'react-countup';
@@ -1310,7 +1310,6 @@ export default function Contact() {
           </div>
         </section>
 
-        <BotAndCall />
         <Footer />
       </div>
     </>

@@ -3,43 +3,104 @@
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import Image from 'next/image';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function LiquidityCertifiedPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: 'certified-leak-detector',
+    name: 'מאתר נזילות מוסמך',
+    description: 'שירות מקצועי לאיתור נזילות על ידי מאתר מוסמך עם הסמכה רשמית ו-20 שנות ניסיון',
+    priceRange: '₪₪₪',
+    images: [
+      {
+        url: '/images/certified-leak-detector.jpg',
+        width: 1200,
+        height: 800,
+        alt: 'מאתר נזילות מוסמך בעבודה'
+      }
+    ],
+    features: [
+      'איתור נזילות מקצועי ומוסמך',
+      'שימוש בציוד מתקדם',
+      'הסמכה רשמית ממשרד העבודה'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'מניעת נזקי רטיבות',
+      'שירות מקצועי ואמין'
+    ]
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: 'israel',
+    name: 'ישראל',
+    nameInEnglish: 'Israel',
+    region: 'כל הארץ',
+    description: 'שירות איתור נזילות מקצועי בפריסה ארצית. צוות מומחים זמין 24/7 בכל רחבי הארץ.',
+    coordinates: {
+      latitude: 31.0461,
+      longitude: 34.8516
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'מאתר נזילות מוסמך | מומחה לאיתור נזילות מים | אשף האינסטלציה',
     description: 'מאתר נזילות מוסמך עם 20 שנות ניסיון ✓ איתור נזילות מקצועי עם ציוד מתקדם ✓ מומחה מוסמך לאיתור נזילות מים ✓ הגעה תוך 30 דקות ✓ שירות 24/7',
-    keywords: 'מאתר נזילות מוסמך, מאתר נזילות מקצועי, מומחה לאיתור נזילות, איתור נזילות מים מוסמך, בדיקת נזילות מוסמכת, מאתר נזילות מים',
-    ogTitle: 'מאתר נזילות מוסמך - מומחה מקצועי לאיתור נזילות | אשף האינסטלציה',
-    ogUrl: 'https://ashaf-d.com/leak-detection/Liquidity-certified',
-    ogDescription: 'שירות מקצועי לאיתור נזילות על ידי מאתר נזילות מוסמך. שימוש בטכנולוגיה מתקדמת, מצלמה תרמית וציוד מקצועי. הגעה מהירה לכל אזור בצפון והמרכז.',
-    ogImage: '/images/certified-leak-detector.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    name: 'מאתר נזילות מוסמך - אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות על ידי מאתר מוסמך עם הסמכה רשמית ו-20 שנות ניסיון',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'צפון'
+    keywords: [
+      'מאתר נזילות מוסמך',
+      'מאתר נזילות מקצועי',
+      'מומחה לאיתור נזילות',
+      'איתור נזילות מים מוסמך',
+      'בדיקת נזילות מוסמכת',
+      'מאתר נזילות מים'
+    ],
+    openGraph: {
+      title: 'מאתר נזילות מוסמך - מומחה מקצועי לאיתור נזילות | אשף האינסטלציה',
+      description: 'שירות מקצועי לאיתור נזילות על ידי מאתר נזילות מוסמך. שימוש בטכנולוגיה מתקדמת, מצלמה תרמית וציוד מקצועי. הגעה מהירה לכל אזור בצפון והמרכז.',
+      url: 'https://ashaf-d.com/leak-detection/Liquidity-certified',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      image: {
+        url: '/images/certified-leak-detector.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'מאתר נזילות מוסמך בעבודה'
       }
     },
-    areaServed: 'צפון והמרכז',
-    offers: [
-      {
-        name: 'איתור נזילות מקצועי',
-        description: 'שירות איתור נזילות מקיף על ידי מאתר מוסמך'
-      },
-      {
-        name: 'בדיקת נזילות מוסמכת',
-        description: 'בדיקה מקצועית ומקיפה לאיתור נזילות בבית ובעסק'
-      }
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/Liquidity-certified',
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  // Main Title Data
+  const mainTitleData = {
+    title: 'מאתר נזילות מוסמך',
+    subtitle: 'מומחה מקצועי לאיתור נזילות',
+    description: 'שירות מקצועי ומוסמך לאיתור נזילות מים עם ציוד מתקדם וניסיון של 20 שנה'
+  };
+
+  // Expert Section Data
+  const expertData = {
+    title: 'למה לבחור במאתר נזילות מוסמך?',
+    subtitle: 'המומחים המובילים בתחום',
+    description: 'צוות המומחים שלנו מורכב ממאתרי נזילות מוסמכים עם הסמכות רשמיות וניסיון עשיר בתחום. אנו משתמשים בטכנולוגיה המתקדמת ביותר לאיתור מדויק של נזילות.',
+    image: {
+      src: '/images/leak-detection-expert.jpg',
+      alt: 'מאתר נזילות מוסמך עם ציוד מתקדם'
+    },
+    features: [
+      'הסמכה רשמית ממשרד העבודה',
+      'ציוד מתקדם לאיתור מדויק',
+      '20 שנות ניסיון בתחום'
+    ],
+    benefits: [
+      'איתור מדויק ללא הרס',
+      'חיסכון משמעותי בעלויות',
+      'שירות מקצועי ואמין'
     ]
   };
 
@@ -59,44 +120,6 @@ export default function LiquidityCertifiedPage() {
     ]
   };
 
-  // Expert Section Data
-  const expertData = {
-    title: 'למה לבחור במאתר נזילות מוסמך?',
-    subtitle: 'המומחים המובילים בתחום',
-    description: 'צוות המומחים שלנו מורכב ממאתרי נזילות מוסמכים עם הסמכות רשמיות וניסיון עשיר בתחום. אנו משתמשים בטכנולוגיה המתקדמת ביותר לאיתור מדויק של נזילות.',
-    image: {
-      src: '/images/leak-detection-expert.jpg',
-      alt: 'מאתר נזילות מוסמך עם ציוד מתקדם'
-    },
-    stats: [
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      },
-      {
-        value: '98%',
-        label: 'הצלחה באיתור',
-        icon: '📈'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות',
-        icon: '⚡'
-      }
-    ],
-    features: [
-      {
-        title: 'הסמכה רשמית',
-        description: 'תעודות והסמכות ממשרד העבודה'
-      },
-      {
-        title: 'ציוד מתקדם',
-        description: 'שימוש בטכנולוגיה חדישה לאיתור מדויק'
-      }
-    ]
-  };
-
   // Navigation Data
   const navigationData = [
     { id: 'about', label: 'אודות', href: '#about' },
@@ -113,10 +136,10 @@ export default function LiquidityCertifiedPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {/* Main Content Sections */}
       <div className="space-y-16">

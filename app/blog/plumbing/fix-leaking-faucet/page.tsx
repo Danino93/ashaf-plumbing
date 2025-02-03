@@ -1,9 +1,9 @@
-import { promises as fs } from 'fs'
+import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import { serialize } from 'next-mdx-remote/serialize'
-import MDXArticle from '@/app/components/MDXArticle'
 import DarkGradientLayout from '@/app/components/layouts/DarkGradientLayout'
+import MDXArticleWrapper from './MDXArticleWrapper'
 
 // הגדרת הטיפוס של ה-frontmatter
 interface Frontmatter {
@@ -19,13 +19,13 @@ interface Frontmatter {
 
 async function getAdjacentArticles(currentSlug: string, category: string) {
   const categoryPath = path.join(process.cwd(), 'app/blog', category)
-  const files = await fs.readdir(categoryPath)
+  const files = await fs.promises.readdir(categoryPath)
   const mdxFiles = files.filter(file => file.endsWith('.mdx'))
   
   // מיון הקבצים לפי תאריך
   const articles = await Promise.all(
     mdxFiles.map(async (file) => {
-      const source = await fs.readFile(path.join(categoryPath, file), 'utf8')
+      const source = await fs.promises.readFile(path.join(categoryPath, file), 'utf8')
       const { data } = matter(source)
       return {
         slug: file.replace('.mdx', ''),
@@ -52,7 +52,7 @@ export default async function ArticlePage() {
   
   // קריאת קובץ ה-MDX
   const articlePath = path.join(process.cwd(), 'app/blog', category, `${currentSlug}.mdx`)
-  const source = await fs.readFile(articlePath, 'utf8')
+  const source = await fs.promises.readFile(articlePath, 'utf8')
   
   // חילוץ ה-frontmatter והתוכן
   const { data, content } = matter(source)
@@ -68,16 +68,21 @@ export default async function ArticlePage() {
     },
   })
 
+  const navigation = {
+    prev: prev ? { slug: prev.slug, title: prev.title } : undefined,
+    next: next ? { slug: next.slug, title: next.title } : undefined
+  }
+
   return (
     <DarkGradientLayout
       title={frontmatter.title}
       subtitle={frontmatter.description}
       description="מאמרים מקצועיים בתחום האינסטלציה והשיפוצים"
     >
-      <MDXArticle 
+      <MDXArticleWrapper 
         source={mdxSource} 
         frontmatter={frontmatter}
-        navigation={{ prev, next }}
+        navigation={navigation}
       />
     </DarkGradientLayout>
   )

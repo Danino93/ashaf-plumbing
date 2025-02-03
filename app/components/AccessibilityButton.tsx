@@ -3,6 +3,14 @@
 import { useState, useEffect } from 'react';
 import { FaUniversalAccess, FaTextHeight, FaAdjust, FaStop, FaMousePointer, FaLink, FaFont, FaAlignRight, FaCrosshairs, FaKeyboard, FaTimes, FaVolumeUp, FaClosedCaptioning, FaEye, FaUndo } from 'react-icons/fa';
 
+interface AccessibilityOptionProps {
+  title: string;
+  icon: React.ComponentType<{ className?: string }>;
+  isActive: boolean;
+  onClick: ((action: 'increase' | 'decrease') => void) | (() => void);
+  isDouble?: boolean;
+}
+
 const AccessibilityButton = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [fontSize, setFontSize] = useState(1);
@@ -130,21 +138,27 @@ const AccessibilityButton = () => {
     );
   };
 
-  const AccessibilityOption = ({ title, icon: Icon, isActive, onClick, isDouble = false }) => (
+  const AccessibilityOption: React.FC<AccessibilityOptionProps> = ({ title, icon: Icon, isActive, onClick, isDouble = false }) => (
     <div className={`bg-gray-800/50 backdrop-blur-lg rounded-lg p-2 transition-all duration-300 hover:bg-gray-700/60 ${isActive ? 'ring-2 ring-blue-500 shadow-lg shadow-blue-500/20' : ''} ${isDouble ? 'col-span-2' : ''}`}>
       <div className="flex flex-col items-center space-y-2">
         <span className="text-xs font-medium text-gray-300">{title}</span>
         {isDouble ? (
           <div className="flex gap-2">
             <button
-              onClick={() => onClick('decrease')}
+              onClick={(e) => {
+                e.preventDefault();
+                (onClick as (action: 'increase' | 'decrease') => void)('decrease');
+              }}
               className="bg-gray-700/70 hover:bg-gray-600/70 p-2 rounded-lg transition-all duration-300 hover:scale-105"
               aria-label={`הקטן ${title}`}
             >
               <Icon className="w-4 h-4 transform rotate-180" />
             </button>
             <button
-              onClick={() => onClick('increase')}
+              onClick={(e) => {
+                e.preventDefault();
+                (onClick as (action: 'increase' | 'decrease') => void)('increase');
+              }}
               className="bg-gray-700/70 hover:bg-gray-600/70 p-2 rounded-lg transition-all duration-300 hover:scale-105"
               aria-label={`הגדל ${title}`}
             >
@@ -153,7 +167,10 @@ const AccessibilityButton = () => {
           </div>
         ) : (
           <button
-            onClick={onClick}
+            onClick={(e) => {
+              e.preventDefault();
+              (onClick as () => void)();
+            }}
             className={`w-full bg-gray-700/70 hover:bg-gray-600/70 p-2 rounded-lg transition-all duration-300 hover:scale-105 ${
               isActive ? 'bg-blue-600/70 hover:bg-blue-500/70' : ''
             }`}

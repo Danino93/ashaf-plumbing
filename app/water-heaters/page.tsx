@@ -2,86 +2,64 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function WaterHeatersPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "water-heaters",
+    name: "דודי שמש בחיפה והקריות",
+    description: "שירות מקצועי להתקנה, תיקון ותחזוקה של דודי שמש בחיפה והקריות. מומחים בהתקנת דודי שמש, החלפת גופי חימום, תיקון נזילות ושירות 24/7.",
+    shortDescription: "התקנה, תיקון ותחזוקה של דודי שמש. צוות מקצועי, אחריות מלאה ושירות 24/7",
+    priceRange: "₪₪₪",
+    features: [
+      "מקצועיות ללא פשרות",
+      "שירות אמין ומהיר",
+      "אחריות מלאה",
+      "זמינות 24/7"
+    ],
+    benefits: [
+      "חיסכון של עד 80% בהוצאות החשמל",
+      "שימוש באנרגיה מתחדשת",
+      "אחריות יצרן מלאה",
+      "התקנה מקצועית ובטוחה"
+    ],
+    images: [
+      {
+        url: "/images/solar-heater-hero.jpg",
+        alt: "התקנת דוד שמש מקצועית",
+        width: 1920,
+        height: 1080
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "דודי שמש בחיפה והקריות | התקנה ותיקון דודי שמש | אשף האינסטלציה",
-    description: "שירות מקצועי להתקנה, תיקון ותחזוקה של דודי שמש בחיפה והקריות. מומחים בהתקנת דודי שמש, החלפת גופי חימום, תיקון נזילות ושירות 24/7. ☎ 052-4516082",
+    description: serviceInfo.description,
     keywords: ["דוד שמש", "התקנת דוד שמש", "תיקון דוד שמש", "החלפת דוד שמש", "שירות דודי שמש", "דוד שמש חיפה", "דוד שמש קריות", "התקנת קולטי שמש", "תיקון נזילות בדוד שמש", "החלפת גוף חימום לדוד"],
     openGraph: {
       title: "שירות דודי שמש מקצועי בחיפה והקריות | אשף האינסטלציה",
-      description: "התקנה, תיקון ותחזוקה של דודי שמש. צוות מקצועי, אחריות מלאה ושירות 24/7",
+      description: serviceInfo.shortDescription || serviceInfo.description,
       url: "https://ashaf-d.com/water-heaters",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "שירות דודי שמש בחיפה והקריות",
-    description: "שירות מקצועי להתקנה, תיקון ותחזוקה של דודי שמש. כולל התקנת דודי שמש חדשים, תיקון נזילות, החלפת חלקים ושירות חירום 24/7",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
+      siteName: "אשף האינסטלציה",
+      images: serviceInfo.images
     },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.wikipedia.org/wiki/Haifa"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.wikipedia.org/wiki/Krayot"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי דודי שמש",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת דודי שמש",
-            description: "התקנה מקצועית של דודי שמש כולל אחריות"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון דודי שמש",
-            description: "תיקון מהיר ומקצועי של כל סוגי התקלות"
-          }
-        }
-      ]
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "שירות דודי שמש מקצועי",
     subtitle: "התקנה ותיקון דודי שמש",
     description: "צוות מומחים מקצועי עם ניסיון של שנים בהתקנה, תיקון ותחזוקה של דודי שמש. שירות 24/7, אחריות מלאה ומחירים הוגנים.",
     mainImage: {
-      src: "/images/solar-heater-hero.jpg",
-      alt: "התקנת דוד שמש מקצועית"
+      src: serviceInfo.images[0].url,
+      alt: serviceInfo.images[0].alt
     },
     breadcrumbs: [
       { label: "דף הבית", href: "/" },
@@ -90,7 +68,7 @@ export default function WaterHeatersPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לדודי שמש",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה בכל סוגי דודי השמש, עם ידע נרחב וניסיון רב בתחום",
@@ -98,41 +76,12 @@ export default function WaterHeatersPage() {
       src: "/images/expert-plumber.jpg",
       alt: "צוות מומחה דודי שמש"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "⭐"
-      },
-      {
-        value: "1000+",
-        label: "התקנות מוצלחות",
-        icon: "🏆"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "🕒"
-      }
-    ],
-    features: [
-      {
-        title: "מקצועיות ללא פשרות",
-        description: "צוות מוסמך עם הכשרה מקיפה בכל סוגי דודי השמש"
-      },
-      {
-        title: "שירות אמין ומהיר",
-        description: "זמני תגובה מהירים ועמידה בלוחות זמנים"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל עבודה ומחויבות לשביעות רצון מלאה"
-      }
-    ]
+    features: serviceInfo.features,
+    benefits: serviceInfo.benefits
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "about", label: "אודות השירות", href: "#about" },
     { id: "buying-guide", label: "מדריך בחירה", href: "#buying-guide" },
     { id: "energy-savings", label: "חיסכון באנרגיה", href: "#energy-savings" },
@@ -151,7 +100,7 @@ export default function WaterHeatersPage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "שירות דודי שמש מקצועי בחיפה והקריות",
     subtitle: "התקנה, תיקון ותחזוקה",
     description: "אנחנו מספקים שירות מקיף לדודי שמש, כולל התקנה, תיקון, תחזוקה והחלפה. הצוות המקצועי שלנו מביא איתו ניסיון של שנים בתחום, עם דגש על איכות השירות ושביעות רצון הלקוח."
@@ -160,7 +109,6 @@ export default function WaterHeatersPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

@@ -1,10 +1,9 @@
-"use client";
+'use client'
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
-import Head from "next/head";
 import CountUp from "react-countup";
 import ProfessionalDictionary from "../components/milon";
 import { MapContainer, TileLayer, Marker, Popup, Circle } from 'react-leaflet';
@@ -34,15 +33,7 @@ const aboutSchema = {
 };
 
 // Fix for default marker icon in Next.js
-const markerIcon = new Icon({
-  iconUrl: '/images/marker-icon.png',
-  iconRetinaUrl: '/images/marker-icon-2x.png',
-  shadowUrl: '/images/marker-shadow.png',
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41]
-});
+let markerIcon: any;
 
 // Service areas data
 const serviceAreas = [
@@ -72,7 +63,7 @@ const serviceAreas = [
 export default function About() {
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Scroll Handler
+  // Scroll Handler with safety check for window
   useEffect(() => {
     let timeoutId: NodeJS.Timeout;
     const handleScroll = () => {
@@ -93,17 +84,23 @@ export default function About() {
     };
   }, []);
 
+  // Initialize markerIcon in useEffect
+  useEffect(() => {
+    import('leaflet').then(L => {
+      markerIcon = new L.Icon({
+        iconUrl: '/images/marker-icon.png',
+        iconRetinaUrl: '/images/marker-icon-2x.png',
+        shadowUrl: '/images/marker-shadow.png',
+        iconSize: [25, 41],
+        iconAnchor: [12, 41],
+        popupAnchor: [1, -34],
+        shadowSize: [41, 41]
+      });
+    });
+  }, []);
+
   return (
     <>
-      <Head>
-        <title>קצת עלינו - אשף האינסטלציה</title>
-        <meta
-          name="description"
-          content="הכירו את הצוות המקצועי של אשף האינסטלציה - המומחים שלכם לכל בעיות האינסטלציה"
-        />
-        <script type="application/ld+json">{JSON.stringify(aboutSchema)}</script>
-      </Head>
-
       <DarkGradientLayout
         title="המומחים שלכם לכל בעיות האינסטלציה"
         subtitle="ברוכים הבאים לאשף האינסטלציה"
@@ -433,7 +430,7 @@ export default function About() {
               className="max-w-4xl mx-auto text-center"
             >
               <h2 className="text-4xl font-bold mb-6 text-blue-100">
-                מוכנים להתחיל? צרו איתנו קשר
+                מוכנים להתחיל? צור קשר
               </h2>
               <p className="text-xl text-gray-300 mb-8">
                 אנחנו כאן בשבילכם 24/7 לכל שאלה או בעיה

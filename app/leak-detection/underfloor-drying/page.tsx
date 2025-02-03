@@ -3,6 +3,8 @@
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function UnderfloorDryingPage() {
   // SEO Configuration
@@ -10,41 +12,80 @@ export default function UnderfloorDryingPage() {
     title: 'ייבוש תת רצפתי מקצועי | ייבוש רטיבות מתחת לריצוף | אשף האינסטלציה',
     description: 'שירות מקצועי לייבוש תת רצפתי ✓ טיפול בנזקי רטיבות מתחת לריצוף ✓ טכנולוגיה מתקדמת ✓ 20 שנות ניסיון ✓ אחריות מלאה ✓ הגעה תוך 30 דקות',
     keywords: 'ייבוש תת רצפתי, ייבוש רטיבות מתחת לריצוף, טיפול ברטיבות תת רצפתית, ייבוש מקצועי, ייבוש נזקי מים',
-    ogTitle: 'ייבוש תת רצפתי מקצועי | מומחים לטיפול ברטיבות מתחת לריצוף',
-    ogDescription: 'שירות מקצועי לייבוש תת רצפתי עם טכנולוגיה מתקדמת. מומחים בטיפול בנזקי רטיבות מתחת לריצוף. הגעה מהירה, מחירים הוגנים ותוצאות מובטחות.',
-    ogImage: '/images/underfloor-drying.jpg',
-    ogUrl: 'https://ashaf-d.com/leak-detection/underfloor-drying'
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/underfloor-drying',
+    openGraph: {
+
+      title: 'ייבוש תת רצפתי מקצועי | מומחים לטיפול ברטיבות מתחת לריצוף',
+      url: 'https://ashaf-d.com/leak-detection/underfloor-drying',
+      description: 'שירות מקצועי לייבוש תת רצפתי עם טכנולוגיה מתקדמת. מומחים בטיפול בנזקי רטיבות מתחת לריצוף. הגעה מהירה, מחירים הוגנים ותוצאות מובטחות.',
+
+      image: 'https://ashaf-d.com/images/underfloor-drying.jpg'
+    }
   };
 
-  // Schema.org Data
-  const schemaData = {
+
+  // Service Info
+  const serviceInfo = {
+    id: 'underfloor-drying',
     name: 'ייבוש תת רצפתי מקצועי',
     description: 'שירות מקצועי לייבוש תת רצפתי וטיפול בנזקי רטיבות מתחת לריצוף. שימוש בטכנולוגיה מתקדמת ומומחיות של 20+ שנות ניסיון.',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'IL'
+    shortDescription: 'ייבוש מקצועי של רטיבות מתחת לריצוף',
+    features: [
+      'ייבוש מהיר ויעיל',
+      'טיפול ללא הרס',
+      'מניעת נזקים עתידיים',
+      'ציוד מתקדם'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'שמירה על הריצוף הקיים',
+      'מניעת עובש ופטריות',
+      'תוצאות מהירות'
+    ],
+    equipment: [
+      'מערכת Drymatic',
+      'חיישני לחות מתקדמים',
+      'מערכות ייבוש תעשייתיות'
+    ],
+    images: [
+      {
+        url: 'https://ashaf-insta.co.il/images/underfloor-drying.jpg',
+        alt: 'ייבוש תת רצפתי מקצועי',
+        width: 1200,
+        height: 800
       }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  // City Info
+  const cityInfo = {
+    id: 'haifa',
+    name: 'חיפה והצפון',
+    nameInEnglish: 'Haifa and the North',
+    region: 'צפון',
+    description: 'שירות ייבוש תת רצפתי מקצועי בחיפה והסביבה, כולל הקריות, עכו, והגליל המערבי',
+    coordinates: {
+      lat: 32.794044,
+      lng: 34.989571
     },
-    areaServed: 'חיפה והצפון',
-    offers: [
-      {
-        name: 'ייבוש תת רצפתי',
-        description: 'טיפול מקצועי בנזקי רטיבות מתחת לריצוף באמצעות מערכות ייבוש מתקדמות'
-      },
-      {
-        name: 'איתור נזילות תת רצפתי',
-        description: 'איתור מדויק של מקור הרטיבות מתחת לריצוף ללא הרס'
-      }
+    neighborhoods: [
+      'הדר',
+      'כרמל',
+      'נווה שאנן',
+      'קריית חיים',
+      'קריית ים'
+    ],
+    nearbyAreas: [
+      'קריות',
+      'עכו',
+      'טירת הכרמל',
+      'נשר'
     ]
   };
 
-  // Hero Section Data
-  const heroData = {
+  // Main Title Data
+  const mainTitleData = {
     title: 'ייבוש תת רצפתי מקצועי',
     subtitle: 'פתרון מקיף לבעיות רטיבות מתחת לריצוף',
     description: 'שירות מקצועי לייבוש תת רצפתי עם טכנולוגיה מתקדמת וניסיון של 20+ שנים. אנחנו מתמחים בטיפול בנזקי רטיבות מתחת לריצוף, עם הגעה מהירה ותוצאות מובטחות.',
@@ -68,32 +109,15 @@ export default function UnderfloorDryingPage() {
       src: '/images/underfloor-drying-expert.jpg',
       alt: 'מומחה ייבוש תת רצפתי'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'הצלחה בייבוש',
-        icon: '📊'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות',
-        icon: '⏰'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      }
-    ],
     features: [
-      {
-        title: 'ייבוש מהיר ויעיל',
-        description: 'שימוש בטכנולוגיה מתקדמת לייבוש מהיר'
-      },
-      {
-        title: 'ללא הרס הריצוף',
-        description: 'טיפול בבעיה ללא צורך בפירוק הריצוף'
-      }
+      'ייבוש מהיר ויעיל',
+      'שימוש בטכנולוגיה מתקדמת',
+      'צוות מקצועי ומנוסה'
+    ],
+    benefits: [
+      'חיסכון בעלויות',
+      'שמירה על הרכוש',
+      'מניעת נזקים עתידיים'
     ]
   };
 
@@ -114,8 +138,8 @@ export default function UnderfloorDryingPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
-      heroData={heroData}
+      mainTitleData={mainTitleData}
+      heroData={mainTitleData}
       expertData={expertData}
       navigationData={navigationData}
     >

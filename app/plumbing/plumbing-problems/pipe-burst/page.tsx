@@ -4,68 +4,65 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function PipeBurstPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "pipe-burst",
+    name: "תיקון פיצוץ בצינור",
+    description: "שירות חירום מקצועי לתיקון פיצוץ בצינור 24/7. צוות מומחים מיומן, הגעה מהירה, ומחירים הוגנים.",
+    shortDescription: "שירות חירום 24/7 לתיקון פיצוץ בצינור",
+    features: [
+      "איתור מדויק של הפיצוץ",
+      "תיקון מקצועי ומהיר",
+      "שימוש בציוד מתקדם",
+      "אחריות מלאה על העבודה"
+    ],
+    benefits: [
+      "הגעה תוך 30 דקות",
+      "מניעת נזקי מים נוספים",
+      "חיסכון בעלויות ארוכות טווח",
+      "שקט נפשי מלא"
+    ],
+    priceRange: "₪₪₪",
+    images: [
+      {
+        url: "/images/pipe-burst-emergency.jpg",
+        alt: "תיקון פיצוץ בצינור",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "פיצוץ בצינור | שירות תיקון מקצועי 24/7 | אשף האינסטלציה",
     description: "שירות חירום 24/7 לתיקון פיצוץ בצינור. מומחים בטיפול בפיצוצי צנרת, איתור נזילות ותיקון מיידי. הגעה תוך 30 דקות בכל אזור חיפה והקריות. התקשרו עכשיו!",
     keywords: ["פיצוץ בצינור", "תיקון פיצוץ בצינור", "נזילת מים", "תיקון צנרת", "אינסטלטור מקצועי", "שירות 24/7", "תיקון נזילות", "החלפת צנרת"],
-    ogTitle: "✅ פיצוץ בצינור - שירות חירום מקצועי 24/7",
-    ogUrl: "https://ashaf-d.com/plumbing/plumbing-problems/pipe-burst",
-    ogDescription: "שירות מקצועי לתיקון פיצוץ בצינור עם אחריות מלאה. צוות מומחים מיומן, הגעה מהירה, ומחירים הוגנים. התקשרו עכשיו לפתרון מיידי!",
-    ogImage: "/images/pipe-burst-emergency.jpg",
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "תיקון פיצוץ בצינור - אשף האינסטלציה",
-    description: "שירות חירום מקצועי לתיקון פיצוץ בצינור 24/7. צוות מומחים מיומן, הגעה מהירה, ומחירים הוגנים.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.google.com/maps/place/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.google.com/maps/place/קריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי תיקון פיצוץ בצינור",
-      itemListElement: [
+    openGraph: {
+      title: "✅ פיצוץ בצינור - שירות חירום מקצועי 24/7",
+      description: "שירות מקצועי לתיקון פיצוץ בצינור עם אחריות מלאה. צוות מומחים מיומן, הגעה מהירה, ומחירים הוגנים. התקשרו עכשיו לפתרון מיידי!",
+      url: "https://ashaf-d.com/plumbing/plumbing-problems/pipe-burst",
+      type: "website",
+      locale: "he_IL",
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון פיצוץ בצינור חירום",
-            description: "שירות חירום 24/7 לתיקון פיצוץ בצינור עם הגעה מהירה"
-          }
+          url: "/images/pipe-burst-emergency.jpg",
+          width: 800,
+          height: 600,
+          alt: "תיקון פיצוץ בצינור"
         }
       ]
-    }
-  };
+    },
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "תיקון פיצוץ בצינור",
     subtitle: "שירות חירום 24/7",
     description: "צוות המומחים שלנו מגיע תוך 30 דקות לתיקון מקצועי של פיצוץ בצינור. עם ציוד מתקדם ושנים של ניסיון, אנחנו מבטיחים פתרון מהיר ואיכותי.",
@@ -82,7 +79,7 @@ export default function PipeBurstPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לתיקון פיצוץ בצינור",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מצויד בטכנולוגיה המתקדמת ביותר לאיתור ותיקון פיצוצי צנרת",
@@ -90,41 +87,22 @@ export default function PipeBurstPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מתקן פיצוץ בצינור"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "👥"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "⚡"
-      }
-    ],
     features: [
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בטכנולוגיה חדישה לאיתור ותיקון פיצוצים"
-      },
-      {
-        title: "צוות מקצועי",
-        description: "אינסטלטורים מוסמכים עם ניסיון רב בתיקון פיצוצי צנרת"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל עבודה שאנחנו מבצעים"
-      }
+      "איתור מדויק של הפיצוץ",
+      "שימוש בטכנולוגיה מתקדמת",
+      "צוות מקצועי ומיומן",
+      "זמינות 24/7"
+    ],
+    benefits: [
+      "הגעה תוך 30 דקות",
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים",
+      "שירות אדיב ומקצועי"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "symptoms", label: "סימנים לפיצוץ", href: "#symptoms" },
     { id: "solutions", label: "פתרונות מקצועיים", href: "#solutions" },
     { id: "emergency", label: "שירות חירום", href: "#emergency" },
@@ -134,11 +112,11 @@ export default function PipeBurstPage() {
     { id: "myths", label: "מיתוסים נפוצים", href: "#myths" },
     { id: "emergency-guide", label: "מדריך חירום", href: "#emergency-guide" },
     { id: "regulations", label: "תקנים ותקנות", href: "#regulations" },
-    { id: "insurance", label: "מדריך ביטוח", href: "#insurance" },
+    { id: "insurance", label: "מדריך ביטוח", href: "#insurance" }
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "שירות מקצועי לתיקון פיצוץ בצינור",
     subtitle: "פתרון מהיר ואמין",
     description: "אנחנו מספקים שירות מקצועי לתיקון פיצוץ בצינור 24/7. צוות המומחים שלנו מגיע אליכם תוך 30 דקות עם כל הציוד הנדרש לפתרון מהיר ויעיל."
@@ -174,7 +152,6 @@ export default function PipeBurstPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

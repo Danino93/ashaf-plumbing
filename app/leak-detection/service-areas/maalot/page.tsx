@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // הוספת אובייקט האנימציות
 const fadeInUp = {
@@ -32,91 +34,83 @@ const scaleIn = {
 };
 
 export default function MaalotLeakDetectionPage() {
-  // SEO Data
-  const seoData = {
-    title: 'איתור נזילות במעלות תרשיחא | שירות מקצועי 24/7 | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
-    keywords: 'איתור נזילות מעלות, איתור נזילות במעלות תרשיחא, מאתר נזילות במעלות, בדיקת נזילות מעלות, איתור נזילות בקירות מעלות, מצלמה תרמית מעלות',
-    ogTitle: 'איתור נזילות במעלות תרשיחא | מצלמה תרמית | אשף האינסטלציה',
-    ogDescription: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית. הגעה מהירה 24/7 לכל אזור מעלות והסביבה.',
-    ogImage: '/images/leak-detection-maalot.jpg'
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם.',
+    shortDescription: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא עם מצלמה תרמית וציוד מתקדם',
+    features: [
+      'מצלמה תרמית FLIR מתקדמת',
+      'ציוד מתקדם לאיתור נזילות',
+      'צוות מקצועי ומיומן',
+      'שירות 24/7',
+      'הגעה מהירה תוך 30 דקות'
+    ],
+    benefits: [
+      'איתור מדויק של נזילות',
+      'מניעת נזקי רטיבות',
+      'חיסכון בעלויות תיקון',
+      'שירות מקצועי ואמין',
+      'אחריות על העבודה'
+    ],
+    images: [
+      {
+        url: '/images/leak-detection-maalot.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות במעלות תרשיחא'
+      }
+    ],
+    priceRange: '₪₪₪'
   };
 
-  // Schema.org Data
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'אשף האינסטלציה - איתור נזילות במעלות תרשיחא',
-    description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא והסביבה. מומחים באיתור נזילות בקירות ומתחת לריצוף באמצעות מצלמה תרמית.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/maalot',
-    telephone: '052-4516082',
-    priceRange: '₪₪₪',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'מעלות תרשיחא',
-      addressLocality: 'מעלות תרשיחא',
-      addressRegion: 'צפון',
-      postalCode: '2012800',
-      addressCountry: 'IL'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
+  const cityInfo: CityInfo = {
+    id: 'maalot',
+    name: 'מעלות תרשיחא',
+    nameInEnglish: 'Maalot-Tarshiha',
+    region: 'צפון',
+    description: 'מעלות-תרשיחא היא עיר בגליל המערבי, המשלבת אוכלוסייה יהודית וערבית. העיר מאופיינת בבנייה מודרנית ותשתיות מתקדמות.',
+    coordinates: {
       latitude: 33.0167,
       longitude: 35.2833
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'מעלות תרשיחא',
-      sameAs: 'https://he.wikipedia.org/wiki/מעלות-תרשיחא'
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '00:00',
-      closes: '23:59'
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'שירותי איתור נזילות במעלות',
-      itemListElement: [
+    }
+  };
+
+  const seoData = {
+    title: 'איתור נזילות במעלות תרשיחא | שירות מקצועי 24/7 | אשף האינסטלציה',
+    description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא והסביבה ✓ מומחים באיתור נזילות בקירות ומתחת לריצוף ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
+    keywords: [
+      'איתור נזילות במעלות',
+      'איתור נזילות במעלות תרשיחא',
+      'איתור נזילה במעלות',
+      'מאתר נזילות במעלות',
+      'חברה לאיתור נזילות במעלות',
+      'בדיקת נזילות במעלות',
+      'איתור נזילות בקירות מעלות',
+      'איתור נזילות מתחת לריצוף מעלות',
+      'מצלמה תרמית מעלות'
+    ],
+    openGraph: {
+      title: 'איתור נזילות במעלות תרשיחא | שירות מקצועי 24/7',
+      description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה 24/7.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/maalot',
+      images: [
         {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות במצלמה תרמית במעלות',
-            description: 'איתור מדויק של נזילות במעלות באמצעות מצלמה תרמית FLIR מתקדמת'
-          }
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'איתור נזילות מתחת לריצוף במעלות',
-            description: 'איתור נזילות תת רצפתיות במעלות ללא הרס'
-          }
+          url: '/images/leak-detection-maalot.jpg',
+          alt: 'איתור נזילות במעלות תרשיחא'
         }
       ]
     },
-    review: {
-      '@type': 'Review',
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: '5',
-        bestRating: '5'
-      },
-      author: {
-        '@type': 'Person',
-        name: 'דני כהן'
-      },
-      reviewBody: 'שירות מעולה ומקצועי. הגיעו תוך חצי שעה ואיתרו את הנזילה במהירות. ממליץ בחום!'
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/maalot'
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '89',
-      bestRating: '5',
-      worstRating: '1'
-    }
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות מקצועי במעלות תרשיחא',
+    subtitle: 'המומחים לאיתור נזילה במעלות',
+    description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
   };
 
   // Hero Section Data
@@ -157,32 +151,17 @@ export default function MaalotLeakDetectionPage() {
       src: '/images/leak-detection-expert-maalot.jpg',
       alt: 'צוות איתור נזילות במעלות תרשיחא'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'דיוק באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות הגעה למעלות',
-        icon: '⚡'
-      },
-      {
-        value: '24/7',
-        label: 'זמינות במעלות',
-        icon: '🕒'
-      }
-    ],
     features: [
-      {
-        title: 'מצלמה תרמית מתקדמת',
-        description: 'איתור מדויק של נזילות סמעלות'
-      },
-      {
-        title: 'צוות מקצועי',
-        description: 'מומחים עם ניסיון רב באזור מעלות'
-      }
+      'מצלמה תרמית מתקדמת לאיתור מדויק',
+      'צוות מקצועי עם ניסיון רב',
+      'ציוד אלקטרוני חדיש',
+      'שירות 24/7 בכל מעלות'
+    ],
+    benefits: [
+      'איתור נזילות ללא הרס',
+      'חיסכון בזמן ובעלויות',
+      'מניעת נזקים עתידיים',
+      'אחריות על העבודה'
     ]
   };
 
@@ -248,10 +227,10 @@ export default function MaalotLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {/* Main Content */}
       <div className="space-y-16">

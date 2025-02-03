@@ -3,6 +3,8 @@
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -27,6 +29,36 @@ const scaleIn = {
 };
 
 export default function ToiletInstallationPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "toilet-installation",
+    name: "התקנת אסלה",
+    description: "שירות מקצועי להתקנת אסלות מכל הסוגים, כולל אסלות תלויות, מונובלוק ומיכל סמוי. זמינות 24/7, אחריות מלאה ומחירים הוגנים.",
+    shortDescription: "התקנה מקצועית של כל סוגי האסלות",
+    features: [
+      "התקנת אסלה תלויה",
+      "התקנת אסלת מונובלוק",
+      "התקנת מיכל סמוי",
+      "החלפת אסלה ישנה",
+      "תיקון נזילות"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "אחריות מלאה",
+      "מחירים הוגנים"
+    ],
+    priceRange: "₪₪",
+    images: [
+      {
+        url: "/images/toilet-installation-hero.jpg",
+        alt: "התקנת אסלה מקצועית",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "התקנת אסלה מקצועית | שירות 24/7 | אשף האינסטלציה",
@@ -38,74 +70,21 @@ export default function ToiletInstallationPage() {
       url: "https://ashaf-d.com/plumbing/toilet",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "התקנת אסלה מקצועית",
-    description: "שירות התקנת אסלות מקצועי הכולל התקנת כל סוגי האסלות, החלפת אסלות ישנות, תיקון נזילות ומתן פתרונות מותאמים אישית.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://he.wikipedia.org/wiki/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://he.wikipedia.org/wiki/הקריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי התקנת אסלות",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת אסלה תלויה",
-            description: "התקנה מקצועית של אסלות תלויות כולל מיכל סמוי"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת אסלת מונובלוק",
-            description: "התקנה והחלפה של אסלות מונובלוק"
-          }
+          url: "/images/toilet-installation-hero.jpg",
+          width: 800,
+          height: 600,
+          alt: "התקנת אסלה מקצועית"
         }
       ]
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "180",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "התקנת אסלה מקצועית",
     subtitle: "שירות מקצועי 24/7",
     description: "צוות המומחים שלנו מתמחה בהתקנת כל סוגי האסלות, עם דגש על איכות, מקצועיות ושירות מעולה. אנחנו מגיעים אליכם תוך 30 דקות עם כל הציוד הנדרש.",
@@ -121,7 +100,7 @@ export default function ToiletInstallationPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים להתקנת אסלות",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו עבר הכשרה מקיפה בהתקנת כל סוגי האסלות. אנחנו מביאים איתנו ניסיון של שנים בענף.",
@@ -129,36 +108,15 @@ export default function ToiletInstallationPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מתקין אסלה"
     },
-    stats: [
-      {
-        value: "1000+",
-        label: "התקנות מוצלחות",
-        icon: "🏆"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות מקצועית",
-        description: "צוות מיומן עם ניסיון רב בהתקנת כל סוגי האסלות"
-      },
-      {
-        title: "שירות מהיר",
-        description: "הגעה מהירה לכל מקום עם כל הציוד הנדרש"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל עבודה שאנחנו מבצעים"
-      }
+      "מומחיות בהתקנת כל סוגי האסלות",
+      "שימוש בציוד מתקדם",
+      "עבודה מקצועית ונקייה"
+    ],
+    benefits: [
+      "אחריות מלאה על העבודה",
+      "מחירים הוגנים",
+      "שירות אדיב ומקצועי"
     ]
   };
 
@@ -187,7 +145,6 @@ export default function ToiletInstallationPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

@@ -4,175 +4,149 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
 
 export default function SinkBlockagePage() {
-  // SEO Data
-  const seoData = {
-    title: "פתיחת סתימה בכיור | שירות מקצועי 24/7 | אשף האינסטלציה",
-    description: "שירות מקצועי לפתיחת סתימות בכיור במטבח ובאמבטיה. זמינות 24/7, הגעה תוך 30 דקות, מחירים הוגנים ואחריות מלאה. צוות מקצועי ומיומן עם ניסיון רב בפתיחת סתימות.",
-    keywords: ["פתיחת סתימה בכיור", "פתיחת סתימות", "שחרור סתימה בכיור", "אינסטלטור מקצועי", "פתיחת סתימה במטבח", "שירותי אינסטלציה", "סתימה בכיור המטבח", "פתיחת סתימות בכיור אמבטיה"],
-    openGraph: {
-      title: "פתיחת סתימה בכיור | שירות מקצועי ומהיר",
-      description: "שירות מקצועי לפתיחת סתימות בכיור. זמינות 24/7, הגעה מהירה, מחירים הוגנים ואחריות מלאה על העבודה.",
-      url: "https://ashaf-d.com/plumbing/blockages/sink",
-      type: "website",
-      locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "פתיחת סתימה בכיור - אשף האינסטלציה",
-    description: "שירות מקצועי לפתיחת סתימות בכיור במטבח ובאמבטיה. זמינות 24/7, הגעה תוך 30 דקות, מחירים הוגנים ואחריות מלאה.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
+  const serviceInfo = {
+    id: 'sink-blockage',
+    name: 'פתיחת סתימה בכיור',
+    description: 'שירות מקצועי לפתיחת סתימות בכיור במטבח ובאמבטיה. זמינות 24/7, הגעה תוך 30 דקות, מחירים הוגנים ואחריות מלאה. צוות מקצועי ומיומן עם ניסיון רב בפתיחת סתימות.',
+    shortDescription: 'שירות מקצועי לפתיחת סתימות בכיור עם הגעה תוך 30 דקות',
+    features: [
+      'ציוד מקצועי ומתקדם',
+      'צוות מיומן ומקצועי',
+      'הגעה תוך 30 דקות',
+      'שירות 24/7'
+    ],
+    benefits: [
+      'פתרון מהיר ויעיל',
+      'עבודה נקייה ומקצועית',
+      'אחריות מלאה',
+      'מחירים הוגנים'
+    ],
+    priceRange: {
+      min: 200,
+      max: 800
     },
-    areaServed: [
+    images: [
       {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.wikipedia.org/wiki/Haifa"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.wikipedia.org/wiki/Krayot"
+        url: '/images/sink-blockage-1.jpg',
+        width: 800,
+        height: 600,
+        alt: 'פתיחת סתימה בכיור'
       }
     ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי פתיחת סתימות בכיור",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "פתיחת סתימה בכיור מטבח",
-            description: "שירות מקצועי לפתיחת סתימות בכיור המטבח כולל ניקוי יסודי של הצנרת"
+    equipment: [
+      'קפיץ מקצועי',
+      'מכשיר לחץ מים',
+      'מצלמת צנרת',
+      'חומרים מקצועיים'
+    ],
+    relatedServices: [
+      'shower-blockage',
+      'toilet-blockage',
+      'bath-blockage'
+    ]
+  };
+
+  const cityInfo = {
+    id: 'haifa',
+    name: 'חיפה',
+    nameInEnglish: 'Haifa',
+    description: 'שירות פתיחת סתימות בכיור בחיפה והסביבה',
+    coordinates: {
+      lat: 32.794044,
+      lng: 34.989571
+    },
+    neighborhoods: [
+      'הדר',
+      'כרמל',
+      'נווה שאנן',
+      'קריית חיים',
+      'קריית שמואל'
+    ]
+  };
+
+  const pageData = {
+    seoData: {
+      title: "פתיחת סתימה בכיור | שירות מקצועי 24/7 | אשף האינסטלציה",
+      description: "שירות מקצועי לפתיחת סתימות בכיור במטבח ובאמבטיה. זמינות 24/7, הגעה תוך 30 דקות, מחירים הוגנים ואחריות מלאה. צוות מקצועי ומיומן עם ניסיון רב בפתיחת סתימות.",
+      keywords: ["פתיחת סתימה בכיור", "פתיחת סתימות", "שחרור סתימה בכיור", "אינסטלטור מקצועי", "פתיחת סתימה במטבח", "שירותי אינסטלציה", "סתימה בכיור המטבח", "פתיחת סתימות בכיור אמבטיה"],
+      openGraph: {
+        title: "פתיחת סתימה בכיור | שירות מקצועי ומהיר",
+        description: "שירות מקצועי לפתיחת סתימות בכיור. זמינות 24/7, הגעה מהירה, מחירים הוגנים ואחריות מלאה על העבודה.",
+        url: "https://ashaf-d.com/plumbing/blockages/sink",
+        type: "website",
+        locale: "he_IL",
+        siteName: "אשף האינסטלציה",
+        images: [
+          {
+            url: "/images/sink-blockage-hero.jpg",
+            width: 1200,
+            height: 630,
+            alt: "פתיחת סתימה בכיור"
           }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "פתיחת סתימה בכיור אמבטיה",
-            description: "טיפול מקצועי בסתימות בכיור האמבטיה וניקוי מערכת הניקוז"
-          }
-        }
+        ]
+      }
+    },
+    heroData: {
+      title: "פתיחת סתימה בכיור",
+      subtitle: "שירות מקצועי 24/7",
+      description: "צוות מקצועי ומיומן עם ניסיון של שנים בפתיחת סתימות. הגעה מהירה, מחירים הוגנים ואחריות מלאה על העבודה.",
+      mainImage: {
+        src: "/images/sink-blockage.jpg",
+        alt: "פתיחת סתימה בכיור על ידי אינסטלטור מקצועי"
+      },
+      breadcrumbs: [
+        { label: "דף הבית", href: "/" },
+        { label: "שירותי אינסטלציה", href: "/plumbing" },
+        { label: "פתיחת סתימות", href: "/plumbing/blockages" },
+        { label: "פתיחת סתימה בכיור", href: "/plumbing/blockages/sink" }
       ]
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "180",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
-
-  // Hero Section Data
-  const heroData = {
-    title: "פתיחת סתימה בכיור",
-    subtitle: "שירות מקצועי 24/7",
-    description: "צוות מקצועי ומיומן עם ניסיון של שנים בפתיחת סתימות. הגעה מהירה, מחירים הוגנים ואחריות מלאה על העבודה.",
-    mainImage: {
-      src: "/images/sink-blockage.jpg",
-      alt: "פתיחת סתימה בכיור על ידי אינסטלטור מקצועי"
-    },
-    breadcrumbs: [
-      { label: "דף הבית", href: "/" },
-      { label: "שירותי אינסטלציה", href: "/plumbing" },
-      { label: "פתיחת סתימות", href: "/plumbing/blockages" },
-      { label: "פתיחת סתימה בכיור", href: "/plumbing/blockages/sink" }
-    ]
-  };
-
-  // Expert Section Data
-  const expertData = {
-    title: "המומחים לפתיחת סתימות",
-    subtitle: "שירות מקצועי ואמין",
-    description: "צוות המומחים שלנו מצויד בטכנולוגיה המתקדמת ביותר לפתיחת סתימות בכיור",
-    image: {
-      src: "/images/expert-plumber.jpg",
-      alt: "אינסטלטור מומחה מטפל בסתימה בכיור"
-    },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
+    expertData: {
+      title: "המומחים לפתיחת סתימות",
+      subtitle: "שירות מקצועי ואמין",
+      description: "צוות המומחים שלנו מצויד בטכנולוגיה המתקדמת ביותר לפתיחת סתימות בכיור",
+      image: {
+        src: "/images/expert-plumber.jpg",
+        alt: "אינסטלטור מומחה מטפל בסתימה בכיור"
       },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      }
+      features: [
+        "צוות מקצועי ומיומן",
+        "ציוד מתקדם וחדשני",
+        "שירות אמין ומהיר",
+        "זמינות 24/7"
+      ],
+      benefits: [
+        "הגעה מהירה תוך 30 דקות",
+        "אחריות מלאה על העבודה",
+        "מחירים הוגנים וללא הפתעות",
+        "שירות מקצועי ואדיב"
+      ]
+    },
+    navigationData: [
+      { id: "symptoms", label: "סימנים לסתימה", href: "#symptoms" },
+      { id: "blockage-types", label: "סוגי סתימות", href: "#blockage-types" },
+      { id: "treatment-comparison", label: "השוואת שיטות", href: "#treatment-comparison" },
+      { id: "step-by-step", label: "מדריך צעד אחר צעד", href: "#step-by-step" },
+      { id: "solutions", label: "פתרונות מקצועיים", href: "#solutions" },
+      { id: "prevention", label: "מניעת סתימות", href: "#prevention" },
+      { id: "pricing", label: "מחירון", href: "#pricing" },
+      { id: "additional-services", label: "שירותים משלימים", href: "#additional-services" },
+      { id: "emergency-guide", label: "מדריך חירום", href: "#emergency-guide" },
+      { id: "safety-guide", label: "מדריך בטיחות", href: "#safety-guide" },
+      { id: "faq", label: "שאלות נפוצות", href: "#faq" }
     ],
-    features: [
-      {
-        title: "צוות מקצועי",
-        description: "אינסטלטורים מוסמכים עם ניסיון רב בפתיחת סתימות"
-      },
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בטכנולוגיה החדישה ביותר לאיתור ופתיחת סתימות"
-      },
-      {
-        title: "שירות אמין",
-        description: "אחריות מלאה על כל עבודה ומחירים הוגנים"
-      }
-    ]
-  };
-
-  // Navigation Data
-  const navigationData = [
-    { id: "symptoms", label: "סימנים לסתימה", href: "#symptoms" },
-    { id: "blockage-types", label: "סוגי סתימות", href: "#blockage-types" },
-    { id: "treatment-comparison", label: "השוואת שיטות", href: "#treatment-comparison" },
-    { id: "step-by-step", label: "מדריך צעד אחר צעד", href: "#step-by-step" },
-    { id: "solutions", label: "פתרונות מקצועיים", href: "#solutions" },
-    { id: "prevention", label: "מניעת סתימות", href: "#prevention" },
-    { id: "pricing", label: "מחירון", href: "#pricing" },
-    { id: "additional-services", label: "שירותים משלימים", href: "#additional-services" },
-    { id: "emergency-guide", label: "מדריך חירום", href: "#emergency-guide" },
-    { id: "safety-guide", label: "מדריך בטיחות", href: "#safety-guide" },
-    { id: "faq", label: "שאלות נפוצות", href: "#faq" }
-  ];
-
-  // Main Title Data
-  const mainTitleData = {
-    title: "פתיחת סתימה בכיור - שירות מקצועי ומהיר",
-    subtitle: "מומחים בפתיחת סתימות",
-    description: "אנחנו מספקים שירות מקצועי לפתיחת סתימות בכיור, עם צוות מיומן וציוד מתקדם. אנחנו מתחייבים להגעה מהירה, מחירים הוגנים ואחריות מלאה על העבודה."
+    mainTitleData: {
+      title: "פתיחת סתימה בכיור - שירות מקצועי ומהיר",
+      subtitle: "מומחים בפתיחת סתימות",
+      description: "אנחנו מספקים שירות מקצועי לפתיחת סתימות בכיור, עם צוות מיומן וציוד מתקדם. אנחנו מתחייבים להגעה מהירה, מחירים הוגנים ואחריות מלאה על העבודה."
+    }
   };
 
   return (
-    <PlumberLayout
-      seoData={seoData}
-      schemaData={schemaData}
-      heroData={heroData}
-      expertData={expertData}
-      navigationData={navigationData}
-      mainTitleData={mainTitleData}
-    >
+    <PlumberLayout {...pageData}>
       <div className="space-y-12">
         {/* סימנים לסתימה בכיור */}
         <motion.section

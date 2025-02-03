@@ -1,82 +1,67 @@
+"use client";
+
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function WaterManifoldPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "water-manifold-installation",
+    name: "התקנה ותיקון חנוכיות מים",
+    description: "שירות מקצועי להתקנה, תיקון והחלפת חנוכיות מים בדירות ובבניינים. מומחים בהתקנת חנוכיות מים, פתרון נזילות וטיפול בלחץ מים.",
+    shortDescription: "התקנה ותיקון מקצועי של חנוכיות מים",
+    features: [
+      "התקנת חנוכיית מים חדשה",
+      "תיקון נזילות וחלקים פגומים",
+      "החלפת חנוכיית מים ישנה",
+      "כיול לחץ מים",
+      "שירות חירום 24/7"
+    ],
+    benefits: [
+      "שליטה מלאה על אספקת המים",
+      "חיסכון בעלויות תחזוקה",
+      "מניעת נזקי מים",
+      "שירות מקצועי ואמין"
+    ],
+    priceRange: "₪₪",
+    images: [
+      {
+        url: "/images/water-manifold-main.jpg",
+        alt: "התקנת חנוכיית מים מקצועית",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "חנוכיית מים | התקנה ותיקון מקצועי | אשף האינסטלציה",
     description: "שירות מקצועי להתקנה, תיקון והחלפת חנוכיות מים בדירות ובבניינים. מומחים בהתקנת חנוכיות מים, פתרון נזילות וטיפול בלחץ מים. זמינים 24/7 בפריסה ארצית ✓ מחירים הוגנים ✓ שירות מהיר ✓",
     keywords: ["חנוכיית מים", "התקנת חנוכיית מים", "תיקון חנוכיית מים", "החלפת חנוכיית מים", "נזילה בחנוכיית מים", "אינסטלטור חנוכיית מים", "מחיר חנוכיית מים"],
-    ogTitle: "התקנה ותיקון חנוכיות מים - שירות מקצועי ואמין",
-    ogUrl: "https://ashaf-d.com/plumbing/water-manifold",
-    ogDescription: "שירות מקצועי להתקנה ותיקון חנוכיות מים. מומחים עם ניסיון רב, זמינים 24/7, מחירים הוגנים ושירות מהיר.",
-    ogImage: "/images/water-manifold-main.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "התקנה ותיקון חנוכיות מים",
-    description: "שירות מקצועי להתקנה, תיקון והחלפת חנוכיות מים בדירות ובבניינים",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://he.wikipedia.org/wiki/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://he.wikipedia.org/wiki/הקריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי חנוכיית מים",
-      itemListElement: [
+    openGraph: {
+      title: "התקנה ותיקון חנוכיות מים - שירות מקצועי ואמין",
+      description: "שירות מקצועי להתקנה ותיקון חנוכיות מים. מומחים עם ניסיון רב, זמינים 24/7, מחירים הוגנים ושירות מהיר.",
+      url: "https://ashaf-d.com/plumbing/water-manifold",
+      type: "website",
+      locale: "he_IL",
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "התקנת חנוכיית מים",
-            description: "התקנה מקצועית של חנוכיות מים בדירות ובבניינים"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון חנוכיית מים",
-            description: "תיקון נזילות ותקלות בחנוכיות מים"
-          }
+          url: "/images/water-manifold-main.jpg",
+          width: 800,
+          height: 600,
+          alt: "התקנת חנוכיית מים מקצועית"
         }
       ]
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "120",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "התקנה ותיקון חנוכיות מים",
     subtitle: "שירות מקצועי 24/7",
     description: "מומחים בהתקנה, תיקון והחלפת חנוכיות מים בדירות ובבניינים. עם ניסיון של שנים ומאות לקוחות מרוצים.",
@@ -92,7 +77,7 @@ export default function WaterManifoldPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לחנוכיות מים",
     subtitle: "שירות מקצועי ואמין",
     description: "צוות המומחים שלנו מתמחה בכל סוגי חנוכיות המים, עם ידע וניסיון רב בתחום",
@@ -100,19 +85,22 @@ export default function WaterManifoldPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מתקין חנוכיית מים"
     },
-    stats: [
-      { value: "15+", label: "שנות ניסיון", icon: "🏆" },
-      { value: "1000+", label: "התקנות מוצלחות", icon: "⭐" },
-      { value: "24/7", label: "זמינות", icon: "🕒" }
-    ],
     features: [
-      { title: "מומחיות", description: "צוות מקצועי ומיומן" },
-      { title: "זמינות", description: "שירות 24/7 לקריאות דחופות" }
+      "מומחיות בכל סוגי חנוכיות המים",
+      "זמינות 24/7 לקריאות דחופות",
+      "צוות מקצועי ומיומן",
+      "שירות מהיר ואדיב"
+    ],
+    benefits: [
+      "שירות מקצועי ואמין",
+      "אחריות על כל העבודות",
+      "מחירים הוגנים",
+      "זמינות גבוהה"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "problems", label: "בעיות נפוצות", href: "#problems" },
     { id: "comparison", label: "השוואת מחירים", href: "#comparison" },
     { id: "regulations", label: "חוקים ותקנות", href: "#regulations" },
@@ -122,11 +110,11 @@ export default function WaterManifoldPage() {
     { id: "process", label: "תהליך העבודה", href: "#process" },
     { id: "faq", label: "שאלות נפוצות", href: "#faq" },
     { id: "gallery", label: "גלריה", href: "#gallery" },
-    { id: "areas", label: "אזורי שירות", href: "#areas" },
+    { id: "areas", label: "אזורי שירות", href: "#areas" }
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "שירות מקצועי לחנוכיות מים",
     subtitle: "התקנה, תיקון והחלפה",
     description: "אנחנו מספקים שירות מקיף לכל סוגי חנוכיות המים, כולל התקנה, תיקון, החלפה ותחזוקה שוטפת. הצוות המקצועי שלנו זמין 24/7 לכל קריאה."
@@ -135,7 +123,6 @@ export default function WaterManifoldPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

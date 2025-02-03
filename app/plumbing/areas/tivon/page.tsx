@@ -1,100 +1,71 @@
 "use client";
 
 import PlumberLayout from "@/app/components/plumberlayout";
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function TivonPlumberPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "plumber-tivon",
+    name: "אשף האינסטלציה - אינסטלטור בטבעון",
+    description: "שירותי אינסטלציה מקצועיים בטבעון והסביבה. מומחים בפתיחת סתימות, תיקון נזילות, והחלפת צנרת. זמינות 24/7 ומחירים הוגנים.",
+    priceRange: "₪₪-₪₪₪",
+    images: [
+      {
+        url: "/images/plumber-tivon-hero.jpg",
+        width: 1200,
+        height: 800,
+        alt: "אינסטלטור מקצועי בטבעון בעבודה"
+      }
+    ],
+    features: [
+      "שירות מקצועי 24/7",
+      "הגעה תוך 30 דקות",
+      "צוות מוסמך ומנוסה",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "שירות מקצועי ואמין",
+      "אחריות על כל עבודה",
+      "צוות מיומן ומנוסה",
+      "ציוד מתקדם"
+    ]
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: "tivon",
+    name: "טבעון",
+    nameInEnglish: "Tivon",
+    region: "חיפה",
+    description: "קריית טבעון היא מועצה מקומית במחוז חיפה, ישראל. ממוקמת בלב הגליל התחתון.",
+    coordinates: {
+      latitude: 32.7227,
+      longitude: 35.1308
+    }
+  };
+
   // נתוני SEO
   const seoData = {
     title: "אינסטלטור בטבעון | שירותי אינסטלציה 24/7 | אשף האינסטלציה",
     description: "אינסטלטור מקצועי בטבעון - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והחלפת צנרת. התקשרו עכשיו ✆ 052-4516082",
-    keywords: "אינסטלטור בטבעון, שירותי אינסטלציה בטבעון, אינסטלטור מומחה בטבעון, תיקון נזילות בטבעון, פתיחת סתימות בטבעון, החלפת צנרת בטבעון",
-    ogTitle: "אינסטלטור בטבעון - שירות מקצועי 24/7 | אשף האינסטלציה",
-    ogDescription: "שירותי אינסטלציה מקצועיים בטבעון והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
-    ogImage: "/images/plumber-tivon-hero.jpg"
-  };
-
-  // נתוני Schema.org
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - אינסטלטור בטבעון",
-    "description": "שירותי אינסטלציה מקצועיים בטבעון והסביבה. מומחים בפתיחת סתימות, תיקון נזילות, והחלפת צנרת. זמינות 24/7 ומחירים הוגנים.",
-    "url": "https://ashaf-d.com/plumbing/areas/tivon",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "image": "/images/plumber-tivon-hero.jpg",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "טבעון",
-      "addressRegion": "חיפה",
-      "addressCountry": "IL"
+    keywords: [
+      "אינסטלטור בטבעון",
+      "שירותי אינסטלציה בטבעון",
+      "אינסטלטור מומחה בטבעון",
+      "תיקון נזילות בטבעון",
+      "פתיחת סתימות בטבעון",
+      "החלפת צנרת בטבעון"
+    ],
+    openGraph: {
+      title: "אינסטלטור בטבעון - שירות מקצועי 24/7 | אשף האינסטלציה",
+      description: "שירותי אינסטלציה מקצועיים בטבעון והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      image: "/images/plumber-tivon-hero.jpg",
+      url: "https://ashaf-d.com/plumbing/areas/tivon"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.7227,
-      "longitude": 35.1308
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "טבעון",
-      "sameAs": "https://he.wikipedia.org/wiki/קריית_טבעון"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה בטבעון",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בטבעון",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב בטבעון"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון נזילות בטבעון",
-            "description": "איתור ותיקון נזילות מים בצנרת, גגות וקירות בטבעון"
-          }
-        }
-      ]
-    },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "רון כהן"
-      },
-      "reviewBody": "שירות מעולה ומקצועי! הגיע תוך 20 דקות ופתר את הבעיה במהירות. ממליץ בחום!"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: "https://ashaf-d.com/plumbing/areas/tivon",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // נתוני Hero Section
@@ -135,40 +106,17 @@ export default function TivonPlumberPage() {
       src: "/images/plumber-tivon-expert.jpg",
       alt: "צוות אשף האינסטלציה בטבעון"
     },
-    stats: [
-      {
-        value: "20+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "😊"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך עם ניסיון רב"
-      },
-      {
-        title: "זמינות",
-        description: "שירות 24/7 כולל שבתות וחגים"
-      },
-      {
-        title: "מחיר הוגן",
-        description: "תעריפים תחרותיים ושקיפות מלאה"
-      },
-      {
-        title: "אחריות",
-        description: "אחריות מלאה על כל העבודות"
-      }
+      "מקצועיות וניסיון",
+      "זמינות 24/7",
+      "מחירים הוגנים",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "שירות מקצועי ואמין",
+      "הגעה מהירה תוך 30 דקות",
+      "אחריות על כל עבודה",
+      "מענה 24/7 כולל שבתות"
     ]
   };
 
@@ -237,7 +185,6 @@ export default function TivonPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

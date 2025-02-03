@@ -4,17 +4,79 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function HiddenLeakDetectionPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: 'hidden-leak-detection',
+    name: 'איתור נזילה סמויה',
+    description: 'שירות מקצועי לאיתור נזילה סמויה באמצעות מצלמה תרמית וציוד מתקדם. מומחים באיתור נזילות מים נסתרות.',
+    priceRange: '₪₪₪',
+    images: [
+      {
+        url: 'https://ashaf-d.com/images/hidden-leak-detection.jpg',
+        width: 1200,
+        height: 800,
+        alt: 'איתור נזילה סמויה עם מצלמה תרמית'
+      }
+    ],
+    features: [
+      'איתור מדויק של נזילות סמויות',
+      'שימוש במצלמה תרמית מתקדמת',
+      'איתור ללא הרס וקירות'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'מניעת נזקי רטיבות',
+      'פתרון מהיר ומקצועי'
+    ]
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: 'israel',
+    name: 'ישראל',
+    nameInEnglish: 'Israel',
+    region: 'כל הארץ',
+    description: 'שירות איתור נזילות סמויות בפריסה ארצית. צוות מומחים זמין 24/7 בכל רחבי הארץ.',
+    coordinates: {
+      latitude: 31.0461,
+      longitude: 34.8516
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור נזילה סמויה | מצלמה תרמית מתקדמת | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילה סמויה באמצעות מצלמה תרמית וציוד מתקדם. מומחים באיתור נזילות מים נסתרות בקירות ומתחת לריצוף ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
-    keywords: 'איתור נזילה סמויה, איתור נזילות מים, מצלמה תרמית לאיתור נזילות, איתור נזילות בקירות, איתור נזילות מתחת לריצוף, בדיקת נזילות מים, איתור נזילות צנרת, מכשיר לאיתור נזילה',
-    ogTitle: 'איתור נזילה סמויה - שירות מקצועי עם מצלמה תרמית | אשף האינסטלציה',
-    ogUrl: 'https://ashaf-d.com/leak-detection/Hidden-leak',
-    ogDescription: 'שירות מקצועי לאיתור נזילה סמויה עם מצלמה תרמית וציוד מתקדם. מומחים באיתור נזילות מים נסתרות בקירות ומתחת לריצוף. הגעה מהירה ומחירים הוגנים.',
-    ogImage: 'https://ashaf-insta.co.il/images/hidden-leak-detection.jpg'
+    keywords: [
+      'איתור נזילה סמויה',
+      'איתור נזילות מים',
+      'מצלמה תרמית לאיתור נזילות',
+      'איתור נזילות בקירות',
+      'איתור נזילות מתחת לריצוף',
+      'בדיקת נזילות מים',
+      'איתור נזילות צנרת',
+      'מכשיר לאיתור נזילה'
+    ],
+    openGraph: {
+      title: 'איתור נזילה סמויה - שירות מקצועי עם מצלמה תרמית | אשף האינסטלציה',
+      description: 'שירות מקצועי לאיתור נזילה סמויה עם מצלמה תרמית וציוד מתקדם. מומחים באיתור נזילות מים נסתרות בקירות ומתחת לריצוף. הגעה מהירה ומחירים הוגנים.',
+      url: 'https://ashaf-d.com/leak-detection/Hidden-leak',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      image: {
+        url: 'https://ashaf-insta.co.il/images/hidden-leak-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילה סמויה עם מצלמה תרמית'
+      }
+    },
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/Hidden-leak',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Schema.org Data
@@ -69,33 +131,23 @@ export default function HiddenLeakDetectionPage() {
       src: '/images/thermal-camera-expert.jpg',
       alt: 'מומחה איתור נזילות עם מצלמה תרמית'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'דיוק באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות זמן הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      }
-    ],
     features: [
-      {
-        title: 'איתור מדויק',
-        description: 'איתור נזילות סמויות ללא הרס'
-      },
-      {
-        title: 'ציוד מתקדם',
-        description: 'שימוש במצלמה תרמית ומכשור חדשני'
-      }
+      'איתור מדויק ללא הרס',
+      'שימוש במצלמה תרמית מתקדמת',
+      'צוות מומחים מנוסה'
+    ],
+    benefits: [
+      'חיסכון משמעותי בעלויות',
+      'מניעת נזקי רטיבות עתידיים',
+      'פתרון מהיר ומקצועי'
     ]
+  };
+
+  // Main Title Data
+  const mainTitleData = {
+    title: 'איתור נזילה סמויה',
+    subtitle: 'שירות מקצועי עם מצלמה תרמית',
+    description: 'איתור מדויק של נזילות סמויות בקירות ומתחת לריצוף באמצעות טכנולוגיה מתקדמת'
   };
 
   // Navigation Data
@@ -1842,10 +1894,10 @@ export default function HiddenLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {mainContent}
     </LeakDetectionLayout>

@@ -2,43 +2,106 @@
 
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function MoisturePage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: 'moisture-detection',
+    name: 'איתור רטיבות מקצועי',
+    description: 'שירות מקצועי לאיתור רטיבות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם',
+    priceRange: '₪₪₪',
+    images: [
+      {
+        url: '/images/moisture-detection.jpg',
+        width: 1200,
+        height: 800,
+        alt: 'איתור רטיבות באמצעות מצלמה תרמית'
+      }
+    ],
+    features: [
+      'איתור רטיבות בקירות',
+      'איתור רטיבות מתחת לריצוף',
+      'שימוש במצלמה תרמית מתקדמת'
+    ],
+    benefits: [
+      'איתור מדויק ללא הרס',
+      'חיסכון בעלויות תיקון',
+      'מניעת נזקים עתידיים'
+    ]
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: 'israel',
+    name: 'ישראל',
+    nameInEnglish: 'Israel',
+    region: 'צפון והמרכז',
+    description: 'שירות איתור רטיבות מקצועי בפריסה ארצית. צוות מומחים זמין 24/7 בכל רחבי הארץ.',
+    coordinates: {
+      latitude: 31.0461,
+      longitude: 34.8516
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: 'איתור רטיבות מקצועי בצפון והמרכז | מצלמה תרמית לאיתור רטיבות | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור רטיבות בקירות ומתחת לריצוף. מומחים באיתור רטיבות באמצעות מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ 20 שנות ניסיון',
-    keywords: 'איתור רטיבות, איתור רטיבות בקירות, מכשיר לאיתור רטיבות, איתור רטיבות במצלמה תרמית, בדיקת רטיבות, איתור רטיבות מתחת לריצוף, בדיקת רטיבות בקירות, איתור רטיבות בצפון',
-    ogTitle: 'איתור רטיבות מקצועי בצפון והמרכז | מצלמה תרמית | אשף האינסטלציה',
-    ogUrl: 'https://ashaf-d.com/leak-detection/moisture',
-    ogDescription: 'שירות מקצועי לאיתור רטיבות באמצעות מצלמה תרמית. מומחים באיתור רטיבות בקירות ומתחת לריצוף. הגעה מהירה לכל אזור הצפון והמרכז.',
-    ogImage: 'https://ashaf-insta.co.il/images/moisture-detection.jpg'
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    name: 'איתור רטיבות מקצועי - אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור רטיבות בקירות ומתחת לריצוף באמצעות מצלמה תרמית וציוד מתקדם',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: 'https://ashaf-insta.co.il/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'צפון'
+    keywords: [
+      'איתור רטיבות',
+      'איתור רטיבות בקירות',
+      'מכשיר לאיתור רטיבות',
+      'איתור רטיבות במצלמה תרמית',
+      'בדיקת רטיבות',
+      'איתור רטיבות מתחת לריצוף',
+      'בדיקת רטיבות בקירות',
+      'איתור רטיבות בצפון'
+    ],
+    openGraph: {
+      title: 'איתור רטיבות מקצועי בצפון והמרכז | מצלמה תרמית | אשף האינסטלציה',
+      description: 'שירות מקצועי לאיתור רטיבות באמצעות מצלמה תרמית. מומחים באיתור רטיבות בקירות ומתחת לריצוף. הגעה מהירה לכל אזור הצפון והמרכז.',
+      url: 'https://ashaf-d.com/leak-detection/moisture',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      image: {
+        url: '/images/moisture-detection.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור רטיבות באמצעות מצלמה תרמית'
       }
     },
-    areaServed: 'צפון והמרכז',
-    offers: [
-      {
-        name: 'איתור רטיבות בקירות',
-        description: 'איתור מדויק של רטיבות בקירות באמצעות מצלמה תרמית FLIR מתקדמת'
-      },
-      {
-        name: 'איתור רטיבות מתחת לריצוף',
-        description: 'איתור רטיבות תת רצפתית ללא הרס'
-      }
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/moisture',
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  // Main Title Data
+  const mainTitleData = {
+    title: 'איתור רטיבות מקצועי',
+    subtitle: 'מומחים באיתור רטיבות בקירות ומתחת לריצוף',
+    description: 'שירות מקצועי לאיתור רטיבות באמצעות מצלמה תרמית וציוד מתקדם'
+  };
+
+  // Expert Section Data
+  const expertData = {
+    title: 'המומחים לאיתור רטיבות',
+    subtitle: 'טכנולוגיה מתקדמת לאיתור רטיבות',
+    description: 'צוות המומחים שלנו משתמש בטכנולוגיה המתקדמת ביותר לאיתור רטיבות, כולל מצלמה תרמית FLIR E96 המאפשרת איתור מדויק של מקורות רטיבות ללא צורך בהרס.',
+    image: {
+      src: '/images/moisture-expert.jpg',
+      alt: 'מומחה לאיתור רטיבות עם מצלמה תרמית'
+    },
+    features: [
+      'איתור רטיבות בקירות ללא הרס',
+      'זיהוי רטיבות מתחת לריצוף',
+      'שימוש במצלמה תרמית מתקדמת'
+    ],
+    benefits: [
+      'איתור מדויק ללא הרס',
+      'חיסכון בעלויות תיקון',
+      'מניעת נזקים עתידיים'
     ]
   };
 
@@ -55,44 +118,6 @@ export default function MoisturePage() {
       { label: 'דף הבית', href: '/' },
       { label: 'איתור נזילות', href: '/leak-detection' },
       { label: 'איתור רטיבות', href: '/leak-detection/moisture' }
-    ]
-  };
-
-  // Expert Section Data
-  const expertData = {
-    title: 'המומחים לאיתור רטיבות',
-    subtitle: 'טכנולוגיה מתקדמת לאיתור רטיבות',
-    description: 'צוות המומחים שלנו משתמש בטכנולוגיה המתקדמת ביותר לאיתור רטיבות, כולל מצלמה תרמית FLIR E96 המאפשרת איתור מדויק של מקורות רטיבות ללא צורך בהרס.',
-    image: {
-      src: '/images/moisture-expert.jpg',
-      alt: 'מומחה לאיתור רטיבות עם מצלמה תרמית'
-    },
-    stats: [
-      {
-        value: '98%',
-        label: 'דיוק באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות זמן הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      }
-    ],
-    features: [
-      {
-        title: 'איתור רטיבות בקירות',
-        description: 'איתור מדויק של רטיבות בקירות ללא הרס'
-      },
-      {
-        title: 'איתור רטיבות ברצפה',
-        description: 'זיהוי רטיבות מתחת לריצוף'
-      }
     ]
   };
 
@@ -113,10 +138,10 @@ export default function MoisturePage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {/* Main Content */}
       <div className="space-y-12">

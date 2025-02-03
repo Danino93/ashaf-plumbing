@@ -2,8 +2,39 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function RoofSealing() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "roof-sealing",
+    name: "איטום גגות ומרפסות",
+    description: "שירותי איטום גגות ומרפסות מקצועיים כולל תיקון נזילות, איטום יריעות ביטומניות ועבודות זפת. שירות מקצועי עם אחריות מלאה.",
+    shortDescription: "שירותי איטום גגות ומרפסות איכותי עם אחריות",
+    features: [
+      "מומחיות באיטום גגות",
+      "חומרים איכותיים",
+      "אחריות מקיפה",
+      "זמינות גבוהה"
+    ],
+    benefits: [
+      "15+ שנות ניסיון",
+      "1000+ לקוחות מרוצים",
+      "100% שביעות רצון",
+      "שירות 24/7"
+    ],
+    priceRange: "₪₪₪",
+    images: [
+      {
+        url: "/images/roof-sealing-hero.jpg",
+        alt: "איטום גגות מקצועי",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "איטום גגות ומרפסות בחיפה והקריות | מומחי איטום מקצועיים",
@@ -15,67 +46,21 @@ export default function RoofSealing() {
       url: "https://ashaf-d.com/plumbing/roof-sealing",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "איטום גגות ומרפסות בחיפה והקריות",
-    description: "שירותי איטום גגות ומרפסות מקצועיים כולל תיקון נזילות, איטום יריעות ביטומניות ועבודות זפת. שירות מקצועי עם אחריות מלאה.",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.google.com/maps/place/Haifa"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.google.com/maps/place/Krayot"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי איטום גגות",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "איטום גגות",
-            description: "איטום מקצועי לכל סוגי הגגות"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "איטום מרפסות",
-            description: "איטום מרפסות ומניעת נזילות"
-          }
+          url: "/images/roof-sealing-hero.jpg",
+          width: 800,
+          height: 600,
+          alt: "איטום גגות מקצועי"
         }
       ]
-    }
-  };
+    },
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "איטום גגות ומרפסות מקצועי",
     subtitle: "פתרונות איטום מתקדמים",
     description: "מומחים באיטום גגות ומרפסות עם ניסיון של שנים. אנחנו מספקים פתרונות איטום מתקדמים לכל סוגי הגגות והמרפסות, כולל איטום יריעות ביטומניות, זפת קר ורובה. עם אחריות מלאה על כל עבודה.",
@@ -100,7 +85,7 @@ export default function RoofSealing() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לאיטום גגות",
     subtitle: "הניסיון שלנו העוצמה שלכם",
     description: "צוות המומחים שלנו מתמחה באיטום גגות ומרפסות עם ניסיון של שנים בתחום. אנחנו משתמשים בחומרים האיכותיים ביותר ובטכנולוגיות המתקדמות ביותר כדי להבטיח איטום מושלם ועמיד לאורך זמן.",
@@ -108,40 +93,17 @@ export default function RoofSealing() {
       src: "/images/roof-sealing-expert.jpg",
       alt: "מומחה איטום גגות בעבודה"
     },
-    stats: [
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "👥"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מומחיות באיטום גגות",
-        description: "צוות מקצועי עם ניסיון רב בכל סוגי האיטום"
-      },
-      {
-        title: "חומרים איכותיים",
-        description: "שימוש בחומרי איטום מהמובילים בשוק"
-      },
-      {
-        title: "אחריות מקיפה",
-        description: "אחריות ארוכת טווח על כל עבודות האיטום"
-      },
-      {
-        title: "זמינות גבוהה",
-        description: "שירות מהיר ומקצועי 24/7"
-      }
+      "מומחיות מוכחת באיטום",
+      "שימוש בחומרים מתקדמים",
+      "צוות מקצועי ומיומן",
+      "שירות אמין ואיכותי"
+    ],
+    benefits: [
+      "הגעה מהירה",
+      "אחריות מלאה",
+      "מחירים הוגנים",
+      "זמינות 24/7"
     ]
   };
 
@@ -219,7 +181,6 @@ export default function RoofSealing() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

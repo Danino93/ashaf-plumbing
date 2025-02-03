@@ -2,99 +2,67 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function TiratCarmelPlumberPage() {
+  const serviceInfo: ServiceInfo = {
+    id: "plumber-tirat-carmel",
+    name: "שירותי אינסטלציה בטירת הכרמל",
+    description: "שירותי אינסטלציה מקצועיים בטירת הכרמל והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
+    priceRange: "₪₪-₪₪₪",
+    images: [{
+      url: "/images/plumber-tirat-carmel-hero.jpg",
+      width: 1200,
+      height: 800,
+      alt: "שירותי אינסטלציה מקצועיים בטירת הכרמל"
+    }],
+    features: [
+      "מומחיות מקצועית",
+      "שירות מהיר ואמין",
+      "ציוד מתקדם",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מחירים הוגנים",
+      "שירות מקצועי"
+    ]
+  };
+
+  const cityInfo: CityInfo = {
+    id: "tirat-carmel",
+    name: "טירת הכרמל",
+    nameInEnglish: "Tirat Carmel",
+    region: "חיפה",
+    description: "טירת הכרמל היא עיר במחוז חיפה, הממוקמת על המורדות המערביים של הר הכרמל. העיר מציעה שירותים מקצועיים ואיכותיים לתושביה.",
+    coordinates: {
+      latitude: 32.7602,
+      longitude: 34.9574
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: "אינסטלטור בטירת הכרמל | שירות 24/7 | אשף האינסטלציה",
     description: "אינסטלטור מקצועי בטירת הכרמל - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. ☎ 052-4516082",
-    keywords: "אינסטלטור בטירת הכרמל, שירותי אינסטלציה בטירת הכרמל, פתיחת סתימות בטירת הכרמל, תיקון נזילות בטירת הכרמל",
-    ogTitle: "אינסטלטור מקצועי בטירת הכרמל - שירות 24/7 | אשף האינסטלציה",
-    ogDescription: "שירותי אינסטלציה מקצועיים בטירת הכרמל. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
-    ogImage: "/images/plumber-tirat-carmel.jpg"
-  };
-
-  // Schema Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - אינסטלטור בטירת הכרמל",
-    "description": "שירותי אינסטלציה מקצועיים בטירת הכרמל והסביבה. זמינות 24/7, הגעה מהירה, ומחירים הוגנים.",
-    "url": "https://ashaf-d.com/plumbing/areas/tirat-carmel",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "טירת הכרמל",
-      "addressRegion": "חיפה",
-      "addressCountry": "IL"
+    keywords: [
+      "אינסטלטור בטירת הכרמל",
+      "שירותי אינסטלציה בטירת הכרמל",
+      "פתיחת סתימות בטירת הכרמל",
+      "תיקון נזילות בטירת הכרמל",
+      "התקנת צנרת בטירת הכרמל",
+      "שירותי ביוב בטירת הכרמל"
+    ],
+    openGraph: {
+      title: "אינסטלטור מקצועי בטירת הכרמל - שירות 24/7 | אשף האינסטלציה",
+      description: "שירותי אינסטלציה מקצועיים בטירת הכרמל. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      image: "/images/plumber-tirat-carmel.jpg",
+      url: "https://ashaf-d.com/plumbing/areas/tirat-carmel"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.7602,
-      "longitude": 34.9574
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "טירת הכרמל",
-      "sameAs": "https://he.wikipedia.org/wiki/טירת_כרמל"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה בטירת הכרמל",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בטירת הכרמל",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון נזילות בטירת הכרמל",
-            "description": "איתור ותיקון נזילות מים בצנרת הבית והחצר"
-          }
-        }
-      ]
-    },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "דני כהן"
-      },
-      "reviewBody": "שירות מעולה ומקצועי. הגיע תוך 20 דקות ופתר את הבעיה במהירות. ממליץ בחום!"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: "https://ashaf-d.com/plumbing/areas/tirat-carmel",
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Data
@@ -123,40 +91,17 @@ export default function TiratCarmelPlumberPage() {
       src: "/images/plumber-tirat-carmel-expert.jpg",
       alt: "צוות האינסטלטורים המקצועי שלנו בטירת הכרמל"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך ומנוסה"
-      },
-      {
-        title: "זמינות",
-        description: "שירות 24/7 כולל שבתות וחגים"
-      },
-      {
-        title: "אחריות",
-        description: "אחריות מלאה על כל עבודה"
-      },
-      {
-        title: "מחיר",
-        description: "מחירים הוגנים ושקיפות מלאה"
-      }
+      "מומחיות מקצועית",
+      "זמינות 24/7",
+      "ציוד מתקדם",
+      "מחירים הוגנים"
+    ],
+    benefits: [
+      "שירות מקצועי ואמין",
+      "הגעה מהירה תוך 30 דקות",
+      "אחריות על כל עבודה",
+      "מענה 24/7 כולל שבתות"
     ]
   };
 
@@ -928,7 +873,6 @@ export default function TiratCarmelPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

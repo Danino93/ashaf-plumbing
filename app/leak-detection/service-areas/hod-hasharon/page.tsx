@@ -3,15 +3,83 @@
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+
+const serviceInfo: ServiceInfo = {
+  id: 'leak-detection',
+  name: 'איתור נזילות',
+  description: 'שירות מקצועי לאיתור נזילות בהוד השרון והסביבה. מומחים בגילוי נזילות מים, ביוב וגז עם ציוד מתקדם וטכנולוגיה חדישה.',
+  shortDescription: 'שירות מקצועי לאיתור נזילות בהוד השרון עם ציוד מתקדם',
+  features: [
+    'מצלמה תרמית FLIR מתקדמת',
+    'ציוד מתקדם לאיתור נזילות',
+    'צוות מקצועי ומיומן',
+    'שירות 24/7',
+    'הגעה מהירה תוך 30 דקות'
+  ],
+  benefits: [
+    'איתור מדויק של נזילות',
+    'מניעת נזקי רטיבות',
+    'חיסכון בעלויות תיקון',
+    'שירות מקצועי ואמין',
+    'אחריות על העבודה'
+  ],
+  images: [
+    {
+      url: '/images/leak-detection-hod-hasharon.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'איתור נזילות בהוד השרון'
+    },
+    {
+      url: '/images/leak-detection-expert.jpg',
+      width: 800,
+      height: 600,
+      alt: 'מומחה איתור נזילות בהוד השרון'
+    }
+  ],
+  priceRange: '₪₪₪'
+};
+
+const cityInfo: CityInfo = {
+  id: 'hod-hasharon',
+  name: 'הוד השרון',
+  nameInEnglish: 'Hod HaSharon',
+  region: 'השרון',
+  description: 'הוד השרון היא עיר במחוז המרכז, ישראל. העיר ממוקמת בלב אזור השרון, בין כפר סבא לרמת השרון.',
+  coordinates: {
+    latitude: 32.1590,
+    longitude: 34.8934
+  }
+};
 
 export default function HodHasharonLeakDetection() {
   const seoData = {
-    title: "איתור נזילות בהוד השרון | מומחה לגילוי נזילות מים 24/7",
-    description: "שירות מקצועי לאיתור נזילות בהוד השרון ⭐ מומחים בגילוי נזילות מים בקירות, ריצוף וצנרת ⭐ ציוד מתקדם לאיתור נזילות ללא הרס ⭐ הגעה תוך 30 דקות ⭐ שירות 24/7 ☎ 052-4516082",
-    keywords: "איתור נזילות בהוד השרון, גילוי נזילות בהוד השרון, בדיקת נזילות בהוד השרון, איתור נזילות מים בהוד השרון, חברת איתור נזילות בהוד השרון, איתור נזילות בקירות הוד השרון, איתור נזילות מתחת לריצוף הוד השרון, מומחה לאיתור נזילות בהוד השרון, שירות איתור נזילות בהוד השרון, חברה לגילוי נזילות בהוד השרון",
-    ogTitle: "איתור נזילות בהוד השרון | מומחים מוסמכים לגילוי נזילות",
-    ogDescription: "שירות מקצועי ומהיר לאיתור נזילות בהוד השרון 🚰 צוות מומחים עם ציוד מתקדם לגילוי נזילות מים 💧 הגעה תוך 30 דקות 24/7",
-    ogImage: "/images/leak-detection-hod-hasharon.jpg"
+    title: 'איתור נזילות בהוד השרון | מומחה לגילוי נזילות מים 24/7',
+    description: 'שירות מקצועי לאיתור נזילות בהוד השרון ⭐ מומחים בגילוי נזילות מים בקירות, ריצוף וצנרת ⭐ ציוד מתקדם לאיתור נזילות ללא הרס ⭐ הגעה תוך 30 דקות ⭐ שירות 24/7 ☎ 052-4516082',
+    keywords: ['איתור נזילות בהוד השרון', 'גילוי נזילות בהוד השרון', 'בדיקת נזילות בהוד השרון', 'איתור נזילות מים בהוד השרון', 'חברת איתור נזילות בהוד השרון', 'איתור נזילות בקירות הוד השרון', 'איתור נזילות מתחת לריצוף הוד השרון', 'מומחה לאיתור נזילות בהוד השרון', 'שירות איתור נזילות בהוד השרון', 'חברה לגילוי נזילות בהוד השרון'],
+    openGraph: {
+      title: 'איתור נזילות בהוד השרון | מומחים מוסמכים לגילוי נזילות',
+      description: 'שירות מקצועי ומהיר לאיתור נזילות בהוד השרון 🚰 צוות מומחים עם ציוד מתקדם לגילוי נזילות מים 💧 הגעה תוך 30 דקות 24/7',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/hod-hasharon',
+      images: [
+        {
+          url: '/images/leak-detection-hod-hasharon.jpg',
+          alt: 'איתור נזילות בהוד השרון'
+        }
+      ]
+    },
+    other: {
+      canonicalUrl: 'https://ashaf-d.com/leak-detection/service-areas/hod-hasharon'
+    },
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות מקצועי בהוד השרון',
+    subtitle: 'המומחים לאיתור נזילה בהוד השרון',
+    description: 'שירות מקצועי לאיתור נזילות בהוד השרון עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
   };
 
   const schemaData = {
@@ -132,32 +200,17 @@ export default function HodHasharonLeakDetection() {
       src: "/images/leak-detection-expert.jpg",
       alt: "צוות המומחים שלנו לאיתור נזילות"
     },
-    stats: [
-      {
-        value: "98%",
-        label: "דיוק באיתור",
-        icon: "🎯"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "⚡"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "🕒"
-      }
-    ],
     features: [
-      {
-        title: "מצלמה טרמית מתקדמת",
-        description: "איתור נזילות סמויות ללא הרס"
-      },
-      {
-        title: "ציוד אקוסטי",
-        description: "זיהוי מדויק של מיקום הנזילה"
-      }
+      'מצלמה תרמית מתקדמת לאיתור מדויק',
+      'ציוד אקוסטי לזיהוי נזילות',
+      'צוות מקצועי עם ניסיון רב בהוד השרון',
+      'שירות 24/7 בכל אזור הוד השרון'
+    ],
+    benefits: [
+      'איתור מדויק של נזילות ללא הרס',
+      'חיסכון בזמן ובעלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'שירות מקצועי ואמין'
     ]
   };
 
@@ -250,7 +303,7 @@ export default function HodHasharonLeakDetection() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
+      mainTitleData={mainTitleData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

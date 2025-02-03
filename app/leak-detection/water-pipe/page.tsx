@@ -2,6 +2,8 @@
 
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function WaterPipeLeakDetectionPage() {
   // SEO Data
@@ -9,41 +11,86 @@ export default function WaterPipeLeakDetectionPage() {
     title: 'איתור נזילות בצנרת מים | מומחים לאיתור נזילות בצנרת | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בצנרת מים באמצעות ציוד מתקדם. מומחים באיתור נזילות בצנרת ביתית ומסחרית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
     keywords: 'איתור נזילות בצנרת מים, איתור נזילות בצנרת, נזילות בצנרת, תיקון נזילות בצנרת, בדיקת נזילות בצנרת, איתור נזילות מים, שירות איתור נזילות',
-    ogTitle: 'איתור נזילות בצנרת מים | מומחים לאיתור נזילות בצנרת',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בצנרת מים. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות בצנרת ביתית ומסחרית.',
-    ogImage: '/images/water-pipe-leak.jpg',
-    ogUrl: 'https://ashaf-d.com/leak-detection/water-pipe'
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/water-pipe',
+    openGraph: {
+      title: 'איתור נזילות בצנרת מים | מומחים לאיתור נזילות בצנרת',
+      description: 'שירות מקצועי לאיתור נזילות בצנרת מים. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות בצנרת ביתית ומסחרית.',
+      image: '/images/water-pipe-leak.jpg',
+      url: 'https://ashaf-d.com/leak-detection/water-pipe'
+    }
   };
 
-  // Schema.org Data
-  const schemaData = {
+  const serviceInfo: ServiceInfo = {
+    id: 'water-pipe-leak',
     name: 'איתור נזילות בצנרת מים',
-    description: 'שירות מקצועי לאיתור נזילות בצנרת מים באמצעות ציוד מתקדם וטכנולוגיה חדישה',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'צפון'
-      }
-    },
-    areaServed: 'חיפה והצפון',
-    offers: [
+    shortDescription: 'שירות מקצועי לאיתור נזילות בצנרת מים באמצעות ציוד מתקדם וטכנולוגיה חדישה',
+    description: 'שירות מקצועי ומקיף לאיתור נזילות בצנרת מים, המשלב טכנולוגיה מתקדמת וצוות מומחים מנוסה. אנו מספקים פתרונות מדויקים ומהירים לכל סוגי הנזילות בצנרת, תוך שימוש במצלמות תרמיות וציוד מתקדם לאיתור נזילות. השירות שלנו מבטיח איתור מדויק של הנזילה ללא צורך בהרס מיותר.',
+    images: [
       {
-        name: 'איתור נזילות בצנרת מים',
-        description: 'שירות מקצועי לאיתור נזילות בצנרת מים באמצעות מצלמה תרמית וציוד מתקדם'
+        url: '/images/water-pipe-leak.jpg',
+        alt: 'איתור נזילות בצנרת מים',
+        width: 1200,
+        height: 800
       },
       {
-        name: 'בדיקת נזילות בצנרת',
-        description: 'בדיקה מקיפה של מערכת הצנרת לאיתור נזילות וליקויים'
+        url: '/images/pipe-inspection.jpg',
+        alt: 'בדיקת צנרת מקצועית',
+        width: 1200,
+        height: 800
+      },
+      {
+        url: '/images/leak-detection-equipment.jpg',
+        alt: 'ציוד מתקדם לאיתור נזילות',
+        width: 1200,
+        height: 800
       }
+    ],
+    features: [
+      'איתור נזילות בצנרת מים חמים וקרים',
+      'בדיקת לחץ מים מקצועית',
+      'צילום תרמי לאיתור נזילות סמויות',
+      'מתן דוח מפורט ופתרונות מומלצים'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'פתרון מהיר ויעיל',
+      'שירות אמין ומקצועי'
+    ],
+    equipment: [
+      'מצלמה תרמית FLIR',
+      'מכשירי בדיקת לחץ מתקדמים',
+      'ציוד אקוסטי לאיתור נזילות',
+      'מערכת צילום צנרת HD'
     ]
   };
 
-  // Hero Section Data
-  const heroData = {
+  const cityInfo: CityInfo = {
+    id: 'haifa',
+    name: 'חיפה והצפון',
+    nameInEnglish: 'Haifa and the North',
+    region: 'צפון',
+    description: 'שירות איתור נזילות בצנרת מים בחיפה והסביבה, כולל הקריות, עכו, והגליל המערבי',
+    coordinates: {
+      latitude: 32.794044,
+      longitude: 34.989571
+    },
+    neighborhoods: [
+      'הדר',
+      'כרמל',
+      'נווה שאנן',
+      'קריית חיים',
+      'קריית ים'
+    ],
+    nearbyAreas: [
+      'קריית ביאליק',
+      'קריית מוצקין',
+      'טירת הכרמל',
+      'נשר'
+    ]
+  };
+
+  const mainTitleData = {
     title: 'איתור נזילות בצנרת מים',
     subtitle: 'מומחים באיתור נזילות בצנרת',
     description: 'שירות מקצועי לאיתור נזילות בצנרת מים באמצעות ציוד מתקדם וטכנולוגיה חדישה. צוות המומחים שלנו מספק פתרונות מדויקים ומהירים לכל סוגי הנזילות בצנרת.',
@@ -58,7 +105,6 @@ export default function WaterPipeLeakDetectionPage() {
     ]
   };
 
-  // Expert Section Data
   const expertData = {
     title: 'המומחים לאיתור נזילות בצנרת מים',
     subtitle: 'טכנולוגיה מתקדמת ומקצועיות ללא פשרות',
@@ -67,14 +113,17 @@ export default function WaterPipeLeakDetectionPage() {
       src: '/images/pipe-inspection.jpg',
       alt: 'בדיקת צנרת מקצועית'
     },
-    stats: [
-      { value: '98%', label: 'הצלחה באיתור', icon: '🎯' },
-      { value: '30', label: 'דקות זמן הגעה', icon: '⚡' },
-      { value: '20+', label: 'שנות ניסיון', icon: '🏆' }
-    ],
     features: [
-      { title: 'איתור מדויק', description: 'זיהוי מיקום מדויק של הנזילה' },
-      { title: 'ללא הרס', description: 'איתור נזילות ללא צורך בהרס מיותר' }
+      'איתור מדויק של נזילות',
+      'שימוש במכשור מתקדם',
+      'צוות מקצועי ומנוסה',
+      'שירות מהיר ואמין'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'פתרון מהיר ויעיל',
+      'שירות אמין ומקצועי'
     ]
   };
 
@@ -95,8 +144,8 @@ export default function WaterPipeLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
-      heroData={heroData}
+      mainTitleData={mainTitleData}
+      heroData={mainTitleData}
       expertData={expertData}
       navigationData={navigationData}
     >

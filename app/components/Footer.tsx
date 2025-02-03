@@ -449,22 +449,22 @@ export default function Footer() {
                 <Link href="/leak-detection/service-areas/shlomi">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
                     <span className="text-blue-400">•</span> איתור נזילות בשלומי
-                </motion.li>
+                  </motion.li>
                 </Link>
                 <Link href="/leak-detection/service-areas/nof-hagalil">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
                     <span className="text-blue-400">•</span> איתור נזילות בנוף הגליל
-                </motion.li>
+                  </motion.li>
                 </Link>
                 <Link href="/leak-detection/service-areas/ramat-yishai">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
                     <span className="text-blue-400">•</span> איתור נזילות ברמת ישי
-                </motion.li>
+                  </motion.li>
                 </Link>
                 <Link href="/leak-detection/service-areas/atlit">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
                     <span className="text-blue-400">•</span> איתור נזילות בעתלית
-                </motion.li>
+                  </motion.li>
                 </Link>
               </ul>
             </motion.div>
@@ -646,7 +646,7 @@ export default function Footer() {
             </motion.div>
 
             {/* אינסטלטור */}
-              <motion.div
+            <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -902,7 +902,7 @@ export default function Footer() {
                   קצת עלינו
                 </motion.span>
               </Link>
-              <Link href="/articles">
+              <Link href="/blog">
                 <motion.span
                   whileHover={{ color: "#60A5FA" }}
                   className="text-gray-400 cursor-pointer mx-1 md:mx-3 text-sm md:text-base"
@@ -910,7 +910,7 @@ export default function Footer() {
                   מאמרים
                 </motion.span>
               </Link>
-              <Link href="/golden-album">
+              <Link href="/gallery">
                 <motion.span
                   whileHover={{ color: "#60A5FA" }}
                   className="text-gray-400 cursor-pointer mx-1 md:mx-3 text-sm md:text-base"
@@ -1021,12 +1021,12 @@ export default function Footer() {
               key={i}
               className="absolute w-1 h-1 bg-blue-400/20 rounded-full"
               initial={{
-                x: Math.random() * window.innerWidth,
+                x: typeof window !== 'undefined' ? Math.random() * window.innerWidth : 0,
                 y: -20,
                 scale: Math.random() * 0.5 + 0.5,
               }}
               animate={{
-                y: window.innerHeight + 20,
+                y: typeof window !== 'undefined' ? window.innerHeight + 20 : '100vh',
                 x: `calc(${Math.random() * 100}vw)`,
                 rotate: Math.random() * 360,
               }}

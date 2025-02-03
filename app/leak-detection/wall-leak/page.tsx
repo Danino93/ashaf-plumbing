@@ -2,6 +2,8 @@
 
 import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function WallLeakDetectionPage() {
   // SEO Data
@@ -9,45 +11,81 @@ export default function WallLeakDetectionPage() {
     title: 'איתור נזילות בקירות | מומחים לאיתור רטיבות בקירות | אשף האינסטלציה',
     description: 'שירות מקצועי לאיתור נזילות בקירות ✓ מכשור מתקדם לגילוי רטיבות ✓ איתור מקור הנזילה ללא הרס ✓ פתרון מהיר לבעיות עובש ורטיבות ✓ מחירים הוגנים ✓ התחייבות לתוצאות',
     keywords: 'איתור נזילות בקירות, בדיקת רטיבות בקירות, איתור נזילות מים בקירות, גילוי נזילות בקירות, בדיקת עובש בקירות, מכשיר לאיתור נזילות בקירות, חברה לאיתור נזילות בקירות',
-    ogTitle: 'איתור נזילות בקירות - שירות מקצועי עם מכשור מתקדם',
-    ogDescription: 'שירות מקצועי לאיתור נזילות בקירות. צוות מומחים עם מכשור מתקדם לגילוי רטיבות ועובש. איתור מדויק של מקור הנזילה ללא הרס. התקשרו עכשיו!',
-    ogImage: '/images/wall-leak-detection.jpg',
-    ogUrl: 'https://ashaf-d.com/leak-detection/wall-leak'
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/wall-leak',
+    openGraph: {
+      title: 'איתור נזילות בקירות - שירות מקצועי עם מכשור מתקדם',
+      description: 'שירות מקצועי לאיתור נזילות בקירות. צוות מומחים עם מכשור מתקדם לגילוי רטיבות ועובש. איתור מדויק של מקור הנזילה ללא הרס. התקשרו עכשיו!',
+      url: 'https://ashaf-d.com/leak-detection/wall-leak',
+      image: '/images/wall-leak-detection.jpg'
+
+    }
   };
 
-  // Schema.org Data
-  const schemaData = {
+  const serviceInfo: ServiceInfo = {
+    id: 'wall-leak-detection',
     name: 'איתור נזילות בקירות',
-    description: 'שירות מקצועי לאיתור נזילות בקירות באמצעות מכשור מתקדם וצוות מומחים. פתרון מהיר לבעיות רטיבות ועובש.',
-    provider: {
-      name: 'אשף האינסטלציה',
-      image: '/images/logo.png',
-      telephone: '052-4516082',
-      priceRange: '₪₪₪',
-      address: {
-        addressLocality: 'חיפה',
-        addressRegion: 'צפון'
-      }
-    },
-    areaServed: 'חיפה והצפון',
-    offers: [
+    shortDescription: 'שירות מקצועי לאיתור נזילות בקירות באמצעות מכשור מתקדם וצוות מומחים',
+    description: 'שירות מקצועי ומקיף לאיתור נזילות בקירות. הצוות שלנו משתמש במכשור מתקדם כמו מצלמה תרמית FLIR ומכשירי גילוי רטיבות לאיתור מדויק של מקור הנזילה, ללא צורך בהרס מיותר. אנו מספקים פתרון מהיר ומקצועי לבעיות רטיבות ועובש, תוך שמירה על המבנה ובריאות הדיירים.',
+    features: [
+      'איתור מדויק של נזילות מים בקירות',
+      'שימוש במצלמה תרמית FLIR',
+      'בדיקה ללא הרס',
+      'איתור מקור הרטיבות',
+      'טיפול בבעיות עובש'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'מניעת נזק מבני',
+      'פתרון מהיר ומקצועי',
+      'שמירה על בריאות הדיירים'
+    ],
+    equipment: [
+      'מצלמה תרמית FLIR',
+      'מד לחות דיגיטלי',
+      'ציוד לאיתור נזילות מתקדם'
+    ],
+    images: [
       {
-        name: 'בדיקת רטיבות בקירות',
-        description: 'איתור מדויק של נזילות מים בקירות באמצעות מכשור תרמי מתקדם'
+        url: '/images/wall-leak-detection-hero.jpg',
+        width: 1200,
+        height: 800,
+        alt: 'איתור נזילות בקירות עם מכשור מתקדם'
       },
       {
-        name: 'איתור נזילות ללא הרס',
-        description: 'זיהוי מקור הרטיבות בקירות ללא צורך בהרס מיותר'
-      },
-      {
-        name: 'טיפול בעובש',
-        description: 'איתור וטיפול בבעיות עובש הנובעות מרטיבות בקירות'
+        url: '/images/wall-leak-expert.jpg',
+        width: 1200,
+        height: 800,
+        alt: 'מומחה לאיתור נזילות בקירות'
       }
     ]
   };
 
-  // Hero Section Data
-  const heroData = {
+  const cityInfo: CityInfo = {
+    id: 'haifa',
+    name: 'חיפה והצפון',
+    nameInEnglish: 'Haifa and the North',
+    region: 'צפון',
+    description: 'שירות איתור נזילות בקירות בחיפה והסביבה, כולל הקריות, עכו, והגליל המערבי',
+    coordinates: {
+      latitude: 32.794044,
+      longitude: 34.989571
+    },
+    neighborhoods: [
+      'הדר',
+      'כרמל',
+      'נווה שאנן',
+      'קריית חיים',
+      'קריית ים'
+    ],
+    nearbyAreas: [
+      'קריית ביאליק',
+      'קריית מוצקין',
+      'טירת הכרמל',
+      'נשר'
+    ]
+  };
+
+  const mainTitleData = {
     title: 'איתור נזילות בקירות',
     subtitle: 'מומחים לאיתור רטיבות בקירות',
     description: 'שירות מקצועי לאיתור נזילות בקירות באמצעות מכשור מתקדם. מאתרים את מקור הרטיבות במדויק, ללא הרס מיותר ובמחיר הוגן.',
@@ -62,7 +100,6 @@ export default function WallLeakDetectionPage() {
     ]
   };
 
-  // Expert Section Data
   const expertData = {
     title: 'המומחים לאיתור נזילות בקירות',
     subtitle: 'טכנולוגיה מתקדמת לאיתור מדויק',
@@ -71,32 +108,17 @@ export default function WallLeakDetectionPage() {
       src: '/images/wall-leak-expert.jpg',
       alt: 'מומחה לאיתור נזילות בקירות'
     },
-    stats: [
-      {
-        value: '98%',
-        label: 'דיוק באיתור',
-        icon: '🎯'
-      },
-      {
-        value: '30',
-        label: 'דקות הגעה',
-        icon: '⚡'
-      },
-      {
-        value: '20+',
-        label: 'שנות ניסיון',
-        icon: '🏆'
-      }
-    ],
     features: [
-      {
-        title: 'איתור מדויק',
-        description: 'זיהוי מיקום הנזילה במדויק'
-      },
-      {
-        title: 'ללא הרס',
-        description: 'בדיקה ללא צורך בהרס הקיר'
-      }
+      'איתור מדויק של נזילות',
+      'שימוש במכשור מתקדם',
+      'צוות מקצועי ומנוסה',
+      'שירות מהיר ואמין'
+    ],
+    benefits: [
+      'חיסכון בעלויות תיקון',
+      'מניעת נזקים עתידיים',
+      'פתרון מהיר ויעיל',
+      'שירות אמין ומקצועי'
     ]
   };
 
@@ -116,8 +138,8 @@ export default function WallLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
-      heroData={heroData}
+      mainTitleData={mainTitleData}
+      heroData={mainTitleData}
       expertData={expertData}
       navigationData={navigationData}
     >

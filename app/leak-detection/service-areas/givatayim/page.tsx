@@ -3,15 +3,94 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function GivatayimLeakDetection() {
+  const serviceInfo: ServiceInfo = {
+    id: 'leak-detection',
+    name: 'איתור נזילות',
+    description: 'שירות מקצועי לאיתור נזילות בגבעתיים. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות מים בגבעתיים. זמינות 24/7, מחירים הוגנים ושירות מהיר.',
+    shortDescription: 'איתור מדויק של נזילות מים בגבעתיים',
+    features: [
+      'איתור נזילות בקירות',
+      'גילוי נזילות תת רצפתי',
+      'שימוש במצלמה תרמית',
+      'איתור נזילות בצנרת',
+      'בדיקת נזילות ללא הרס',
+      'שירות מקצועי 24/7'
+    ],
+    benefits: [
+      'הגעה תוך 30 דקות',
+      'מחירים הוגנים',
+      '20 שנות ניסיון',
+      'ציוד מתקדם'
+    ],
+    images: [
+      {
+        url: '/images/leak-detection-givatayim.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'איתור נזילות בגבעתיים'
+      }
+    ],
+    priceRange: '₪₪-₪₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'givatayim',
+    name: 'גבעתיים',
+    nameInEnglish: 'Givatayim',
+    region: 'גוש דן',
+    description: 'גבעתיים היא עיר במטרופולין תל אביב המתאפיינת בבנייה צפופה ותשתיות עירוניות מפותחות',
+    coordinates: {
+      latitude: 32.0723,
+      longitude: 34.8125
+    }
+  };
+
   const seoData = {
-    title: "איתור נזילות בגבעתיים | מירות מקצועי לאיתור נזילות מים",
-    description: "שירות מקצועי לאיתור נזילות בגבעתיים ⭐ מומחים בבדיקת נזילות מים בגבעתיים ⭐ איתור נזילות בקירות ⭐ איתור נזילות מתחת לריצוף ⭐ תיקון נזילות 24/7",
-    keywords: "איתור נזילות בגבעתיים, בדיקת נזילות בגבעתיים, חברת איתור נזילות בגבעתיים, מומחה לאיתור נזילות בגבעתיים, נזילות מים בגבעתיים, איתור נזילות מים בגבעתיים, שירות איתור נזילות בגבעתיים, בדיקת נזילות מים בגבעתיים, חברת איתור נזילות מים בגבעתיים",
-    ogTitle: "איתור נזילות בגבעתיים - מומחים לאיתור נזילות מים",
-    ogDescription: "שירות מקצועי לאיתור נזילות בגבעתיים. צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות מים בגבעתיים. זמינות 24/7, מחירים הוגנים ושירות מהיר.",
-    ogImage: "/images/leak-detection-givatayim.jpg"
+    title: 'איתור נזילות בגבעתיים | מומחה לאיתור נזילה בגבעתיים | אשף האינסטלציה',
+    description: 'מומחים לאיתור נזילות בגבעתיים 📱 שירות מקצועי לאיתור נזילה בגבעתיים והסביבה ⭐ מצלמה תרמית מתקדמת ✓ איתור נזילות בקירות ומתחת לריצוף ✓ מאתר נזילות מוסמך בגבעתיים ✓ הגעה תוך 30 דקות',
+    keywords: [
+      'איתור נזילות בגבעתיים',
+      'איתור נזילה בגבעתיים',
+      'מאתר נזילות בגבעתיים',
+      'חברה לאיתור נזילות בגבעתיים',
+      'בדיקת נזילות בגבעתיים',
+      'איתור נזילות מים בגבעתיים',
+      'מומחה לאיתור נזילות בגבעתיים',
+      'שירות איתור נזילות בגבעתיים',
+      'איתור נזילות בקירות בגבעתיים',
+      'איתור נזילות מתחת לריצוף בגבעתיים'
+    ],
+    openGraph: {
+      title: 'איתור נזילות בגבעתיים | מומחה מוסמך לאיתור נזילה | אשף האינסטלציה',
+      description: 'שירות מקצועי לאיתור נזילות בגבעתיים. מומחים באיתור נזילה בקירות ומתחת לריצוף באמצעות מצלמה תרמית מתקדמת. הגעה מהירה 24/7 לכל מקום בגבעתיים.',
+      url: 'https://ashaf-d.com/leak-detection/service-areas/givatayim',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה',
+      images: [
+        {
+          url: '/images/leak-detection-givatayim.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'איתור נזילות בגבעתיים'
+        }
+      ]
+    },
+    other: {
+      'format-detection': 'telephone=yes',
+      'revisit-after': '7 days'
+    },
+    schema: createServiceSchema(serviceInfo, cityInfo)
+  };
+
+  const mainTitleData = {
+    title: 'איתור נזילות בגבעתיים',
+    subtitle: 'שירות מקצועי ואמין לאיתור נזילות',
+    description: 'צוות המומחים שלנו בגבעתיים מספק שירות מקצועי לאיתור נזילות בבתים, בניינים ועסקים. אנו משתמשים בטכנולוגיה המתקדמת ביותר לאיתור מדויק של נזילות.'
   };
 
   const schemaData = {
@@ -132,32 +211,21 @@ export default function GivatayimLeakDetection() {
       src: "/images/leak-detection-expert.jpg",
       alt: "צוות מומחה לאיתור נזילות בגבעתיים"
     },
-    stats: [
-      {
-        value: "98%",
-        label: "דיוק באיתור",
-        icon: "🎯"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "⚡"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "🕒"
-      }
-    ],
     features: [
-      {
-        title: "מצלמה טרמית מתקדמת",
-        description: "איתור נזילות בקירות ובתקרות"
-      },
-      {
-        title: "מכשור אולטרה-סאונד",
-        description: "זיהוי נזילות בצנרת תת-קרקעית"
-      }
+      'מצלמה תרמית מתקדמת',
+      'גלאי רטיבות דיגיטליים',
+      'ציוד אקוסטי חדיש',
+      'מערכת סיבים אופטיים',
+      'ציוד לאיתור נזילות גז',
+      'מכשור לבדיקת לחץ מים'
+    ],
+    benefits: [
+      'דיוק מרבי באיתור',
+      'הגעה תוך 30 דקות',
+      'זמינות 24/7',
+      'שירות מקצועי',
+      'מחירים הוגנים',
+      'אחריות מלאה'
     ]
   };
 
@@ -270,10 +338,10 @@ export default function GivatayimLeakDetection() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       <div className="space-y-16">
         {/* About Section */}

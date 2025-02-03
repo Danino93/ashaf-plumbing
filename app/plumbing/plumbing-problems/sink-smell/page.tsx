@@ -3,6 +3,8 @@
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 // Animation variants
 const fadeInUp = {
@@ -41,6 +43,35 @@ const itemVariants = {
 };
 
 export default function SinkSmellPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "sink-smell",
+    name: "טיפול בריח רע מהכיור",
+    description: "שירות מקצועי לטיפול בריחות רעים מהכיור, כולל איתור מקור הריח, ניקוי מקצועי ופתרונות מונעים",
+    shortDescription: "שירות מקצועי 24/7 לטיפול בריח רע מהכיור",
+    features: [
+      "איתור מקור הריח במהירות",
+      "שימוש בטכנולוגיות מתקדמות",
+      "פתרון מקצועי ויסודי",
+      "אחריות מלאה על העבודה"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה תוך 30 דקות",
+      "מניעת נזקים עתידיים",
+      "שקט נפשי מלא"
+    ],
+    priceRange: "₪₪",
+    images: [
+      {
+        url: "/images/sink-smell.jpg",
+        alt: "טיפול בריח רע מהכיור",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
   // SEO Data
   const seoData = {
     title: "טיפול בריח רע מהכיור | אשף האינסטלציה - מומחים לפתרון ריחות",
@@ -52,65 +83,21 @@ export default function SinkSmellPage() {
       url: "https://ashaf-d.com/plumbing/plumbing-problems/sink-smell",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "טיפול בריח רע מהכיור",
-    description: "שירות מקצועי לטיפול בריחות רעים מהכיור, כולל איתור מקור הריח, ניקוי מקצועי ופתרונות מונעים",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי טיפול בריח רע מהכיור",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "איתור מקור הריח",
-            description: "בדיקה מקיפה לאיתור מקור הריח בכיור"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "ניקוי מקצועי",
-            description: "ניקוי יסודי של מערכת הניקוז והסיפון"
-          }
+          url: "/images/sink-smell.jpg",
+          width: 800,
+          height: 600,
+          alt: "טיפול בריח רע מהכיור"
         }
       ]
-    }
-  };
+    },
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // Hero Section Data
-  const heroData = {
+  const heroData: HeroData = {
     title: "טיפול מקצועי בריח רע מהכיור",
     subtitle: "פתרון מהיר ויעיל לכל סוגי הריחות",
     description: "סובלים מריח רע שעולה מהכיור? צוות המומחים שלנו יאתר את מקור הבעיה ויטפל בה באופן מקצועי. זמינים 24/7 עם שירות מהיר ואחריות מלאה.",
@@ -139,7 +126,7 @@ export default function SinkSmellPage() {
   };
 
   // Expert Section Data
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לטיפול בריחות רעים",
     subtitle: "שירות מקצועי עם אחריות",
     description: "צוות המומחים שלנו מצויד בידע וניסיון רב בטיפול בכל סוגי הריחות הרעים מהכיור. אנו משתמשים בטכנולוגיה מתקדמת ושיטות עבודה מקצועיות.",
@@ -147,41 +134,22 @@ export default function SinkSmellPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מטפל בריח רע מהכיור"
     },
-    stats: [
-      {
-        value: "98%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "⚡"
-      },
-      {
-        value: "15+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      }
-    ],
     features: [
-      {
-        title: "איתור מדויק",
-        description: "שימוש בטכנולוגיה מתקדמת לאיתור מקור הריח"
-      },
-      {
-        title: "טיפול מקיף",
-        description: "פתרון שורש הבעיה ולא רק הסימפטומים"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "כל הטיפולים מגיעים עם אחריות מקיפה"
-      }
+      "איתור מדויק של מקור הריח",
+      "שימוש בטכנולוגיה מתקדמת",
+      "פתרון שורש הבעיה",
+      "שירות מקצועי ואדיב"
+    ],
+    benefits: [
+      "זמינות 24/7",
+      "הגעה מהירה",
+      "אחריות מלאה",
+      "מחירים הוגנים"
     ]
   };
 
   // Navigation Data
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     {
       id: "main-content",
       label: "מידע כללי",
@@ -245,7 +213,7 @@ export default function SinkSmellPage() {
   ];
 
   // Main Title Data
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "פתרון מקצועי לריח רע מהכיור",
     subtitle: "שירות מהיר ואמין",
     description: "אנחנו באשף האינסטלציה מתמחים בטיפול בריחות רעים מהכיור. עם ניסיון של שנים וצוות מקצועי, נספק לכם פתרון מהיר ויעיל לבעיית הריח."
@@ -254,7 +222,6 @@ export default function SinkSmellPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function PipeRoutePage() {
   // SEO Data
@@ -11,10 +13,14 @@ export default function PipeRoutePage() {
     title: 'איתור תוואי צנרת מים | מיפוי צנרת מים | שירות מקצועי',
     description: 'שירות מקצועי לאיתור תוואי צנרת מים בבית ובחצר. מיפוי מדויק של צנרת מים וביוב באמצעות ציוד מתקדם ✓ מחירים הוגנים ✓ הגעה מהירה ✓ מומחים בתחום',
     keywords: 'איתור תוואי צנרת, מיפוי צנרת מים, איתור צנרת מים, גילוי צנרת, בדיקת תוואי צנרת, מכשיר לאיתור צנרת, מיפוי קווי מים, איתור צנרת תת קרקעית',
-    ogTitle: 'איתור תוואי צנרת מים | טכנולוגיה מתקדמת | אשף האינסטלציה',
-    ogUrl: 'https://ashaf-d.com/leak-detection/pipe-route',
-    ogDescription: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים. שימוש בטכנולוגיה מתקדמת לאיתור מדויק של צנרת מים וביוב. מומחים עם 20+ שנות ניסיון.',
-    ogImage: '/images/pipe-route-detection.jpg'
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/pipe-route',
+    openGraph: {
+      title: 'איתור תוואי צנרת מים | טכנולוגיה מתקדמת | אשף האינסטלציה',
+      description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים. שימוש בטכנולוגיה מתקדמת לאיתור מדויק של צנרת מים וביוב. מומחים עם 20+ שנות ניסיון.',
+      url: 'https://ashaf-d.com/leak-detection/pipe-route',
+      type: 'website',
+      image: 'https://ashaf-d.com/images/pipe-route-detection.jpg'
+    }
   };
 
   // Schema.org Data
@@ -67,7 +73,9 @@ export default function PipeRoutePage() {
     description: 'צוות המומחים שלנו משתמש בטכנולוגיה המתקדמת ביותר לאיתור ומיפוי תוואי צנרת מים. אנו מספקים שירות מקצועי, מהיר ואמין.',
     image: {
       src: '/images/pipe-mapping.jpg',
-      alt: 'מיפוי תוואי צנרת מקצועי'
+      alt: 'מיפוי תוואי צנרת מקצועי',
+      width: 1200,
+      height: 800
     },
     stats: [
       {
@@ -87,14 +95,14 @@ export default function PipeRoutePage() {
       }
     ],
     features: [
-      {
-        title: 'איתור מדויק',
-        description: 'מיפוי מדויק של תוואי הצנרת'
-      },
-      {
-        title: 'ציוד מתקדם',
-        description: 'שימוש בטכנולוגיה חדישה'
-      }
+      'מיפוי מדויק של תוואי הצנרת',
+      'שימוש בטכנולוגיה מתקדמת',
+      'צוות מקצועי ומנוסה'
+    ],
+    benefits: [
+      'מניעת נזק לתשתיות',
+      'חיסכון בזמן ועלויות',
+      'שירות מהיר ואמין'
     ]
   };
 
@@ -704,13 +712,73 @@ export default function PipeRoutePage() {
     </>
   );
 
+  const serviceInfo: ServiceInfo = {
+    id: 'pipe-route-detection',
+    name: 'איתור תוואי צנרת מים',
+    description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים בבית ובחצר, כולל איתור צנרת תת קרקעית. אנו משתמשים בטכנולוגיה מתקדמת למיפוי מדויק של מערכת המים והביוב.',
+    shortDescription: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים באמצעות ציוד מתקדם',
+    features: [
+      'מיפוי מדויק של תוואי הצנרת',
+      'איתור צנרת תת קרקעית',
+      'שימוש בטכנולוגיה מתקדמת'
+    ],
+    benefits: [
+      'מניעת נזק לתשתיות קיימות',
+      'חיסכון בזמן ועלויות',
+      'תכנון מדויק של עבודות בנייה'
+    ],
+    equipment: [
+      'מערכת איתור דיגיטלית',
+      'מכשור מיפוי תלת מימדי',
+      'ציוד איתור מתקדם'
+    ],
+    images: [
+      {
+        url: 'https://ashaf-insta.co.il/images/pipe-route-detection.jpg',
+        alt: 'איתור תוואי צנרת מים מקצועי',
+        width: 1200,
+        height: 800
+      }
+    ],
+    priceRange: '₪₪₪'
+  };
+
+  const cityInfo: CityInfo = {
+    id: 'haifa',
+    name: 'חיפה והצפון',
+    nameInEnglish: 'Haifa and the North',
+    region: 'IL',
+    description: 'שירות איתור תוואי צנרת מים בחיפה והסביבה, כולל הקריות, עכו, נהריה, כרמיאל וזכרון יעקב',
+    coordinates: {
+      latitude: 32.8184,
+      longitude: 34.9885
+    },
+    neighborhoods: ['קריית אליעזר', 'הדר', 'כרמל', 'נווה שאנן'],
+    nearbyAreas: ['קריות', 'עכו', 'נהריה', 'כרמיאל', 'זכרון יעקב']
+  };
+
+  const mainTitleData = {
+    title: 'איתור תוואי צנרת מים',
+    subtitle: 'מיפוי מדויק של צנרת מים וביוב',
+    description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים בבית ובחצר. צוות מומחים עם 20+ שנות ניסיון, ציוד מתקדם ודיוק מרבי.',
+    mainImage: {
+      src: '/images/pipe-route-detection.jpg',
+      alt: 'איתור תוואי צנרת מים מקצועי'
+    },
+    breadcrumbs: [
+      { label: 'דף הבית', href: '/' },
+      { label: 'איתור נזילות', href: '/leak-detection' },
+      { label: 'איתור תוואי צנרת', href: '/leak-detection/pipe-route' }
+    ]
+  };
+
   return (
     <LeakDetectionLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      mainTitleData={mainTitleData}
     >
       {mainContent}
     </LeakDetectionLayout>

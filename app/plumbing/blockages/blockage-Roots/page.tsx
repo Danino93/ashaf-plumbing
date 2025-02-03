@@ -4,95 +4,88 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { ServiceInfo, CityInfo, PageMetadata, LeakDetectionLayoutProps } from '@/lib/metadata/types';
+import { createServiceSchema } from '@/lib/metadata/schemas';
 
 export default function BlockageRootsPage() {
+  const serviceInfo: ServiceInfo = {
+    id: "root-blockage",
+    name: "פתיחת סתימת שורשים",
+    description: "שירות מקצועי לטיפול בחדירת שורשים למערכת הביוב, כולל איתור, ניקוי ומניעה. הצוות שלנו מצויד בטכנולוגיה המתקדמת ביותר לטיפול יסודי בבעיית השורשים.",
+    shortDescription: "פתרון מקצועי לסתימות שורשים בביוב עם ציוד מתקדם וצוות מומחים",
+    priceRange: "1000-5000",
+    features: [
+      "איתור מדויק של מיקום השורשים",
+      "שימוש במצלמת צנרת HD",
+      "חיתוך והסרת שורשים מקצועית",
+      "טיפול מונע למניעת חדירה חוזרת",
+      "שירות זמין 24/7"
+    ],
+    benefits: [
+      "פתרון מהיר ויעיל",
+      "מניעת נזק עתידי לצנרת",
+      "חיסכון בעלויות ארוכות טווח",
+      "שימוש בטכנולוגיה מתקדמת",
+      "אחריות על העבודה"
+    ],
+    images: [
+      {
+        url: "/images/root-blockage-1.jpg",
+        width: 800,
+        height: 600,
+        alt: "טיפול בסתימת שורשים בביוב"
+      }
+    ],
+    equipment: [
+      "מצלמת צנרת HD",
+      "ציוד חיתוך מתקדם",
+      "ביובית מקצועית",
+      "מכשור לאיתור מדויק"
+    ],
+    relatedServices: [
+      "ביובית",
+      "צילום צנרת",
+      "שטיפת קווים"
+    ]
+  };
+
+  const cityInfo: CityInfo = {
+    id: "haifa",
+    name: "חיפה",
+    nameInEnglish: "Haifa",
+    region: "חיפה והצפון",
+    description: "שירות פתיחת סתימות שורשים בחיפה והסביבה, כולל הקריות, טירת הכרמל ונשר",
+    coordinates: {
+      latitude: 32.794044,
+      longitude: 34.989571
+    },
+    neighborhoods: [
+      "הדר",
+      "כרמל",
+      "נווה שאנן",
+      "קריית חיים",
+      "קריית שמואל"
+    ]
+  };
+
   // SEO Data
-  const seoData = {
+  const seoData: LeakDetectionLayoutProps['seoData'] = {
     title: "פתיחת סתימת שורשים | מומחים לטיפול בשורשים בביוב 24/7",
     description: "שירות מקצועי לפתיחת סתימות שורשים בביוב. מומחים בטיפול בחדירת שורשים לצנרת, ניקוי וטיפול מונע. זמינים 24/7 בכל הארץ עם ציוד מתקדם ⭐ מחירים הוגנים ⭐ שירות מהיר",
-    keywords: ["פתיחת סתימת שורשים", "שורשים בביוב", "חדירת שורשים לצנרת", "ניקוי שורשים מביוב", "טיפול בשורשים בצנרת", "שירות ביובית לשורשים", "בעיות שורשים בביוב"],
+    keywords: ["פתיחת סתימת שורשים", "שורשים בביוב", "חדירת שורשים לצנרת", "ניקוי שורשים מביוב", "טיפול בשורשים בצנרת"],
     openGraph: {
       title: "מומחים לפתיחת סתימת שורשים בביוב | שירות 24/7",
       description: "שירות מקצועי לטיפול בחדירת שורשים לצנרת ביוב. צוות מומחים, ציוד מתקדם ופתרונות מקיפים לכל בעיית שורשים בביוב.",
       url: "https://ashaf-d.com/plumbing/blockages/blockage-Roots",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "פתיחת סתימת שורשים בביוב",
-    description: "שירות מקצועי לטיפול בחדירת שורשים לצנרת ביוב, כולל איתור, ניקוי ומניעה",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.google.com/maps/place/חיפה"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.google.com/maps/place/קריות"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי פתיחת סתימות שורשים",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "איתור וניקוי שורשים בביוב",
-            description: "שירות מקיף לאיתור וניקוי שורשים שחדרו למערכת הביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "טיפול מונע בשורשים",
-            description: "שירות מניעה וטיפול בשורשים לפני שיגרמו לנזק משמעותי"
-          }
-        }
-      ]
-    },
-    review: {
-      "@type": "Review",
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: "5",
-        bestRating: "5"
-      },
-      author: {
-        "@type": "Person",
-        name: "דני כהן"
-      },
-      reviewBody: "שירות מעולה ומקצועי! הגיעו במהירות וטיפלו בבעיית השורשים ביסודיות. ממליץ בחום!"
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "89",
-      bestRating: "5",
-      worstRating: "1"
+      siteName: "אשף האינסטלציה",
+      images: [{
+        url: "/images/root-blockage-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "שירות פתיחת סתימות שורשים מקצועי"
+      }]
     }
   };
 
@@ -134,32 +127,19 @@ export default function BlockageRootsPage() {
       src: "/images/expert-plumber.jpg",
       alt: "אינסטלטור מומחה מטפל בשורשים בביוב"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "איתור מדויק",
-        description: "מצלמה טרמית לאיתור שורשים"
-      },
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בטכנולוגיה חדישה"
-      }
+      "איתור מדויק של מיקום השורשים",
+      "שימוש במצלמת צנרת HD",
+      "חיתוך והסרת שורשים מקצועית",
+      "טיפול מונע למניעת חדירה חוזרת",
+      "שירות זמין 24/7"
+    ],
+    benefits: [
+      "פתרון מהיר ויעיל",
+      "מניעת נזק עתידי לצנרת",
+      "חיסכון בעלויות ארוכות טווח",
+      "שימוש בטכנולוגיה מתקדמת",
+      "אחריות מלאה על העבודה"
     ]
   };
 
@@ -181,39 +161,9 @@ export default function BlockageRootsPage() {
       href: "#process"
     },
     {
-      id: "treatment-comparison",
-      label: "השוואת שיטות",
-      href: "#treatment-comparison"
-    },
-    {
-      id: "plumber-guide",
-      label: "בחירת אינסטלטור",
-      href: "#plumber-guide"
-    },
-    {
       id: "prevention",
       label: "מניעה",
       href: "#prevention"
-    },
-    {
-      id: "smart-gardening",
-      label: "גינון חכם",
-      href: "#smart-gardening"
-    },
-    {
-      id: "homeowners-guide",
-      label: "מדריך לבעלי בתים",
-      href: "#homeowners-guide"
-    },
-    {
-      id: "technology",
-      label: "טכנולוגיה",
-      href: "#technology"
-    },
-    {
-      id: "benefits",
-      label: "יתרונות",
-      href: "#benefits"
     },
     {
       id: "faq",
@@ -237,7 +187,6 @@ export default function BlockageRootsPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

@@ -8,7 +8,7 @@ import Image from "next/image";
 import Head from "next/head";
 import CountUp from "react-countup";
 import DarkGradientLayout from "../components/layouts/DarkGradientLayout";
-import ProfessionalDictionary from '../components/milon';
+import ProfessionalDictionary from "../components/milon";
 import { FaSearch } from "react-icons/fa";
 import BlogPage from "../components/blog/BlogPage";
 
@@ -17,7 +17,8 @@ const blogSchema = {
   "@context": "https://schema.org",
   "@type": "Blog",
   name: "בלוג אשף האינסטלציה",
-  description: "מאמרים, טיפים והמלצות מקצועיות בתחום האינסטלציה והשיפוצים",
+  description:
+    "מאמרים, טיפים והמלצות מקצועיות בתחום האינסטלציה והשיפוצים",
   publisher: {
     "@type": "Organization",
     name: "אשף האינסטלציה",
@@ -77,7 +78,8 @@ const blogPosts = [
   {
     id: 2,
     title: "מדריך לתחזוקת מערכת האינסטלציה",
-    description: "כל מה שצריך לדעת על תחזוקה שוטפת של מערכת האינסטלציה הביתית",
+    description:
+      "כל מה שצריך לדעת על תחזוקה שוטפת של מערכת האינסטלציה הביתית",
     category: "plumbing",
     image: "/blog/plumbing-maintenance.jpg",
     date: "2025-01-20",
@@ -89,7 +91,8 @@ const blogPosts = [
     likes: 38,
     tags: ["אינסטלציה", "תחזוקה", "טיפים"],
     content: {
-      excerpt: "תחזוקה נכונה של מערכת האינסטלציה יכולה למנוע בעיות רבות...",
+      excerpt:
+        "תחזוקה נכונה של מערכת האינסטלציה יכולה למנוע בעיות רבות...",
       sections: [
         {
           title: "בדיקות תקופתיות",
@@ -132,7 +135,11 @@ class ErrorBoundary extends Component<Props, State> {
             אנחנו מתנצלים על התקלה. נסו לרענן את העמוד.
           </p>
           <button
-            onClick={() => window.location.reload()}
+            onClick={() => {
+              if (typeof window !== "undefined") {
+                window.location.reload();
+              }
+            }}
             className="px-6 py-3 bg-blue-500 text-white rounded-xl hover:bg-blue-600 transition-colors"
           >
             רענן עמוד
@@ -154,42 +161,53 @@ export default function Blog() {
 
   useEffect(() => {
     const handleScroll = () => {
+      if (typeof window !== "undefined") {
         setIsScrolled(window.scrollY > 50);
+      }
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    if (typeof window !== "undefined") {
+      window.addEventListener("scroll", handleScroll);
+    }
+    return () => {
+      if (typeof window !== "undefined") {
+        window.removeEventListener("scroll", handleScroll);
+      }
+    };
   }, []);
 
   return (
     <ErrorBoundary>
       {/* Background Overlay */}
-      <div className={`fixed top-0 left-0 right-0 h-24 z-40 transition-all duration-300 ${
-        isScrolled ? 'bg-gradient-to-br from-gray-900/95 via-blue-900/95 to-gray-900/95 backdrop-blur-xl shadow-lg' : 'bg-transparent'
-      }`} />
-      
+      <div
+        className={`fixed top-0 left-0 right-0 h-24 z-40 transition-all duration-300 ${
+          isScrolled
+            ? "bg-gradient-to-br from-gray-900/95 via-blue-900/95 to-gray-900/95 backdrop-blur-xl shadow-lg"
+            : "bg-transparent"
+        }`}
+      />
+
       <DarkGradientLayout
         title="בלוג אשף האינסטלציה"
         subtitle="טיפים והמלצות מקצועיות"
         description="מאמרים, טיפים והמלצות מקצועיות בתחום האינסטלציה והשיפוצים. למדו מהמומחים שלנו על תחזוקת בית נכונה."
       >
-        
-          {/* Featured Posts Section */}
-          <section className="py-20">
+        {/* Featured Posts Section */}
+        <section className="py-20">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.5 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                  className="inline-block bg-blue-500/10 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
+                className="inline-block bg-blue-500/10 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
               >
                 ⭐ תוכן מומלץ
-                </motion.div>
-                <h2 className="text-4xl font-bold mb-6 text-gray-100">
+              </motion.div>
+              <h2 className="text-4xl font-bold mb-6 text-gray-100">
                 המאמרים המובילים שלנו
               </h2>
-                <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-                  מאמרים נבחרים שיעזרו לכם להבין טוב יותר את עולם האינסטלציה ולפתור בעיות נפוצות
+              <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+                מאמרים נבחרים שיעזרו לכם להבין טוב יותר את עולם האינסטלציה ולפתור בעיות נפוצות
               </p>
             </div>
             <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -203,23 +221,23 @@ export default function Blog() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     whileHover={{ y: -5 }}
-                      className="bg-gray-900/30 backdrop-blur-sm rounded-2xl overflow-hidden border border-blue-500/20 hover:border-blue-500/40 transition-all"
+                    className="bg-gray-900/30 backdrop-blur-sm rounded-2xl overflow-hidden border border-blue-500/20 hover:border-blue-500/40 transition-all"
                   >
                     <div className="relative h-64 overflow-hidden">
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
                       <Image
                         src={post.image}
                         alt={post.title}
-                          layout="fill"
-                          objectFit="cover"
-                          className="transform group-hover:scale-110 transition-transform duration-500"
+                        layout="fill"
+                        objectFit="cover"
+                        className="transform group-hover:scale-110 transition-transform duration-500"
                       />
                       <div className="absolute bottom-6 left-6 right-6 z-20">
                         <div className="flex items-center gap-3 mb-3">
-                            <span className="bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-sm border border-blue-500/40">
+                          <span className="bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-sm border border-blue-500/40">
                             {post.category}
                           </span>
-                            <span className="text-gray-300 text-sm">
+                          <span className="text-gray-300 text-sm">
                             {post.readTime} קריאה
                           </span>
                         </div>
@@ -231,27 +249,27 @@ export default function Blog() {
                           <Image
                             src={post.authorImage}
                             alt={post.author}
-                              layout="fill"
-                              objectFit="cover"
+                            layout="fill"
+                            objectFit="cover"
                           />
                         </div>
                         <div>
-                            <div className="font-medium text-gray-100">
+                          <div className="font-medium text-gray-100">
                             {post.author}
                           </div>
-                            <div className="text-sm text-gray-400">
+                          <div className="text-sm text-gray-400">
                             {post.date}
                           </div>
                         </div>
                       </div>
-                        <h3 className="text-2xl font-bold mb-4 text-gray-100 group-hover:text-blue-300 transition-colors">
+                      <h3 className="text-2xl font-bold mb-4 text-gray-100 group-hover:text-blue-300 transition-colors">
                         {post.title}
                       </h3>
-                        <p className="text-gray-400 mb-6 line-clamp-3">
+                      <p className="text-gray-400 mb-6 line-clamp-3">
                         {post.content.excerpt}
                       </p>
                       <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-4 text-gray-400">
+                        <div className="flex items-center gap-4 text-gray-400">
                           <span className="flex items-center gap-1">
                             <span>👁️</span>
                             {post.views.toLocaleString()} צפיות
@@ -265,7 +283,7 @@ export default function Blog() {
                           <motion.button
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
-                              className="px-6 py-3 rounded-xl bg-blue-500/20 text-blue-300 font-medium border border-blue-500/40 hover:bg-blue-500/30 transition-colors"
+                            className="px-6 py-3 rounded-xl bg-blue-500/20 text-blue-300 font-medium border border-blue-500/40 hover:bg-blue-500/30 transition-colors"
                           >
                             קרא עוד
                           </motion.button>
@@ -317,309 +335,325 @@ export default function Blog() {
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
                   whileHover={{ y: -5 }}
-                    className="bg-gray-900/30 backdrop-blur-sm p-6 rounded-2xl border border-blue-500/20 hover:border-blue-500/40 transition-all"
+                  className="bg-gray-900/30 backdrop-blur-sm p-6 rounded-2xl border border-blue-500/20 hover:border-blue-500/40 transition-all"
                 >
                   <div className="text-4xl mb-4">{topic.icon}</div>
-                    <h3 className="text-lg font-bold mb-2 text-gray-100">{topic.title}</h3>
-                    <p className="text-gray-400">{topic.count} מאמרים</p>
+                  <h3 className="text-lg font-bold mb-2 text-gray-100">{topic.title}</h3>
+                  <p className="text-gray-400">{topic.count} מאמרים</p>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-          {/* Newsletter Section */}
-          <section className="py-20">
-            <div className="container mx-auto px-4">
-              <div className="max-w-4xl mx-auto">
+        {/* מילון מקצועי */}
+        <ProfessionalDictionary />
+
+        {/* רשימת המאמרים (מקום לשילוב קוד שמציג את המאמרים, אם קיים) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* כאן אמור להיות קוד שמציג את רשימת המאמרים */}
+        </div>
+
+        {/* Newsletter Section */}
+        <section className="py-20">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
               <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="bg-gray-900/30 backdrop-blur-sm rounded-2xl border border-blue-500/20 p-8 md:p-12"
+              >
+                <div className="text-center mb-8">
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.5 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    className="inline-block bg-blue-500/10 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
+                  >
+                    ✉️ הניוזלטר שלנו
+                  </motion.div>
+                  <h2 className="text-4xl font-bold mb-4 text-gray-100">
+                    הצטרפו למשפחת אשף האינסטלציה
+                  </h2>
+                  <p className="text-xl text-gray-300 mb-6">
+                    קבלו טיפים, מדריכים ועדכונים שבועיים ישירות למייל
+                  </p>
+                </div>
+
+                {/* Benefits */}
+                <div className="grid md:grid-cols-3 gap-6 mb-8">
+                  {[
+                    {
+                      icon: "🎯",
+                      title: "תוכן מותאם אישית",
+                      description: "מדריכים וטיפים בהתאם לתחומי העניין שלכם",
+                    },
+                    {
+                      icon: "🎁",
+                      title: "הטבות בלעדיות",
+                      description: "מבצעים והנחות מיוחדות למנויים בלבד",
+                    },
+                    {
+                      icon: "📱",
+                      title: "עדכונים שוטפים",
+                      description: "היו הראשונים לדעת על חידושים ועדכונים",
+                    },
+                  ].map((benefit, index) => (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.1 }}
+                      className="text-center"
+                    >
+                      <div className="text-3xl mb-3">{benefit.icon}</div>
+                      <h3 className="text-gray-100 font-bold mb-2">
+                        {benefit.title}
+                      </h3>
+                      <p className="text-gray-400 text-sm">
+                        {benefit.description}
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
+
+                {/* Subscription Form */}
+                <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  className="bg-gray-900/30 backdrop-blur-sm rounded-2xl border border-blue-500/20 p-8 md:p-12"
+                  className="max-w-xl mx-auto"
                 >
-                  <div className="text-center mb-8">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                      className="inline-block bg-blue-500/10 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
-              >
-                      ✉️ הניוזלטר שלנו
-              </motion.div>
-                    <h2 className="text-4xl font-bold mb-4 text-gray-100">
-                      הצטרפו למשפחת אשף האינסטלציה
-              </h2>
-                    <p className="text-xl text-gray-300 mb-6">
-                      קבלו טיפים, מדריכים ועדכונים שבועיים ישירות למייל
-              </p>
-            </div>
-
-                  {/* Benefits */}
-                  <div className="grid md:grid-cols-3 gap-6 mb-8">
-                    {[
-                      {
-                        icon: "🎯",
-                        title: "תוכן מותאם אישית",
-                        description: "מדריכים וטיפים בהתאם לתחומי העניין שלכם",
-                      },
-                      {
-                        icon: "🎁",
-                        title: "הטבות בלעדיות",
-                        description: "מבצעים והנחות מיוחדות למנויים בלבד",
-                      },
-                      {
-                        icon: "📱",
-                        title: "עדכונים שוטפים",
-                        description: "היו הראשונים לדעת על חידושים ועדכונים",
-                      },
-                    ].map((benefit, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                        className="text-center"
-                      >
-                        <div className="text-3xl mb-3">{benefit.icon}</div>
-                        <h3 className="text-gray-100 font-bold mb-2">
-                          {benefit.title}
-                              </h3>
-                        <p className="text-gray-400 text-sm">
-                          {benefit.description}
-                        </p>
-                          </motion.div>
-                ))}
-              </div>
-
-                  {/* Subscription Form */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                    className="max-w-xl mx-auto"
-                  >
-                    <div className="flex flex-col md:flex-row gap-4">
-                            <input
-                        type="email"
-                        placeholder="הכנס את כתובת המייל שלך"
-                        className="flex-1 px-6 py-4 rounded-xl bg-gray-900/50 text-gray-100 placeholder-gray-400 border border-blue-500/20 focus:ring-2 focus:ring-blue-500/30 focus:border-transparent outline-none transition-all text-right"
-                      />
-                        <motion.button
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                        className="px-8 py-4 rounded-xl bg-blue-500 text-white font-bold hover:bg-blue-600 transition-all"
-                        >
-                        הרשמה לניוזלטר
-                        </motion.button>
-                      </div>
-                    <p className="text-gray-400 text-sm text-center mt-4">
-                      * אנחנו שולחים רק תוכן איכותי ורלוונטי, ללא ספאם
-                    </p>
-                  </motion.div>
-
-                  {/* Social Proof */}
-                  <div className="mt-12 pt-8 border-t border-blue-500/20">
-                    <div className="flex flex-wrap justify-center items-center gap-8">
-                      <div className="text-center">
-                        <div className="text-3xl font-bold text-gray-100 mb-1">
-                          <CountUp end={5000} suffix="+" duration={2} />
-                      </div>
-                        <div className="text-gray-400 text-sm">מנויים פעילים</div>
-                    </div>
-                      <div className="text-center">
-                        <div className="text-3xl font-bold text-gray-100 mb-1">
-                          <CountUp end={98} suffix="%" duration={2} />
+                  <div className="flex flex-col md:flex-row gap-4">
+                    <input
+                      type="email"
+                      placeholder="הכנס את כתובת המייל שלך"
+                      className="flex-1 px-6 py-4 rounded-xl bg-gray-900/50 text-gray-100 placeholder-gray-400 border border-blue-500/20 focus:ring-2 focus:ring-blue-500/30 focus:border-transparent outline-none transition-all text-right"
+                    />
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="px-8 py-4 rounded-xl bg-blue-500 text-white font-bold hover:bg-blue-600 transition-all"
+                    >
+                      הרשמה לניוזלטר
+                    </motion.button>
                   </div>
-                        <div className="text-gray-400 text-sm">שביעות רצון</div>
-              </div>
-                      <div className="text-center">
-                        <div className="text-3xl font-bold text-gray-100 mb-1">
-                          <CountUp end={52} suffix="+" duration={2} />
-            </div>
-                        <div className="text-gray-400 text-sm">מדריכים בשנה</div>
-          </div>
-          </div>
-            </div>
-                    </motion.div>
+                  <p className="text-gray-400 text-sm text-center mt-4">
+                    * אנחנו שולחים רק תוכן איכותי ורלוונטי, ללא ספאם
+                  </p>
+                </motion.div>
+
+                {/* Social Proof */}
+                <div className="mt-12 pt-8 border-t border-blue-500/20">
+                  <div className="flex flex-wrap justify-center items-center gap-8">
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-gray-100 mb-1">
+                        <CountUp end={5000} suffix="+" duration={2} />
+                      </div>
+                      <div className="text-gray-400 text-sm">מנויים פעילים</div>
                     </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-gray-100 mb-1">
+                        <CountUp end={98} suffix="%" duration={2} />
+                      </div>
+                      <div className="text-gray-400 text-sm">שביעות רצון</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-gray-100 mb-1">
+                        <CountUp end={52} suffix="+" duration={2} />
+                      </div>
+                      <div className="text-gray-400 text-sm">מדריכים בשנה</div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
           </div>
         </section>
 
-          {/* FAQ Section */}
-          <section className="py-20">
+        {/* FAQ Section */}
+        <section className="py-20">
           <div className="container mx-auto px-4">
-              <div className="text-center mb-16">
+            <div className="text-center mb-16">
               <motion.div
                 initial={{ opacity: 0, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                  className="inline-block bg-purple-500/10 text-purple-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
+                className="inline-block bg-purple-500/10 text-purple-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
               >
-                  ❓ שאלות נפוצות
+                ❓ שאלות נפוצות
               </motion.div>
-                <h2 className="text-4xl font-bold mb-6 text-gray-100">
-                  כל מה שרציתם לדעת
+              <h2 className="text-4xl font-bold mb-6 text-gray-100">
+                כל מה שרציתם לדעת
               </h2>
-                <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-                  תשובות לשאלות הנפוצות ביותר בנושאי אינסטלציה ואיתור נזילות
+              <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+                תשובות לשאלות הנפוצות ביותר בנושאי אינסטלציה ואיתור נזילות
               </p>
             </div>
 
-              <div className="max-w-3xl mx-auto">
-                {[
-                  {
-                    question: "איך מזהים נזילת מים נסתרת?",
-                    answer: "נזילות נסתרות יכולות להתגלות דרך סימנים כמו: עלייה חריגה בחשבון המים, כתמי רטיבות, עובש, ריח לא נעים, או ירידה בלחץ המים. מומלץ לבצע בדיקה מקצועית באופן תקופתי."
-                  },
-                  {
-                    question: "כמה זמן לוקח לתקן נזילה?",
-                    answer: "משך התיקון תלוי בסוג הנזילה ומיקומה. תיקון פשוט יכול לקחת שעה, בעוד שתיקון מורכב עשוי להימשך מספר שעות או אפילו ימים במקרים מיוחדים."
-                  },
-                  {
-                    question: "האם יש אחריות על העבודה?",
-                    answer: "כן, אנחנו מעניקים אחריות מלאה על כל עבודה שאנחנו מבצעים. תקופת האחריות משתנה בהתאם לסוג העבודה, ותנאי האחריות מפורטים בכתב האחריות."
-                  },
-                  {
-                    question: "מה עושים במקרה של נזילה דחופה?",
-                    answer: "במקרה של נזילה דחופה, יש לסגור מיד את ברז המים הראשי ולהתקשר למספר החירום שלנו. אנחנו מספקים שירות 24/7 למקרי חירום."
-                  }
-                ].map((faq, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="mb-6"
-                  >
-                      <motion.button
-                      onClick={() => setOpenFaqIndex(openFaqIndex === index ? null : index)}
-                      className="w-full flex items-center justify-between p-6 bg-gray-900/30 backdrop-blur-sm rounded-2xl border border-blue-500/20 hover:border-blue-500/40 transition-all"
-                    >
-                      <span className="text-lg font-medium text-gray-100">{faq.question}</span>
-                      <motion.span
-                        animate={{ rotate: openFaqIndex === index ? 180 : 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="text-blue-400"
-                      >
-                        ▼
-                      </motion.span>
-                </motion.button>
-              <motion.div
-                      initial={false}
-                      animate={{
-                        height: openFaqIndex === index ? "auto" : 0,
-                        opacity: openFaqIndex === index ? 1 : 0
-                      }}
-                      transition={{ duration: 0.3 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="p-6 bg-gray-900/20 backdrop-blur-sm rounded-b-2xl border-x border-b border-blue-500/20">
-                        <p className="text-gray-300">{faq.answer}</p>
-                            </div>
-                          </motion.div>
-                  </motion.div>
-                ))}
-            </div>
-          </div>
-        </section>
-
-          {/* Categories Section */}
-          <section className="py-20">
-            <div className="container mx-auto px-4">
-              <div className="text-center mb-16">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                  className="inline-block bg-green-500/10 text-green-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
-              >
-                  📚 קטגוריות
-              </motion.div>
-                <h2 className="text-4xl font-bold mb-6 text-gray-100">
-                  חקרו את התחומים שלנו
-              </h2>
-                <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-                  מגוון רחב של נושאים מקצועיים בתחום האינסטלציה והשיפוצים
-              </p>
-            </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {[
-                  {
-                    title: "איתור נזילות",
-                    icon: "💧",
-                    description: "שיטות מתקדמות לאיתור נזילות מים נסתרות",
-                    topics: ["מצלמה טרמית", "בדיקת לחץ", "איתור אקוסטי"],
-                    color: "blue"
-                  },
-                  {
-                    title: "שיפוצי אמבטיה",
-                    icon: "🛁",
-                    description: "מדריכים מקיפים לשיפוץ חדרי אמבטיה",
-                    topics: ["החלפת אמבטיה", "חיפוי קירות", "אינסטלציה"],
-                    color: "pink"
-                  },
-                  {
-                    title: "דודי שמש",
-                    icon: "☀️",
-                    description: "כל מה שצריך לדעת על דודי שמש וחימום מים",
-                    topics: ["התקנה", "תחזוקה", "תיקונים"],
-                    color: "yellow"
-                  },
-                  {
-                    title: "צנרת ביוב",
-                    icon: "🔧",
-                    description: "טיפול מקצועי בבעיות צנרת ביוב",
-                    topics: ["פתיחת סתימות", "החלפת צנרת", "שטיפת קווים"],
-                    color: "purple"
-                  },
-                  {
-                    title: "חסכון במים",
-                    icon: "💰",
-                    description: "טיפים וטכניקות לחסכון בצריכת המים",
-                    topics: ["ברזים חסכוניים", "איתור דליפות", "מיחזור מים"],
-                    color: "green"
-                  },
-                  {
-                    title: "תחזוקת בית",
-                    icon: "🏠",
-                    description: "מדריכי תחזוקה שוטפת למערכות הבית",
-                    topics: ["בדיקות תקופתיות", "תיקונים קטנים", "מניעת נזקים"],
-                    color: "orange"
-                  }
-                ].map((category, index) => (
+            <div className="max-w-3xl mx-auto">
+              {[
+                {
+                  question: "איך מזהים נזילת מים נסתרת?",
+                  answer:
+                    "נזילות נסתרות יכולות להתגלות דרך סימנים כמו: עלייה חריגה בחשבון המים, כתמי רטיבות, עובש, ריח לא נעים, או ירידה בלחץ המים. מומלץ לבצע בדיקה מקצועית באופן תקופתי.",
+                },
+                {
+                  question: "כמה זמן לוקח לתקן נזילה?",
+                  answer:
+                    "משך התיקון תלוי בסוג הנזילה ומיקומה. תיקון פשוט יכול לקחת שעה, בעוד שתיקון מורכב עשוי להימשך מספר שעות או אפילו ימים במקרים מיוחדים.",
+                },
+                {
+                  question: "האם יש אחריות על העבודה?",
+                  answer:
+                    "כן, אנחנו מעניקים אחריות מלאה על כל עבודה שאנחנו מבצעים. תקופת האחריות משתנה בהתאם לסוג העבודה, ותנאי האחריות מפורטים בכתב האחריות.",
+                },
+                {
+                  question: "מה עושים במקרה של נזילה דחופה?",
+                  answer:
+                    "במקרה של נזילה דחופה, יש לסגור מיד את ברז המים הראשי ולהתקשר למספר החירום שלנו. אנחנו מספקים שירות 24/7 למקרי חירום.",
+                },
+              ].map((faq, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                    whileHover={{ y: -5 }}
-                    className="bg-gray-900/30 backdrop-blur-sm rounded-2xl border border-blue-500/20 hover:border-blue-500/40 transition-all p-8"
+                  className="mb-6"
+                >
+                  <motion.button
+                    onClick={() =>
+                      setOpenFaqIndex(openFaqIndex === index ? null : index)
+                    }
+                    className="w-full flex items-center justify-between p-6 bg-gray-900/30 backdrop-blur-sm rounded-2xl border border-blue-500/20 hover:border-blue-500/40 transition-all"
                   >
-                    <div className="text-4xl mb-4">{category.icon}</div>
-                    <h3 className="text-xl font-bold mb-3 text-gray-100">
-                      {category.title}
-                    </h3>
-                    <p className="text-gray-400 mb-6">
-                      {category.description}
-                    </p>
-                    <div className="space-y-2">
-                      {category.topics.map((topic, topicIndex) => (
-                        <div
-                          key={topicIndex}
-                          className="flex items-center gap-2 text-gray-300"
-                        >
-                          <span className="text-blue-400">•</span>
-                          {topic}
+                    <span className="text-lg font-medium text-gray-100">
+                      {faq.question}
+                    </span>
+                    <motion.span
+                      animate={{ rotate: openFaqIndex === index ? 180 : 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="text-blue-400"
+                    >
+                      ▼
+                    </motion.span>
+                  </motion.button>
+                  <motion.div
+                    initial={false}
+                    animate={{
+                      height: openFaqIndex === index ? "auto" : 0,
+                      opacity: openFaqIndex === index ? 1 : 0,
+                    }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="p-6 bg-gray-900/20 backdrop-blur-sm rounded-b-2xl border-x border-b border-blue-500/20">
+                      <p className="text-gray-300">{faq.answer}</p>
                     </div>
-            ))}
+                  </motion.div>
+                </motion.div>
+              ))}
+            </div>
           </div>
-                    </motion.div>
-                  ))}
+        </section>
+
+        {/* Categories Section */}
+        <section className="py-20">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.5 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                className="inline-block bg-green-500/10 text-green-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
+              >
+                📚 קטגוריות
+              </motion.div>
+              <h2 className="text-4xl font-bold mb-6 text-gray-100">
+                חקרו את התחומים שלנו
+              </h2>
+              <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+                מגוון רחב של נושאים מקצועיים בתחום האינסטלציה והשיפוצים
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[
+                {
+                  title: "איתור נזילות",
+                  icon: "💧",
+                  description: "שיטות מתקדמות לאיתור נזילות מים נסתרות",
+                  topics: ["מצלמה טרמית", "בדיקת לחץ", "איתור אקוסטי"],
+                  color: "blue",
+                },
+                {
+                  title: "שיפוצי אמבטיה",
+                  icon: "🛁",
+                  description: "מדריכים מקיפים לשיפוץ חדרי אמבטיה",
+                  topics: ["החלפת אמבטיה", "חיפוי קירות", "אינסטלציה"],
+                  color: "pink",
+                },
+                {
+                  title: "דודי שמש",
+                  icon: "☀️",
+                  description: "כל מה שצריך לדעת על דודי שמש וחימום מים",
+                  topics: ["התקנה", "תחזוקה", "תיקונים"],
+                  color: "yellow",
+                },
+                {
+                  title: "צנרת ביוב",
+                  icon: "🔧",
+                  description: "טיפול מקצועי בבעיות צנרת ביוב",
+                  topics: ["פתיחת סתימות", "החלפת צנרת", "שטיפת קווים"],
+                  color: "purple",
+                },
+                {
+                  title: "חסכון במים",
+                  icon: "💰",
+                  description: "טיפים וטכניקות לחסכון בצריכת המים",
+                  topics: ["ברזים חסכוניים", "איתור דליפות", "מיחזור מים"],
+                  color: "green",
+                },
+                {
+                  title: "תחזוקת בית",
+                  icon: "🏠",
+                  description: "מדריכי תחזוקה שוטפת למערכות הבית",
+                  topics: ["בדיקות תקופתיות", "תיקונים קטנים", "מניעת נזקים"],
+                  color: "orange",
+                },
+              ].map((category, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ y: -5 }}
+                  className="bg-gray-900/30 backdrop-blur-sm rounded-2xl border border-blue-500/20 hover:border-blue-500/40 transition-all p-8"
+                >
+                  <div className="text-4xl mb-4">{category.icon}</div>
+                  <h3 className="text-xl font-bold mb-3 text-gray-100">
+                    {category.title}
+                  </h3>
+                  <p className="text-gray-400 mb-6">
+                    {category.description}
+                  </p>
+                  <div className="space-y-2">
+                    {category.topics.map((topic, topicIndex) => (
+                      <div
+                        key={topicIndex}
+                        className="flex items-center gap-2 text-gray-300"
+                      >
+                        <span className="text-blue-400">•</span>
+                        {topic}
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
@@ -629,7 +663,8 @@ export default function Blog() {
 
         {/* רשימת המאמרים */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      </div>
+          {/* כאן אמור להיות קוד שמציג את רשימת המאמרים, אך נראה שהקוד אינו כלול */}
+        </div>
       </DarkGradientLayout>
     </ErrorBoundary>
   );

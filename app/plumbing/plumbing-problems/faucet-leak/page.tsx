@@ -1,49 +1,93 @@
+"use client";
+
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function FaucetLeakPage() {
-  // נתוני SEO
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "faucet-leak",
+    name: "תיקון נזילה בברז",
+    description: "שירות מקצועי לתיקון נזילות בברז - זמינות 24/7, הגעה מהירה ואחריות מלאה על כל העבודות",
+    shortDescription: "שירות מקצועי לתיקון נזילות בברז עם אחריות מלאה",
+    features: [
+      "זמינות 24/7 לקריאות חירום",
+      "הגעה תוך 30 דקות",
+      "צוות מקצועי ומנוסה",
+      "שימוש בחלקי חילוף מקוריים",
+      "אחריות מלאה על כל תיקון"
+    ],
+    benefits: [
+      "חיסכון בחשבון המים",
+      "מניעת נזקי רטיבות",
+      "שירות מקצועי ואמין",
+      "פתרון מהיר ויעיל",
+      "מחירים הוגנים ושקופים"
+    ],
+    priceRange: "₪₪",
+    images: [
+      {
+        url: "/images/faucet-leak-repair.jpg",
+        width: 800,
+        height: 600,
+        alt: "תיקון נזילה בברז על ידי אינסטלטור מקצועי"
+      }
+    ]
+  };
+
+  // SEO Data
   const seoData = {
     title: "תיקון נזילה בברז | מומחה אינסטלציה מוסמך 24/7 | אשף האינסטלציה",
     description: "שירות מקצועי לתיקון נזילות בברז - זמינות 24/7, הגעה תוך 30 דקות, אחריות מלאה. מומחים בתיקון כל סוגי הברזים: ברז כיור, ברז אמבטיה, ברז מטבח ועוד ✓ מחירים הוגנים ✓ שירות מקצועי",
     keywords: ["תיקון נזילה בברז", "נזילה בברז המטבח", "נזילה בברז האמבטיה", "אינסטלטור מומחה", "תיקון ברזים", "החלפת ברז", "שירותי אינסטלציה", "תיקון נזילות"],
-    ogTitle: "תיקון נזילה בברז - שירות מקצועי 24/7 | אשף האינסטלציה",
-    ogDescription: "מומחים בתיקון נזילות בברז - שירות מקצועי 24/7, הגעה מהירה, אחריות מלאה. התקשרו עכשיו!",
-    ogImage: "/images/faucet-leak-repair.jpg",
-  };
-
-  // נתוני Schema.org
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - תיקון נזילות בברז",
-    "description": "שירות מקצועי לתיקון נזילות בברז, זמינות 24/7, הגעה מהירה ואחריות מלאה על כל העבודות",
-    "url": "https://ashaf-d.com/plumbing/plumbing-problems/faucet-leak",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "areaServed": [
-      {
-        "@type": "City",
-        "name": "חיפה והקריות"
-      }
-    ],
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "00:00",
-      "closes": "23:59"
+    openGraph: {
+      title: "תיקון נזילה בברז - שירות מקצועי 24/7 | אשף האינסטלציה",
+      description: "מומחים בתיקון נזילות בברז - שירות מקצועי 24/7, הגעה מהירה, אחריות מלאה. התקשרו עכשיו!",
+      url: "https://ashaf-d.com/plumbing/plumbing-problems/faucet-leak",
+      type: "website",
+      locale: "he_IL",
+      siteName: "אשף האינסטלציה",
+      images: [
+        {
+          url: "/images/faucet-leak-repair.jpg",
+          width: 800,
+          height: 600,
+          alt: "תיקון נזילה בברז על ידי אינסטלטור מקצועי"
+        }
+      ]
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "180",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
+
+  // Expert Data
+  const expertData: ExpertData = {
+    title: "המומחים לתיקון נזילות בברזים",
+    subtitle: "שירות מקצועי ואמין",
+    description: "צוות האינסטלטורים המקצועי שלנו מתמחה בתיקון כל סוגי הנזילות בברזים, עם ידע וניסיון רב בתחום",
+    image: {
+      src: "/images/expert-plumber.jpg",
+      alt: "אינסטלטור מומחה מתקן נזילה בברז"
+    },
+    features: [
+      "מומחיות בכל סוגי הברזים",
+      "שימוש בציוד מתקדם",
+      "זמינות 24/7",
+      "הגעה מהירה",
+      "אחריות מלאה"
+    ],
+    benefits: [
+      "חיסכון בזמן וכסף",
+      "מניעת נזקים עתידיים",
+      "עבודה מקצועית",
+      "שירות אמין",
+      "תוצאות מובטחות"
+    ]
   };
 
   // נתוני Hero Section
-  const heroData = {
+  const heroData: HeroData = {
     title: "תיקון מקצועי לנזילה בברז",
     subtitle: "שירות חירום 24/7",
     description: "סובלים מנזילה בברז? צוות המומחים שלנו יגיע תוך 30 דקות לתיקון מקצועי ומהיר של כל סוגי הנזילות בברזים. עם ניסיון של שנים ואחריות מלאה על כל עבודה.",
@@ -59,50 +103,8 @@ export default function FaucetLeakPage() {
     ]
   };
 
-  // נתוני Expert Section
-  const expertData = {
-    title: "המומחים לתיקון נזילות בברזים",
-    subtitle: "שירות מקצועי ואמין",
-    description: "צוות האינסטלטורים המקצועי שלנו מתמחה בתיקון כל סוגי הנזילות בברזים, עם ידע וניסיון רב בתחום",
-    image: {
-      src: "/images/expert-plumber.jpg",
-      alt: "אינסטלטור מומחה מתקן נזילה בברז"
-    },
-    stats: [
-      {
-        value: "15,000+",
-        label: "תיקונים מוצלחים",
-        icon: "🔧"
-      },
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⚡"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "⏱️"
-      }
-    ],
-    features: [
-      {
-        title: "מומחיות בכל סוגי הברזים",
-        description: "ניסיון עשיר בתיקון ברזים מכל הסוגים והדגמים"
-      },
-      {
-        title: "ציוד מתקדם",
-        description: "שימוש בכלים וחלפים מקוריים ואיכותיים"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל עבודה שאנחנו מבצעים"
-      }
-    ]
-  };
-
   // נתוני Navigation
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "symptoms", label: "סימני נזילה", href: "#symptoms" },
     { id: "faucet-types", label: "סוגי ברזים", href: "#faucet-types" },
     { id: "emergency", label: "מדריך חירום", href: "#emergency" },
@@ -118,7 +120,7 @@ export default function FaucetLeakPage() {
   ];
 
   // נתוני Main Title
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "פתרון מקצועי לכל סוגי הנזילות בברזים",
     subtitle: "שירות מהיר ואמין",
     description: "אנחנו מספקים פתרון מקיף לכל סוגי הנזילות בברזים, כולל איתור מקור הנזילה, תיקון מקצועי והחלפת חלקים במידת הצורך"
@@ -127,7 +129,6 @@ export default function FaucetLeakPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

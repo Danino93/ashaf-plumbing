@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Heebo } from 'next/font/google'
 import './globals.css'
-import AccessibilityButton from './components/AccessibilityButton'
+import RootTemplate from './template'
 
 const heebo = Heebo({ subsets: ['hebrew'] })
 
@@ -36,8 +36,7 @@ export default function RootLayout({
         />
       </head>
       <body className={heebo.className}>
-        {children}
-        <AccessibilityButton />
+        <RootTemplate>{children}</RootTemplate>
       </body>
     </html>
   )

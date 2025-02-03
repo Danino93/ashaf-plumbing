@@ -2,99 +2,86 @@
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 export default function AtlitPlumberPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: 'plumbing',
+    name: 'שירותי אינסטלציה',
+    description: 'שירותי אינסטלציה מקצועיים בעתלית והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב 24/7.',
+    shortDescription: 'שירותי אינסטלציה מקצועיים בעתלית והסביבה',
+    features: [
+      'פתיחת סתימות מקצועית',
+      'תיקון נזילות מים',
+      'החלפת צנרת',
+      'שירותי ביוב וניקוז'
+    ],
+    benefits: [
+      'זמינות 24/7',
+      'הגעה תוך 30 דקות',
+      'מחירים הוגנים',
+      'אחריות על כל עבודה'
+    ],
+    images: [
+      {
+        url: '/images/plumber-atlit-hero.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'אינסטלטור מקצועי בעתלית'
+      }
+    ],
+    priceRange: '₪₪'
+  };
+
+  // City Info
+  const cityInfo: CityInfo = {
+    id: 'atlit',
+    name: 'עתלית',
+    nameInEnglish: 'Atlit',
+    region: 'חיפה',
+    description: 'עתלית היא מועצה מקומית בחוף הכרמל, המשלבת אווירה כפרית עם קרבה לים.',
+    coordinates: {
+      latitude: 32.6941,
+      longitude: 34.9404
+    }
+  };
+
   // SEO Data
   const seoData = {
     title: "אינסטלטור בעתלית | שירותי אינסטלציה 24/7 | אשף האינסטלציה",
     description: "אינסטלטור מקצועי בעתלית - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. ☎ 052-4516082",
-    keywords: "אינסטלטור בעתלית, שירותי אינסטלציה בעתלית, פתיחת סתימות בעתלית, תיקון נזילות בעתלית, החלפת צנרת בעתלית",
-    ogTitle: "אינסטלטור בעתלית - שירות מקצועי 24/7 | אשף האינסטלציה",
-    ogDescription: "שירותי אינסטלציה מקצועיים בעתלית והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו 052-4516082",
-    ogImage: "/images/plumber-atlit-cover.jpg"
-  };
-
-  // Schema.org Data
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "PlumbingService",
-    "name": "אשף האינסטלציה - אינסטלטור בעתלית",
-    "description": "שירותי אינסטלציה מקצועיים בעתלית והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב. זמינות 24/7.",
-    "url": "https://ashaf-d.com/plumbing/areas/atlit",
-    "telephone": "052-4516082",
-    "priceRange": "₪₪",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "עתלית",
-      "addressRegion": "חיפה",
-      "addressCountry": "IL"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 32.6941,
-      "longitude": 34.9404
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "עתלית",
-      "sameAs": "https://he.wikipedia.org/wiki/עתלית"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "שירותי אינסטלציה בעתלית",
-      "itemListElement": [
+    keywords: [
+      'אינסטלטור בעתלית',
+      'שירותי אינסטלציה בעתלית',
+      'פתיחת סתימות בעתלית',
+      'תיקון נזילות בעתלית',
+      'החלפת צנרת בעתלית',
+      'ביובית בעתלית',
+      'שירותי ביוב בעתלית',
+      'אינסטלטור מקצועי בעתלית',
+      'תיקון אינסטלציה בעתלית',
+      'שירות אינסטלציה 24/7 בעתלית'
+    ],
+    openGraph: {
+      title: "אינסטלטור בעתלית - שירות מקצועי 24/7 | אשף האינסטלציה",
+      description: "שירותי אינסטלציה מקצועיים בעתלית והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      images: [
         {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "פתיחת סתימות בעתלית",
-            "description": "שירות מקצועי לפתיחת סתימות בכיורים, אסלות וביוב"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "תיקון נזילות בעתלית",
-            "description": "איתור ותיקון נזילות מים בצנרת, גג ומערכות אינסטלציה"
-          }
+          url: 'https://ashaf-d.com/images/plumber-atlit-hero.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'אינסטלטור מקצועי בעתלית'
         }
-      ]
+      ],
+      url: 'https://ashaf-d.com/plumbing/areas/atlit',
+      type: 'website',
+      locale: 'he_IL',
+      site_name: 'אשף האינסטלציה'
     },
-    "review": {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "דני כהן"
-      },
-      "reviewBody": "שירות מעולה ומקצועי. הגיע תוך 20 דקות ופתר את הבעיה במהירות. ממליץ בחום!"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
+    canonicalUrl: 'https://ashaf-d.com/plumbing/areas/atlit',
+    schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
   // Hero Section Data
@@ -123,46 +110,22 @@ export default function AtlitPlumberPage() {
       src: "/images/plumber-atlit-expert.jpg",
       alt: "צוות האינסטלטורים המקצועי שלנו בעתלית"
     },
-    stats: [
-      {
-        value: "24/7",
-        label: "זמינות",
-        icon: "⏰"
-      },
-      {
-        value: "30",
-        label: "דקות הגעה",
-        icon: "🚗"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "👍"
-      }
-    ],
     features: [
-      {
-        title: "מקצועיות",
-        description: "צוות מוסמך ומנוסה"
-      },
-      {
-        title: "זמינות",
-        description: "שירות 24/7 כולל שבתות וחגים"
-      },
-      {
-        title: "אחריות",
-        description: "אחריות מלאה על כל עבודה"
-      },
-      {
-        title: "מחיר",
-        description: "תעריפים הוגנים ושקיפות מלאה"
-      }
+      'פתיחת סתימות מקצועית',
+      'תיקון נזילות מים',
+      'החלפת צנרת',
+      'שירותי ביוב וניקוז'
+    ],
+    benefits: [
+      'זמינות 24/7',
+      'הגעה תוך 30 דקות',
+      'מחירים הוגנים',
+      'אחריות על כל עבודה'
     ]
   };
 
   // Navigation Data
   const navigationData = [
-    
     {
       id: "guide",
       label: "מדריך בחירת אינסטלטור",
@@ -220,7 +183,6 @@ export default function AtlitPlumberPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

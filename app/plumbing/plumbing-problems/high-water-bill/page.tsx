@@ -1,91 +1,68 @@
+"use client";
+
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { createServiceSchema } from '@/lib/metadata/schemas';
+import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function HighWaterBillPage() {
+  // Service Info
+  const serviceInfo: ServiceInfo = {
+    id: "high-water-bill",
+    name: "טיפול בחשבון מים גבוה",
+    description: "שירות מקצועי לאיתור וטיפול בבעיות צריכת מים גבוהה, כולל איתור נזילות נסתרות ותיקון צנרת",
+    shortDescription: "פתרונות מקצועיים לחיסכון במים וטיפול בחשבונות מים גבוהים",
+    features: [
+      "איתור נזילות מתקדם",
+      "תיקון צנרת מקצועי",
+      "שימוש בציוד טכנולוגי מתקדם",
+      "פתרונות חיסכון במים"
+    ],
+    benefits: [
+      "חיסכון משמעותי בחשבון המים",
+      "איתור מדויק של מקור הבעיה",
+      "מניעת נזקים עתידיים",
+      "שירות מהיר ומקצועי"
+    ],
+    priceRange: "₪₪",
+    images: [
+      {
+        url: "/images/high-water-bill-solution.jpg",
+        alt: "פתרונות לחשבון מים גבוה",
+        width: 800,
+        height: 600
+      }
+    ]
+  };
+
   // נתוני SEO
   const seoData = {
     title: "חשבון מים גבוה? פתרונות מקצועיים לחיסכון במים | אשף האינסטלציה",
     description: "מתמודדים עם חשבון מים גבוה? צוות המומחים שלנו מספק פתרונות מקצועיים לאיתור נזילות, תיקון צנרת ומניעת בזבוז מים. שירות 24/7 בכל הארץ",
-    keywords: ["חשבון מים גבוה", "איתור נזילות", "תיקון נזילות", "חיסכון במים", "אינסטלטור מומחה", "בדיקת נזילות", "תיקון צנרת", "צריכת מים גבוהה"],
-    ogTitle: "פתרונות מקצועיים לחשבון מים גבוה | שירות 24/7",
-    ogDescription: "סובלים מחשבון מים גבוה? צוות המומחים שלנו יאתר את מקור הבעיה ויספק פתרון מקצועי. שירות מהיר, אחריות מלאה ומחירים הוגנים.",
-    ogImage: "/images/high-water-bill-solution.jpg",
+    keywords: ["חשבון מים גבוה", "איתור נזילות", "תיקון נזילות", "חיסכון במים", "אינסטלטור מומחה"],
     openGraph: {
       title: "פתרונות לחשבון מים גבוה | אשף האינסטלציה",
       description: "שירות מקצועי לאיתור וטיפול בבעיות צריכת מים גבוהה. מומחים באיתור נזילות ותיקון צנרת.",
       url: "https://ashaf-d.com/plumbing/plumbing-problems/high-water-bill",
       type: "website",
       locale: "he_IL",
-      site_name: "אשף האינסטלציה"
-    }
-  };
-
-  // נתוני Schema.org
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "טיפול בחשבון מים גבוה",
-    description: "שירות מקצועי לאיתור וטיפול בבעיות צריכת מים גבוהה, כולל איתור נזילות נסתרות ותיקון צנרת",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "אשף האינסטלציה",
-      image: "/images/logo.png",
-      telephone: "052-4516082",
-      priceRange: "₪₪",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "חיפה והקריות",
-        addressRegion: "חיפה",
-        addressCountry: "IL"
-      }
-    },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "חיפה",
-        sameAs: "https://www.wikipedia.org/wiki/Haifa"
-      },
-      {
-        "@type": "City",
-        name: "קריות",
-        sameAs: "https://www.wikipedia.org/wiki/Krayot"
-      }
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "שירותי איתור וטיפול בבעיות צריכת מים",
-      itemListElement: [
+      siteName: "אשף האינסטלציה",
+      images: [
         {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "איתור נזילות מקצועי",
-            description: "שימוש בציוד מתקדם לאיתור נזילות נסתרות"
-          }
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "תיקון צנרת",
-            description: "תיקון והחלפת צנרת פגומה"
-          }
+          url: "/images/high-water-bill-solution.jpg",
+          width: 800,
+          height: 600,
+          alt: "פתרונות לחשבון מים גבוה"
         }
       ]
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "180",
-      bestRating: "5",
-      worstRating: "1"
-    }
-  };
+    schema: createServiceSchema(serviceInfo)
+  } satisfies PageMetadata;
 
   // נתוני Hero Section
-  const heroData = {
+  const heroData: HeroData = {
     title: "חשבון המים שלך גבוה מדי?",
     subtitle: "פתרון מקצועי תוך 30 דקות",
     description: "צוות המומחים שלנו מתמחה באיתור וטיפול בבעיות צריכת מים גבוהה. עם ציוד מתקדם וניסיון רב, נאתר את מקור הבעיה ונטפל בה באופן מיידי.",
@@ -102,7 +79,7 @@ export default function HighWaterBillPage() {
   };
 
   // נתוני Expert Section
-  const expertData = {
+  const expertData: ExpertData = {
     title: "המומחים לאיתור נזילות וחיסכון במים",
     subtitle: "הצוות המקצועי ביותר בחיפה והקריות",
     description: "עם ניסיון של מעל 20 שנות ניסיון בתחום, אנחנו מתמחים באיתור וטיפול בכל סוגי הנזילות והבעיות שגורמות לחשבון מים גבוה",
@@ -110,45 +87,22 @@ export default function HighWaterBillPage() {
       src: "/images/expert-leak-detection.jpg",
       alt: "צוות מומחה לאיתור נזילות"
     },
-    stats: [
-      {
-        value: "20+",
-        label: "שנות ניסיון",
-        icon: "🏆"
-      },
-      {
-        value: "1000+",
-        label: "לקוחות מרוצים",
-        icon: "👥"
-      },
-      {
-        value: "100%",
-        label: "שביעות רצון",
-        icon: "⭐"
-      }
-    ],
     features: [
-      {
-        title: "איתור נזילות מתקדם",
-        description: "שימוש בטכנולוגיה חדישה לאיתור מדויק של נזילות נסתרות"
-      },
-      {
-        title: "צוות מקצועי ומיומן",
-        description: "טכנאים מוסמכים עם ניסיון רב בטיפול בבעיות צריכת מים גבוהה"
-      },
-      {
-        title: "שירות מהיר ואמין",
-        description: "הגעה מהירה לכל מקום בחיפה והקריות תוך 30 דקות"
-      },
-      {
-        title: "אחריות מלאה",
-        description: "אחריות על כל עבודה שאנחנו מבצעים, לשביעות רצונכם המלאה"
-      }
+      "איתור נזילות מתקדם עם ציוד חדישני",
+      "צוות מקצועי ומיומן",
+      "שירות מהיר ואמין",
+      "אחריות מלאה על העבודה"
+    ],
+    benefits: [
+      "חיסכון משמעותי בחשבון המים",
+      "פתרון מהיר ומקצועי",
+      "מניעת נזקים עתידיים",
+      "שירות 24/7"
     ]
   };
 
   // נתוני Navigation
-  const navigationData = [
+  const navigationData: NavigationItem[] = [
     { id: "symptoms", label: "סימנים לנזילה", href: "#symptoms" },
     { id: "bill-guide", label: "מדריך חשבון מים", href: "#bill-guide" },
     { id: "emergency", label: "מדריך חירום", href: "#emergency" },
@@ -165,7 +119,7 @@ export default function HighWaterBillPage() {
   ];
 
   // נתוני Main Title
-  const mainTitleData = {
+  const mainTitleData: MainTitleData = {
     title: "פתרונות מקצועיים לחשבון מים גבוה",
     subtitle: "שירות מהיר ואמין",
     description: "אנחנו מספקים פתרונות מקיפים לכל בעיה שגורמת לחשבון מים גבוה, כולל איתור נזילות נסתרות, תיקון צנרת פגומה ומתן המלצות לחיסכון במים"
@@ -174,7 +128,6 @@ export default function HighWaterBillPage() {
   return (
     <PlumberLayout
       seoData={seoData}
-      schemaData={schemaData}
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
