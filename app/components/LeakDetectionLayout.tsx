@@ -132,6 +132,15 @@ export default function LeakDetectionLayout({
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [selectedTab, setSelectedTab] = useState(navigationData[0]?.id || '');
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    // Set a small delay to ensure smooth animation
+    const timer = setTimeout(() => {
+      setIsClient(true);
+    }, 100);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -399,18 +408,28 @@ export default function LeakDetectionLayout({
               {/* Floating Stats Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 -mt-24 mb-12">
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
+                  initial={false}
+                  animate={isClient ? { 
+                    opacity: 1, 
+                    y: 0,
+                    transition: { duration: 0.5 }
+                  } : { 
+                    opacity: 0, 
+                    y: 20 
+                  }}
                   whileHover={{ scale: 1.02 }}
                   className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white relative overflow-hidden group"
                 >
                   <motion.div
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2, duration: 0.5 }}
+                    initial={false}
+                    animate={isClient ? { 
+                      scale: 1, 
+                      opacity: 1,
+                      transition: { delay: 0.2, duration: 0.5 }
+                    } : { 
+                      scale: 0.8, 
+                      opacity: 0 
+                    }}
                     className="absolute inset-0 bg-[url('/images/circuit-pattern.png')] opacity-10 group-hover:opacity-20 transition-opacity"
                   />
                   <div className="relative z-10">
@@ -445,18 +464,28 @@ export default function LeakDetectionLayout({
                 </motion.div>
 
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
+                  initial={false}
+                  animate={isClient ? { 
+                    opacity: 1, 
+                    y: 0,
+                    transition: { duration: 0.5, delay: 0.2 }
+                  } : { 
+                    opacity: 0, 
+                    y: 20 
+                  }}
                   whileHover={{ scale: 1.02 }}
                   className="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white relative overflow-hidden group"
                 >
                   <motion.div
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4, duration: 0.5 }}
+                    initial={false}
+                    animate={isClient ? { 
+                      scale: 1, 
+                      opacity: 1,
+                      transition: { delay: 0.4, duration: 0.5 }
+                    } : { 
+                      scale: 0.8, 
+                      opacity: 0 
+                    }}
                     className="absolute inset-0 bg-[url('/images/circuit-pattern.png')] opacity-10 group-hover:opacity-20 transition-opacity"
                   />
                   <div className="relative z-10">
@@ -492,18 +521,28 @@ export default function LeakDetectionLayout({
                 </motion.div>
 
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
+                  initial={false}
+                  animate={isClient ? { 
+                    opacity: 1, 
+                    y: 0,
+                    transition: { duration: 0.5, delay: 0.4 }
+                  } : { 
+                    opacity: 0, 
+                    y: 20 
+                  }}
                   whileHover={{ scale: 1.02 }}
                   className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white relative overflow-hidden group"
                 >
                   <motion.div
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.6, duration: 0.5 }}
+                    initial={false}
+                    animate={isClient ? { 
+                      scale: 1, 
+                      opacity: 1,
+                      transition: { delay: 0.6, duration: 0.5 }
+                    } : { 
+                      scale: 0.8, 
+                      opacity: 0 
+                    }}
                     className="absolute inset-0 bg-[url('/images/circuit-pattern.png')] opacity-10 group-hover:opacity-20 transition-opacity"
                   />
                   <div className="relative z-10">
@@ -745,21 +784,21 @@ export default function LeakDetectionLayout({
           <div className="container mx-auto px-4">
             <div className="grid lg:grid-cols-3 gap-8">
               {/* Main Content Column */}
-              <div className="lg:col-span-2">
+              <div className="lg:col-span-2 w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-0 md:px-4">
                 {children}
 
                 {/* Price Section */}
-                <article id="pricing">
+                <article id="pricing" className="w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-4 md:px-0">
                   <PriceSection />
                 </article>
 
                 {/* Service Areas Section */}
-                <article id="service-areas">
+                <article id="service-areas" className="w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-4 md:px-0">
                   <ServiceAreasSection />
                 </article>
 
                 {/* Services Section */}
-                <article id="services">
+                <article id="services" className="w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-4 md:px-0">
                   <ServicesSection />
                 </article>
               </div>

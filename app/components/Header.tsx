@@ -919,7 +919,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t border-gray-100 overflow-hidden"
+            className="md:hidden bg-white border-t border-gray-100 overflow-hidden fixed top-[72px] left-0 right-0 z-[99999] max-h-[calc(100vh-72px)] overflow-y-auto"
           >
             <div className="container mx-auto py-4">
               <nav className="flex flex-col gap-4">

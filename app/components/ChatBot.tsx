@@ -2777,7 +2777,7 @@ const ChatBot: React.FC = () => {
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(true)}
           >
-            <div className="relative w-20 h-20 rounded-full overflow-hidden ring-4 ring-white/50 ring-offset-2 ring-offset-transparent group-hover:ring-blue-500/30 transition-all duration-300">
+            <div className="relative w-14 h-14 md:w-20 md:h-20 rounded-full overflow-hidden md:ring-4 md:ring-white/50 md:ring-offset-2 md:ring-offset-transparent group-hover:ring-blue-500/30 transition-all duration-300">
               <Image
                 src="/images/plumber-avatar.jpg"
                 alt="אשף האינסטלציה"

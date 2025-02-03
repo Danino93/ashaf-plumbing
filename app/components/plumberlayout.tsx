@@ -93,6 +93,7 @@ export default function LeakDetectionPageTemplate({
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [selectedTab, setSelectedTab] = useState(navigationData[0]?.id || '');
+  const [isClient, setIsClient] = useState(false);
 
   // יצירת מערך קבוע של נקודות עם מיקומים
   const particles = useRef(
@@ -128,6 +129,14 @@ export default function LeakDetectionPageTemplate({
       window.addEventListener('scroll', handleScroll);
       return () => window.removeEventListener('scroll', handleScroll);
     }
+  }, []);
+
+  useEffect(() => {
+    // Set a small delay to ensure smooth animation
+    const timer = setTimeout(() => {
+      setIsClient(true);
+    }, 100);
+    return () => clearTimeout(timer);
   }, []);
 
   // SEO Optimization
@@ -384,10 +393,15 @@ export default function LeakDetectionPageTemplate({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 -mt-12 md:-mt-24 mb-8 md:mb-12">
                 {/* 24/7 Card */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
+                  initial={false}
+                  animate={isClient ? { 
+                    opacity: 1, 
+                    y: 0,
+                    transition: { duration: 0.5 }
+                  } : { 
+                    opacity: 0, 
+                    y: 20 
+                  }}
                   whileHover={{ scale: 1.02 }}
                   className="relative h-[200px] group"
                 >
@@ -476,10 +490,15 @@ export default function LeakDetectionPageTemplate({
 
                 {/* Fast Response Card */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
+                  initial={false}
+                  animate={isClient ? { 
+                    opacity: 1, 
+                    y: 0,
+                    transition: { duration: 0.5, delay: 0.2 }
+                  } : { 
+                    opacity: 0, 
+                    y: 20 
+                  }}
                   whileHover={{ scale: 1.02 }}
                   className="relative h-[200px] group"
                 >
@@ -579,10 +598,15 @@ export default function LeakDetectionPageTemplate({
 
                 {/* Satisfaction Card */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
+                  initial={false}
+                  animate={isClient ? { 
+                    opacity: 1, 
+                    y: 0,
+                    transition: { duration: 0.5, delay: 0.4 }
+                  } : { 
+                    opacity: 0, 
+                    y: 20 
+                  }}
                   whileHover={{ scale: 1.02 }}
                   className="relative h-[200px] group"
                 >
@@ -886,21 +910,21 @@ export default function LeakDetectionPageTemplate({
           <div className="container mx-auto px-4">
             <div className="grid lg:grid-cols-3 gap-6 md:gap-8">
               {/* Main Content Column */}
-              <div className="lg:col-span-2">
+              <div className="lg:col-span-2 w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-0 md:px-4">
                 {children}
 
                 {/* Price Section */}
-                <article id="pricing">
+                <article id="pricing" className="w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-4 md:px-0">
                   <PlumberPrice />
                 </article>
 
                 {/* Service Areas Section */}
-                <article id="service-areas">
+                <article id="service-areas" className="w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-4 md:px-0">
                   <PlumberAreas />
                 </article>
 
                 {/* Services Section */}
-                <article id="services">
+                <article id="services" className="w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-4 md:px-0">
                   <PlumberServices />
                 </article>
               </div>
