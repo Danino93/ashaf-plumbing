@@ -209,7 +209,7 @@ export default function DarkGradientLayout({
 
         {/* Marketing Banner - Left Side */}
         <motion.div 
-          className="absolute left-8 top-32 flex flex-col space-y-6 z-50 max-w-xs"
+          className="absolute left-8 top-32 flex flex-col space-y-6 z-50 max-w-xs hidden md:block"
           style={{ opacity: heroOpacity }}
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}

@@ -1,13 +1,25 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaSearch, FaChevronDown } from 'react-icons/fa';
+import { FaSearch } from 'react-icons/fa';
 
 const ProfessionalDictionary = () => {
   const [isDictionaryOpen, setIsDictionaryOpen] = useState(false);
   const [dictionarySearch, setDictionarySearch] = useState("");
   const [selectedDictionaryCategory, setSelectedDictionaryCategory] = useState("הכל");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // האזנה לשינויים בתפריט המובייל
+  useEffect(() => {
+    const handleMobileMenuChange = (e: CustomEvent) => {
+      setIsMobileMenuOpen(e.detail.isOpen);
+    };
+    window.addEventListener('mobileMenuStateChange', handleMobileMenuChange as EventListener);
+    return () => {
+      window.removeEventListener('mobileMenuStateChange', handleMobileMenuChange as EventListener);
+    };
+  }, []);
 
   const dictionaryCategories = [
     "הכל",
@@ -811,7 +823,14 @@ const ProfessionalDictionary = () => {
   });
 
   return (
-    <div className="fixed top-24 right-0 z-50">
+    <motion.div
+      animate={{ 
+        x: isMobileMenuOpen ? 100 : 0,
+        opacity: isMobileMenuOpen ? 0 : 1
+      }}
+      transition={{ duration: 0.3 }}
+      className="fixed top-24 right-0 z-50"
+    >
       {/* כפתור פתיחה */}
       <motion.button
         whileHover={{ scale: 1.05 }}
@@ -934,7 +953,7 @@ const ProfessionalDictionary = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 };
 

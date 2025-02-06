@@ -206,7 +206,6 @@ export default function LeakDetectionPageTemplate({
     <ErrorBoundary>
       <div className="min-h-screen bg-gradient-to-b from-white to-blue-50 md:overflow-x-visible overflow-x-hidden">
         <Header isScrolled={isScrolled} />
-        <ChatBot />
 
         {/* Hero Section */}
         <section className="pt-20 md:pt-32 pb-8 md:pb-16 relative overflow-hidden">

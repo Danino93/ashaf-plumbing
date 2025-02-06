@@ -12,6 +12,8 @@ export default function RootTemplate({
 }) {
   const [mounted, setMounted] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isChatOpen, setIsChatOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -20,6 +22,28 @@ export default function RootTemplate({
   });
   const progress = useTransform(scaleX, [0, 1], [0, 1]);
   const scrollProgress = mounted ? Number(progress.get()) * 100 : 0;
+
+  // Listen for mobile menu state changes from Header component
+  useEffect(() => {
+    const handleMobileMenuChange = (e: CustomEvent) => {
+      setIsMobileMenuOpen(e.detail.isOpen);
+    };
+    window.addEventListener('mobileMenuStateChange', handleMobileMenuChange as EventListener);
+    return () => {
+      window.removeEventListener('mobileMenuStateChange', handleMobileMenuChange as EventListener);
+    };
+  }, []);
+
+  // Listen for chat state changes from ChatBot component
+  useEffect(() => {
+    const handleChatStateChange = (e: CustomEvent) => {
+      setIsChatOpen(e.detail.isOpen);
+    };
+    window.addEventListener('chatStateChange', handleChatStateChange as EventListener);
+    return () => {
+      window.removeEventListener('chatStateChange', handleChatStateChange as EventListener);
+    };
+  }, []);
 
   useEffect(() => {
     setMounted(true);
@@ -44,30 +68,32 @@ export default function RootTemplate({
   return (
     <>
       {/* Animated Particles */}
-      <div className="absolute inset-0 pointer-events-none">
-        {Array.from({ length: 30 }).map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-blue-400/20 rounded-full"
-            initial={{ 
-              x: typeof window !== 'undefined' ? Math.random() * window.innerWidth : 0,
-              y: -20,
-              scale: Math.random() * 0.5 + 0.5
-            }}
-            animate={{
-              y: typeof window !== 'undefined' ? window.innerHeight + 20 : '100vh',
-              x: `calc(${Math.random() * 100}vw)`,
-              rotate: Math.random() * 360
-            }}
-            transition={{
-              duration: Math.random() * 5 + 5,
-              repeat: Infinity,
-              ease: "linear",
-              delay: Math.random() * 5
-            }}
-          />
-        ))}
-      </div>
+      {mounted && (
+        <div className="absolute inset-0 pointer-events-none">
+          {Array.from({ length: 30 }).map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-1 h-1 bg-blue-400/20 rounded-full"
+              initial={{ 
+                x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 0),
+                y: -20,
+                scale: Math.random() * 0.5 + 0.5
+              }}
+              animate={{
+                y: typeof window !== 'undefined' ? window.innerHeight + 20 : '100vh',
+                x: `calc(${Math.random() * 100}vw)`,
+                rotate: Math.random() * 360
+              }}
+              transition={{
+                duration: Math.random() * 5 + 5,
+                repeat: Infinity,
+                ease: "linear",
+                delay: Math.random() * 5
+              }}
+            />
+          ))}
+        </div>
+      )}
 
       {children}
 
@@ -75,8 +101,17 @@ export default function RootTemplate({
       <motion.div
         className="fixed bottom-8 right-8 z-[9999]"
         initial={{ scale: 0, rotate: -180 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: "spring", duration: 1.5, bounce: 0.5 }}
+        animate={{ 
+          scale: 1, 
+          rotate: 0,
+          x: isMobileMenuOpen || isChatOpen ? 100 : 0,
+          opacity: isMobileMenuOpen || isChatOpen ? 0 : 1
+        }}
+        transition={{ 
+          type: "spring", 
+          duration: 0.5, 
+          bounce: 0.5 
+        }}
       >
         {/* Multiple Ripple Effects */}
         {[...Array(3)].map((_, i) => (
@@ -338,8 +373,25 @@ export default function RootTemplate({
         )}
       </AnimatePresence>
       
-      <ChatBot />
-      <AccessibilityButton />
+      <motion.div
+        animate={{ 
+          x: isMobileMenuOpen ? 100 : 0,
+          opacity: isMobileMenuOpen ? 0 : 1
+        }}
+        transition={{ duration: 0.3 }}
+      >
+        <ChatBot />
+      </motion.div>
+      
+      <motion.div
+        animate={{ 
+          x: isMobileMenuOpen ? 100 : 0,
+          opacity: isMobileMenuOpen ? 0 : 1
+        }}
+        transition={{ duration: 0.3 }}
+      >
+        <AccessibilityButton />
+      </motion.div>
     </>
   );
 } 

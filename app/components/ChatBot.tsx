@@ -2692,10 +2692,16 @@ const ChatBot: React.FC = () => {
     }
   };
 
+  // Dispatch chat state change event
+  useEffect(() => {
+    const event = new CustomEvent('chatStateChange', { detail: { isOpen } });
+    window.dispatchEvent(event);
+  }, [isOpen]);
+
   return (
     <>
       <motion.div
-        className="fixed bottom-24 right-8 z-50"
+        className="fixed bottom-24 right-8 z-50 md:bottom-24 md:right-8"
         initial={{ 
           scale: 0.8, 
           opacity: 0,
@@ -2863,7 +2869,7 @@ const ChatBot: React.FC = () => {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="fixed bottom-40 right-8 z-40 bg-white/40 rounded-3xl shadow-2xl w-96 overflow-hidden border border-white/30 backdrop-filter backdrop-blur-2xl before:absolute before:inset-0 before:bg-gradient-to-b before:from-white/40 before:to-white/20 before:backdrop-blur-xl before:-z-10"
+              className="fixed bottom-0 right-0 left-0 z-40 bg-white/40 rounded-t-3xl md:rounded-3xl shadow-2xl md:w-96 md:bottom-40 md:right-8 md:left-auto overflow-hidden border border-white/30 backdrop-filter backdrop-blur-2xl before:absolute before:inset-0 before:bg-gradient-to-b before:from-white/40 before:to-white/20 before:backdrop-blur-xl before:-z-10"
               onClick={(e) => e.stopPropagation()}
             >
               <motion.div 
@@ -2905,7 +2911,7 @@ const ChatBot: React.FC = () => {
                 }}
               />
               <div className="relative">
-                <div className="p-6 border-b border-gray-200/30 bg-gradient-to-br from-blue-500/90 via-blue-600/90 to-blue-700/90 backdrop-blur-md text-white rounded-t-3xl relative overflow-hidden">
+                <div className="p-6 border-b border-gray-200/30 bg-gradient-to-br from-blue-500/90 via-blue-600/90 to-blue-700/90 backdrop-blur-md text-white rounded-t-3xl md:rounded-t-3xl relative overflow-hidden">
                   <motion.div 
                     className="absolute inset-0 bg-[url('/images/pattern.png')] opacity-10"
                     animate={{
@@ -2977,7 +2983,7 @@ const ChatBot: React.FC = () => {
                   />
                   <div className="relative flex items-center gap-4">
                     <div className="relative">
-                      <div className="relative w-16 h-16 rounded-2xl overflow-hidden ring-4 ring-white/20 transform hover:scale-105 transition-all duration-300 group">
+                      <div className="relative w-16 h-16 md:w-16 md:h-16 rounded-2xl overflow-hidden ring-4 ring-white/20 transform hover:scale-105 transition-all duration-300 group">
                         <Image
                           src="/images/plumber-avatar.jpg"
                           alt="אשף האינסטלציה"
@@ -3013,7 +3019,7 @@ const ChatBot: React.FC = () => {
                     </div>
                     <div className="flex-grow">
                       <div className="flex items-center gap-3">
-                        <h3 className="font-bold text-2xl mb-1 bg-gradient-to-r from-white via-blue-100 to-white bg-clip-text text-transparent">
+                        <h3 className="font-bold text-xl md:text-2xl mb-1 bg-gradient-to-r from-white via-blue-100 to-white bg-clip-text text-transparent">
                           אשף האינסטלציה
                         </h3>
                         <motion.div
@@ -3355,9 +3361,9 @@ const ChatBot: React.FC = () => {
                   onChange={(e) => setInputText(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
                   placeholder="הקלד הודעה..."
-                      className="flex-grow p-4 border border-gray-300/30 rounded-2xl focus:ring-4 focus:ring-blue-500/30 focus:border-blue-500/50 bg-white/80 backdrop-blur-lg shadow-sm text-right transition-all duration-300"
-                      dir="rtl"
-                      disabled={isLoading}
+                  className="flex-grow p-3 md:p-4 border border-gray-300/30 rounded-2xl focus:ring-4 focus:ring-blue-500/30 focus:border-blue-500/50 bg-white/80 backdrop-blur-lg shadow-sm text-right transition-all duration-300 text-sm md:text-base"
+                  dir="rtl"
+                  disabled={isLoading}
                 />
                     <motion.button
                   onClick={handleSendMessage}

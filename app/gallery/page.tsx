@@ -267,11 +267,7 @@ export default function Gallery() {
   const [selectedFaq, setSelectedFaq] = useState<number | null>(null);
   const [showBeforeAfter, setShowBeforeAfter] = useState<number | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
-  const heroRef = useRef(null);
   const { scrollY } = useScroll();
-  
-  const heroOpacity = useTransform(scrollY, [0, 300], [1, 0]);
-  const heroScale = useTransform(scrollY, [0, 300], [1, 0.8]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -306,89 +302,6 @@ export default function Gallery() {
         description="צפו בתיעוד מקצועי של העבודות האחרונות שלנו"
       >
         <div className="min-h-screen">
-          {/* Hero Section - משופר */}
-          <motion.section
-            ref={heroRef}
-            style={{ opacity: heroOpacity, scale: heroScale }}
-            className="relative min-h-[80vh] flex items-center justify-center overflow-hidden pt-20"
-          >
-            <div className="absolute inset-0">
-              <div className="absolute inset-0 bg-gradient-to-b from-blue-500/20 to-white/0" />
-              {/* Animated Particles */}
-              {Array.from({ length: 20 }).map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute w-2 h-2 bg-blue-500/20 rounded-full"
-                  animate={{
-                    x: [
-                      `${Math.random() * 100}%`,
-                      `${Math.random() * 100}%`,
-                    ],
-                    y: [
-                      `${Math.random() * 100}%`,
-                      `${Math.random() * 100}%`,
-                    ],
-                  }}
-                  transition={{
-                    duration: 10 + Math.random() * 10,
-                    repeat: Infinity,
-                    repeatType: "reverse",
-                  }}
-                />
-              ))}
-            </div>
-
-            <div className="container mx-auto px-4 relative">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                className="text-center max-w-4xl mx-auto"
-              >
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="inline-block bg-gradient-to-r from-blue-600 to-blue-400 text-white px-6 py-2 rounded-full text-sm font-medium mb-6"
-                >
-                  הצצה לעבודות שלנו
-                </motion.div>
-                <motion.h1
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  className="text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600"
-                >
-                  גלריית העבודות שלנו
-                </motion.h1>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                  className="text-xl text-gray-600 mb-12"
-                >
-                  צפו בתיעוד מקצועי של העבודות האחרונות שלנו
-                </motion.p>
-                
-                {/* Quick Links */}
-                <div className="flex flex-wrap justify-center gap-4">
-                  {categories.slice(1).map((category) => (
-                    <motion.button
-                      key={category.id}
-                      whileHover={{ scale: 1.05, y: -2 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={() => setSelectedCategory(category.id)}
-                      className="bg-gray-900/30 backdrop-blur-sm px-6 py-3 rounded-xl font-medium text-gray-300 hover:bg-gray-800/50 hover:text-blue-400 transition-all shadow-lg hover:shadow-xl flex items-center gap-2 border border-blue-500/20"
-                    >
-                      <span className="text-2xl">{category.icon}</span>
-                      <span>{category.label}</span>
-                    </motion.button>
-                  ))}
-                </div>
-              </motion.div>
-            </div>
-          </motion.section>
-
           {/* Featured Projects Section - חדש */}
           <section className="py-20">
             <div className="container mx-auto px-4">

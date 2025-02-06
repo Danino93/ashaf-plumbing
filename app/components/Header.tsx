@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '../components/logo';
@@ -17,6 +17,14 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
   const [showCentralArrow, setShowCentralArrow] = useState(true);
   const [showAreasArrow, setShowAreasArrow] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    // Dispatch custom event when mobile menu state changes
+    const event = new CustomEvent('mobileMenuStateChange', { 
+      detail: { isOpen: isMobileMenuOpen } 
+    });
+    window.dispatchEvent(event);
+  }, [isMobileMenuOpen]);
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>, setShowArrow: (show: boolean) => void) => {
     const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
