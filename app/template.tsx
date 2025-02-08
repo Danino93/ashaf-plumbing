@@ -14,6 +14,7 @@ export default function RootTemplate({
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const [isDictionaryOpen, setIsDictionaryOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -28,20 +29,21 @@ export default function RootTemplate({
     const handleMobileMenuChange = (e: CustomEvent) => {
       setIsMobileMenuOpen(e.detail.isOpen);
     };
-    window.addEventListener('mobileMenuStateChange', handleMobileMenuChange as EventListener);
-    return () => {
-      window.removeEventListener('mobileMenuStateChange', handleMobileMenuChange as EventListener);
-    };
-  }, []);
-
-  // Listen for chat state changes from ChatBot component
-  useEffect(() => {
     const handleChatStateChange = (e: CustomEvent) => {
       setIsChatOpen(e.detail.isOpen);
     };
+    const handleDictionaryStateChange = (e: CustomEvent) => {
+      setIsDictionaryOpen(e.detail.isOpen);
+    };
+
+    window.addEventListener('mobileMenuStateChange', handleMobileMenuChange as EventListener);
     window.addEventListener('chatStateChange', handleChatStateChange as EventListener);
+    window.addEventListener('dictionaryStateChange', handleDictionaryStateChange as EventListener);
+
     return () => {
+      window.removeEventListener('mobileMenuStateChange', handleMobileMenuChange as EventListener);
       window.removeEventListener('chatStateChange', handleChatStateChange as EventListener);
+      window.removeEventListener('dictionaryStateChange', handleDictionaryStateChange as EventListener);
     };
   }, []);
 
@@ -104,8 +106,8 @@ export default function RootTemplate({
         animate={{ 
           scale: 1, 
           rotate: 0,
-          x: isMobileMenuOpen || isChatOpen ? 100 : 0,
-          opacity: isMobileMenuOpen || isChatOpen ? 0 : 1
+          x: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 100 : 0,
+          opacity: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 0 : 1
         }}
         transition={{ 
           type: "spring", 
@@ -375,8 +377,8 @@ export default function RootTemplate({
       
       <motion.div
         animate={{ 
-          x: isMobileMenuOpen ? 100 : 0,
-          opacity: isMobileMenuOpen ? 0 : 1
+          x: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 100 : 0,
+          opacity: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 0 : 1
         }}
         transition={{ duration: 0.3 }}
       >
@@ -385,8 +387,8 @@ export default function RootTemplate({
       
       <motion.div
         animate={{ 
-          x: isMobileMenuOpen ? 100 : 0,
-          opacity: isMobileMenuOpen ? 0 : 1
+          x: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 100 : 0,
+          opacity: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 0 : 1
         }}
         transition={{ duration: 0.3 }}
       >

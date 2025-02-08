@@ -187,3 +187,51 @@ body > .ti-widget:last-of-type /* הווידג'ט האחרון בדף */ {
 }
 
 /* Remove the mobile hiding code completely */
+
+/* סגנונות פוקוס גלובליים */
+:focus-visible {
+  outline: 2px solid #3b82f6 !important;
+  outline-offset: 2px !important;
+  border-radius: 0.375rem;
+}
+
+/* סגנונות למצב ניווט מקלדת */
+.keyboard-nav :focus {
+  outline: 2px solid #3b82f6 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* הדגשת אלמנטים אינטראקטיביים במצב מקלדת */
+.keyboard-nav a:hover,
+.keyboard-nav button:hover {
+  cursor: pointer;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+}
+
+/* סגנונות לאלמנטים שבפוקוס */
+.keyboard-nav a:focus,
+.keyboard-nav button:focus,
+.keyboard-nav input:focus,
+.keyboard-nav select:focus,
+.keyboard-nav textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px #3b82f6, 0 0 0 6px rgba(59, 130, 246, 0.2);
+  border-radius: 0.375rem;
+}
+
+/* הדגשת קישורים במצב מקלדת */
+.keyboard-nav a:focus {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* סגנונות לכפתורים במצב מקלדת */
+.keyboard-nav button:focus {
+  transform: scale(1.02);
+}
+
+/* סימון ויזואלי לאלמנטים שניתן לנווט אליהם */
+.keyboard-nav [tabindex="0"]:not(:focus):hover {
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}

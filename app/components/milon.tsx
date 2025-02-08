@@ -21,6 +21,14 @@ const ProfessionalDictionary = () => {
     };
   }, []);
 
+  // שליחת אירוע כשהמילון נפתח או נסגר
+  useEffect(() => {
+    const event = new CustomEvent('dictionaryStateChange', { 
+      detail: { isOpen: isDictionaryOpen } 
+    });
+    window.dispatchEvent(event);
+  }, [isDictionaryOpen]);
+
   const dictionaryCategories = [
     "הכל",
     "אינסטלציה",

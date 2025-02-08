@@ -257,7 +257,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="dropdown-menu absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
+                      className={`dropdown-menu absolute top-full right-0 mt-2 py-2 ${
+                        isDarkMode 
+                          ? "bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 border-gray-800 text-blue-100" 
+                          : "bg-white border-gray-100 text-gray-800"
+                      } rounded-xl shadow-xl border w-64 z-50`}
                     >
                       <div className="relative">
                         <div className="max-h-[440px] overflow-y-auto custom-scrollbar">
@@ -274,10 +278,18 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                               {item.hasNestedMenu ? (
                                 <Link 
                                   href={item.href}
-                                  className="w-full block px-5 py-3 text-gray-600 transition-all duration-300 relative overflow-hidden group"
+                                  className={`w-full block px-5 py-3 transition-all duration-300 relative overflow-hidden group ${
+                                    isDarkMode 
+                                      ? "text-blue-100 hover:bg-blue-800/50" 
+                                      : "text-gray-600 hover:bg-gray-100"
+                                  }`}
                                 >
                                   <motion.div
-                                    className="absolute inset-0 bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50 opacity-0 group-hover:opacity-100 transition-all duration-300"
+                                    className={`absolute inset-0 ${
+                                      isDarkMode 
+                                        ? "bg-gradient-to-r from-blue-900/50 via-blue-800/50 to-blue-900/50" 
+                                        : "bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50"
+                                    } opacity-0 group-hover:opacity-100 transition-all duration-300`}
                                     initial={false}
                                     animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
                                     transition={{ duration: 3, repeat: Infinity }}
@@ -285,9 +297,17 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                                   <div className="relative flex items-center justify-between gap-3">
                                     <div className="flex items-center gap-3">
                                       <motion.div 
-                                        className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
+                                        className={`w-1.5 h-1.5 rounded-full ${
+                                          isDarkMode 
+                                            ? "bg-blue-400" 
+                                            : "bg-blue-500"
+                                        } opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300`}
                                       />
-                                      <span className="relative z-10 font-medium group-hover:text-blue-700 transition-colors duration-300">
+                                      <span className={`relative z-10 font-medium group-hover:${
+                                        isDarkMode 
+                                          ? "text-blue-300" 
+                                          : "text-blue-700"
+                                      } transition-colors duration-300`}>
                                         {item.text}
                                       </span>
                                     </div>
@@ -300,7 +320,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                                     </motion.span>
                                   </div>
                                   <motion.div
-                                    className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-200 to-transparent"
+                                    className={`absolute bottom-0 left-0 right-0 h-[1px] ${
+                                      isDarkMode 
+                                        ? "bg-gradient-to-r from-transparent via-blue-700 to-transparent" 
+                                        : "bg-gradient-to-r from-transparent via-blue-200 to-transparent"
+                                    }`}
                                     initial={{ scaleX: 0, opacity: 0 }}
                                     whileHover={{ scaleX: 1, opacity: 1 }}
                                     transition={{ duration: 0.3 }}
@@ -309,26 +333,44 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                               ) : (
                                 <Link 
                                   href={item.href}
-                                  className="block px-5 py-3 text-gray-600 transition-all duration-300 relative overflow-hidden group"
+                                  className={`block px-5 py-3 transition-all duration-300 relative overflow-hidden group ${
+                                    isDarkMode 
+                                      ? "text-blue-100 hover:bg-blue-800/50" 
+                                      : "text-gray-600 hover:bg-gray-100"
+                                  }`}
                                 >
                                   <motion.div
-                                    className="absolute inset-0 bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50 opacity-0 group-hover:opacity-100 transition-all duration-300"
+                                    className={`absolute inset-0 ${
+                                      isDarkMode 
+                                        ? "bg-gradient-to-r from-blue-900/50 via-blue-800/50 to-blue-900/50" 
+                                        : "bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50"
+                                    } opacity-0 group-hover:opacity-100 transition-all duration-300`}
                                     initial={false}
                                     animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
                                     transition={{ duration: 3, repeat: Infinity }}
                                   />
-                                  <div className="relative flex items-center justify-between gap-3">
-                                    <div className="flex items-center gap-3">
-                                      <motion.div 
-                                        className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
-                                      />
-                                      <span className="relative z-10 font-medium group-hover:text-blue-700 transition-colors duration-300">
-                                        {item.text}
-                                      </span>
-                                    </div>
+                                  <div className="relative flex items-center gap-3">
+                                    <motion.div 
+                                      className={`w-1.5 h-1.5 rounded-full ${
+                                        isDarkMode 
+                                          ? "bg-blue-400" 
+                                          : "bg-blue-500"
+                                      } opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300`}
+                                    />
+                                    <span className={`relative z-10 font-medium group-hover:${
+                                      isDarkMode 
+                                        ? "text-blue-300" 
+                                        : "text-blue-700"
+                                    } transition-colors duration-300`}>
+                                      {item.text}
+                                    </span>
                                   </div>
                                   <motion.div
-                                    className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-200 to-transparent"
+                                    className={`absolute bottom-0 left-0 right-0 h-[1px] ${
+                                      isDarkMode 
+                                        ? "bg-gradient-to-r from-transparent via-blue-700 to-transparent" 
+                                        : "bg-gradient-to-r from-transparent via-blue-200 to-transparent"
+                                    }`}
                                     initial={{ scaleX: 0, opacity: 0 }}
                                     whileHover={{ scaleX: 1, opacity: 1 }}
                                     transition={{ duration: 0.3 }}
@@ -355,10 +397,18 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                                         >
                                           <Link 
                                             href={area.href}
-                                            className="block px-4 py-2.5 text-gray-600 rounded-lg transition-all duration-300 relative overflow-hidden hover:bg-blue-50 group"
+                                            className={`block px-4 py-2.5 text-gray-600 rounded-lg transition-all duration-300 relative overflow-hidden hover:bg-blue-50 group ${
+                                              isDarkMode 
+                                                ? "text-blue-100 hover:bg-blue-800/50" 
+                                                : "text-gray-600 hover:bg-gray-100"
+                                            }`}
                                           >
                                             <div className="relative flex items-center gap-3">
-                                              <span className="relative z-10 font-medium group-hover:text-blue-700 transition-colors duration-300">
+                                              <span className={`relative z-10 font-medium group-hover:${
+                                                isDarkMode 
+                                                  ? "text-blue-300" 
+                                                  : "text-blue-700"
+                                              } transition-colors duration-300`}>
                                                 {area.text}
                                               </span>
                                             </div>
@@ -372,11 +422,15 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                             </motion.div>
                           ))}
                         </div>
-                        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2 gradient-fade">
+                        <div className={`absolute bottom-0 left-0 right-0 h-12 pointer-events-none flex items-end justify-center pb-2 ${
+                          isDarkMode 
+                            ? "bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent" 
+                            : "bg-gradient-to-t from-white via-white/80 to-transparent"
+                        } gradient-fade`}>
                           <motion.div
                             animate={{ y: [0, 4, 0] }}
                             transition={{ duration: 1.5, repeat: Infinity }}
-                            className="text-blue-600 opacity-80"
+                            className={isDarkMode ? "text-blue-400" : "text-blue-600"}
                           >
                             ▼
                           </motion.div>
@@ -421,7 +475,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="dropdown-menu absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
+                      className={`dropdown-menu absolute top-full right-0 mt-2 py-2 ${
+                        isDarkMode 
+                          ? "bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 border-gray-800 text-blue-100" 
+                          : "bg-white border-gray-100 text-gray-800"
+                      } rounded-xl shadow-xl border w-64 z-50`}
                     >
                       <div className="relative">
                         <div 
@@ -429,46 +487,29 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                           onScroll={(e) => handleScroll(e, setShowCentralArrow)}
                         >
                           {centralAreaCities.map((city, index) => (
-                            <motion.div
+                            <Link
                               key={index}
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: 1 }}
-                              transition={{ delay: index * 0.05 }}
+                              href={city.href}
+                              className={`block px-8 py-2 transition-colors ${
+                                isDarkMode 
+                                  ? "text-blue-100 hover:bg-blue-800/50" 
+                                  : "text-gray-600 hover:bg-gray-100"
+                              }`}
                             >
-                              <Link 
-                                href={city.href}
-                                className="block px-5 py-3 text-gray-600 transition-all duration-300 relative overflow-hidden group"
-                              >
-                                <motion.div
-                                  className="absolute inset-0 bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50 opacity-0 group-hover:opacity-100 transition-all duration-300"
-                                  initial={false}
-                                  animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
-                                  transition={{ duration: 3, repeat: Infinity }}
-                                />
-                                <div className="relative flex items-center gap-3">
-                                  <motion.div 
-                                    className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
-                                  />
-                                  <span className="relative z-10 font-medium group-hover:text-blue-700 transition-colors duration-300">
-                                    {city.text}
-                                  </span>
-                                </div>
-                                <motion.div
-                                  className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-200 to-transparent"
-                                  initial={{ scaleX: 0, opacity: 0 }}
-                                  whileHover={{ scaleX: 1, opacity: 1 }}
-                                  transition={{ duration: 0.3 }}
-                                />
-                              </Link>
-                            </motion.div>
+                              {city.text}
+                            </Link>
                           ))}
                         </div>
                         {showCentralArrow && (
-                          <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2 gradient-fade">
+                          <div className={`absolute bottom-0 left-0 right-0 h-12 pointer-events-none flex items-end justify-center pb-2 ${
+                            isDarkMode 
+                              ? "bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent" 
+                              : "bg-gradient-to-t from-white via-white/80 to-transparent"
+                          } gradient-fade`}>
                             <motion.div
                               animate={{ y: [0, 4, 0] }}
                               transition={{ duration: 1.5, repeat: Infinity }}
-                              className="text-blue-600 opacity-80"
+                              className={isDarkMode ? "text-blue-400" : "text-blue-600"}
                             >
                               ▼
                             </motion.div>
@@ -514,7 +555,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="dropdown-menu absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
+                      className={`dropdown-menu absolute top-full right-0 mt-2 py-2 ${
+                        isDarkMode 
+                          ? "bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 border-gray-800 text-blue-100" 
+                          : "bg-white border-gray-100 text-gray-800"
+                      } rounded-xl shadow-xl border w-64 z-50`}
                     >
                       <div className="relative">
                         <div className="max-h-[440px] overflow-y-auto custom-scrollbar">
@@ -523,7 +568,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                               {service.isDropdownToggle ? (
                                 <button 
                                   onClick={() => setActiveProblemsDropdown(!activeProblemsDropdown)}
-                                  className="w-full block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors text-right flex items-center justify-between"
+                                  className="w-full block px-8 py-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors text-right flex items-center justify-between"
                                 >
                                   <span>{service.text}</span>
                                   <motion.span
@@ -538,7 +583,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                                 <>
                                   <button 
                                     onClick={() => setActiveNestedDropdown(service.nestedKey === activeNestedDropdown ? null : service.nestedKey)}
-                                    className="w-full block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors text-right flex items-center justify-between"
+                                    className="w-full block px-8 py-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors text-right flex items-center justify-between"
                                   >
                                     <span>{service.text}</span>
                                     <motion.span
@@ -550,12 +595,16 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                                     </motion.span>
                                   </button>
                                   {activeNestedDropdown === service.nestedKey && (
-                                    <div className="bg-gray-100">
+                                    <div className={`${
+                                      isDarkMode 
+                                        ? "bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900" 
+                                        : "bg-white"
+                                    }`}>
                                       {blockageServices.map((blockage, blockageIndex) => (
                                         <Link
                                           key={blockageIndex}
                                           href={blockage.href || '#'}
-                                          className="block px-12 py-2 text-gray-600 hover:bg-gray-200 transition-colors"
+                                          className="block px-12 py-2 text-white hover:bg-gray-200 hover:text-gray-600 transition-colors"
                                         >
                                           {blockage.text}
                                         </Link>
@@ -566,18 +615,22 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                               ) : (
                                 <Link
                                   href={service.href || '#'}
-                                  className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
+                                  className="block px-8 py-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors"
                                 >
                                   {service.text}
                                 </Link>
                               )}
                               {service.isDropdownToggle && activeProblemsDropdown && (
-                                <div className="bg-gray-100">
+                                <div className={`${
+                                  isDarkMode 
+                                    ? "bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900" 
+                                    : "bg-white"
+                                }`}>
                                   {plumbingProblems.map((problem, problemIndex) => (
                                     <Link
                                       key={problemIndex}
                                       href={problem.href || '#'}
-                                      className="block px-12 py-2 text-gray-600 hover:bg-gray-200 transition-colors"
+                                      className="block px-12 py-2 text-white hover:bg-gray-200 hover:text-gray-600 transition-colors"
                                     >
                                       {problem.text}
                                     </Link>
@@ -587,11 +640,15 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                             </div>
                           ))}
                         </div>
-                        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2 gradient-fade">
+                        <div className={`absolute bottom-0 left-0 right-0 h-12 pointer-events-none flex items-end justify-center pb-2 ${
+                          isDarkMode 
+                            ? "bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent" 
+                            : "bg-gradient-to-t from-white via-white/80 to-transparent"
+                        } gradient-fade`}>
                           <motion.div
                             animate={{ y: [0, 4, 0] }}
                             transition={{ duration: 1.5, repeat: Infinity }}
-                            className="text-blue-600 opacity-80"
+                            className={isDarkMode ? "text-blue-400" : "text-blue-600"}
                           >
                             ▼
                           </motion.div>
@@ -633,7 +690,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="dropdown-menu absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
+                      className={`dropdown-menu absolute top-full right-0 mt-2 py-2 ${
+                        isDarkMode 
+                          ? "bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 border-gray-800 text-blue-100" 
+                          : "bg-white border-gray-100 text-gray-800"
+                      } rounded-xl shadow-xl border w-64 z-50`}
                     >
                       <div className="relative">
                         <div className="max-h-[440px] overflow-y-auto custom-scrollbar">
@@ -646,24 +707,44 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                             >
                               <Link 
                                 href={service.href}
-                                className="block px-5 py-3 text-gray-600 transition-all duration-300 relative overflow-hidden group"
+                                className={`block px-5 py-3 transition-all duration-300 relative overflow-hidden group ${
+                                  isDarkMode 
+                                    ? "text-blue-100 hover:bg-blue-800/50" 
+                                    : "text-gray-600 hover:bg-gray-100"
+                                }`}
                               >
                                 <motion.div
-                                  className="absolute inset-0 bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50 opacity-0 group-hover:opacity-100 transition-all duration-300"
+                                  className={`absolute inset-0 ${
+                                    isDarkMode 
+                                      ? "bg-gradient-to-r from-blue-900/50 via-blue-800/50 to-blue-900/50" 
+                                      : "bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50"
+                                  } opacity-0 group-hover:opacity-100 transition-all duration-300`}
                                   initial={false}
                                   animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
                                   transition={{ duration: 3, repeat: Infinity }}
                                 />
                                 <div className="relative flex items-center gap-3">
                                   <motion.div 
-                                    className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
+                                    className={`w-1.5 h-1.5 rounded-full ${
+                                      isDarkMode 
+                                        ? "bg-blue-400" 
+                                        : "bg-blue-500"
+                                    } opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300`}
                                   />
-                                  <span className="relative z-10 font-medium group-hover:text-blue-700 transition-colors duration-300">
+                                  <span className={`relative z-10 font-medium group-hover:${
+                                    isDarkMode 
+                                      ? "text-blue-300" 
+                                      : "text-blue-700"
+                                  } transition-colors duration-300`}>
                                     {service.text}
                                   </span>
                                 </div>
                                 <motion.div
-                                  className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-200 to-transparent"
+                                  className={`absolute bottom-0 left-0 right-0 h-[1px] ${
+                                    isDarkMode 
+                                      ? "bg-gradient-to-r from-transparent via-blue-700 to-transparent" 
+                                      : "bg-gradient-to-r from-transparent via-blue-200 to-transparent"
+                                  }`}
                                   initial={{ scaleX: 0, opacity: 0 }}
                                   whileHover={{ scaleX: 1, opacity: 1 }}
                                   transition={{ duration: 0.3 }}
@@ -672,11 +753,15 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                             </motion.div>
                           ))}
                         </div>
-                        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2 gradient-fade">
+                        <div className={`absolute bottom-0 left-0 right-0 h-12 pointer-events-none flex items-end justify-center pb-2 ${
+                          isDarkMode 
+                            ? "bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent" 
+                            : "bg-gradient-to-t from-white via-white/80 to-transparent"
+                        } gradient-fade`}>
                           <motion.div
                             animate={{ y: [0, 4, 0] }}
                             transition={{ duration: 1.5, repeat: Infinity }}
-                            className="text-blue-600 opacity-80"
+                            className={isDarkMode ? "text-blue-400" : "text-blue-600"}
                           >
                             ▼
                           </motion.div>
@@ -721,7 +806,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="dropdown-menu absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
+                      className={`dropdown-menu absolute top-full right-0 mt-2 py-2 ${
+                        isDarkMode 
+                          ? "bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 border-gray-800 text-blue-100" 
+                          : "bg-white border-gray-100 text-gray-800"
+                      } rounded-xl shadow-xl border w-64 z-50`}
                     >
                       <div className="relative">
                         <div 
@@ -737,24 +826,44 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                             >
                               <Link 
                                 href={area.href}
-                                className="block px-5 py-3 text-gray-600 transition-all duration-300 relative overflow-hidden group"
+                                className={`block px-5 py-3 transition-all duration-300 relative overflow-hidden group ${
+                                  isDarkMode 
+                                    ? "text-blue-100 hover:bg-blue-800/50" 
+                                    : "text-gray-600 hover:bg-gray-100"
+                                }`}
                               >
                                 <motion.div
-                                  className="absolute inset-0 bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50 opacity-0 group-hover:opacity-100 transition-all duration-300"
+                                  className={`absolute inset-0 ${
+                                    isDarkMode 
+                                      ? "bg-gradient-to-r from-blue-900/50 via-blue-800/50 to-blue-900/50" 
+                                      : "bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50"
+                                  } opacity-0 group-hover:opacity-100 transition-all duration-300`}
                                   initial={false}
                                   animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
                                   transition={{ duration: 3, repeat: Infinity }}
                                 />
                                 <div className="relative flex items-center gap-3">
                                   <motion.div 
-                                    className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
+                                    className={`w-1.5 h-1.5 rounded-full ${
+                                      isDarkMode 
+                                        ? "bg-blue-400" 
+                                        : "bg-blue-500"
+                                    } opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300`}
                                   />
-                                  <span className="relative z-10 font-medium group-hover:text-blue-700 transition-colors duration-300">
+                                  <span className={`relative z-10 font-medium group-hover:${
+                                    isDarkMode 
+                                      ? "text-blue-300" 
+                                      : "text-blue-700"
+                                  } transition-colors duration-300`}>
                                     {area.text}
                                   </span>
                                 </div>
                                 <motion.div
-                                  className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-200 to-transparent"
+                                  className={`absolute bottom-0 left-0 right-0 h-[1px] ${
+                                    isDarkMode 
+                                      ? "bg-gradient-to-r from-transparent via-blue-700 to-transparent" 
+                                      : "bg-gradient-to-r from-transparent via-blue-200 to-transparent"
+                                  }`}
                                   initial={{ scaleX: 0, opacity: 0 }}
                                   whileHover={{ scaleX: 1, opacity: 1 }}
                                   transition={{ duration: 0.3 }}
@@ -764,11 +873,15 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                           ))}
                         </div>
                         {showAreasArrow && (
-                          <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none flex items-end justify-center pb-2 gradient-fade">
+                          <div className={`absolute bottom-0 left-0 right-0 h-12 pointer-events-none flex items-end justify-center pb-2 ${
+                            isDarkMode 
+                              ? "bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent" 
+                              : "bg-gradient-to-t from-white via-white/80 to-transparent"
+                          } gradient-fade`}>
                             <motion.div
                               animate={{ y: [0, 4, 0] }}
                               transition={{ duration: 1.5, repeat: Infinity }}
-                              className="text-blue-600 opacity-80"
+                              className={isDarkMode ? "text-blue-400" : "text-blue-600"}
                             >
                               ▼
                             </motion.div>
@@ -811,7 +924,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="dropdown-menu absolute top-full right-0 mt-2 py-2 bg-white rounded-xl shadow-xl border border-gray-100 w-64 z-50"
+                      className={`dropdown-menu absolute top-full right-0 mt-2 py-2 ${
+                        isDarkMode 
+                          ? "bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 border-gray-800 text-blue-100" 
+                          : "bg-white border-gray-100 text-gray-800"
+                      } rounded-xl shadow-xl border w-64 z-50`}
                     >
                       <div className="relative">
                         <div className="max-h-[440px] overflow-y-auto custom-scrollbar">
@@ -824,24 +941,44 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                             >
                               <Link 
                                 href={item.href}
-                                className="block px-5 py-3 text-gray-600 transition-all duration-300 relative overflow-hidden group"
+                                className={`block px-5 py-3 transition-all duration-300 relative overflow-hidden group ${
+                                  isDarkMode 
+                                    ? "text-blue-100 hover:bg-blue-800/50" 
+                                    : "text-gray-600 hover:bg-gray-100"
+                                }`}
                               >
                                 <motion.div
-                                  className="absolute inset-0 bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50 opacity-0 group-hover:opacity-100 transition-all duration-300"
+                                  className={`absolute inset-0 ${
+                                    isDarkMode 
+                                      ? "bg-gradient-to-r from-blue-900/50 via-blue-800/50 to-blue-900/50" 
+                                      : "bg-gradient-to-r from-blue-50/50 via-blue-100/50 to-blue-50/50"
+                                  } opacity-0 group-hover:opacity-100 transition-all duration-300`}
                                   initial={false}
                                   animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
                                   transition={{ duration: 3, repeat: Infinity }}
                                 />
                                 <div className="relative flex items-center gap-3">
                                   <motion.div 
-                                    className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300"
+                                    className={`w-1.5 h-1.5 rounded-full ${
+                                      isDarkMode 
+                                        ? "bg-blue-400" 
+                                        : "bg-blue-500"
+                                    } opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300`}
                                   />
-                                  <span className="relative z-10 font-medium group-hover:text-blue-700 transition-colors duration-300">
+                                  <span className={`relative z-10 font-medium group-hover:${
+                                    isDarkMode 
+                                      ? "text-blue-300" 
+                                      : "text-blue-700"
+                                  } transition-colors duration-300`}>
                                     {item.text}
                                   </span>
                                 </div>
                                 <motion.div
-                                  className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-200 to-transparent"
+                                  className={`absolute bottom-0 left-0 right-0 h-[1px] ${
+                                    isDarkMode 
+                                      ? "bg-gradient-to-r from-transparent via-blue-700 to-transparent" 
+                                      : "bg-gradient-to-r from-transparent via-blue-200 to-transparent"
+                                  }`}
                                   initial={{ scaleX: 0, opacity: 0 }}
                                   whileHover={{ scaleX: 1, opacity: 1 }}
                                   transition={{ duration: 0.3 }}
@@ -849,6 +986,19 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                               </Link>
                             </motion.div>
                           ))}
+                        </div>
+                        <div className={`absolute bottom-0 left-0 right-0 h-12 pointer-events-none flex items-end justify-center pb-2 ${
+                          isDarkMode 
+                            ? "bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent" 
+                            : "bg-gradient-to-t from-white via-white/80 to-transparent"
+                        } gradient-fade`}>
+                          <motion.div
+                            animate={{ y: [0, 4, 0] }}
+                            transition={{ duration: 1.5, repeat: Infinity }}
+                            className={isDarkMode ? "text-blue-400" : "text-blue-600"}
+                          >
+                            ▼
+                          </motion.div>
                         </div>
                       </div>
                     </motion.div>
@@ -864,7 +1014,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
           <div className="flex items-center gap-4">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="md:hidden p-2 hover:bg-transparent rounded-lg transition-colors"
             >
               <motion.div
                 animate={isMobileMenuOpen ? { rotate: 45 } : { rotate: 0 }}
@@ -924,23 +1074,31 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t border-gray-100 overflow-hidden fixed top-[72px] left-0 right-0 z-[99999] max-h-[calc(100vh-72px)] overflow-y-auto"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className={`absolute top-full right-0 left-0 ${
+              isDarkMode 
+                ? "bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 border-gray-800" 
+                : "bg-white border-gray-100"
+            } border-t shadow-xl`}
           >
             <div className="container mx-auto py-4">
               <nav className="flex flex-col gap-4">
                 <div className="relative">
                   <button 
                     onClick={() => setActiveDropdown(activeDropdown === 'leakDetection' ? null : 'leakDetection')}
-                    className="w-full px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors text-right flex items-center justify-between"
+                    className={`w-full px-4 py-2 rounded-lg transition-colors text-right flex items-center justify-between ${
+                      isDarkMode 
+                        ? "text-blue-100 hover:bg-blue-900/50" 
+                        : "text-gray-600 hover:bg-gray-50"
+                    }`}
                   >
                     <span>איתור נזילות</span>
                     <motion.span
                       animate={activeDropdown === 'leakDetection' ? { rotate: 180 } : { rotate: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="text-gray-400"
+                      className={isDarkMode ? "text-blue-400" : "text-gray-400"}
                     >
                       ▼
                     </motion.span>
@@ -951,13 +1109,21 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="bg-gray-50 rounded-lg mt-1 overflow-hidden"
+                        className={`rounded-lg mt-1 overflow-hidden ${
+                          isDarkMode 
+                            ? "bg-blue-900/30 backdrop-blur-sm" 
+                            : "bg-gray-50"
+                        }`}
                       >
                         {leakDetectionItems.map((item, index) => (
                           <Link
                             key={index}
                             href={item.href}
-                            className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
+                            className={`block px-8 py-2 transition-colors ${
+                              isDarkMode 
+                                ? "text-blue-100 hover:bg-blue-800/50" 
+                                : "text-gray-600 hover:bg-gray-100"
+                            }`}
                           >
                             {item.text}
                           </Link>
@@ -970,13 +1136,17 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                 <div className="relative">
                   <button 
                     onClick={() => setActiveDropdown(activeDropdown === 'centralArea' ? null : 'centralArea')}
-                    className="w-full px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors text-right flex items-center justify-between"
+                    className={`w-full px-4 py-2 rounded-lg transition-colors text-right flex items-center justify-between ${
+                      isDarkMode 
+                        ? "text-blue-100 hover:bg-blue-900/50" 
+                        : "text-gray-600 hover:bg-gray-50"
+                    }`}
                   >
                     <span>איתור נזילות במרכז</span>
                     <motion.span
                       animate={activeDropdown === 'centralArea' ? { rotate: 180 } : { rotate: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="text-gray-400"
+                      className={isDarkMode ? "text-blue-400" : "text-gray-400"}
                     >
                       ▼
                     </motion.span>
@@ -987,13 +1157,21 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="bg-gray-50 rounded-lg mt-1 overflow-hidden"
+                        className={`rounded-lg mt-1 overflow-hidden ${
+                          isDarkMode 
+                            ? "bg-blue-900/30 backdrop-blur-sm" 
+                            : "bg-gray-50"
+                        }`}
                       >
                         {centralAreaCities.map((city, index) => (
                           <Link
                             key={index}
                             href={city.href}
-                            className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
+                            className={`block px-8 py-2 transition-colors ${
+                              isDarkMode 
+                                ? "text-blue-100 hover:bg-blue-800/50" 
+                                : "text-gray-600 hover:bg-gray-100"
+                            }`}
                           >
                             {city.text}
                           </Link>
@@ -1006,13 +1184,17 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                 <div className="relative">
                   <button 
                     onClick={() => setActiveDropdown(activeDropdown === 'services' ? null : 'services')}
-                    className="w-full px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors text-right flex items-center justify-between"
+                    className={`w-full px-4 py-2 rounded-lg transition-colors text-right flex items-center justify-between ${
+                      isDarkMode 
+                        ? "text-blue-100 hover:bg-blue-900/50" 
+                        : "text-gray-600 hover:bg-gray-50"
+                    }`}
                   >
                     <span>אינסטלציה</span>
                     <motion.span
                       animate={activeDropdown === 'services' ? { rotate: 180 } : { rotate: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="text-gray-400"
+                      className={isDarkMode ? "text-blue-400" : "text-gray-400"}
                     >
                       ▼
                     </motion.span>
@@ -1023,14 +1205,18 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="bg-gray-50 rounded-lg mt-1 overflow-hidden"
+                        className={`rounded-lg mt-1 overflow-hidden ${
+                          isDarkMode 
+                            ? "bg-blue-900/30 backdrop-blur-sm" 
+                            : "bg-gray-50"
+                        }`}
                       >
                         {plumbingServices.map((service, index) => (
                           <div key={index}>
                             {service.isDropdownToggle ? (
                               <button 
                                 onClick={() => setActiveProblemsDropdown(!activeProblemsDropdown)}
-                                className="w-full block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors text-right flex items-center justify-between"
+                                className="w-full block px-8 py-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors text-right flex items-center justify-between"
                               >
                                 <span>{service.text}</span>
                                 <motion.span
@@ -1045,7 +1231,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                               <>
                                 <button 
                                   onClick={() => setActiveNestedDropdown(service.nestedKey === activeNestedDropdown ? null : service.nestedKey)}
-                                  className="w-full block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors text-right flex items-center justify-between"
+                                  className="w-full block px-8 py-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors text-right flex items-center justify-between"
                                 >
                                   <span>{service.text}</span>
                                   <motion.span
@@ -1057,12 +1243,16 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                                   </motion.span>
                                 </button>
                                 {activeNestedDropdown === service.nestedKey && (
-                                  <div className="bg-gray-100">
+                                  <div className={`${
+                                    isDarkMode 
+                                      ? "bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900" 
+                                      : "bg-white"
+                                  }`}>
                                     {blockageServices.map((blockage, blockageIndex) => (
                                       <Link
                                         key={blockageIndex}
                                         href={blockage.href || '#'}
-                                        className="block px-12 py-2 text-gray-600 hover:bg-gray-200 transition-colors"
+                                        className="block px-12 py-2 text-white hover:bg-gray-200 hover:text-gray-600 transition-colors"
                                       >
                                         {blockage.text}
                                       </Link>
@@ -1073,18 +1263,22 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                             ) : (
                               <Link
                                 href={service.href || '#'}
-                                className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
+                                className="block px-8 py-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors"
                               >
                                 {service.text}
                               </Link>
                             )}
                             {service.isDropdownToggle && activeProblemsDropdown && (
-                              <div className="bg-gray-100">
+                              <div className={`${
+                                isDarkMode 
+                                  ? "bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900" 
+                                  : "bg-white"
+                              }`}>
                                 {plumbingProblems.map((problem, problemIndex) => (
                                   <Link
                                     key={problemIndex}
                                     href={problem.href || '#'}
-                                    className="block px-12 py-2 text-gray-600 hover:bg-gray-200 transition-colors"
+                                    className="block px-12 py-2 text-white hover:bg-gray-200 hover:text-gray-600 transition-colors"
                                   >
                                     {problem.text}
                                   </Link>
@@ -1101,13 +1295,17 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                 <div className="relative">
                   <button 
                     onClick={() => setActiveDropdown(activeDropdown === 'waterHeaters' ? null : 'waterHeaters')}
-                    className="w-full px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors text-right flex items-center justify-between"
+                    className={`w-full px-4 py-2 rounded-lg transition-colors text-right flex items-center justify-between ${
+                      isDarkMode 
+                        ? "text-blue-100 hover:bg-blue-900/50" 
+                        : "text-gray-600 hover:bg-gray-50"
+                    }`}
                   >
                     <span>דודי שמש</span>
                     <motion.span
                       animate={activeDropdown === 'waterHeaters' ? { rotate: 180 } : { rotate: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="text-gray-400"
+                      className={isDarkMode ? "text-blue-400" : "text-gray-400"}
                     >
                       ▼
                     </motion.span>
@@ -1118,13 +1316,21 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="bg-gray-50 rounded-lg mt-1 overflow-hidden"
+                        className={`rounded-lg mt-1 overflow-hidden ${
+                          isDarkMode 
+                            ? "bg-blue-900/30 backdrop-blur-sm" 
+                            : "bg-gray-50"
+                        }`}
                       >
                         {waterHeaterServices.map((service, index) => (
                           <Link
                             key={index}
                             href={service.href}
-                            className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
+                            className={`block px-8 py-2 transition-colors ${
+                              isDarkMode 
+                                ? "text-blue-100 hover:bg-blue-800/50" 
+                                : "text-gray-600 hover:bg-gray-100"
+                            }`}
                           >
                             {service.text}
                           </Link>
@@ -1137,13 +1343,17 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                 <div className="relative">
                   <button 
                     onClick={() => setActiveDropdown(activeDropdown === 'plumberAreas' ? null : 'plumberAreas')}
-                    className="w-full px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors text-right flex items-center justify-between"
+                    className={`w-full px-4 py-2 rounded-lg transition-colors text-right flex items-center justify-between ${
+                      isDarkMode 
+                        ? "text-blue-100 hover:bg-blue-900/50" 
+                        : "text-gray-600 hover:bg-gray-50"
+                    }`}
                   >
                     <span>איזורי שירות</span>
                     <motion.span
                       animate={activeDropdown === 'plumberAreas' ? { rotate: 180 } : { rotate: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="text-gray-400"
+                      className={isDarkMode ? "text-blue-400" : "text-gray-400"}
                     >
                       ▼
                     </motion.span>
@@ -1154,13 +1364,21 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="bg-gray-50 rounded-lg mt-1 overflow-hidden"
+                        className={`rounded-lg mt-1 overflow-hidden ${
+                          isDarkMode 
+                            ? "bg-blue-900/30 backdrop-blur-sm" 
+                            : "bg-gray-50"
+                        }`}
                       >
                         {plumberAreas.map((area, index) => (
                           <Link
                             key={index}
                             href={area.href}
-                            className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
+                            className={`block px-8 py-2 transition-colors ${
+                              isDarkMode 
+                                ? "text-blue-100 hover:bg-blue-800/50" 
+                                : "text-gray-600 hover:bg-gray-100"
+                            }`}
                           >
                             {area.text}
                           </Link>
@@ -1173,13 +1391,17 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                 <div className="relative">
                   <button 
                     onClick={() => setActiveDropdown(activeDropdown === 'about' ? null : 'about')}
-                    className="w-full px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors text-right flex items-center justify-between"
+                    className={`w-full px-4 py-2 rounded-lg transition-colors text-right flex items-center justify-between ${
+                      isDarkMode 
+                        ? "text-blue-100 hover:bg-blue-900/50" 
+                        : "text-gray-600 hover:bg-gray-50"
+                    }`}
                   >
                     <span>קצת עלינו</span>
                     <motion.span
                       animate={activeDropdown === 'about' ? { rotate: 180 } : { rotate: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="text-gray-400"
+                      className={isDarkMode ? "text-blue-400" : "text-gray-400"}
                     >
                       ▼
                     </motion.span>
@@ -1190,13 +1412,21 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="bg-gray-50 rounded-lg mt-1 overflow-hidden"
+                        className={`rounded-lg mt-1 overflow-hidden ${
+                          isDarkMode 
+                            ? "bg-blue-900/30 backdrop-blur-sm" 
+                            : "bg-gray-50"
+                        }`}
                       >
                         {aboutUsItems.map((item, index) => (
                           <Link
                             key={index}
                             href={item.href}
-                            className="block px-8 py-2 text-gray-600 hover:bg-gray-100 transition-colors"
+                            className={`block px-8 py-2 transition-colors ${
+                              isDarkMode 
+                                ? "text-blue-100 hover:bg-blue-800/50" 
+                                : "text-gray-600 hover:bg-gray-100"
+                            }`}
                           >
                             {item.text}
                           </Link>
@@ -1206,16 +1436,32 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                   </AnimatePresence>
                 </div>
 
-                <Link href="/blog" className="px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
+                <Link href="/blog" className={`px-4 py-2 rounded-lg transition-colors ${
+                  isDarkMode 
+                    ? "text-blue-100 hover:bg-blue-900/50" 
+                    : "text-gray-600 hover:bg-gray-50"
+                }`}>
                   מאמרים
                 </Link>
-                <Link href="/gallery" className="px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
+                <Link href="/gallery" className={`px-4 py-2 rounded-lg transition-colors ${
+                  isDarkMode 
+                    ? "text-blue-100 hover:bg-blue-900/50" 
+                    : "text-gray-600 hover:bg-gray-50"
+                }`}>
                   אלבום הזהב
                 </Link>
-                <Link href="/pricing" className="px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
+                <Link href="/pricing" className={`px-4 py-2 rounded-lg transition-colors ${
+                  isDarkMode 
+                    ? "text-blue-100 hover:bg-blue-900/50" 
+                    : "text-gray-600 hover:bg-gray-50"
+                }`}>
                   כמה עולה?
                 </Link>
-                <Link href="/hotdeals" className="px-4 py-2 hover:bg-gray-50 rounded-lg transition-colors">
+                <Link href="/hotdeals" className={`px-4 py-2 rounded-lg transition-colors ${
+                  isDarkMode 
+                    ? "text-blue-100 hover:bg-blue-900/50" 
+                    : "text-gray-600 hover:bg-gray-50"
+                }`}>
                   מבצעים והטבות
                 </Link>
                 <div className="px-4 py-2 border-t border-gray-100 mt-2">

@@ -338,7 +338,7 @@ export default function SolarCollectorPage() {
               <div className="relative h-64 rounded-xl overflow-hidden">
                 <img 
                   src="/images/solar-tech.jpg"
-                  alt="טכנולוגיות קולטי שמש מתקדמות"
+                  alt="טכנולוגיית קולט שמש"
                   className="object-cover w-full h-full"
                 />
               </div>
@@ -924,7 +924,7 @@ export default function SolarCollectorPage() {
               <div className="relative h-64 rounded-xl overflow-hidden">
                 <img 
                   src="/images/solar-selection.jpg"
-                  alt="בחירת קולט שמש מתאים"
+                  alt="בחירת קולט שמש"
                   className="object-cover w-full h-full"
                 />
               </div>

@@ -6,31 +6,6 @@ import Link from "next/link";
 import Logo from "./logo";
 
 export default function Footer() {
-  const [isSticky, setIsSticky] = React.useState(false);
-
-  React.useEffect(() => {
-    const handleScroll = () => {
-      const footer = document.getElementById('main-footer');
-      const card = document.getElementById('contact-card');
-      
-      if (footer && card) {
-        const footerRect = footer.getBoundingClientRect();
-        const footerTop = footerRect.top;
-        const footerHeight = footerRect.height;
-        const triggerPoint = footerHeight * 0.2;
-        
-        if (footerTop <= triggerPoint && footerTop >= -footerHeight + card.offsetHeight) {
-          setIsSticky(true);
-        } else {
-          setIsSticky(false);
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
     <div className="relative mt-24">
       <footer id="main-footer" className="bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white py-16 relative">
@@ -39,10 +14,10 @@ export default function Footer() {
           id="contact-card"
           initial={{ y: 100, opacity: 0 }}
           animate={{ 
-            y: isSticky ? 0 : 0,
+            y: 0,
             opacity: 1,
-            position: isSticky ? 'fixed' : 'absolute',
-            top: isSticky ? '20px' : '-14px'
+            position: 'absolute',
+            top: '-14px'
           }}
           transition={{
             type: "spring",
@@ -55,7 +30,6 @@ export default function Footer() {
             perspective: "1000px",
             right: '10%',
             width: '20rem',
-            transform: `translateY(${isSticky ? '0' : '0'}px)`,
             transition: 'transform 0.3s ease-out'
           }}
           className={`hidden md:block bg-gradient-to-br from-gray-900/80 via-blue-900/80 to-gray-900/80 backdrop-blur-lg rounded-2xl shadow-[0_20px_50px_rgba(8,_112,_184,_0.3)] border border-white/10 p-6 transform transition-all duration-300 group z-50`}

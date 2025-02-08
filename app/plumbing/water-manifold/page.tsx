@@ -1015,12 +1015,43 @@ export default function WaterManifoldPage() {
               </div>
             </div>
             <div className="bg-white/10 p-6 rounded-xl backdrop-blur-sm">
-              <form className="space-y-4">
-                <input type="text" placeholder="שם מלא" className="w-full p-3 rounded-lg bg-white/20 placeholder-white/70" />
-                <input type="tel" placeholder="טלפון" className="w-full p-3 rounded-lg bg-white/20 placeholder-white/70" />
-                <textarea placeholder="הודעה" rows={4} className="w-full p-3 rounded-lg bg-white/20 placeholder-white/70"></textarea>
-                <button type="submit" className="w-full bg-white text-blue-600 font-bold py-3 rounded-lg hover:bg-blue-50 transition-colors">
-                  שליחה
+              <form className="space-y-4" role="form" aria-label="טופס יצירת קשר">
+                <div>
+                  <label htmlFor="fullname" className="sr-only">שם מלא</label>
+                  <input 
+                    type="text" 
+                    id="fullname"
+                    placeholder="שם מלא" 
+                    className="w-full p-3 rounded-lg bg-white/20 placeholder-white/70"
+                    aria-required="true"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="phone" className="sr-only">טלפון</label>
+                  <input 
+                    type="tel" 
+                    id="phone"
+                    placeholder="טלפון" 
+                    className="w-full p-3 rounded-lg bg-white/20 placeholder-white/70"
+                    aria-required="true"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="message" className="sr-only">הודעה</label>
+                  <textarea 
+                    id="message"
+                    placeholder="הודעה" 
+                    rows={4} 
+                    className="w-full p-3 rounded-lg bg-white/20 placeholder-white/70"
+                    aria-required="true"
+                  ></textarea>
+                </div>
+                <button 
+                  type="submit" 
+                  className="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition-colors"
+                  aria-label="שלח טופס"
+                >
+                  שלח
                 </button>
               </form>
             </div>

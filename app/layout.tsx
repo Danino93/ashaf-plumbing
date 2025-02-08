@@ -36,6 +36,17 @@ export default function RootLayout({
         />
       </head>
       <body className={heebo.className}>
+        <div className="skip-links">
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 bg-blue-600 text-white px-4 py-2 rounded-lg z-50">
+            דלג לתוכן הראשי
+          </a>
+          <a href="#navigation" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-40 bg-blue-600 text-white px-4 py-2 rounded-lg z-50">
+            דלג לתפריט הניווט
+          </a>
+          <a href="#footer" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-80 bg-blue-600 text-white px-4 py-2 rounded-lg z-50">
+            דלג לתחתית העמוד
+          </a>
+        </div>
         <RootTemplate>{children}</RootTemplate>
       </body>
     </html>

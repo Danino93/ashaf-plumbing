@@ -357,7 +357,9 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
         {children}
       </div>
 
-      <ProfessionalDictionary />
+      <div className="hidden md:block">
+        <ProfessionalDictionary />
+      </div>
       <Footer />
     </div>
   );
