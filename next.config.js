@@ -26,7 +26,6 @@ const nextConfig = {
   },
   compiler: {
     styledComponents: true,
-    removeConsole: process.env.NODE_ENV === 'production',
   },
   // הגדרות עבור דפים סטטיים
   output: 'standalone',
@@ -50,6 +49,15 @@ const nextConfig = {
         module: false,
         path: false,
       };
+    }
+    // אופטימיזציה בסיסית של webpack
+    if (!isServer) {
+      config.optimization = {
+        ...config.optimization,
+        splitChunks: {
+          chunks: 'all',
+        }
+      }
     }
     return config;
   },
