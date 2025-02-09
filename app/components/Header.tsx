@@ -1081,7 +1081,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
               isDarkMode 
                 ? "bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 border-gray-800" 
                 : "bg-white border-gray-100"
-            } border-t shadow-xl`}
+            } border-t shadow-xl max-h-[80vh] overflow-y-auto`}
           >
             <div className="container mx-auto py-4">
               <nav className="flex flex-col gap-4">
@@ -1116,17 +1116,68 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                         }`}
                       >
                         {leakDetectionItems.map((item, index) => (
-                          <Link
-                            key={index}
-                            href={item.href}
-                            className={`block px-8 py-2 transition-colors ${
-                              isDarkMode 
-                                ? "text-blue-100 hover:bg-blue-800/50" 
-                                : "text-gray-600 hover:bg-gray-100"
-                            }`}
-                          >
-                            {item.text}
-                          </Link>
+                          <div key={index}>
+                            {item.hasNestedMenu ? (
+                              <>
+                                <button 
+                                  onClick={() => setActiveNestedDropdown(item.nestedKey === activeNestedDropdown ? null : item.nestedKey)}
+                                  className={`w-full block px-8 py-2 transition-colors text-right flex items-center justify-between ${
+                                    isDarkMode 
+                                      ? "text-blue-100 hover:bg-blue-800/50" 
+                                      : "text-gray-600 hover:bg-gray-100"
+                                  }`}
+                                >
+                                  <span>{item.text}</span>
+                                  <motion.span
+                                    animate={activeNestedDropdown === item.nestedKey ? { rotate: 180 } : { rotate: 0 }}
+                                    transition={{ duration: 0.3 }}
+                                    className={isDarkMode ? "text-blue-400" : "text-gray-400"}
+                                  >
+                                    ▼
+                                  </motion.span>
+                                </button>
+                                <AnimatePresence>
+                                  {activeNestedDropdown === item.nestedKey && (
+                                    <motion.div
+                                      initial={{ opacity: 0, height: 0 }}
+                                      animate={{ opacity: 1, height: "auto" }}
+                                      exit={{ opacity: 0, height: 0 }}
+                                      className={`overflow-hidden ${
+                                        isDarkMode 
+                                          ? "bg-blue-900/30" 
+                                          : "bg-gray-50"
+                                      }`}
+                                    >
+                                      {serviceAreas.map((area, areaIndex) => (
+                                        <Link
+                                          key={areaIndex}
+                                          href={area.href}
+                                          className={`block px-12 py-2 transition-colors ${
+                                            isDarkMode 
+                                              ? "text-blue-100 hover:bg-blue-800/50" 
+                                              : "text-gray-600 hover:bg-gray-200"
+                                          }`}
+                                        >
+                                          {area.text}
+                                        </Link>
+                                      ))}
+                                    </motion.div>
+                                  )}
+                                </AnimatePresence>
+                              </>
+                            ) : (
+                              <Link
+                                href={item.href}
+                                className={`block px-8 py-2 transition-colors ${
+                                  isDarkMode 
+                                    ? "text-blue-100 hover:bg-blue-800/50" 
+                                    : "text-gray-600 hover:bg-gray-100"
+                                }`}
+                              >
+                                {item.text}
+                              </Link>
+                            )}
+                          </div>
                         ))}
                       </motion.div>
                     )}
