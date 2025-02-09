@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Heebo } from 'next/font/google'
 import './globals.css'
 import RootTemplate from './template'
+import { GoogleTagManagerScript, GoogleTagManagerNoScript } from './components/GoogleTagManager'
 
 const heebo = Heebo({ subsets: ['hebrew'] })
 
@@ -27,6 +28,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="he" dir="rtl">
+      <GoogleTagManagerScript />
       <head>
         <script
           type="application/ld+json"
@@ -36,6 +38,7 @@ export default function RootLayout({
         />
       </head>
       <body className={heebo.className}>
+        <GoogleTagManagerNoScript />
         <div className="skip-links">
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 bg-blue-600 text-white px-4 py-2 rounded-lg z-50">
             דלג לתוכן הראשי

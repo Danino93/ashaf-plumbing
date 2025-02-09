@@ -101,7 +101,7 @@ export default function RootTemplate({
 
       {/* Floating Action Button */}
       <motion.div
-        className="fixed bottom-8 right-8 z-[9999]"
+        className="fixed bottom-8 right-8 z-[9999] md:!translate-x-0 md:!opacity-100"
         initial={{ scale: 0, rotate: -180 }}
         animate={{ 
           scale: 1, 
@@ -266,9 +266,14 @@ export default function RootTemplate({
         {showScrollTop && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={{ 
+              opacity: 1, 
+              y: 0,
+              x: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 100 : 0,
+              opacity: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 0 : 1
+            }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-8 left-8 z-50 group"
+            className="fixed bottom-8 left-8 z-50 group md:!translate-x-0 md:!opacity-100"
           >
             <div className="relative w-16 h-16 md:w-24 md:h-24">
               <motion.div 
@@ -375,17 +380,10 @@ export default function RootTemplate({
         )}
       </AnimatePresence>
       
-      <motion.div
-        animate={{ 
-          x: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 100 : 0,
-          opacity: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 0 : 1
-        }}
-        transition={{ duration: 0.3 }}
-      >
-        <ChatBot />
-      </motion.div>
+      <ChatBot />
       
       <motion.div
+        className="fixed md:!transform-none md:!opacity-100 z-[9999]"
         animate={{ 
           x: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 100 : 0,
           opacity: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 0 : 1

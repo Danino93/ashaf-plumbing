@@ -568,13 +568,17 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                               {service.isDropdownToggle ? (
                                 <button 
                                   onClick={() => setActiveProblemsDropdown(!activeProblemsDropdown)}
-                                  className="w-full block px-8 py-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors text-right flex items-center justify-between"
+                                  className={`w-full block px-8 py-2 transition-colors text-right flex items-center justify-between ${
+                                    isDarkMode 
+                                      ? "text-blue-100 hover:bg-blue-800/50" 
+                                      : "text-gray-600 hover:bg-gray-100"
+                                  }`}
                                 >
                                   <span>{service.text}</span>
                                   <motion.span
                                     animate={activeProblemsDropdown ? { rotate: 180 } : { rotate: 0 }}
                                     transition={{ duration: 0.3 }}
-                                    className="text-gray-400"
+                                    className={isDarkMode ? "text-blue-400" : "text-gray-400"}
                                   >
                                     ▼
                                   </motion.span>
@@ -583,13 +587,17 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                                 <>
                                   <button 
                                     onClick={() => setActiveNestedDropdown(service.nestedKey === activeNestedDropdown ? null : service.nestedKey)}
-                                    className="w-full block px-8 py-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors text-right flex items-center justify-between"
+                                    className={`w-full block px-8 py-2 transition-colors text-right flex items-center justify-between ${
+                                      isDarkMode 
+                                        ? "text-blue-100 hover:bg-blue-800/50" 
+                                        : "text-gray-600 hover:bg-gray-100"
+                                    }`}
                                   >
                                     <span>{service.text}</span>
                                     <motion.span
                                       animate={activeNestedDropdown === service.nestedKey ? { rotate: 180 } : { rotate: 0 }}
                                       transition={{ duration: 0.3 }}
-                                      className="text-gray-400"
+                                      className={isDarkMode ? "text-blue-400" : "text-gray-400"}
                                     >
                                       ▼
                                     </motion.span>
@@ -604,7 +612,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                                         <Link
                                           key={blockageIndex}
                                           href={blockage.href || '#'}
-                                          className="block px-12 py-2 text-white hover:bg-gray-200 hover:text-gray-600 transition-colors"
+                                          className={`block px-12 py-2 transition-colors ${
+                                            isDarkMode 
+                                              ? "text-blue-100 hover:bg-blue-800/50" 
+                                              : "text-gray-600 hover:bg-gray-100"
+                                          }`}
                                         >
                                           {blockage.text}
                                         </Link>
@@ -615,7 +627,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                               ) : (
                                 <Link
                                   href={service.href || '#'}
-                                  className="block px-8 py-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors"
+                                  className={`block px-8 py-2 transition-colors ${
+                                    isDarkMode 
+                                      ? "text-blue-100 hover:bg-blue-800/50" 
+                                      : "text-gray-600 hover:bg-gray-100"
+                                  }`}
                                 >
                                   {service.text}
                                 </Link>
@@ -630,7 +646,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                                     <Link
                                       key={problemIndex}
                                       href={problem.href || '#'}
-                                      className="block px-12 py-2 text-white hover:bg-gray-200 hover:text-gray-600 transition-colors"
+                                      className={`block px-12 py-2 transition-colors ${
+                                        isDarkMode 
+                                          ? "text-blue-100 hover:bg-blue-800/50" 
+                                          : "text-gray-600 hover:bg-gray-100"
+                                      }`}
                                     >
                                       {problem.text}
                                     </Link>
@@ -1267,13 +1287,17 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                             {service.isDropdownToggle ? (
                               <button 
                                 onClick={() => setActiveProblemsDropdown(!activeProblemsDropdown)}
-                                className="w-full block px-8 py-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors text-right flex items-center justify-between"
+                                className={`w-full block px-8 py-2 transition-colors text-right flex items-center justify-between ${
+                                  isDarkMode 
+                                    ? "text-blue-100 hover:bg-blue-800/50" 
+                                    : "text-gray-600 hover:bg-gray-100"
+                                }`}
                               >
                                 <span>{service.text}</span>
                                 <motion.span
                                   animate={activeProblemsDropdown ? { rotate: 180 } : { rotate: 0 }}
                                   transition={{ duration: 0.3 }}
-                                  className="text-gray-400"
+                                  className={isDarkMode ? "text-blue-400" : "text-gray-400"}
                                 >
                                   ▼
                                 </motion.span>
@@ -1282,13 +1306,17 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                               <>
                                 <button 
                                   onClick={() => setActiveNestedDropdown(service.nestedKey === activeNestedDropdown ? null : service.nestedKey)}
-                                  className="w-full block px-8 py-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors text-right flex items-center justify-between"
+                                  className={`w-full block px-8 py-2 transition-colors text-right flex items-center justify-between ${
+                                    isDarkMode 
+                                      ? "text-blue-100 hover:bg-blue-800/50" 
+                                      : "text-gray-600 hover:bg-gray-100"
+                                  }`}
                                 >
                                   <span>{service.text}</span>
                                   <motion.span
                                     animate={activeNestedDropdown === service.nestedKey ? { rotate: 180 } : { rotate: 0 }}
                                     transition={{ duration: 0.3 }}
-                                    className="text-gray-400"
+                                    className={isDarkMode ? "text-blue-400" : "text-gray-400"}
                                   >
                                     ▼
                                   </motion.span>
@@ -1303,7 +1331,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                                       <Link
                                         key={blockageIndex}
                                         href={blockage.href || '#'}
-                                        className="block px-12 py-2 text-white hover:bg-gray-200 hover:text-gray-600 transition-colors"
+                                        className={`block px-12 py-2 transition-colors ${
+                                          isDarkMode 
+                                            ? "text-blue-100 hover:bg-blue-800/50" 
+                                            : "text-gray-600 hover:bg-gray-100"
+                                        }`}
                                       >
                                         {blockage.text}
                                       </Link>
@@ -1314,7 +1346,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                             ) : (
                               <Link
                                 href={service.href || '#'}
-                                className="block px-8 py-2 text-white hover:bg-gray-100 hover:text-gray-600 transition-colors"
+                                className={`block px-8 py-2 transition-colors ${
+                                  isDarkMode 
+                                    ? "text-blue-100 hover:bg-blue-800/50" 
+                                    : "text-gray-600 hover:bg-gray-100"
+                                }`}
                               >
                                 {service.text}
                               </Link>
@@ -1329,7 +1365,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                                   <Link
                                     key={problemIndex}
                                     href={problem.href || '#'}
-                                    className="block px-12 py-2 text-white hover:bg-gray-200 hover:text-gray-600 transition-colors"
+                                    className={`block px-12 py-2 transition-colors ${
+                                      isDarkMode 
+                                        ? "text-blue-100 hover:bg-blue-800/50" 
+                                        : "text-gray-600 hover:bg-gray-100"
+                                    }`}
                                   >
                                     {problem.text}
                                   </Link>

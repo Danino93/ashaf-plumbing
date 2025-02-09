@@ -2869,7 +2869,7 @@ const ChatBot: React.FC = () => {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="fixed bottom-0 right-0 left-0 z-40 bg-white/40 rounded-t-3xl md:rounded-3xl shadow-2xl md:w-96 md:bottom-40 md:right-8 md:left-auto overflow-hidden border border-white/30 backdrop-filter backdrop-blur-2xl before:absolute before:inset-0 before:bg-gradient-to-b before:from-white/40 before:to-white/20 before:backdrop-blur-xl before:-z-10"
+              className="fixed bottom-0 right-0 left-0 z-50 bg-white/40 rounded-t-3xl md:rounded-3xl shadow-2xl md:w-96 md:bottom-40 md:right-8 md:left-auto overflow-hidden border border-white/30 backdrop-filter backdrop-blur-2xl before:absolute before:inset-0 before:bg-gradient-to-b before:from-white/40 before:to-white/20 before:backdrop-blur-xl before:-z-10"
               onClick={(e) => e.stopPropagation()}
             >
               <motion.div 
