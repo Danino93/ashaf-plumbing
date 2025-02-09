@@ -2339,6 +2339,7 @@ const terms = [
 
 const ChatBot: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -2698,10 +2699,23 @@ const ChatBot: React.FC = () => {
     window.dispatchEvent(event);
   }, [isOpen]);
 
+  // Listen for mobile menu state changes from Header component
+  useEffect(() => {
+    const handleMobileMenuChange = (e: CustomEvent) => {
+      setIsMobileMenuOpen(e.detail.isOpen);
+    };
+
+    window.addEventListener('mobileMenuStateChange', handleMobileMenuChange as EventListener);
+
+    return () => {
+      window.removeEventListener('mobileMenuStateChange', handleMobileMenuChange as EventListener);
+    };
+  }, []);
+
   return (
     <>
       <motion.div
-        className="fixed bottom-24 right-8 z-50 md:bottom-24 md:right-8"
+        className="fixed bottom-24 right-8 z-50 md:bottom-24 md:right-8 md:!transform-none md:!opacity-100"
         initial={{ 
           scale: 0.8, 
           opacity: 0,
@@ -2711,9 +2725,10 @@ const ChatBot: React.FC = () => {
         }}
         animate={{ 
           scale: 1, 
-          opacity: 1,
+          opacity: isMobileMenuOpen ? 0 : 1,
           y: 0,
-          rotateX: 0
+          rotateX: 0,
+          x: isMobileMenuOpen ? 100 : 0
         }}
         transition={{ 
           type: "spring", 
