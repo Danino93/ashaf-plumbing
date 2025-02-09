@@ -27,7 +27,6 @@ const nextConfig = {
   compiler: {
     styledComponents: true,
     removeConsole: process.env.NODE_ENV === 'production',
-    minify: true,
   },
   // הגדרות עבור דפים סטטיים
   output: 'standalone',
@@ -51,15 +50,6 @@ const nextConfig = {
         module: false,
         path: false,
       };
-    }
-    config.optimization = {
-      ...config.optimization,
-      runtimeChunk: 'single',
-      splitChunks: {
-        chunks: 'all',
-        maxInitialRequests: 25,
-        minSize: 20000
-      }
     }
     return config;
   },
