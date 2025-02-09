@@ -139,11 +139,5 @@
     "sizes": [640, 750, 828, 1080, 1200, 1920],
     "minimumCacheTTL": 604800,
     "formats": ["image/avif", "image/webp"]
-  },
-  "functions": {
-    "api/*.js": {
-      "memory": 1024,
-      "maxDuration": 10
-    }
   }
 } 
