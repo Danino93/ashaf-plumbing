@@ -38,6 +38,61 @@ const nextConfig = {
     }
     return config;
   },
+  // הוספת הגדרות redirects
+  async redirects() {
+    return [
+      {
+        source: '/אודות',
+        destination: '/about',
+        permanent: true,
+      },
+      {
+        source: '/צור-קשר',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/גלריה',
+        destination: '/gallery',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלציה',
+        destination: '/plumbing',
+        permanent: true,
+      },
+      {
+        source: '/איתור-נזילות',
+        destination: '/leak-detection',
+        permanent: true,
+      },
+      {
+        source: '/מחירים',
+        destination: '/pricing',
+        permanent: true,
+      },
+      {
+        source: '/בלוג',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/מבצעים',
+        destination: '/hotdeals',
+        permanent: true,
+      },
+      {
+        source: '/דוד-שמש',
+        destination: '/water-heaters',
+        permanent: true,
+      },
+      {
+        source: '/נגישות',
+        destination: '/accessibility',
+        permanent: true,
+      },
+    ]
+  },
 }
 
 module.exports = withMDX(nextConfig)
