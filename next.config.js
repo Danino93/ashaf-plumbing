@@ -91,6 +91,21 @@ const nextConfig = {
         destination: '/accessibility',
         permanent: true,
       },
+      {
+        source: '/איתור-נזילות/איתור-נזילות-במצלמה-טרמית',
+        destination: '/leak-detection/thermal-camera',
+        permanent: true,
+      },
+      {
+        source: '/השירותים-שלנו/אזור-שירות/אינסטלטור-בחיפה',
+        destination: '/plumbing/areas/haifa',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלציה/פתיחת-סתימות',
+        destination: '/plumbing/blockages',
+        permanent: true,
+      },
     ]
   },
 }

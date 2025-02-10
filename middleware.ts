@@ -12,6 +12,9 @@ const redirects = new Map([
   ['/מבצעים', '/hotdeals'],
   ['/דוד-שמש', '/water-heaters'],
   ['/נגישות', '/accessibility'],
+  ['/איתור-נזילות/איתור-נזילות-במצלמה-טרמית', '/leak-detection/thermal-camera'],
+  ['/השירותים-שלנו/אזור-שירות/אינסטלטור-בחיפה', '/plumbing/areas/haifa'],
+  ['/אינסטלציה/פתיחת-סתימות', '/plumbing/blockages'],
 ])
 
 export function middleware(request: NextRequest) {
