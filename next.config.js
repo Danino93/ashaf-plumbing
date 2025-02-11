@@ -47,35 +47,22 @@ const nextConfig = {
         path: false,
       };
     }
-    config.resolve.preserveSymlinks = true;
-    config.module = {
-      ...config.module,
-      rules: [
-        ...config.module.rules,
+    
+    config.module.rules.push({
+      test: /\.(tsx|ts|js|jsx|md|mdx)$/,
+      use: [
         {
-          test: /\.(tsx|ts|js|jsx|md|mdx)$/,
-          use: [
-            {
-              loader: 'string-replace-loader',
-              options: {
-                multiple: [
-                  {
-                    search: '/Hidden-leak',
-                    replace: '/hidden-leak',
-                    flags: 'g'
-                  },
-                  {
-                    search: '/Liquidity-certified',
-                    replace: '/liquidity-certified',
-                    flags: 'g'
-                  }
-                ]
-              }
-            }
-          ]
+          loader: 'string-replace-loader',
+          options: {
+            multiple: [
+              { search: 'Hidden-leak', replace: 'hidden-leak' },
+              { search: 'Liquidity-certified', replace: 'liquidity-certified' }
+            ]
+          }
         }
       ]
-    };
+    });
+
     config.optimization = {
       ...config.optimization,
       minimize: true,
@@ -85,6 +72,7 @@ const nextConfig = {
         maxSize: 244000,
       }
     };
+
     return config;
   },
   // הוספת הגדרות redirects
