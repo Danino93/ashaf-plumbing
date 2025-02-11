@@ -107,6 +107,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/צילום-קווי-ביוב-עם-מצלמת-סיב-אופטי',
+        destination: '/leak-detection/fiber-optic',
+        permanent: true,
+      },
+      {
         source: '/איתור-נזילות/איתור-רטיבות',
         destination: '/leak-detection/moisture',
         permanent: true,
@@ -214,6 +219,11 @@ const nextConfig = {
       {
         source: '/תיקון-ניאגרות-סמויות-כל-מה-שחשוב-לדעת',
         destination: '/plumbing/water-heaters',
+        permanent: true,
+      },
+      {
+        source: '/תיקון-ברזים-וניאגרות',
+        destination: '/plumbing/concealed-tank',
         permanent: true,
       },
       {

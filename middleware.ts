@@ -15,6 +15,7 @@ const redirects = new Map([
   ['/איתור-נזילות/איתור-נזילות-במצלמה-טרמית', '/leak-detection/thermal-camera'],
   ['/איתור-נזילות/איתור-נזילות-במצלמה-תרמית', '/leak-detection/thermal-camera'],
   ['/צילום-קווי-ביוב-במצלמה-סיב-אופטי', '/leak-detection/fiber-optic'],
+  ['/צילום-קווי-ביוב-עם-מצלמת-סיב-אופטי', '/leak-detection/fiber-optic'],
   ['/איתור-נזילות/איתור-רטיבות', '/leak-detection/moisture'],
   ['/איתור-נזילות/ייבוש תת-רצפתי', '/leak-detection/underfloor-drying'],
   ['/איתור-נזילות/איתור-נזילות-בחצר', '/leak-detection/yard-leak'],
@@ -32,10 +33,12 @@ const redirects = new Map([
   ['/השירותים-שלנו/אזור-שירות/איתור-נזילות-בעכו', '/leak-detection/service-areas/akko'],
   ['/השירותים-שלנו/אזור-שירות/אינסטלטור-בנשר', '/plumbing/areas/nesher'],
   ['/אינסטלציה/פתיחת-סתימות', '/plumbing/blockages'],
+  ['/פתיחת-סתימות', '/plumbing/blockages'],
   ['/אינסטלציה/שיפוץ-חדר-אמבטיה', '/plumbing/shower-renovation'],
   ['/הגברת-לחץ', '/plumbing/water-pressure'],
   ['/תיקוןהתקנת-דודים', '/plumbing/water-heaters'],
   ['/תיקון-ניאגרות-סמויות-כל-מה-שחשוב-לדעת', '/plumbing/concealed-tank'],
+  ['/תיקון-ברזים-וניאגרות', '/plumbing/faucets'],
   ['/אינסטלטור-בחיפה-והקריות-כך-תמנעו-מהפת', '/plumbing/areas/haifa'],
 ])
 
