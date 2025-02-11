@@ -42,7 +42,7 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/אודות',
+        source: '/קצת-עלינו',
         destination: '/about',
         permanent: true,
       },
@@ -97,8 +97,93 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/איתור-נזילות/איתור-נזילות-במצלמה-תרמית',
+        destination: '/leak-detection/thermal-camera',
+        permanent: true,
+      },
+      {
+        source: '/צילום-קווי-ביוב-במצלמה-סיב-אופטי',
+        destination: '/leak-detection/fiber-optic',
+        permanent: true,
+      },
+      {
+        source: '/איתור-נזילות/איתור-רטיבות',
+        destination: '/leak-detection/moisture',
+        permanent: true,
+      },
+      {
+        source: '/איתור-נזילות/ייבוש תת-רצפתי',
+        destination: '/leak-detection/underfloor-drying',
+        permanent: true,
+      },
+      {
+        source: '/איתור-נזילות/איתור-נזילות-בחצר',
+        destination: '/leak-detection/yard-leak',
+        permanent: true,
+      },
+      {
+        source: '/איתור-נזילות/איתור-תוואי-צנרת',
+        destination: '/leak-detection/pipe-route',
+        permanent: true,
+      },
+      {
+        source: '/איתור-נזילות/איתור-נזילות-ללא-שבירות-והריסות',
+        destination: '/leak-detection/non-destructive',
+        permanent: true,
+      },
+      {
         source: '/השירותים-שלנו/אזור-שירות/אינסטלטור-בחיפה',
         destination: '/plumbing/areas/haifa',
+        permanent: true,
+      },
+      {
+        source: '/השירותים-שלנו/אזור-שירות/איתור-נזילות-בחיפה',
+        destination: '/leak-detection/service-areas/haifa',
+        permanent: true,
+      },
+      {
+        source: '/השירותים-שלנו/אזור-שירות/אינסטלטור-בנהריה',
+        destination: '/plumbing/areas/nahariya',
+        permanent: true,
+      },
+      {
+        source: '/השירותים-שלנו/אזור-שירות/איתור-נזילות-בנהריה',
+        destination: '/leak-detection/service-areas/nahariya',
+        permanent: true,
+      },
+      {
+        source: '/השירותים-שלנו/אזור-שירות/אינסטלטור-בכרמיאל',
+        destination: '/plumbing/areas/karmiel',
+        permanent: true,
+      },
+      {
+        source: '/השירותים-שלנו/אזור-שירות/איתור-נזילות-בכרמיאל',
+        destination: '/leak-detection/service-areas/karmiel',
+        permanent: true,
+      },
+      {
+        source: '/השירותים-שלנו/אזור-שירות/אינסטלטור-בטבעון',
+        destination: '/plumbing/areas/tivon',
+        permanent: true,
+      },
+      {
+        source: '/השירותים-שלנו/אזור-שירות/איתור-נזילות-בטבעון',
+        destination: '/leak-detection/service-areas/tivon',
+        permanent: true,
+      },
+      {
+        source: '/השירותים-שלנו/אזור-שירות/אינסטלטור-בעכו',
+        destination: '/plumbing/areas/akko',
+        permanent: true,
+      },
+      {
+        source: '/השירותים-שלנו/אזור-שירות/איתור-נזילות-בעכו',
+        destination: '/leak-detection/service-areas/akko',
+        permanent: true,
+      },
+      {
+        source: '/השירותים-שלנו/אזור-שירות/אינסטלטור-בנשר',
+        destination: '/plumbing/areas/nesher',
         permanent: true,
       },
       {
@@ -106,6 +191,36 @@ const nextConfig = {
         destination: '/plumbing/blockages',
         permanent: true,
       },
+      {
+        source: '/פתיחת-סתימות',
+        destination: '/plumbing/blockages',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלציה/שיפוץ-חדר-אמבטיה',
+        destination: '/plumbing/shower-renovation',
+        permanent: true,
+      },
+      {
+        source: '/הגברת-לחץ',
+        destination: '/plumbing/water-pressure',
+        permanent: true,
+      },
+      {
+        source: '/תיקוןהתקנת-דודים',
+        destination: '/plumbing/water-heaters',
+        permanent: true,
+      },
+      {
+        source: '/תיקון-ניאגרות-סמויות-כל-מה-שחשוב-לדעת',
+        destination: '/plumbing/water-heaters',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור-בחיפה-והקריות-כך-תמנעו-מהפת',
+        destination: '/plumbing/areas/haifa',
+        permanent: true,
+      }
     ]
   },
 }
