@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Heebo } from 'next/font/google'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
 import RootTemplate from './template'
 import { GoogleTagManagerScript, GoogleTagManagerNoScript } from './components/GoogleTagManager'
@@ -59,6 +60,7 @@ export default function RootLayout({
           </a>
         </div>
         <RootTemplate>{children}</RootTemplate>
+        <SpeedInsights />
       </body>
     </html>
   )
