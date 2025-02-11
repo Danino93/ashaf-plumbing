@@ -30,7 +30,8 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   compiler: {
-    styledComponents: true
+    styledComponents: true,
+    removeConsole: true,
   },
   // הגדרות עבור דפים סטטיים
   output: 'standalone',
@@ -44,6 +45,15 @@ const nextConfig = {
         path: false,
       };
     }
+    config.optimization = {
+      ...config.optimization,
+      minimize: true,
+      splitChunks: {
+        chunks: 'all',
+        minSize: 20000,
+        maxSize: 244000,
+      }
+    };
     return config;
   },
   // הוספת הגדרות redirects
