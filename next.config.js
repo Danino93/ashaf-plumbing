@@ -8,7 +8,6 @@ const withMDX = require('@next/mdx')({
 
 const nextConfig = {
   pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
-  trailingSlash: true,
   images: {
     domains: [
       'images.pexels.com',
@@ -31,12 +30,10 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   compiler: {
-    styledComponents: true,
-    removeConsole: true,
+    styledComponents: true
   },
   // הגדרות עבור דפים סטטיים
   output: 'standalone',
-  distDir: '.next',
   // הגדרות עבור קומפוננטות בצד הלקוח
   webpack: (config, { isServer }) => {
     if (!isServer) {
@@ -47,32 +44,6 @@ const nextConfig = {
         path: false,
       };
     }
-    
-    config.module.rules.push({
-      test: /\.(tsx|ts|js|jsx|md|mdx)$/,
-      use: [
-        {
-          loader: 'string-replace-loader',
-          options: {
-            multiple: [
-              { search: 'Hidden-leak', replace: 'hidden-leak' },
-              { search: 'Liquidity-certified', replace: 'liquidity-certified' }
-            ]
-          }
-        }
-      ]
-    });
-
-    config.optimization = {
-      ...config.optimization,
-      minimize: true,
-      splitChunks: {
-        chunks: 'all',
-        minSize: 20000,
-        maxSize: 244000,
-      }
-    };
-
     return config;
   },
   // הוספת הגדרות redirects
