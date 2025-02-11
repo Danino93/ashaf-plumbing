@@ -163,6 +163,7 @@ export interface MetadataGeneratorOptions {
   alternates?: {
     [key: string]: string;
   };
+  metadataBase?: URL;
   robots?: {
     index?: boolean;
     follow?: boolean;

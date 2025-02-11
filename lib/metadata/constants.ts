@@ -103,12 +103,12 @@ export const SERVICES: Record<string, ServiceInfo> = {
 };
 
 export const DEFAULT_META_TAGS = {
-  viewport: 'width=device-width, initial-scale=1',
-  'format-detection': 'telephone=yes, date=yes, address=yes, email=yes',
-  'theme-color': DEFAULT_THEME_COLOR,
+  'format-detection': 'telephone=yes',
   'apple-mobile-web-app-capable': 'yes',
+  'apple-mobile-web-app-status-bar-style': 'default',
   'apple-mobile-web-app-title': BUSINESS_INFO.name,
-  'revisit-after': '7 days',
-  'msapplication-TileColor': DEFAULT_THEME_COLOR,
-  'msapplication-config': '/browserconfig.xml'
+  'mobile-web-app-capable': 'yes',
+  'application-name': BUSINESS_INFO.name,
+  'msapplication-TileColor': '#2b5797',
+  'theme-color': '#ffffff'
 }; 

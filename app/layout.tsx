@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Heebo } from 'next/font/google'
 import './globals.css'
 import RootTemplate from './template'
@@ -6,18 +6,23 @@ import { GoogleTagManagerScript, GoogleTagManagerNoScript } from './components/G
 
 const heebo = Heebo({ subsets: ['hebrew'] })
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+}
+
 export const metadata: Metadata = {
   title: 'אשף האינסטלציה - שירותי אינסטלציה מקצועיים',
   description: 'שירותי אינסטלציה מקצועיים בכל אזור חיפה והצפון. זמינות 24/7 לקריאות חירום.',
   keywords: 'אינסטלציה, שירותי אינסטלציה, אינסטלטור בחיפה, תיקון נזילות, פתיחת סתימות, החלפת צנרת',
   authors: [{ name: 'אשף האינסטלציה' }],
+  metadataBase: new URL('https://ashaf-d.com'),
   openGraph: {
     title: 'אשף האינסטלציה - שירותי אינסטלציה מקצועיים',
     description: 'שירותי אינסטלציה מקצועיים בכל אזור חיפה והצפון. זמינות 24/7 לקריאות חירום.',
     type: 'website',
     locale: 'he_IL',
   },
-  viewport: 'width=device-width, initial-scale=1',
   robots: 'index, follow',
 }
 

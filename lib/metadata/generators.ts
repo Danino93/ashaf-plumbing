@@ -11,13 +11,15 @@ export function generateMetadata(options: MetadataGeneratorOptions = {}): Metada
     images = BUSINESS_INFO.images,
     canonical,
     alternates,
-    robots
+    robots,
+    metadataBase = new URL(BASE_URL)
   } = options;
 
   return {
     title: title || BUSINESS_INFO.name,
     description: description || BUSINESS_INFO.description,
     keywords: Array.isArray(keywords) ? keywords.join(', ') : keywords,
+    metadataBase,
     openGraph: {
       title: title || BUSINESS_INFO.name,
       description: description || BUSINESS_INFO.description,
@@ -26,7 +28,7 @@ export function generateMetadata(options: MetadataGeneratorOptions = {}): Metada
       locale: DEFAULT_LOCALE,
       type: 'website',
       images: images.map(img => ({
-        url: img.url.startsWith('http') ? img.url : `${BASE_URL}${img.url}`,
+        url: img.url.startsWith('http') ? img.url : `${img.url}`,
         width: img.width || 1200,
         height: img.height || 630,
         alt: img.alt
