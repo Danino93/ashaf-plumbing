@@ -21,6 +21,7 @@ const nextConfig = {
   experimental: {
     optimizeCss: true,
     optimizePackageImports: ['@mui/icons-material', '@mui/material'],
+    caseSensitive: true,
   },
   eslint: {
     // מתעלם מבדיקות ESLint בזמן הבילד
@@ -45,6 +46,26 @@ const nextConfig = {
         path: false,
       };
     }
+    // הגדרת רגישות לאותיות גדולות/קטנות
+    config.module = {
+      ...config.module,
+      rules: [
+        ...config.module.rules,
+        {
+          test: /\.(tsx|ts|js|jsx|md|mdx)$/,
+          use: [
+            {
+              loader: 'string-replace-loader',
+              options: {
+                search: '(?<=/)(Hidden-leak|Liquidity-certified)(?=/|$)',
+                replace: (match) => match,
+                flags: 'g'
+              }
+            }
+          ]
+        }
+      ]
+    };
     config.optimization = {
       ...config.optimization,
       minimize: true,
