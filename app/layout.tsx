@@ -4,7 +4,10 @@ import './globals.css'
 import RootTemplate from './template'
 import { GoogleTagManagerScript, GoogleTagManagerNoScript } from './components/GoogleTagManager'
 
-const heebo = Heebo({ subsets: ['hebrew'] })
+const heebo = Heebo({ 
+  subsets: ['hebrew'],
+  display: 'swap'
+})
 
 export const viewport: Viewport = {
   width: 'device-width',

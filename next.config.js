@@ -13,7 +13,9 @@ const nextConfig = {
       'images.pexels.com',
       'images.unsplash.com'
     ],
+    formats: ['image/webp'],
   },
+  compression: true,
   eslint: {
     // מתעלם מבדיקות ESLint בזמן הבילד
     ignoreDuringBuilds: true,
