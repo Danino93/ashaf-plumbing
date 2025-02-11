@@ -8,6 +8,7 @@ const withMDX = require('@next/mdx')({
 
 const nextConfig = {
   pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
+  trailingSlash: true,
   images: {
     domains: [
       'images.pexels.com',
@@ -21,7 +22,6 @@ const nextConfig = {
   experimental: {
     optimizeCss: true,
     optimizePackageImports: ['@mui/icons-material', '@mui/material'],
-    caseSensitive: true,
   },
   eslint: {
     // מתעלם מבדיקות ESLint בזמן הבילד
@@ -36,6 +36,7 @@ const nextConfig = {
   },
   // הגדרות עבור דפים סטטיים
   output: 'standalone',
+  distDir: '.next',
   // הגדרות עבור קומפוננטות בצד הלקוח
   webpack: (config, { isServer }) => {
     if (!isServer) {
@@ -46,7 +47,7 @@ const nextConfig = {
         path: false,
       };
     }
-    // הגדרת רגישות לאותיות גדולות/קטנות
+    config.resolve.preserveSymlinks = true;
     config.module = {
       ...config.module,
       rules: [
@@ -57,9 +58,18 @@ const nextConfig = {
             {
               loader: 'string-replace-loader',
               options: {
-                search: '(?<=/)(Hidden-leak|Liquidity-certified)(?=/|$)',
-                replace: (match) => match,
-                flags: 'g'
+                multiple: [
+                  {
+                    search: '/Hidden-leak',
+                    replace: '/hidden-leak',
+                    flags: 'g'
+                  },
+                  {
+                    search: '/Liquidity-certified',
+                    replace: '/liquidity-certified',
+                    flags: 'g'
+                  }
+                ]
               }
             }
           ]
