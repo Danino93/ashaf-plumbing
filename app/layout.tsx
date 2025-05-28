@@ -37,8 +37,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="he" dir="rtl">
-      <GoogleTagManagerScript />
       <head>
+        <GoogleTagManagerScript />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
