@@ -61,6 +61,9 @@ export default function RootLayout({
         </div>
         <RootTemplate>{children}</RootTemplate>
         <SpeedInsights />
+        
+        {/* מערכת הגנה מפני קליקים מזויפים */}
+        <script src="/js/fraud-detection.js" defer></script>
       </body>
     </html>
   )
