@@ -4,18 +4,8 @@ import path from 'path'
 import matter from 'gray-matter'
 import { serialize } from 'next-mdx-remote/serialize'
 import DarkGradientLayout from '@/app/components/layouts/DarkGradientLayout'
-import dynamic from 'next/dynamic'
+import MDXArticle from '@/app/components/MDXArticle'
 
-const MDXArticle = dynamic(() => import('@/app/components/MDXArticle'), {
-  ssr: false,
-  loading: () => (
-    <div className="animate-pulse">
-      <div className="h-8 bg-gray-200 rounded w-3/4 mb-4"></div>
-      <div className="h-4 bg-gray-200 rounded w-1/2 mb-2"></div>
-      <div className="h-4 bg-gray-200 rounded w-2/3"></div>
-    </div>
-  ),
-})
 
 // הגדרת הטיפוס של ה-frontmatter
 interface Frontmatter {
