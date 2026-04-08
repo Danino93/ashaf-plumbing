@@ -4,7 +4,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import { serialize } from 'next-mdx-remote/serialize'
 import DarkGradientLayout from '@/app/components/layouts/DarkGradientLayout'
-import MDXArticle from '@/app/components/MDXArticle'
+import MDXArticleWrapper from '../water-saving-tips/MDXArticleWrapper'
 
 
 // הגדרת הטיפוס של ה-frontmatter
@@ -95,7 +95,7 @@ export default async function ArticlePage() {
       subtitle={frontmatter.description}
       description="טיפים והמלצות מקצועיות לתחזוקת הבית"
     >
-      <MDXArticle 
+      <MDXArticleWrapper 
         source={mdxSource} 
         frontmatter={frontmatter}
         navigation={navigation}
