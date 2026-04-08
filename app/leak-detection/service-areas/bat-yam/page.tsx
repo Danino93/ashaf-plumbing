@@ -1388,6 +1388,11 @@ export default function BatYamLeakDetection() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'מרים אזולאי', rating: 5, text: 'איתרו נזילה מתחת לריצוף ללא הרס. חסכתי אלפי שקלים בשיפוץ מיותר!', location: 'מרכז בת ים' },
+        { name: 'ראובן שמש', rating: 5, text: 'מגיעים בזמן, עובדים מסודרים ומנקים אחרי עצמם. ממליץ בחום!', location: 'שכונת רמת יוסף, בת ים' },
+        { name: 'נחמה פרץ', rating: 5, text: 'טיפלו בנזילה כרונית שגרמה לנזקי רטיבות. מקצוענים אמיתיים.', location: 'שכונת קריית שרת, בת ים' },
+      ]}
     >
       {mainContent}
     </LeakDetectionLayout>

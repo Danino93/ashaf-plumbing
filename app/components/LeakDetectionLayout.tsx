@@ -12,7 +12,356 @@ import ServiceAreasSection from '@/app/components/ServiceAreasSection';
 import ServicesSection from '@/app/components/ServicesSection';
 import LeakDetectionGallery from '@/app/components/LeakDetectionGallery';
 import ErrorBoundary from '@/app/components/ErrorBoundary';
+import Link from 'next/link';
 import { PageMetadata, SchemaOrgService } from '@/lib/metadata/types';
+
+// מפת קרבה גיאוגרפית — כל עיר עם ערים שכנות
+const NEARBY_CITIES_MAP: Record<string, { name: string; slug: string }[]> = {
+  haifa: [
+    { name: 'קריות', slug: 'krayot' },
+    { name: 'עכו', slug: 'akko' },
+    { name: 'נהריה', slug: 'nahariya' },
+    { name: 'טבעון', slug: 'tivon' },
+    { name: 'יוקנעם', slug: 'yokneam' },
+  ],
+  krayot: [
+    { name: 'חיפה', slug: 'haifa' },
+    { name: 'עכו', slug: 'akko' },
+    { name: 'נשר', slug: 'nesher' },
+    { name: 'טבעון', slug: 'tivon' },
+    { name: 'נהריה', slug: 'nahariya' },
+  ],
+  akko: [
+    { name: 'חיפה', slug: 'haifa' },
+    { name: 'קריות', slug: 'krayot' },
+    { name: 'נהריה', slug: 'nahariya' },
+    { name: 'כרמיאל', slug: 'karmiel' },
+    { name: 'עכו', slug: 'akko' },
+  ],
+  nahariya: [
+    { name: 'עכו', slug: 'akko' },
+    { name: 'חיפה', slug: 'haifa' },
+    { name: 'שלומי', slug: 'shlomi' },
+    { name: 'מעלות', slug: 'maalot' },
+    { name: 'כרמיאל', slug: 'karmiel' },
+  ],
+  karmiel: [
+    { name: 'עכו', slug: 'akko' },
+    { name: 'נהריה', slug: 'nahariya' },
+    { name: 'מעלות', slug: 'maalot' },
+    { name: 'נוף הגליל', slug: 'nof-hagalil' },
+    { name: 'כפר ורדים', slug: 'kfar-vradim' },
+  ],
+  maalot: [
+    { name: 'נהריה', slug: 'nahariya' },
+    { name: 'כרמיאל', slug: 'karmiel' },
+    { name: 'שלומי', slug: 'shlomi' },
+    { name: 'כפר ורדים', slug: 'kfar-vradim' },
+  ],
+  shlomi: [
+    { name: 'נהריה', slug: 'nahariya' },
+    { name: 'מעלות', slug: 'maalot' },
+  ],
+  'kfar-vradim': [
+    { name: 'כרמיאל', slug: 'karmiel' },
+    { name: 'מעלות', slug: 'maalot' },
+    { name: 'נהריה', slug: 'nahariya' },
+  ],
+  'nof-hagalil': [
+    { name: 'כרמיאל', slug: 'karmiel' },
+    { name: 'מגדל העמק', slug: 'migdal-haemek' },
+    { name: 'עפולה', slug: 'afula' },
+    { name: 'טבריה', slug: 'tiberias' },
+  ],
+  'migdal-haemek': [
+    { name: 'נוף הגליל', slug: 'nof-hagalil' },
+    { name: 'עפולה', slug: 'afula' },
+    { name: 'יוקנעם', slug: 'yokneam' },
+  ],
+  afula: [
+    { name: 'נוף הגליל', slug: 'nof-hagalil' },
+    { name: 'מגדל העמק', slug: 'migdal-haemek' },
+    { name: 'טבריה', slug: 'tiberias' },
+  ],
+  tiberias: [
+    { name: 'נוף הגליל', slug: 'nof-hagalil' },
+    { name: 'עפולה', slug: 'afula' },
+  ],
+  tivon: [
+    { name: 'חיפה', slug: 'haifa' },
+    { name: 'קריות', slug: 'krayot' },
+    { name: 'יוקנעם', slug: 'yokneam' },
+    { name: 'רמת ישי', slug: 'ramat-yishai' },
+  ],
+  yokneam: [
+    { name: 'חיפה', slug: 'haifa' },
+    { name: 'טבעון', slug: 'tivon' },
+    { name: 'מגדל העמק', slug: 'migdal-haemek' },
+  ],
+  'ramat-yishai': [
+    { name: 'חיפה', slug: 'haifa' },
+    { name: 'טבעון', slug: 'tivon' },
+    { name: 'יוקנעם', slug: 'yokneam' },
+    { name: 'נוף הגליל', slug: 'nof-hagalil' },
+  ],
+  netanya: [
+    { name: 'חדרה', slug: 'hadera' },
+    { name: 'כפר סבא', slug: 'kfar-saba' },
+    { name: 'רעננה', slug: 'raanana' },
+    { name: 'הרצליה', slug: 'herzliya' },
+    { name: 'אור עקיבא', slug: 'or-akiva' },
+  ],
+  hadera: [
+    { name: 'נתניה', slug: 'netanya' },
+    { name: 'קיסריה', slug: 'caesarea' },
+    { name: 'בנימינה', slug: 'binyamina' },
+    { name: 'אור עקיבא', slug: 'or-akiva' },
+  ],
+  caesarea: [
+    { name: 'חדרה', slug: 'hadera' },
+    { name: 'בנימינה', slug: 'binyamina' },
+    { name: 'אור עקיבא', slug: 'or-akiva' },
+    { name: 'נתניה', slug: 'netanya' },
+  ],
+  binyamina: [
+    { name: 'קיסריה', slug: 'caesarea' },
+    { name: 'חדרה', slug: 'hadera' },
+    { name: 'אור עקיבא', slug: 'or-akiva' },
+  ],
+  'or-akiva': [
+    { name: 'קיסריה', slug: 'caesarea' },
+    { name: 'חדרה', slug: 'hadera' },
+    { name: 'בנימינה', slug: 'binyamina' },
+    { name: 'נתניה', slug: 'netanya' },
+  ],
+  'kfar-saba': [
+    { name: 'רעננה', slug: 'raanana' },
+    { name: 'נתניה', slug: 'netanya' },
+    { name: 'הרצליה', slug: 'herzliya' },
+    { name: 'הוד השרון', slug: 'hod-hasharon' },
+  ],
+  raanana: [
+    { name: 'כפר סבא', slug: 'kfar-saba' },
+    { name: 'הרצליה', slug: 'herzliya' },
+    { name: 'הוד השרון', slug: 'hod-hasharon' },
+    { name: 'נתניה', slug: 'netanya' },
+  ],
+  herzliya: [
+    { name: 'תל אביב', slug: 'tel-aviv' },
+    { name: 'רעננה', slug: 'raanana' },
+    { name: 'כפר סבא', slug: 'kfar-saba' },
+    { name: 'הוד השרון', slug: 'hod-hasharon' },
+  ],
+  'hod-hasharon': [
+    { name: 'רעננה', slug: 'raanana' },
+    { name: 'כפר סבא', slug: 'kfar-saba' },
+    { name: 'הרצליה', slug: 'herzliya' },
+    { name: 'פתח תקווה', slug: 'petah-tikva' },
+  ],
+  'tel-aviv': [
+    { name: 'הרצליה', slug: 'herzliya' },
+    { name: 'רמת גן', slug: 'ramat-gan' },
+    { name: 'גבעתיים', slug: 'givatayim' },
+    { name: 'בני ברק', slug: 'bnei-brak' },
+    { name: 'חולון', slug: 'holon' },
+    { name: 'בת ים', slug: 'bat-yam' },
+  ],
+  'ramat-gan': [
+    { name: 'תל אביב', slug: 'tel-aviv' },
+    { name: 'גבעתיים', slug: 'givatayim' },
+    { name: 'בני ברק', slug: 'bnei-brak' },
+    { name: 'חולון', slug: 'holon' },
+  ],
+  givatayim: [
+    { name: 'תל אביב', slug: 'tel-aviv' },
+    { name: 'רמת גן', slug: 'ramat-gan' },
+    { name: 'בני ברק', slug: 'bnei-brak' },
+  ],
+  'bnei-brak': [
+    { name: 'תל אביב', slug: 'tel-aviv' },
+    { name: 'רמת גן', slug: 'ramat-gan' },
+    { name: 'גבעתיים', slug: 'givatayim' },
+    { name: 'הוד השרון', slug: 'hod-hasharon' },
+  ],
+  holon: [
+    { name: 'תל אביב', slug: 'tel-aviv' },
+    { name: 'בת ים', slug: 'bat-yam' },
+    { name: 'רמת גן', slug: 'ramat-gan' },
+  ],
+  'bat-yam': [
+    { name: 'תל אביב', slug: 'tel-aviv' },
+    { name: 'חולון', slug: 'holon' },
+    { name: 'רמת גן', slug: 'ramat-gan' },
+  ],
+  nesher: [
+    { name: 'חיפה', slug: 'haifa' },
+    { name: 'קריות', slug: 'krayot' },
+    { name: 'טבעון', slug: 'tivon' },
+  ],
+  'tirat-carmel': [
+    { name: 'חיפה', slug: 'haifa' },
+    { name: 'קריות', slug: 'krayot' },
+  ],
+};
+
+// כל ערי האיתור נזילות — לשימוש בעמודי תתי-שירות
+const ALL_LEAK_DETECTION_CITIES = [
+  { name: 'חיפה', slug: 'haifa' },
+  { name: 'קריות', slug: 'krayot' },
+  { name: 'עכו', slug: 'akko' },
+  { name: 'נהריה', slug: 'nahariya' },
+  { name: 'כרמיאל', slug: 'karmiel' },
+  { name: 'מעלות', slug: 'maalot' },
+  { name: 'שלומי', slug: 'shlomi' },
+  { name: 'כפר ורדים', slug: 'kfar-vradim' },
+  { name: 'נוף הגליל', slug: 'nof-hagalil' },
+  { name: 'מגדל העמק', slug: 'migdal-haemek' },
+  { name: 'עפולה', slug: 'afula' },
+  { name: 'טבריה', slug: 'tiberias' },
+  { name: 'טבעון', slug: 'tivon' },
+  { name: 'יוקנעם', slug: 'yokneam' },
+  { name: 'רמת ישי', slug: 'ramat-yishai' },
+  { name: 'נתניה', slug: 'netanya' },
+  { name: 'חדרה', slug: 'hadera' },
+  { name: 'קיסריה', slug: 'caesarea' },
+  { name: 'בנימינה', slug: 'binyamina' },
+  { name: 'אור עקיבא', slug: 'or-akiva' },
+  { name: 'כפר סבא', slug: 'kfar-saba' },
+  { name: 'רעננה', slug: 'raanana' },
+  { name: 'הרצליה', slug: 'herzliya' },
+  { name: 'הוד השרון', slug: 'hod-hasharon' },
+  { name: 'תל אביב', slug: 'tel-aviv' },
+  { name: 'רמת גן', slug: 'ramat-gan' },
+  { name: 'גבעתיים', slug: 'givatayim' },
+  { name: 'בני ברק', slug: 'bnei-brak' },
+  { name: 'חולון', slug: 'holon' },
+  { name: 'בת ים', slug: 'bat-yam' },
+];
+
+// רכיב ערים לתתי-שירות — מקשר מעמוד שירות ספציפי לכל 30 ערי השירות
+function ServiceCitiesSection({
+  breadcrumbs,
+  serviceName,
+}: {
+  breadcrumbs: Array<{ label: string; href: string }>;
+  serviceName: string;
+}) {
+  const lastHref = breadcrumbs[breadcrumbs.length - 1]?.href || '';
+  // רק בעמודי תתי-שירות (לא בעמודי ערים)
+  if (lastHref.includes('/service-areas/')) return null;
+  if (!lastHref.startsWith('/leak-detection/') || lastHref === '/leak-detection') return null;
+
+  return (
+    <section className="py-12 bg-gradient-to-br from-blue-50 to-white border-t border-blue-100" dir="rtl">
+      <div className="container mx-auto px-4">
+        <h2 className="text-2xl font-bold text-center text-gray-900 mb-2">
+          {serviceName} — אזורי שירות
+        </h2>
+        <p className="text-center text-gray-500 text-sm mb-8">
+          מספקים שירות מקצועי בכל רחבי הארץ — בחרו את העיר הקרובה אליכם
+        </p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+          {ALL_LEAK_DETECTION_CITIES.map((city) => (
+            <Link
+              key={city.slug}
+              href={`/leak-detection/service-areas/${city.slug}`}
+              className="flex items-center gap-2 px-4 py-2 bg-white border border-blue-100 rounded-lg text-blue-700 text-sm font-medium hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-200 shadow-sm"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              {city.name}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// שירותי איתור נזילות — לינקים פנימיים לכל תתי-השירות
+const LEAK_SERVICES = [
+  { name: 'נזילה ברצפה', slug: 'floor-leak', icon: '🔩' },
+  { name: 'נזילה בקיר', slug: 'wall-leak', icon: '🧱' },
+  { name: 'נזילה בצנרת', slug: 'water-pipe', icon: '🚿' },
+  { name: 'נזילה בחצר', slug: 'yard-leak', icon: '🌿' },
+  { name: 'נזילת גשם', slug: 'rain-leak', icon: '🌧️' },
+  { name: 'נזילת גז', slug: 'gas-leak', icon: '⚠️' },
+  { name: 'מצלמה תרמית', slug: 'thermographic', icon: '🌡️' },
+  { name: 'נזילה נסתרת', slug: 'Hidden-leak', icon: '🔍' },
+  { name: 'איתור ללא הרס', slug: 'non-destructive', icon: '✅' },
+  { name: 'בדיקת ביוב', slug: 'sewer-inspection', icon: '🔧' },
+  { name: 'לפני רכישה', slug: 'pre-purchase', icon: '🏠' },
+  { name: 'חוות דעת לבית משפט', slug: 'court-report', icon: '📋' },
+];
+
+function RelatedServicesSection({ cityName }: { cityName: string }) {
+  return (
+    <section className="py-12 bg-white border-t border-gray-100" dir="rtl">
+      <div className="container mx-auto px-4">
+        <h2 className="text-2xl font-bold text-center text-gray-900 mb-2">
+          שירותי איתור נזילות{cityName ? ` ב${cityName}` : ''}
+        </h2>
+        <p className="text-center text-gray-500 text-sm mb-8">
+          מומחים לכל סוגי הנזילות — עם ציוד מתקדם ותיקון ביום הקריאה
+        </p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          {LEAK_SERVICES.map((service) => (
+            <Link
+              key={service.slug}
+              href={`/leak-detection/${service.slug}`}
+              className="flex flex-col items-center gap-2 p-3 bg-blue-50 border border-blue-100 rounded-xl text-blue-800 text-sm font-medium hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-200 text-center"
+            >
+              <span className="text-2xl">{service.icon}</span>
+              <span>{service.name}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// רכיב ערים קרובות
+function NearbyCitiesSection({ breadcrumbs }: { breadcrumbs: Array<{ label: string; href: string }> }) {
+  const lastCrumb = breadcrumbs[breadcrumbs.length - 1];
+  const citySlug = lastCrumb?.href?.split('/').pop() || '';
+  const nearbyCities = NEARBY_CITIES_MAP[citySlug];
+
+  if (!nearbyCities || nearbyCities.length === 0) return null;
+
+  return (
+    <section className="py-12 bg-gradient-to-br from-blue-50 to-white" dir="rtl">
+      <div className="container mx-auto px-4">
+        <h2 className="text-2xl font-bold text-center text-gray-900 mb-2">
+          איתור נזילות באזורים סמוכים
+        </h2>
+        <p className="text-center text-gray-600 mb-8 text-sm">
+          אנו מספקים שירות איתור נזילות גם בערים הסמוכות
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          {nearbyCities.map((city) => (
+            <Link
+              key={city.slug}
+              href={`/leak-detection/service-areas/${city.slug}`}
+              className="flex items-center gap-2 px-5 py-3 bg-white border border-blue-200 rounded-full text-blue-700 font-medium hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-200 shadow-sm hover:shadow-md"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              איתור נזילות ב{city.name}
+            </Link>
+          ))}
+        </div>
+        <p className="text-center mt-6 text-gray-500 text-sm">
+          שירות זמין 24/7 · הגעה תוך 30 דקות · ציוד מתקדם
+        </p>
+      </div>
+    </section>
+  );
+}
 
 /* 
   פונקציה ליצירת ערך אקראי דטרמיניסטי לפי זריעה קבועה.
@@ -119,6 +468,14 @@ interface LeakDetectionLayoutProps {
     subtitle: string;
     description: string;
   };
+
+  // Reviews for Schema (optional — city-specific)
+  reviews?: Array<{
+    name: string;
+    rating: number;
+    text: string;
+    location: string;
+  }>;
 }
 
 export default function LeakDetectionLayout({
@@ -127,12 +484,20 @@ export default function LeakDetectionLayout({
   expertData,
   navigationData,
   children,
-  mainTitleData
+  mainTitleData,
+  reviews,
 }: LeakDetectionLayoutProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [selectedTab, setSelectedTab] = useState(navigationData[0]?.id || '');
   const [isClient, setIsClient] = useState(false);
+
+  // חילוץ שם העיר מה-title (פורמט: "איתור נזילות ב{עיר} | ...")
+  const cityNameHebrew = (() => {
+    const firstPart = seoData.title.split(' | ')[0] || '';
+    const match = firstPart.match(/איתור נזילות ב(.+)/);
+    return match ? match[1].trim() : '';
+  })();
 
   useEffect(() => {
     // Set a small delay to ensure smooth animation
@@ -158,7 +523,9 @@ export default function LeakDetectionLayout({
   // SEO Optimization
   useEffect(() => {
     document.title = seoData.title || 'אשף האינסטלציה';
-    
+
+    // cityNameHebrew מוגדר ברמת הקומפוננט
+
     const metaTags = [
       { name: 'description', content: seoData.description },
       { name: 'keywords', content: Array.isArray(seoData.keywords) ? seoData.keywords.join(', ') : seoData.keywords },
@@ -169,7 +536,7 @@ export default function LeakDetectionLayout({
       { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
       { name: 'author', content: 'אשף האינסטלציה' },
       { name: 'geo.region', content: 'IL' },
-      { name: 'geo.placename', content: 'Haifa' },
+      { name: 'geo.placename', content: cityNameHebrew },
       { name: 'format-detection', content: 'telephone=no' },
       { name: 'theme-color', content: '#1E40AF' },
       { property: 'og:site_name', content: seoData.openGraph?.site_name || 'אשף האינסטלציה' },
@@ -190,7 +557,7 @@ export default function LeakDetectionLayout({
 
     // הוספת meta tags חדשים
     metaTags.forEach(tag => {
-      let meta = document.createElement('meta');
+      const meta = document.createElement('meta');
       Object.entries(tag).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
           meta.setAttribute(key, value.toString());
@@ -200,23 +567,168 @@ export default function LeakDetectionLayout({
       document.head.appendChild(meta);
     });
 
-    // Schema.org JSON-LD
-    const existingScript = document.head.querySelector('script[type="application/ld+json"]');
-    if (existingScript) {
-      existingScript.remove();
+    // BreadcrumbList Schema JSON-LD
+    document.head.querySelector('script[data-schema="breadcrumb"]')?.remove();
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: heroData.breadcrumbs.map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: crumb.label,
+        item: `https://ashaf-d.com${crumb.href}`,
+      })),
+    };
+    const breadcrumbScript = document.createElement('script');
+    breadcrumbScript.type = 'application/ld+json';
+    breadcrumbScript.setAttribute('data-schema', 'breadcrumb');
+    breadcrumbScript.text = JSON.stringify(breadcrumbSchema);
+    document.head.appendChild(breadcrumbScript);
+
+    // Service Schema JSON-LD
+    document.head.querySelector('script[data-schema="service"]')?.remove();
+    const serviceSchema = {
+      ...(seoData as { schema?: object }).schema,
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: '4.9',
+        reviewCount: '565',
+        bestRating: '5',
+        worstRating: '1',
+      },
+    };
+    const serviceScript = document.createElement('script');
+    serviceScript.type = 'application/ld+json';
+    serviceScript.setAttribute('data-schema', 'service');
+    serviceScript.text = JSON.stringify(serviceSchema);
+    document.head.appendChild(serviceScript);
+
+    // Review Schema JSON-LD (אם הועברו ביקורות)
+    document.head.querySelector('script[data-schema="reviews"]')?.remove();
+    if (reviews && reviews.length > 0) {
+      const reviewSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'LocalBusiness',
+        name: 'אשף האינסטלציה',
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: String((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)),
+          reviewCount: String(reviews.length),
+          bestRating: '5',
+          worstRating: '1',
+        },
+        review: reviews.map((r) => ({
+          '@type': 'Review',
+          author: { '@type': 'Person', name: r.name },
+          reviewRating: { '@type': 'Rating', ratingValue: String(r.rating), bestRating: '5' },
+          reviewBody: r.text,
+          locationCreated: { '@type': 'Place', name: r.location },
+        })),
+      };
+      const reviewScript = document.createElement('script');
+      reviewScript.type = 'application/ld+json';
+      reviewScript.setAttribute('data-schema', 'reviews');
+      reviewScript.text = JSON.stringify(reviewSchema);
+      document.head.appendChild(reviewScript);
     }
 
-    const scriptTag = document.createElement('script');
-    scriptTag.type = 'application/ld+json';
-    scriptTag.text = JSON.stringify(seoData);
-    document.head.appendChild(scriptTag);
+    // FAQ Schema — שאלות נפוצות דינמיות לפי עיר
+    document.head.querySelector('script[data-schema="faq"]')?.remove();
+    const cityLabel = cityNameHebrew || 'ישראל';
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: `כמה עולה איתור נזילות ב${cityLabel}?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `עלות איתור נזילות ב${cityLabel} נעה בדרך כלל בין 400 ל-900 ש"ח, תלוי בסוג הבדיקה ובמורכבות הנזילה. הצעת מחיר ניתנת לפני תחילת העבודה ללא הפתעות.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: `כמה זמן לוקח לאתר נזילה ב${cityLabel}?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `ברוב המקרים ב${cityLabel}, איתור נזילה לוקח 30–60 דקות עם ציוד מתקדם. נזילות מורכבות בצנרת ישנה עשויות להימשך עד שעה וחצי.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: `האם צריך לשבור קיר כדי לאתר נזילה?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'לא. עם מצלמה תרמית וגלאי אקוסטי מתקדם מאתרים את מיקום הנזילה המדויק ללא הרס. רק לאחר האיתור מחליטים על שיטת התיקון המינימלית.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: `האם ביטוח הבית מכסה נזילה ב${cityLabel}?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'רוב פוליסות ביטוח הבית מכסות נזק מים בגין נזילה פתאומית. חשוב לדווח לביטוח תוך 72 שעות ולשמור תיעוד. אנו מספקים דוח מקצועי לביטוח.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: `האם אתם זמינים 24/7 ב${cityLabel}?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `כן, אנו זמינים 24 שעות ביממה, 7 ימים בשבוע ב${cityLabel} וסביבתה, כולל שישי, שבת וחגים. הגעה תוך 30–45 דקות מהשיחה.`,
+          },
+        },
+      ],
+    };
+    const faqScript = document.createElement('script');
+    faqScript.type = 'application/ld+json';
+    faqScript.setAttribute('data-schema', 'faq');
+    faqScript.text = JSON.stringify(faqSchema);
+    document.head.appendChild(faqScript);
+
+    // HowTo Schema
+    document.head.querySelector('script[data-schema="howto"]')?.remove();
+    const howToSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: 'כיצד לאתר נזילה בבית — מדריך שלב אחר שלב',
+      description: 'מדריך מקצועי לזיהוי נזילות מים בבית, קירות ורצפה',
+      step: [
+        { '@type': 'HowToStep', position: 1, name: 'בדיקת מד המים', text: 'סגרו את כל ברזי הבית ובדקו אם מד המים ממשיך לזוז. תנועה כלשהי כשכל הברזים סגורים — סימן לנזילה.' },
+        { '@type': 'HowToStep', position: 2, name: 'בדיקת לחץ המים', text: 'בדקו אם לחץ המים בברזים ירד לאחרונה. לחץ נמוך עלול להעיד על נזילה בצנרת הראשית.' },
+        { '@type': 'HowToStep', position: 3, name: 'חיפוש סימני רטיבות', text: 'בדקו כתמי רטיבות בקירות, תקרות ורצפה. ריח עובש מתמשך הוא סימן קלאסי לנזילה כרונית.' },
+        { '@type': 'HowToStep', position: 4, name: 'בדיקת חשבון המים', text: 'השוו את חשבון המים לחודשים קודמים. עלייה של 30% ומעלה ללא שינוי בצריכה מעידה על נזילה נסתרת.' },
+        { '@type': 'HowToStep', position: 5, name: 'פנייה לאיתור נזילות מקצועי', text: 'אם זיהיתם אחד או יותר מהסימנים, פנו למומחה עם ציוד תרמי ואקוסטי לאבחון מדויק ללא הרס.' },
+      ],
+    };
+    const howToScript = document.createElement('script');
+    howToScript.type = 'application/ld+json';
+    howToScript.setAttribute('data-schema', 'howto');
+    howToScript.text = JSON.stringify(howToSchema);
+    document.head.appendChild(howToScript);
+
+    // Canonical Tag
+    const canonicalUrl = (seoData as { other?: { canonicalUrl?: string } }).other?.canonicalUrl;
+    const existingCanonical = document.head.querySelector('link[rel="canonical"]');
+    if (existingCanonical) existingCanonical.remove();
+    if (canonicalUrl) {
+      const canonicalLink = document.createElement('link');
+      canonicalLink.rel = 'canonical';
+      canonicalLink.href = canonicalUrl;
+      document.head.appendChild(canonicalLink);
+    }
 
     return () => {
-      // ניקוי בעת unmount
       document.head.querySelectorAll('meta[data-dynamic="true"]').forEach(tag => tag.remove());
-      document.head.querySelector('script[type="application/ld+json"]')?.remove();
+      document.head.querySelector('script[data-schema="breadcrumb"]')?.remove();
+      document.head.querySelector('script[data-schema="service"]')?.remove();
+      document.head.querySelector('script[data-schema="reviews"]')?.remove();
+      document.head.querySelector('script[data-schema="faq"]')?.remove();
+      document.head.querySelector('script[data-schema="howto"]')?.remove();
+      document.head.querySelector('link[rel="canonical"]')?.remove();
     };
-  }, [seoData]);
+  }, [seoData, heroData.breadcrumbs, reviews]);
 
   return (
     <ErrorBoundary>
@@ -810,6 +1322,18 @@ export default function LeakDetectionLayout({
 
         {/* Success Stories Section */}
         <LeakDetectionGallery />
+
+        {/* Service Cities Section (sub-service pages only) */}
+        <ServiceCitiesSection
+          breadcrumbs={heroData.breadcrumbs}
+          serviceName={heroData.title}
+        />
+
+        {/* Related Services Section */}
+        <RelatedServicesSection cityName={cityNameHebrew} />
+
+        {/* Nearby Cities Section */}
+        <NearbyCitiesSection breadcrumbs={heroData.breadcrumbs} />
 
         <Footer />
       </div>

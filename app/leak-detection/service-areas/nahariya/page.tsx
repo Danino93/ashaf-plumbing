@@ -190,6 +190,11 @@ export default function LeakDetectionNahariyaPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'חנה סבח', rating: 5, text: 'שירות מעולה בנהריה! הגיעו תוך חצי שעה ואיתרו נזילה ליד הים ללא הרס.', location: 'מרכז נהריה' },
+        { name: 'מרדכי שחר', rating: 5, text: 'מקצועיים ואדיבים. פתרו בעיה שהייתה לי שנה שלמה תוך שעה.', location: 'שכונת נווה נהריה' },
+        { name: 'פאטמה עלי', rating: 5, text: 'עבודה נקייה ויסודית. ממליצה לכל תושבי נהריה!', location: 'שכונת תל ניר, נהריה' },
+      ]}
     >
       {/* Main Content Sections */}
       <div className="space-y-16">

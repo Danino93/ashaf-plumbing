@@ -213,6 +213,11 @@ export default function MigdalHaemekLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: "ג'ורג' נסאר", rating: 5, text: 'שירות מקצועי במגדל העמק. אתרו נזילה תוך שעה וחצי וחסכו לי הרס של קירות.', location: 'מרכז מגדל העמק' },
+        { name: 'לאה ברוכי', rating: 5, text: 'הגיעו בזמן, עבדו בשקט ובנקיון. תוצאה מצוינת ומחיר הוגן.', location: 'שכונת הרצל, מגדל העמק' },
+        { name: 'אלי רחמים', rating: 5, text: 'ממליץ בחום! מקצועיים עם ציוד מתקדם שמאתר נזילות ללא פגיעה בקירות.', location: 'מגדל העמק' },
+      ]}
     >
       {/* Main Content */}
       <div className="space-y-12">

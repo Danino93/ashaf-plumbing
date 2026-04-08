@@ -246,6 +246,11 @@ export default function LeakDetectionShlomiPage() {
       navigationData={navigationData}
       mainTitleData={mainTitleData}
       heroData={heroData}
+      reviews={[
+        { name: 'חנה לוינסון', rating: 5, text: 'שלומי — הצוות הגיע עד הצפון הרחוק ועשה עבודה מושלמת. זיהו נזילה בצינור מתחת לרצפה ותיקנו ביסודיות. שירות עם כבוד לתושבי הצפון.', location: 'שלומי' },
+        { name: 'יונתן אלון', rating: 5, text: 'גיליתי נזילה בבית בשלומי וחיפשתי עזרה מקצועית. אשף האינסטלציה הגיעו עד אלינו, לא הסתייגו מהמרחק ועשו עבודה מצוינת.', location: 'שלומי' },
+        { name: 'לימור כהן', rating: 5, text: 'ממליצה בחום על אשף האינסטלציה לכל תושבי הגליל המערבי. גם בשלומי מגיעים, גם מקצועיים וגם לא גובים ביתר בגלל המרחק.', location: 'עין יעקב' },
+      ]}
     >
       {/* Main Content */}
       <div className="space-y-12">

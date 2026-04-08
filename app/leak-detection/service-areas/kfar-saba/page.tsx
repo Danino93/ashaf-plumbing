@@ -348,8 +348,302 @@ export default function KfarSabaLeakDetection() {
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      reviews={[
+        { name: 'תמר גל', rating: 5, text: 'נזילה בכפר סבא שגרמה לנזק ברצפה. הצוות הגיע מהר, אבחן את המקור המדויק ותיקן ביסודיות. שמחה שמצאתי מקצוענים אמיתיים.', location: 'כפר סבא' },
+        { name: 'זיו ברנשטיין', rating: 5, text: 'חשבון מים גבוה בכפר סבא הוביל אותי לפנות לאשף האינסטלציה. מצאו נזילה בצינור תת-קרקעי שלא ידעתי עליה. שירות יוצא דופן.', location: 'כפר סבא' },
+        { name: 'ורד ניר', rating: 5, text: 'מומלץ בחום! איתור נזילות בכפר סבא עם מד לחץ ומצלמה תרמית. הטכנאי הסביר כל דבר ולא הפתיע אותי בחשבון. שירות שקוף ומקצועי.', location: 'רעננה' },
+      ]}
     >
-      {/* Custom Content */}
+      {/* סקשן אודות */}
+      <motion.section
+        id="about"
+        className="mb-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <div className="bg-white rounded-2xl p-8 shadow-lg">
+          <motion.h2
+            variants={fadeInUpVariant}
+            className="text-3xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 text-center"
+          >
+            איתור נזילות מקצועי בכפר סבא
+          </motion.h2>
+          <motion.div variants={fadeInUpVariant} className="prose prose-lg max-w-none">
+            <p className="text-gray-700 leading-relaxed mb-4">
+              כפר סבא היא עיר ותיקה ומפותחת באזור השרון, עם למעלה מ-100,000 תושבים ומגוון רחב של מבנים — החל מבתים פרטיים בשכונות ותיקות, דרך בנייני מגורים משנות ה-70 וה-80, ועד פרויקטים חדשניים בשכונות המתפתחות. ריבוי סוגי הבנייה יוצר מגוון רחב של אתגרים בתחום האינסטלציה.
+            </p>
+            <p className="text-gray-700 leading-relaxed mb-4">
+              אחת הבעיות הנפוצות ביותר בכפר סבא היא נזילות בצנרת ישנה. בתים רבים שנבנו בשנות ה-50 עד ה-80 עדיין מחוברים לצנרת פלדה או נחושת שחצתה את גיל השימוש שלה. בחודשי הקיץ החמים, כאשר הצינורות מתרחבים מהחום, ובחורף כאשר הם מתכווצים — הלחץ על חיבורים ישנים עלול לגרום לנזילות שמתפתחות לאט לאט בתוך הקירות.
+            </p>
+            <p className="text-gray-700 leading-relaxed mb-4">
+              צוות אשף האינסטלציה מספק שירות איתור נזילות בכפר סבא עם הגעה מהירה לכל אזורי העיר: מרכז כפר סבא, שכונת מוריה, שכונת נווה ירק, שכונת הצבי, שכונת נחל גנים ועוד. אנו פועלים 24/7, כולל שישי ושבת ובחגים, ומגיעים תוך 30–45 דקות מזמן הקריאה.
+            </p>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* סקשן: סימנים לנזילה */}
+      <motion.section
+        id="problems"
+        className="mb-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <motion.h2
+          variants={fadeInUpVariant}
+          className="text-3xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900"
+        >
+          סימנים שיכולים להעיד על נזילה בבית
+        </motion.h2>
+        <motion.div variants={staggerChildren} className="grid md:grid-cols-2 gap-6">
+          {[
+            { title: 'עלייה חדה בחשבון המים', desc: 'אם חשבון המים שלכם עלה ב-30% ומעלה ללא שינוי בצריכה — ייתכן שיש נזילה נסתרת. בכפר סבא, בשל הצנרת הישנה בחלק מהשכונות, מקרים כאלה שכיחים.' },
+            { title: 'כתמי רטיבות בקירות או תקרה', desc: 'כתמים צהובים, חומים או אפורים בקיר, לעתים עם ריח עובש — סימן קלאסי לנזילה מתמשכת. גם אם הכתם "יבש" לכאורה, הרטיבות ממשיכה בתוך הקיר.' },
+            { title: 'קול זרימת מים ללא שימוש', desc: 'אם אתם שומעים צליל זרימה או טפטוף כאשר כל ברזי הבית סגורים — זהו אות אדום ברור. אל תתעלמו מהסימן הזה.' },
+            { title: 'ריצוף מתנפח או מוגבה', desc: 'בריצוף קרמיקה או פרקט, נזילה תת-רצפתית גורמת ללחץ מתחת לאריחים ומעלה אותם. בבתים ישנים בכפר סבא, בעיה זו שכיחה מאוד.' },
+            { title: 'עובש ריח עובש מתמשך', desc: 'ריח לחות ועובש שלא נעלם גם לאחר אוורור — ייתכן שמקורו בנזילה כרונית שגורמת לגדילה של עובש מאחורי הגבס.' },
+            { title: 'מד המים מסתובב בלי שימוש', desc: 'סגרו את כל ברזי הבית ובדקו אם מד המים ממשיך לזוז — בדיקה פשוטה שיכולה לחסוך אלפי שקלים.' },
+          ].map((item, i) => (
+            <motion.div
+              key={i}
+              variants={cardVariants}
+              className="bg-white rounded-xl p-6 shadow-md border border-gray-100"
+            >
+              <h3 className="text-lg font-bold text-blue-800 mb-2">{item.title}</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+      </motion.section>
+
+      {/* סקשן: תהליך העבודה */}
+      <motion.section
+        id="process"
+        className="mb-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 text-white">
+          <motion.h2 variants={fadeInUpVariant} className="text-3xl font-bold mb-8 text-center">
+            איך עובד תהליך איתור הנזילה?
+          </motion.h2>
+          <motion.div variants={staggerChildren} className="grid md:grid-cols-4 gap-6">
+            {[
+              { step: '01', title: 'שיחת טלפון', desc: 'תארו את הבעיה. הטכנאי שלנו יסייע לאבחן מרחוק ולקבוע עדיפות.' },
+              { step: '02', title: 'הגעה לשטח', desc: 'הגעה תוך 30–45 דקות לכל אזור בכפר סבא עם ציוד מלא.' },
+              { step: '03', title: 'אבחון ואיתור', desc: 'שימוש במצלמה תרמית, גלאי אקוסטי ומד לחץ לאיתור מדויק.' },
+              { step: '04', title: 'דיווח ותיקון', desc: 'הצגת ממצאים, הצעת מחיר שקופה ותיקון מיידי בהסכמתכם.' },
+            ].map((item, i) => (
+              <motion.div key={i} variants={fadeInUpVariant} className="text-center">
+                <div className="text-5xl font-black text-blue-300 mb-3">{item.step}</div>
+                <h3 className="text-xl font-bold mb-2">{item.title}</h3>
+                <p className="text-blue-100 text-sm leading-relaxed">{item.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* סקשן: טכנולוגיה */}
+      <motion.section
+        id="technology"
+        className="mb-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <motion.h2
+          variants={fadeInUpVariant}
+          className="text-3xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900"
+        >
+          ציוד מתקדם לאיתור נזילות בכפר סבא
+        </motion.h2>
+        <motion.div variants={staggerChildren} className="grid md:grid-cols-3 gap-6">
+          {[
+            { icon: '🌡️', title: 'מצלמה תרמית FLIR', desc: 'מאתרת שינויי טמפרטורה זעירים בתוך הקיר, שמעידים על נוכחות מים. מדויקת עד 0.05 מעלות. אידיאלית לנזילות בקירות ותקרות.' },
+            { icon: '🔊', title: 'גלאי אקוסטי', desc: 'מקשיב לצליל הייחודי של נזילת מים בתוך צינור. יכול לאתר נזילה מתחת לריצוף ובקירות בטון מבלי לפגוע בריצוף.' },
+            { icon: '📊', title: 'מד לחץ דיגיטלי', desc: 'מודד את לחץ המים ברשת הביתית ומאתר נפילות לחץ שמעידות על נזילה. בדיקה מהירה וחד-משמעית.' },
+            { icon: '💧', title: 'חיישני רטיבות', desc: 'חיישנים דיגיטליים שמאתרים ריכוז לחות בתוך קירות ומתחת לרצפות. משלימים את המצלמה התרמית במקומות קשים לגישה.' },
+            { icon: '🔬', title: 'גז עקב (טרייסר גז)', desc: 'גז בלתי מזיק שמוזרק לצנרת ועולה למעלה דרך סדקים בצינור. שיטה מדויקת ביותר לנזילות קטנות ומוסתרות.' },
+            { icon: '📹', title: 'מצלמת אנדוסקופ', desc: 'מצלמה זעירה שמוחדרת לתוך הצינור ומצלמת מבפנים. מגלה סדקים, חלודה ופגמים שלא ניתן לאתר מבחוץ.' },
+          ].map((item, i) => (
+            <motion.div key={i} variants={cardVariants} className="bg-white rounded-xl p-6 shadow-md text-center">
+              <div className="text-4xl mb-3">{item.icon}</div>
+              <h3 className="text-lg font-bold text-blue-800 mb-2">{item.title}</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+      </motion.section>
+
+      {/* סקשן: שאלות נפוצות */}
+      <motion.section
+        id="faq"
+        className="mb-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <div className="bg-white rounded-2xl p-8 shadow-lg">
+          <motion.h2
+            variants={fadeInUpVariant}
+            className="text-3xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900"
+          >
+            שאלות נפוצות — איתור נזילות בכפר סבא
+          </motion.h2>
+          <motion.div variants={staggerChildren} className="space-y-6">
+            {[
+              {
+                q: 'כמה עולה איתור נזילות בכפר סבא?',
+                a: 'עלות איתור נזילה בכפר סבא נעה בדרך כלל בין 400 ל-900 ש"ח, תלוי בסוג הבדיקה ובמורכבות הבעיה. הצעת המחיר ניתנת לפני כל עבודה, ללא הפתעות.'
+              },
+              {
+                q: 'כמה זמן לוקח לאתר נזילה?',
+                a: 'רוב הנזילות מאותרות תוך 30–60 דקות מהגעת הטכנאי. נזילות מורכבות יותר (כמו בצנרת ישנה מתחת לריצוף) עשויות לקחת עד שעה וחצי.'
+              },
+              {
+                q: 'האם צריך לשבור קיר כדי לתקן?',
+                a: 'לא בהכרח. עם ציוד מתקדם, לעתים קרובות ניתן לאתר ולתקן נזילות עם נזק מינימלי. אנו תמיד מחפשים את הפתרון הפחות הרסני.'
+              },
+              {
+                q: 'האם ביטוח הבית מכסה נזילות?',
+                a: 'רוב פוליסות ביטוח הבית בישראל מכסות נזק מים בגין נזילה פתאומית. חשוב לדווח לביטוח מהר ולשמור תיעוד. אנו מספקים דוח מקצועי לביטוח.'
+              },
+              {
+                q: 'האם אתם מגיעים בשישי ושבת?',
+                a: 'כן, אנו זמינים 24/7 כולל שישי, שבת ובחגים. בכפר סבא ובכל אזור השרון — מגיעים ללא תוספת חג.'
+              },
+              {
+                q: 'מה ההבדל בין נזילה לבין טפטוף?',
+                a: 'טפטוף מכיפה הוא לרוב נזילה פנימית שמצטברת. נזילה "קטנה" שנמשכת שלושה חודשים יכולה לגרום לנזק מבני רציני. לכן חשוב לטפל בה מיד.'
+              },
+            ].map((item, i) => (
+              <motion.details key={i} variants={fadeInUpVariant} className="border border-gray-200 rounded-xl overflow-hidden">
+                <summary className="p-5 font-bold text-blue-800 cursor-pointer hover:bg-blue-50 transition-colors">
+                  {item.q}
+                </summary>
+                <p className="px-5 pb-5 text-gray-600 leading-relaxed border-t border-gray-100 pt-3">{item.a}</p>
+              </motion.details>
+            ))}
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* סקשן: אזורי שירות */}
+      <motion.section
+        id="areas"
+        className="mb-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <div className="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-8 shadow-lg">
+          <motion.h2
+            variants={fadeInUpVariant}
+            className="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900"
+          >
+            אזורי שירות — כפר סבא וסביבה
+          </motion.h2>
+          <motion.p variants={fadeInUpVariant} className="text-center text-gray-600 mb-8">
+            אנו מספקים שירות איתור נזילות לכל שכונות כפר סבא ולערים הסמוכות
+          </motion.p>
+          <motion.div variants={staggerChildren} className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {[
+              'מרכז כפר סבא', 'שכונת מוריה', 'שכונת נווה ירק', 'שכונת הצבי',
+              'נחל גנים', 'שכונת אפק', 'שכונת נאות אפק', 'שכונת אלון',
+              'רעננה', 'הוד השרון', 'כפר מל"ל', 'נורדיה',
+              'תל מונד', 'רוש העין', 'פתח תקווה', 'נתניה',
+            ].map((area, i) => (
+              <motion.div
+                key={i}
+                variants={listItemVariants}
+                className="flex items-center gap-2 bg-white rounded-lg px-4 py-2 shadow-sm text-sm font-medium text-gray-700"
+              >
+                <span className="text-blue-500">✓</span>
+                {area}
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* סקשן: מדריך עונתי */}
+      <motion.section
+        id="seasonal-guide"
+        className="mb-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <div className="bg-white rounded-2xl p-8 shadow-lg">
+          <motion.h2
+            variants={fadeInUpVariant}
+            className="text-3xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900"
+          >
+            מדריך עונתי — מתי נזילות שכיחות בכפר סבא?
+          </motion.h2>
+          <motion.div variants={staggerChildren} className="grid md:grid-cols-2 gap-6">
+            {[
+              {
+                season: '☀️ קיץ (יוני–ספטמבר)',
+                items: [
+                  'צינורות מתרחבים מהחום ועלולים לסדוק',
+                  'עלייה בצריכת מים חושפת נזילות קטנות',
+                  'נזילות בגינה ובמערכת ההשקיה',
+                  'ממליצים לבדוק את מד המים לפני החופש',
+                ]
+              },
+              {
+                season: '🌧️ חורף (נובמבר–מרץ)',
+                items: [
+                  'קרח בצינורות חיצוניים (נדיר אך קיים גם בשרון)',
+                  'לחץ גשמים ומי תהום עלול לגלות סדקים',
+                  'נזילות גג ורטיבות מחלחלת לקירות',
+                  'הצנרת מתכווצת בקור — נקודות חולשה נחשפות',
+                ]
+              },
+              {
+                season: '🌸 אביב (מרץ–מאי)',
+                items: [
+                  'תחילת עונת ההשקיה — בדקו את מערכת הגינה',
+                  'עלייה בלחץ המים העירוני עלולה לגלות נזילות',
+                  'הזמן הטוב ביותר לבדיקת מניעה שנתית',
+                ]
+              },
+              {
+                season: '🍂 סתיו (ספטמבר–נובמבר)',
+                items: [
+                  'גשמים ראשונים חושפים נזילות גג שנוצרו בקיץ',
+                  'לפני החורף — מומלץ לבדוק את הצנרת החיצונית',
+                  'בדיקת ניקוז וסילוק עלים מהגגות',
+                ]
+              },
+            ].map((item, i) => (
+              <motion.div key={i} variants={cardVariants} className="bg-gray-50 rounded-xl p-6">
+                <h3 className="text-xl font-bold text-blue-800 mb-4">{item.season}</h3>
+                <ul className="space-y-2">
+                  {item.items.map((li, j) => (
+                    <li key={j} className="flex items-start gap-2 text-gray-600 text-sm">
+                      <span className="text-blue-400 mt-0.5">•</span>
+                      {li}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </motion.section>
     </LeakDetectionLayout>
   );
 }

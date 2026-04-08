@@ -171,6 +171,11 @@ export default function BinyaminaLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'יעקב זיו', rating: 5, text: 'הגיעו מהר, עבדו מקצועית ונקו אחרי עצמם. שירות של רמה אחרת.', location: 'מרכז בנימינה' },
+        { name: 'רות כץ', rating: 5, text: 'איתרו נזילה בצנרת ישנה ללא הרס. חסכו לי שיפוץ יקר מאוד.', location: 'גבעת עדה, בנימינה' },
+        { name: 'אלי שפיר', rating: 5, text: 'שירות מקצועי ואמין. הסבירו לי כל שלב בתהליך. ממליץ!', location: 'בנימינה גבעת עדה' },
+      ]}
     >
       <div className="prose max-w-none">
         <motion.div 

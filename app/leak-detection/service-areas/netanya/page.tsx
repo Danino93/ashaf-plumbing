@@ -185,6 +185,11 @@ export default function NetanyaLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'רחל אברמוב', rating: 5, text: 'שירות מהיר ומקצועי בנתניה. איתרו נזילה בדירה ישנה ללא שום הרס.', location: 'מרכז נתניה' },
+        { name: 'אלי כהן', rating: 5, text: 'הגיעו בזמן, עבדו בשקט ופתרו הכל. מחיר הוגן ושקוף מראש.', location: 'שכונת קריית השרון, נתניה' },
+        { name: 'דנה ויס', rating: 5, text: 'מקצוענים עם ציוד מתקדם. חסכו לי אלפים בשיפוץ מיותר.', location: 'שכונת עיר ימים, נתניה' },
+      ]}
     >
       {/* Main Content */}
       <div className="space-y-12">

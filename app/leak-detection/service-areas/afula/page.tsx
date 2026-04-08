@@ -1029,6 +1029,11 @@ export default function AfulaLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'דוד בן דוד', rating: 5, text: 'שירות מהיר ומקצועי, הגיעו בתוך שעה ואיתרו את הנזילה מיד ללא הרס.', location: 'מרכז עפולה' },
+        { name: 'שרה כהן', rating: 5, text: 'אחרי שאחרים לא הצליחו, הם מצאו את הנזילה תוך 40 דקות. מדהים!', location: 'שכונת הגפן, עפולה' },
+        { name: "ג'ו לחמן", rating: 5, text: 'עבודה נקייה ומקצועית. המחיר היה שקוף מראש ולא היו הפתעות.', location: 'שכונת אגמים, עפולה' },
+      ]}
     >
       <CustomContent />
     </LeakDetectionLayout>

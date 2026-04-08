@@ -220,6 +220,11 @@ export default function HolonLeakDetectionPage() {
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      reviews={[
+        { name: 'יעל גולן', rating: 5, text: 'נזילה סמויה בחדר הרחצה בחולון העלתה לנו את חשבון המים בכ-200%. אשף האינסטלציה הגיע, איתר ותיקן תוך שעתיים. שירות מקצועי להפליא.', location: 'חולון' },
+        { name: 'אבי רון', rating: 5, text: 'חיפשתי איתור נזילות בחולון אחרי שהשכן תלונן על רטיבות. הצוות הגיע מהר, זיהה נזילה מדירתי ותיקן בתוך היום. הציל את היחסים עם השכן!', location: 'חולון' },
+        { name: 'פנינה שרון', rating: 5, text: 'שירות אמין ומהיר בחולון. הטכנאי הסביר לי כל מה שמוצא, לא הסתיר כלום ולא גבה תוספות. בדיוק מה שצריך בשעת מצוקה.', location: 'בת ים' },
+      ]}
     >
       {/* Custom Content for Holon */}
       <article className="prose max-w-none">

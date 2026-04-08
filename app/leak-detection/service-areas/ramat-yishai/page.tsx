@@ -225,6 +225,11 @@ export default function RamatYishaiLeakDetection() {
       navigationData={navigationData}
       mainTitleData={mainTitleData}
       heroData={heroData}
+      reviews={[
+        { name: 'עינת קרן', rating: 5, text: 'גרה ברמת ישי ולא הבנתי מאיפה הרטיבות בקיר. אשף האינסטלציה הגיע, השתמש בציוד מיוחד ומצא נזילה מסתתרת מאחורי הגבס. עבודה מקצועית.', location: 'רמת ישי' },
+        { name: 'אורן בקר', rating: 5, text: 'חיפשתי שרברב לאיתור נזילות ברמת ישי — ההמלצה שקיבלתי הייתה לאשף האינסטלציה. לא אכזב! הגיעו מהר ותיקנו ביסודיות.', location: 'רמת ישי' },
+        { name: 'מאיה שם-טוב', rating: 5, text: 'צוות מקצועי ואדיב שהגיע עד רמת ישי. הנזילה בגינה שלנו זוהתה בדיוק ותוקנה ביום אחד. ממליצה מאוד לשכנים שלי.', location: 'נהלל' },
+      ]}
     >
       <section className="space-y-12 max-w-7xl mx-auto px-4">
         {/* מידע מקומי על רמת ישי */}

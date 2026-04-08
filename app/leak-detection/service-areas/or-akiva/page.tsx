@@ -179,6 +179,11 @@ export default function OrAkivaLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'מאיר שרון', rating: 5, text: 'שירות מהיר ומקצועי באור עקיבא. הגיעו תוך 40 דקות ואיתרו הכל.', location: 'מרכז אור עקיבא' },
+        { name: 'תמר חן', rating: 5, text: 'עבודה נקייה ומדויקת. ממליצה לכל שכן!', location: 'אור עקיבא' },
+        { name: 'ברוך כנפו', rating: 5, text: 'מקצוענים אמיתיים. מצאו נזילה בצנרת ישנה שגרמה להרס ממש.', location: 'אור עקיבא' },
+      ]}
     >
       <div className="prose max-w-none">
         <h1 id="about" className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Metadata } from 'next';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import FAQSchema from '@/app/components/FAQSchema';
 
 export const metadata: Metadata = {
   title: 'איתור נזילות מים מקצועי | בדיקת נזילות מים | אשף האינסטלציה',
@@ -796,6 +797,14 @@ export default function LeakDetectionPage() {
 
         {/* סקשן 5: שאלות נפוצות */}
         <section id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
+          <FAQSchema items={[
+            { question: 'כמה זמן לוקח לאתר נזילת מים?', answer: 'זמן האיתור תלוי במורכבות המקרה, אך ברוב המקרים האיתור מתבצע תוך 30-60 דקות.' },
+            { question: 'האם יש צורך בהרס לצורך איתור הנזילה?', answer: 'בזכות הטכנולוגיה המתקדמת שלנו כולל מצלמה טרמית וסיב אופטי, ברוב המקרים אין צורך בהרס כלל.' },
+            { question: 'האם אתם נותנים אחריות על העבודה?', answer: 'כן, אנו מעניקים אחריות מלאה על כל עבודת איתור נזילות.' },
+            { question: 'מה ההבדל בין גלאי נזילות למצלמה טרמית?', answer: 'גלאי נזילות מזהה רטיבות בקיר, בעוד שמצלמה טרמית מאתרת הבדלי טמפרטורה הנגרמים ממים דולפים. אנו משתמשים בשתי הטכנולוגיות לאיתור מדויק.' },
+            { question: 'האם שירות איתור נזילות מכוסה על ידי הביטוח?', answer: 'במקרים רבים חברת הביטוח מכסה נזקי נזילות. אנו מספקים דוח מקצועי לצורך תביעת ביטוח.' },
+            { question: 'כמה עולה שירות איתור נזילות?', answer: 'המחיר תלוי בסוג הנזילה ומורכבות האיתור. אנו מספקים הצעת מחיר שקופה לפני תחילת העבודה. צרו קשר לקבלת הצעת מחיר ללא התחייבות.' },
+          ]} />
           <h2 className="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">שאלות נפוצות</h2>
           <div className="space-y-4">
             <details className="bg-gray-50 p-4 rounded-lg">
@@ -804,11 +813,23 @@ export default function LeakDetectionPage() {
             </details>
             <details className="bg-gray-50 p-4 rounded-lg">
               <summary className="font-bold cursor-pointer">האם יש צורך בהרס לצורך איתור הנזילה?</summary>
-              <p className="mt-2 text-gray-600">בזכות הטכנולוגיה המתקדמת שלנו, ברוב המקרים אין צורך בהרס כלל.</p>
+              <p className="mt-2 text-gray-600">בזכות הטכנולוגיה המתקדמת שלנו כולל מצלמה טרמית וסיב אופטי, ברוב המקרים אין צורך בהרס כלל.</p>
             </details>
             <details className="bg-gray-50 p-4 rounded-lg">
               <summary className="font-bold cursor-pointer">האם אתם נותנים אחריות על העבודה?</summary>
               <p className="mt-2 text-gray-600">כן, אנו מעניקים אחריות מלאה על כל עבודת איתור נזילות.</p>
+            </details>
+            <details className="bg-gray-50 p-4 rounded-lg">
+              <summary className="font-bold cursor-pointer">מה ההבדל בין גלאי נזילות למצלמה טרמית?</summary>
+              <p className="mt-2 text-gray-600">גלאי נזילות מזהה רטיבות בקיר, בעוד שמצלמה טרמית מאתרת הבדלי טמפרטורה הנגרמים ממים דולפים. אנו משתמשים בשתי הטכנולוגיות לאיתור מדויק.</p>
+            </details>
+            <details className="bg-gray-50 p-4 rounded-lg">
+              <summary className="font-bold cursor-pointer">האם שירות איתור נזילות מכוסה על ידי הביטוח?</summary>
+              <p className="mt-2 text-gray-600">במקרים רבים חברת הביטוח מכסה נזקי נזילות. אנו מספקים דוח מקצועי לצורך תביעת ביטוח.</p>
+            </details>
+            <details className="bg-gray-50 p-4 rounded-lg">
+              <summary className="font-bold cursor-pointer">כמה עולה שירות איתור נזילות?</summary>
+              <p className="mt-2 text-gray-600">המחיר תלוי בסוג הנזילה ומורכבות האיתור. אנו מספקים הצעת מחיר שקופה לפני תחילת העבודה. צרו קשר לקבלת הצעת מחיר ללא התחייבות.</p>
             </details>
           </div>
         </section>

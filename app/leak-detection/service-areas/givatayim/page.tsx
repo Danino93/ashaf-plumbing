@@ -342,6 +342,11 @@ export default function GivatayimLeakDetection() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'יואב גולן', rating: 5, text: 'שירות מקצועי ומהיר. איתרו נזילה נסתרת בדירה ישנה ללא שום הרס.', location: 'מרכז גבעתיים' },
+        { name: 'אילנה פישר', rating: 5, text: 'הגיעו תוך 30 דקות ופתרו בעיה שסבלתי ממנה חודשים. מומלץ!', location: 'שכונת בורוכוב, גבעתיים' },
+        { name: 'טל מזרחי', rating: 5, text: 'מחיר הוגן, עבודה מדויקת ונקייה. ממליץ לכל שכן בגבעתיים.', location: 'שכונת כצנלסון, גבעתיים' },
+      ]}
     >
       <div className="space-y-16">
         {/* About Section */}

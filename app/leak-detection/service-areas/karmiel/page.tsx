@@ -409,6 +409,11 @@ export default function KarmielLeakDetectionPage() {
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      reviews={[
+        { name: 'רוני אביב', rating: 5, text: 'גיליתי נזילה מתחת לריצוף בכרמיאל. אשף האינסטלציה הגיע תוך שעה, השתמש בציוד מתקדם ומצא את הבעיה ללא קידוחים מיותרים. מצוין!', location: 'כרמיאל' },
+        { name: 'שושנה טל', rating: 5, text: 'גרה בכרמיאל ובדקתי כמה חברות. אשף האינסטלציה היו הכי מקצועיים ומהירים. הנזילה נמצאה ותוקנה ביום אחד. ממליצה בחום.', location: 'כרמיאל' },
+        { name: 'נתן קדוש', rating: 5, text: 'חיפשתי שרברב לאיתור נזילות בכרמיאל ומצאתי את אשף האינסטלציה. מחיר הוגן, עבודה מקצועית, ולא השאירו בלגן אחריהם.', location: 'מגדל תפן' },
+      ]}
     >
       {customContent}
     </LeakDetectionLayout>

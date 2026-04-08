@@ -212,6 +212,11 @@ export default function HerzliyaLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'אייל ברק', rating: 5, text: 'שירות פרימיום במחיר הוגן. אתרו נזילה בדירה בהרצליה פיתוח ללא הרס.', location: 'הרצליה פיתוח' },
+        { name: 'שירה מנדל', rating: 5, text: 'מקצועיים, מהירים ואדיבים. הגיעו בזמן וסיימו מהר מהצפוי.', location: 'מרכז הרצליה' },
+        { name: 'גיל מלכי', rating: 5, text: 'חסכו לי שיפוץ יקר. מצאו את הנזילה בדיוק מטרים ממה שחשבתי.', location: 'שכונת נווה עמל, הרצליה' },
+      ]}
     >
       <div className="prose max-w-none">
         <ScrollAnimation>

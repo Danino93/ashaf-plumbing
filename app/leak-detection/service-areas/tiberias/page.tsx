@@ -862,6 +862,11 @@ export default function TiberiasLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'חיים גלעד', rating: 5, text: 'בעל נכס בטבריה שסבל מנזילה נסתרת זמן רב. אשף האינסטלציה איתר את מקור הבעיה מהר מאוד ותיקן ביסודיות. שירות מקצועי ואדיב.', location: 'טבריה' },
+        { name: 'רחל דוד', rating: 5, text: 'הגיעו לטבריה תוך שעתיים מהשיחה. הטכנאי הסביר כל שלב בתהליך ולא הפתיע אותנו בתוספות מחיר. ממליצה בחום לכל תושבי האזור.', location: 'טבריה' },
+        { name: 'משה כרמי', rating: 5, text: 'חיפשתי איתור נזילות בטבריה ומצאתי את אשף האינסטלציה. השירות היה מהיר, המחיר הוגן והתוצאה מושלמת. לא צריך לחפש יותר.', location: 'כנרת' },
+      ]}
     >
       {customContent}
     </LeakDetectionLayout>

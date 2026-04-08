@@ -199,6 +199,11 @@ export default function TelAvivLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'מיכל אברהם', rating: 5, text: 'גרה בדירה בתל אביב עם נזילה כרונית שאף אחד לא הצליח למצוא. אשף האינסטלציה פתר את הבעיה תוך ביקור אחד עם מד לחץ ומצלמה תרמית.', location: 'תל אביב' },
+        { name: 'יוסי ברק', rating: 5, text: 'שירות אמין ומקצועי בתל אביב. הגיעו בזמן, עבדו נקי ולא השאירו בלגן. הנזילה באמבטיה תוקנה ב-45 דקות. ממליץ בחום!', location: 'תל אביב - יפו' },
+        { name: 'נועה שפירא', rating: 5, text: 'הרצפה שלי התחילה להתנפח ולא הבנתי למה. אחרי שאשף האינסטלציה הגיע הבינו שיש נזילה תת-קרקעית. זיהוי מדויק ותיקון ללא פירוק מיותר.', location: 'לב תל אביב' },
+      ]}
     >
       <div className="space-y-16">
         {/* About Section */}

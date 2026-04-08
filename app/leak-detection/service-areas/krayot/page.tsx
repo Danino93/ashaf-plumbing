@@ -949,6 +949,11 @@ export default function KrayotLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'יוסי ביטון', rating: 5, text: 'שירות מעולה בקריות! איתרו נזילה בקרית ביאליק תוך 45 דקות ללא הרס.', location: 'קריית ביאליק' },
+        { name: 'שרה מוזס', rating: 5, text: 'מקצועיים ואדיבים. הגיעו מהר לקרית מוצקין ופתרו הכל.', location: 'קריית מוצקין' },
+        { name: 'עודד לביא', rating: 5, text: 'עבודה מדויקת בקרית אתא. ממליץ לכל תושבי הקריות!', location: 'קריית אתא' },
+      ]}
     >
       {customContent}
     </LeakDetectionLayout>

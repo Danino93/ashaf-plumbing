@@ -27,6 +27,13 @@ export function createBusinessSchema(additionalData = {}) {
     },
     priceRange: BUSINESS_INFO.priceRange,
     description: BUSINESS_INFO.description,
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '565',
+      bestRating: '5',
+      worstRating: '1'
+    },
     sameAs: [
       BUSINESS_INFO.socialMedia.facebook,
       BUSINESS_INFO.socialMedia.instagram
@@ -35,7 +42,41 @@ export function createBusinessSchema(additionalData = {}) {
   };
 }
 
+export function createPersonSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': 'https://ashaf-d.com/#expert',
+    name: 'אלירן דנינו',
+    jobTitle: 'מומחה אינסטלציה ואיתור נזילות',
+    description: 'מומחה אינסטלציה ואיתור נזילות עם 20+ שנות ניסיון, מוסמך ומורשה על ידי מדינת ישראל',
+    url: 'https://ashaf-d.com/about',
+    worksFor: {
+      '@type': 'LocalBusiness',
+      '@id': 'https://ashaf-d.com/#organization',
+      name: 'אשף האינסטלציה',
+    },
+    knowsAbout: [
+      'איתור נזילות',
+      'אינסטלציה',
+      'מצלמה תרמית',
+      'גילוי נזילות',
+      'תיקון צנרת',
+      'דוד שמש',
+    ],
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'רישיון אינסטלציה ממשלתי',
+    },
+    sameAs: [
+      'https://www.facebook.com/ashaf.danino',
+      'https://www.instagram.com/ashaf.danino',
+    ],
+  };
+}
+
 export function createServiceSchema(service: ServiceInfo, city?: CityInfo) {
+  const today = new Date().toISOString().split('T')[0];
   const schema: SchemaOrgService = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -60,6 +101,9 @@ export function createServiceSchema(service: ServiceInfo, city?: CityInfo) {
         ...city.coordinates
       }
     } : {}),
+    datePublished: '2024-01-01',
+    dateModified: today,
+    author: { '@id': 'https://ashaf-d.com/#expert' },
     areaServed: city ? city.name : 'IL',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

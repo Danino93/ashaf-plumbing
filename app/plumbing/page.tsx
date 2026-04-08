@@ -1,6 +1,7 @@
 import PlumberLayout from '@/app/components/plumberlayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, PageMetadata } from '@/lib/metadata/types';
+import FAQSchema from '@/app/components/FAQSchema';
 
 // Service Info
 const serviceInfo: ServiceInfo = {
@@ -916,6 +917,14 @@ export default function PlumbingPage() {
 
       {/* סקשן 7: שאלות נפוצות */}
       <section id="faq" className="py-12 md:py-16">
+        <FAQSchema items={[
+          { question: 'כמה עולה קריאת שירות אינסטלציה?', answer: 'מחיר קריאת שירות מתחיל מ-150 ₪ בשעות היום ו-250 ₪ בלילה. המחיר הסופי נקבע לפי סוג הבעיה ומורכבות התיקון. אנו מספקים הצעת מחיר מפורטת לפני תחילת העבודה.' },
+          { question: 'איזה סוג צנרת מומלץ להתקין בבית?', answer: 'ההמלצה שלנו היא צנרת SP או פקסגול, שמציעות יחס מצוין בין עלות לאיכות. צנרת SP עמידה לאורך שנים, קלה להתקנה ועמידה בפני קורוזיה. אורך החיים הצפוי הוא 50 שנה.' },
+          { question: 'מה כולל שירות איתור נזילות?', answer: 'שירות איתור נזילות כולל סריקה עם מצלמה תרמית, בדיקת לחץ מים, שימוש במכשור אקוסטי מתקדם וצילום צנרת במידת הצורך. התהליך מאפשר איתור מדויק ללא הרס מיותר.' },
+          { question: 'האם אתם נותנים אחריות על עבודות אינסטלציה?', answer: 'כן, אנחנו מספקים אחריות מקיפה: שנה על תיקוני נזילות, 10 שנים על החלפת צנרת, ו-3 חודשים על פתיחת סתימות. האחריות מגובה בתעודה כתובה.' },
+          { question: 'כמה זמן לוקח להחליף צנרת בדירה?', answer: 'החלפת צנרת מלאה בדירה ממוצעת (3-4 חדרים) אורכת 3-5 ימי עבודה. אנו עובדים במקביל בכמה חדרים כדי לקצר את משך העבודה.' },
+          { question: 'האם אתם עובדים בשבת ובחגים?', answer: 'כן, אנחנו מספקים שירותי חירום 24/7 כולל שבתות וחגים למקרים כמו פיצוץ צינור או הצפה, עם תוספת תשלום מתאימה.' },
+        ]} />
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">שאלות נפוצות</h2>
           <div className="max-w-3xl mx-auto space-y-6">

@@ -131,6 +131,11 @@ export default function RaananaLeakDetection() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'בועז גרוס', rating: 5, text: 'שירות מצוין ברעננה. אתרו נזילה בצנרת חדשה ללא הרס ומהר מאוד.', location: 'מרכז רעננה' },
+        { name: 'ליאת פרנקל', rating: 5, text: 'מגיעים מהר, עובדים בצורה נקייה ומסבירים כל שלב. מומלץ!', location: 'שכונת גנים, רעננה' },
+        { name: 'נדב שגיא', rating: 5, text: 'פתרו בעיה שעלות הנזק עמדה לגדול. חסכו לי הרבה כסף וטרחה.', location: 'שכונת מרכז, רעננה' },
+      ]}
     >
       {/* סקשן 1: אודות השירות */}
       <section id="about" className="mb-16">
@@ -293,6 +298,142 @@ export default function RaananaLeakDetection() {
                 </tr>
               </tbody>
             </table>
+          </div>
+        </div>
+      </section>
+      {/* סקשן: תהליך העבודה */}
+      <section id="process" className="mb-16">
+        <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 text-white">
+          <h2 className="text-3xl font-bold mb-8 text-center">תהליך איתור הנזילה ברעננה</h2>
+          <div className="grid md:grid-cols-4 gap-6 text-center">
+            {[
+              { step: '01', title: 'פנייה וייעוץ', desc: 'שיחת טלפון ראשונית — הטכנאי מבין את הבעיה ומקבע עדיפות.' },
+              { step: '02', title: 'הגעה מהירה', desc: 'תוך 30–45 דקות לכל שכונה ברעננה עם ציוד מלא.' },
+              { step: '03', title: 'איתור מדויק', desc: 'שימוש במצלמה תרמית, גלאי אקוסטי ומד לחץ לאיתור הנקודה המדויקת.' },
+              { step: '04', title: 'תיקון ואחריות', desc: 'תיקון מיידי עם הצעת מחיר שקופה ואחריות על העבודה.' },
+            ].map((item, i) => (
+              <div key={i}>
+                <div className="text-5xl font-black text-blue-300 mb-3">{item.step}</div>
+                <h3 className="text-xl font-bold mb-2">{item.title}</h3>
+                <p className="text-blue-100 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן: בעיות נפוצות ברעננה */}
+      <section id="problems" className="mb-16">
+        <div className="bg-white rounded-2xl p-8 shadow-lg">
+          <h2 className="text-3xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">
+            בעיות נזילות נפוצות ברעננה
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {[
+              { title: 'נזילות בצנרת ישנה', desc: 'ברעננה יש שכונות ותיקות עם צנרת מגילי ה-60-80. צינורות פלדה ישנים נוטים לחלוד מבפנים ולסדוק — גורם מספר אחת לנזילות נסתרות.' },
+              { title: 'נזילות בצנרת חדשה (CPVC)', desc: 'גם בבנייה חדשה קיימות בעיות. צינורות CPVC רגישים למכות ולחיבורים לא תקניים. נזילות בצנרת חדשה עלולות להיות בלתי נראות שנים.' },
+              { title: 'נזילות גג ומרפסת', desc: 'גגות שטוחים ומרפסות עם אטימה שהתדרדרה — גורם נפוץ לרטיבות בתקרה. לא נזילת צנרת, אבל גורם לנזק זהה.' },
+              { title: 'נזילות בגינה ומערכת השקיה', desc: 'ברעננה, עם הגינות הגדולות בשכונות כמו נווה זמר, נזילות בצנרת ההשקיה שכיחות. גורמות לבזבוז מים ולנזק לשורשי עצים.' },
+              { title: 'לחץ מים גבוה', desc: 'לחץ מים גבוה מדי (מעל 4 בר) שוחק את אטמי הברזים ומגביר את הסיכון לנזילה. ניתן להתקין מפחית לחץ להגנה על הצנרת.' },
+              { title: 'חיבורים רופפים', desc: 'ברגע שמתקנים ברז או מכשיר, לפעמים החיבורים אינם מהודקים מספיק. נזילה איטית בחיבור יכולה לגרום לנזק רציני לארון אחסון.' },
+            ].map((item, i) => (
+              <div key={i} className="border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 className="text-lg font-bold text-blue-800 mb-2">{item.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן: ביטוח */}
+      <section id="insurance" className="mb-16">
+        <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 shadow-lg border border-green-100">
+          <h2 className="text-3xl font-bold mb-6 text-center text-green-800">
+            מדריך ביטוח — כיצד לתבוע נזק מים?
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-white rounded-xl p-5 shadow-sm">
+              <h3 className="font-bold text-green-700 mb-3">שלב 1: תיעוד מיידי</h3>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li>• צלמו את הנזק לפני כל ניקיון</li>
+                <li>• שמרו את קריאת מד המים</li>
+                <li>• רשמו את תאריך גילוי הנזילה</li>
+                <li>• קבלו דוח מהטכנאי שאיתר</li>
+              </ul>
+            </div>
+            <div className="bg-white rounded-xl p-5 shadow-sm">
+              <h3 className="font-bold text-green-700 mb-3">שלב 2: פנייה לביטוח</h3>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li>• פנו לחברת הביטוח תוך 72 שעות</li>
+                <li>• דרשו שמאי מטעם הביטוח</li>
+                <li>• אל תתקנו לפני אישור השמאי</li>
+                <li>• בקשו אישור כתוב לכל עלות</li>
+              </ul>
+            </div>
+            <div className="bg-white rounded-xl p-5 shadow-sm">
+              <h3 className="font-bold text-green-700 mb-3">שלב 3: תביעה מלאה</h3>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li>• כללו עלות איתור + תיקון + שיפוץ</li>
+                <li>• תבעו גם נזק לרכוש (ריהוט, פרקט)</li>
+                <li>• אנו מספקים חוות דעת מקצועית</li>
+                <li>• ניתן לתבוע גם הוצאות דיור חלופי</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן: שאלות נפוצות */}
+      <section id="faq" className="mb-16">
+        <div className="bg-white rounded-2xl p-8 shadow-lg">
+          <h2 className="text-3xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">
+            שאלות נפוצות — איתור נזילות ברעננה
+          </h2>
+          <div className="space-y-4">
+            {[
+              { q: 'כמה עולה איתור נזילה ברעננה?', a: 'עלות האיתור נעה בין 400 ל-900 ש"ח תלוי בסוג הבדיקה. הצעת מחיר מלאה ניתנת לפני תחילת העבודה, ללא הפתעות.' },
+              { q: 'כמה זמן לוקח לאתר נזילה?', a: 'ברוב המקרים 30–60 דקות. נזילות מורכבות בצנרת ישנה עשויות לקחת עד שעה וחצי. הצוות שלנו לא ממהר על חשבון הדיוק.' },
+              { q: 'האם השכן שלי אחראי לנזילה שמגיעה מדירתו?', a: 'כן — על פי חוק, בעל דירה אחראי לנזקים שנגרמים לשכן עקב נזילה מדירתו. נספק דוח מפורט שמוכיח את מקור הנזילה לצורך תביעה.' },
+              { q: 'האם צריך לפנות את הדירה בזמן האיתור?', a: 'לא. האיתור הוא תהליך לא פולשני. הטכנאי עובד מבחוץ לקירות ואינו גורם להפרעה משמעותית לחיי היום-יום.' },
+              { q: 'מה לעשות עד שהטכנאי מגיע?', a: 'אם יש זרימה פעילה — סגרו את ברז הראשי. צלמו את הנזק. אל תנסו לפתוח קירות לבד. כבו חשמל באזור הרטוב לבטיחות.' },
+              { q: 'האם יש אחריות על העבודה?', a: 'כן — כל עבודת תיקון מגיעה עם אחריות בכתב. אם הנזילה חוזרת מאותו מקום — חוזרים ומתקנים ללא עלות נוספת.' },
+            ].map((item, i) => (
+              <details key={i} className="border border-gray-200 rounded-xl overflow-hidden">
+                <summary className="p-5 font-bold text-blue-800 cursor-pointer hover:bg-blue-50 transition-colors">
+                  {item.q}
+                </summary>
+                <p className="px-5 pb-5 text-gray-600 leading-relaxed border-t border-gray-100 pt-3">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* סקשן: אזורי שירות */}
+      <section id="areas" className="mb-16">
+        <div className="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-8 shadow-lg">
+          <h2 className="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">
+            אזורי שירות — רעננה וסביבה
+          </h2>
+          <p className="text-center text-gray-600 mb-8">
+            מספקים שירות לכל שכונות רעננה ולערים הסמוכות באזור השרון
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {[
+              'מרכז רעננה', 'נווה זמר', 'קריית שרת', 'שכונת גנים',
+              'רעננה הצעירה', 'שכונת ורדים', 'שכונת השקמה', 'שכונת אגמים',
+              'כפר סבא', 'הוד השרון', 'כפר מל"ל', 'נורדיה',
+              'תל מונד', 'אלעד', 'פתח תקווה', 'הרצליה',
+            ].map((area, i) => (
+              <div
+                key={i}
+                className="flex items-center gap-2 bg-white rounded-lg px-4 py-2 shadow-sm text-sm font-medium text-gray-700"
+              >
+                <span className="text-blue-500">✓</span>
+                {area}
+              </div>
+            ))}
           </div>
         </div>
       </section>

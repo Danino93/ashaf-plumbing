@@ -240,6 +240,11 @@ export default function RamatGanLeakDetection() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'רותם כהן', rating: 5, text: 'גיליתי כתם רטוב בתקרה ברמת גן ולא הבנתי מאיפה. הצוות הגיע תוך שעה, איתר נזילה בצינור מוסתר ותיקן הכל מבלי לפגוע בגבס.', location: 'רמת גן' },
+        { name: 'שרה לוי', rating: 5, text: 'שירות מצוין! אחרי שחברה אחרת לא הצליחה לאתר את הנזילה, אשף האינסטלציה מצא אותה בדיוק תוך 20 דקות עם ציוד מתקדם.', location: 'רמת גן' },
+        { name: 'דני מזרחי', rating: 5, text: 'צינור פרץ בלילה ברמת גן, התקשרתי וקיבלתי מענה מיידי. הטכנאי הגיע מהר, עצר את הנזילה ותיקן את הצינור. מקצועי ואמין.', location: 'גבעת שמואל' },
+      ]}
     >
       <motion.div 
         className="space-y-16"

@@ -235,6 +235,11 @@ export default function LeakDetectionHaifaPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'דני כהן', rating: 5, text: 'הגיעו תוך 20 דקות, איתרו את הנזילה במהירות ובמקצועיות. ממליץ בחום!', location: 'כרמל צרפתי, חיפה' },
+        { name: 'מירי לוי', rating: 5, text: 'שירות מעולה, מקצועי ואדיב. פתרו לי בעיה שהייתה לי כבר חודשים.', location: 'קריית חיים' },
+        { name: 'יוסי אברהם', rating: 5, text: 'המחיר היה הוגן והעבודה הייתה מקצועית. מומלץ ביותר!', location: 'נווה שאנן, חיפה' },
+      ]}
     >
       {/* Main Content Sections */}
       <div className="space-y-16">

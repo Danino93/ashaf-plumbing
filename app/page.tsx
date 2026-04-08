@@ -841,7 +841,7 @@ export default function HomePage() {
                 <svg className="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span>המחיר נבדק ואומת לאחרונה בחודש ינואר 2025</span>
+                  <span>המחיר נבדק ואומת לאחרונה בחודש אפריל 2026</span>
               </div>
             </div>
           </motion.div>
@@ -1278,7 +1278,7 @@ export default function HomePage() {
                 rating: 5,
                 text: "אלירן הגיע מעכשיו לעכשיו, בזמן, נעים, שירותי ואדיב. פתח את הסתימה בכיור ועשה עבודה טובה ומקצועית, אני מרוצה מאוד.",
                 service: "פתיחת סתימה בכיור",
-                date: "02 בינואר, 2025",
+                date: "08 באפריל, 2026",
                 gradient: "from-blue-500 to-blue-600"
               }
             ].map((review, index) => (

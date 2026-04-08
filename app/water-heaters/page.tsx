@@ -3,6 +3,7 @@
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
+import FAQSchema from '@/app/components/FAQSchema';
 import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function WaterHeatersPage() {
@@ -668,6 +669,14 @@ export default function WaterHeatersPage() {
 
         {/* סקשן 5: שאלות נפוצות */}
         <section id="faq" className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 md:p-8 shadow-lg">
+          <FAQSchema items={[
+            { question: 'כמה זמן לוקח להתקין דוד שמש?', answer: 'התקנה סטנדרטית אורכת בין 4-6 שעות. במקרים מורכבים יותר או בהחלפת תשתיות, העבודה עשויה להימשך יום שלם.' },
+            { question: 'איזו תחזוקה נדרשת לדוד שמש?', answer: 'מומלץ לבצע בדיקה שנתית הכוללת ניקוי קולטים, בדיקת אטימות, וטיפול במשקעים. בנוסף, יש לבדוק את תקינות גוף החימום ושסתום הביטחון.' },
+            { question: 'מה כוללת האחריות על דוד שמש?', answer: 'האחריות כוללת 5-10 שנים על הדוד עצמו, 3-5 שנים על הקולטים, ושנה על עבודת ההתקנה. האחריות מכסה תקלות מכניות, נזילות, ובעיות בגוף החימום.' },
+            { question: 'מהי העלות הממוצעת של החלפת דוד שמש?', answer: 'העלות נעה בין 4,000-8,000 ₪, תלוי בגודל ובאיכות המערכת. המחיר כולל את הדוד, הקולטים, ההתקנה והאחריות.' },
+            { question: 'מה עושים במקרה של נזילה מדוד המים?', answer: 'יש לסגור מיד את ברז המים הראשי, לנתק את החשמל לגוף החימום, ולהזמין טכנאי מוסמך. אין לנסות לתקן נזילות באופן עצמאי.' },
+            { question: 'האם דוד שמש יעיל בחורף?', answer: 'כן, דודי שמש מודרניים מתוכננים לעבוד גם בחורף. הם מצוידים בגיבוי חשמלי אוטומטי לימים מעוננים וקרים.' },
+          ]} />
           <h2 className="text-2xl md:text-3xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8">שאלות נפוצות</h2>
           
           <div className="space-y-8">

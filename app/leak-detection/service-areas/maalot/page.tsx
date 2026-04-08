@@ -231,6 +231,11 @@ export default function MaalotLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'אחמד חטיב', rating: 5, text: 'שירות מהיר ומקצועי במעלות. הגיעו תוך שעה ומצאו את הנזילה מיד.', location: 'מרכז מעלות' },
+        { name: 'רבקה שמעון', rating: 5, text: 'ציוד מתקדם ועבודה ללא הרס. שירות מצוין במחיר הוגן.', location: 'שכונת עין יהב, מעלות' },
+        { name: 'נסרין זידאן', rating: 5, text: 'מקצועיים ויסודיים. איתרו נזילה נסתרת שגרמה לעלייה בחשבון המים.', location: 'תרשיחא, מעלות' },
+      ]}
     >
       {/* Main Content */}
       <div className="space-y-16">

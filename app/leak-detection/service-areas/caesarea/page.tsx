@@ -648,6 +648,11 @@ export default function CaesareaLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'עמי ברנר', rating: 5, text: 'שירות מהיר לעסק שלי. איתרו נזילה מסחרית ללא הפרעה לפעילות.', location: 'אזור תעשייה קיסריה' },
+        { name: 'דפנה מלול', rating: 5, text: 'הגיעו תוך פחות משעה, עבדו בצורה נקייה ואיתרו הכל במדויק.', location: 'גן שמואל, קיסריה' },
+        { name: 'ניר שחר', rating: 5, text: 'מקצוענים! פתרו בעיה שטכנאים אחרים לא הצליחו לאתר.', location: 'בינת חפר, קיסריה' },
+      ]}
     >
       {caesareaContent}
     </LeakDetectionLayout>

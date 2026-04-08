@@ -267,6 +267,11 @@ export default function BneiBrakLeakDetection() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'מנחם שפירא', rating: 5, text: 'מקצועיים, עובדים בניקיון ובסבלנות. איתרו נזילה בקיר תוך פחות משעה.', location: 'מרכז בני ברק' },
+        { name: 'חנה רוזנברג', rating: 5, text: 'שירות מהיר ואמין. הגיעו בזמן שהובטח ועשו עבודה מדויקת.', location: 'שכונת בורוכוב, בני ברק' },
+        { name: 'שלמה גרוס', rating: 5, text: 'אחרי שנגרמו נזקי רטיבות, הם איתרו את המקור המדויק. מצוין!', location: 'שכונת קריית הרב, בני ברק' },
+      ]}
     >
       {/* תוכן מותאם לבני ברק */}
       <div className="space-y-16">

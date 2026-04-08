@@ -184,6 +184,11 @@ export default function TivonLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'אורית שלום', rating: 5, text: 'גרה בתבור ובדקתי הרבה חברות. אשף האינסטלציה הם הטובים ביותר - הגיעו מהר, אבחנו נזילה בצינור קיר ותיקנו עם נזק מינימלי.', location: 'קריית טבעון' },
+        { name: 'בני פרידמן', rating: 5, text: 'גילינו עלייה חדה במד המים בטבעון. הצוות הגיע, ביצע בדיקה מקצועית ומצא נזילה בגינה שלא ידענו עליה. חסכו לנו הרבה כסף.', location: 'נוף הגליל' },
+        { name: 'ליאת כץ', rating: 5, text: 'מעולה! שירות אמין ומהיר בטבעון. ידעו בדיוק מה לעשות, לא עשו עבודות מיותרות ותיקנו ביסודיות. מומלץ מאוד.', location: 'קריית טבעון' },
+      ]}
     >
       <article id="about" className="prose max-w-none mb-12">
         <motion.div
@@ -657,6 +662,106 @@ export default function TivonLeakDetectionPage() {
 
         </motion.div>
       </article>
+
+      {/* תהליך העבודה */}
+      <motion.section
+        id="process"
+        className="mb-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 text-white">
+          <motion.h2 variants={fadeInUp} className="text-3xl font-bold mb-8 text-center">
+            תהליך איתור הנזילה בטבעון — שלב אחר שלב
+          </motion.h2>
+          <motion.div variants={staggerChildren} className="grid md:grid-cols-4 gap-6 text-center">
+            {[
+              { step: '01', title: 'שיחת טלפון', desc: 'תיאור הבעיה וקביעת עדיפות. הטכנאי שלנו מייעץ מרחוק.' },
+              { step: '02', title: 'הגעה לטבעון', desc: 'הגעה תוך 30–45 דקות לכל נקודה בקריית טבעון ובסביבה.' },
+              { step: '03', title: 'בדיקה מקיפה', desc: 'מצלמה תרמית, גלאי אקוסטי ומד לחץ — איתור ללא הרס.' },
+              { step: '04', title: 'תיקון ואחריות', desc: 'הצעת מחיר שקופה, תיקון מיידי ואחריות בכתב על העבודה.' },
+            ].map((item, i) => (
+              <motion.div key={i} variants={fadeInUp}>
+                <div className="text-5xl font-black text-blue-300 mb-3">{item.step}</div>
+                <h3 className="text-xl font-bold mb-2">{item.title}</h3>
+                <p className="text-blue-100 text-sm leading-relaxed">{item.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* שאלות נפוצות */}
+      <motion.section
+        id="faq"
+        className="mb-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <div className="bg-white rounded-2xl p-8 shadow-lg">
+          <motion.h2
+            variants={fadeInUp}
+            className="text-3xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900"
+          >
+            שאלות נפוצות — איתור נזילות בטבעון
+          </motion.h2>
+          <motion.div variants={staggerChildren} className="space-y-4">
+            {[
+              { q: 'כמה עולה איתור נזילות בטבעון?', a: 'עלות האיתור נעה בין 400 ל-900 ש"ח בהתאם לסוג הבדיקה. הצעת מחיר ניתנת לפני תחילת העבודה ללא הפתעות.' },
+              { q: 'האם מגיעים לכל שכונות טבעון?', a: 'כן — אנו מספקים שירות לכל שכונות קריית טבעון: שכונת תל עדשים, שכונת הגפן, שכונת החורש וכל שאר אזורי העיר.' },
+              { q: 'מה קורה אם הנזילה מגיעה מהשכן?', a: 'אנו מספקים דוח מקצועי המוכיח את מקור הנזילה. הדוח מסייע בתביעה מהשכן דרך ועד הבית או דרך עורך דין.' },
+              { q: 'האם יש לכם אחריות על העבודה?', a: 'כן — כל תיקון מגיע עם אחריות בכתב. אם הנזילה חוזרת מאותו מקום — מתקנים מחדש ללא עלות נוספת.' },
+              { q: 'כמה זמן אחרי הגשם יש לבדוק את הגג?', a: 'בטבעון, לאחר גשמי החורף הכבדים — מומלץ לבדוק את הגג, גגון המרפסת ואת הקירות החיצוניים בתוך שבוע מהגשם.' },
+            ].map((item, i) => (
+              <motion.details key={i} variants={fadeInUp} className="border border-gray-200 rounded-xl overflow-hidden">
+                <summary className="p-5 font-bold text-blue-800 cursor-pointer hover:bg-blue-50 transition-colors">
+                  {item.q}
+                </summary>
+                <p className="px-5 pb-5 text-gray-600 leading-relaxed border-t border-gray-100 pt-3">{item.a}</p>
+              </motion.details>
+            ))}
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* אזורי שירות */}
+      <motion.section
+        id="areas"
+        className="mb-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerChildren}
+      >
+        <div className="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-8 shadow-lg">
+          <motion.h2
+            variants={fadeInUp}
+            className="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900"
+          >
+            אזורי שירות — טבעון וסביבה
+          </motion.h2>
+          <motion.div variants={staggerChildren} className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {[
+              'קריית טבעון', 'שכונת תל עדשים', 'שכונת הגפן', 'שכונת החורש',
+              'נוף הגליל', 'יוקנעם עילית', 'רמת ישי', 'חיפה',
+              'קריות', 'נשר', 'טירת כרמל', 'עספיא',
+            ].map((area, i) => (
+              <motion.div
+                key={i}
+                variants={fadeInUp}
+                className="flex items-center gap-2 bg-white rounded-lg px-4 py-2 shadow-sm text-sm font-medium text-gray-700"
+              >
+                <span className="text-blue-500">✓</span>
+                {area}
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </motion.section>
     </LeakDetectionLayout>
   );
 }

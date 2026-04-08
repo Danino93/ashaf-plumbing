@@ -187,6 +187,11 @@ export default function KfarVradimLeakDetection() {
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      reviews={[
+        { name: 'עמית שחר', rating: 5, text: 'כפר ורדים — הגיעו עד אלינו לגליל המערבי מבלי להסס. זיהו נזילה בצנרת הישנה של הבית ותיקנו מהר. שירות עם כבוד לתושבי הפריפריה.', location: 'כפר ורדים' },
+        { name: 'ריקי בן-דוד', rating: 5, text: 'לא ציפיתי שחברה מקצועית תגיע עד כפר ורדים, אבל אשף האינסטלציה הגיעו ועשו עבודה מעולה. נזילה בחדר שינה זוהתה ותוקנה ביום אחד.', location: 'כפר ורדים' },
+        { name: 'גדי עמר', rating: 5, text: 'חיפשתי איתור נזילות באזור הגליל המערבי ומצאתי את אשף האינסטלציה. שירות אמין, מחיר הוגן ועבודה מקצועית גם בעיירות קטנות.', location: 'טמרה' },
+      ]}
     >
       {/* Local Content Sections */}
       <section id="about" className="py-16">

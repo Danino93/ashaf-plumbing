@@ -139,6 +139,11 @@ export default function LeakDetectionHadera() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'אבי שמואלי', rating: 5, text: 'שירות מהיר ומקצועי. איתרו נזילה בחדרה תוך שעה וחצי ממועד ההזמנה.', location: 'מרכז חדרה' },
+        { name: 'מיכל גיל', rating: 5, text: 'עבדו בשקט ובנקיון, הסבירו הכל בפירוט. מאוד שביעת רצון.', location: 'שכונת גבעת אולגה, חדרה' },
+        { name: 'שלום בן לולו', rating: 5, text: 'מקצוענים עם ציוד מתקדם. מצאו נזילה שאף אחד אחר לא הצליח.', location: 'שכונת רמות חפר, חדרה' },
+      ]}
     >
       {/* אודות השירות */}
       <section id="about" className="py-20 bg-gradient-to-b from-blue-50 to-white">

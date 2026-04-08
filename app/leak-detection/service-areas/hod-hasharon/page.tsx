@@ -307,6 +307,11 @@ export default function HodHasharonLeakDetection() {
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
+      reviews={[
+        { name: 'גלית מור', rating: 5, text: 'נזילה בקיר הסלון בהוד השרון — שלחו טכנאי תוך שעה. זיהה את הצינור הפגוע בדיוק, תיקן בלי לפגוע בריצוף. שירות יוצא דופן.', location: 'הוד השרון' },
+        { name: 'אמיר שגב', rating: 5, text: 'הצינור הראשי שלנו נזל בגינה. אשף האינסטלציה הגיע לבית בהוד השרון, איתר את הנזילה בדיוק ותיקן ביום אחד. מקצוען אמיתי.', location: 'הוד השרון' },
+        { name: 'דינה פלד', rating: 5, text: 'ממליצה בחום על אשף האינסטלציה. חיפשתי איתור נזילות בהוד השרון וקיבלתי שירות ברמה הגבוהה ביותר - מהיר, מדויק ובמחיר הוגן.', location: 'כפר סירקין' },
+      ]}
     >
       <div className="space-y-16">
         {/* סקשן אודות */}

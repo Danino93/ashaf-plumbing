@@ -4,6 +4,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
 import RootTemplate from './template'
 import { GoogleTagManagerScript, GoogleTagManagerNoScript } from './components/GoogleTagManager'
+import StickyMobileCTA from './components/StickyMobileCTA'
 
 const heebo = Heebo({ 
   subsets: ['hebrew'],
@@ -42,7 +43,88 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: metadata.other?.['schema-org'] || ''
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://ashaf-d.com/#organization",
+                  "name": "אשף האינסטלציה",
+                  "legalName": "אשף האינסטלציה בע\"מ",
+                  "url": "https://ashaf-d.com",
+                  "logo": {
+                    "@type": "ImageObject",
+                    "@id": "https://ashaf-d.com/#logo",
+                    "url": "https://ashaf-d.com/images/logo.png",
+                    "width": 200,
+                    "height": 60,
+                    "caption": "אשף האינסטלציה"
+                  },
+                  "image": { "@id": "https://ashaf-d.com/#logo" },
+                  "telephone": "052-4516082",
+                  "email": "contact@ashaf-d.com",
+                  "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "חיפה",
+                    "addressRegion": "חיפה והצפון",
+                    "addressCountry": "IL"
+                  },
+                  "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": 32.7940,
+                    "longitude": 34.9896
+                  },
+                  "areaServed": {
+                    "@type": "GeoCircle",
+                    "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 32.0, "longitude": 34.9 },
+                    "geoRadius": "150000"
+                  },
+                  "sameAs": [
+                    "https://www.facebook.com/ashaf.danino",
+                    "https://www.instagram.com/ashaf.danino"
+                  ],
+                  "foundingDate": "2005",
+                  "knowsAbout": ["איתור נזילות", "אינסטלציה", "דוד שמש", "פתיחת סתימות", "תיקון צנרת"],
+                  "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "4.9",
+                    "reviewCount": "565",
+                    "bestRating": "5",
+                    "worstRating": "1"
+                  },
+                  "member": {
+                    "@type": "Person",
+                    "@id": "https://ashaf-d.com/#expert",
+                    "name": "אלירן דנינו",
+                    "jobTitle": "מומחה אינסטלציה ואיתור נזילות",
+                    "description": "מומחה אינסטלציה ואיתור נזילות עם 20+ שנות ניסיון, מוסמך ומורשה על ידי מדינת ישראל",
+                    "worksFor": { "@id": "https://ashaf-d.com/#organization" },
+                    "knowsAbout": ["איתור נזילות", "אינסטלציה", "מצלמה תרמית", "צנרת"],
+                    "hasCredential": {
+                      "@type": "EducationalOccupationalCredential",
+                      "credentialCategory": "רישיון אינסטלציה ממשלתי"
+                    }
+                  }
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://ashaf-d.com/#website",
+                  "url": "https://ashaf-d.com",
+                  "name": "אשף האינסטלציה",
+                  "description": "שירותי אינסטלציה ואיתור נזילות מקצועיים בכל הארץ",
+                  "inLanguage": "he",
+                  "publisher": { "@id": "https://ashaf-d.com/#organization" },
+                  "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                      "@type": "EntryPoint",
+                      "urlTemplate": "https://ashaf-d.com/blog?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                  }
+                }
+              ]
+            })
           }}
         />
       </head>
@@ -60,6 +142,7 @@ export default function RootLayout({
           </a>
         </div>
         <RootTemplate>{children}</RootTemplate>
+        <StickyMobileCTA />
         <SpeedInsights />
         
         {/* מערכת הגנה מפני קליקים מזויפים */}

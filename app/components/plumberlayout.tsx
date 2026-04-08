@@ -195,10 +195,22 @@ export default function LeakDetectionPageTemplate({
     scriptTag.text = JSON.stringify(seoData);
     document.head.appendChild(scriptTag);
 
+    // Canonical Tag
+    const canonicalUrl = (seoData as { other?: { canonicalUrl?: string } }).other?.canonicalUrl;
+    const existingCanonical = document.head.querySelector('link[rel="canonical"]');
+    if (existingCanonical) existingCanonical.remove();
+    if (canonicalUrl) {
+      const canonicalLink = document.createElement('link');
+      canonicalLink.rel = 'canonical';
+      canonicalLink.href = canonicalUrl;
+      document.head.appendChild(canonicalLink);
+    }
+
     return () => {
       // ניקוי בעת unmount
       document.head.querySelectorAll('meta[data-dynamic="true"]').forEach(tag => tag.remove());
       document.head.querySelector('script[type="application/ld+json"]')?.remove();
+      document.head.querySelector('link[rel="canonical"]')?.remove();
     };
   }, [seoData]);
 

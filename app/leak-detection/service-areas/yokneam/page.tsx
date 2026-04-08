@@ -166,6 +166,11 @@ export default function YokneamLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={heroData}
+      reviews={[
+        { name: 'ניצן גל', rating: 5, text: 'נזילה ביקנעם עילית שגרמה לנזק בחדר הכביסה. אשף האינסטלציה הגיעו מהר, זיהו את הצינור הפגוע בדיוק ותיקנו ביום אחד. שירות מצוין.', location: 'יקנעם עילית' },
+        { name: 'דבורה שטרן', rating: 5, text: 'חיפשתי איתור נזילות ביקנעם ומצאתי את אשף האינסטלציה. מחיר שקוף, שירות מהיר ועבודה נקייה. לא צריך לחפש יותר.', location: 'יקנעם עילית' },
+        { name: 'אריק לנדאו', rating: 5, text: 'הרצפה שלנו ביקנעם התחילה להרים, חשדנו בנזילה. הצוות הגיע, אישר את החשד ותיקן את הצינור בלי לשבור את כל הריצוף. מקצועי ומהיר.', location: 'מגידו' },
+      ]}
     >
       {/* Local Content Sections */}
       <motion.section 
@@ -699,6 +704,107 @@ export default function YokneamLeakDetectionPage() {
               052-4516082
             </a>
           </motion.div>
+        </div>
+      </motion.section>
+
+      {/* בעיות נפוצות ביקנעם */}
+      <motion.section
+        id="problems"
+        className="mb-16"
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, margin: '-100px' }}
+        variants={staggerChildren}
+      >
+        <div className="bg-white rounded-2xl p-8 shadow-lg">
+          <motion.h2
+            variants={fadeInUp}
+            className="text-3xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900"
+          >
+            בעיות נזילה נפוצות ביקנעם עילית
+          </motion.h2>
+          <motion.div variants={staggerChildren} className="grid md:grid-cols-2 gap-6">
+            {[
+              { title: 'נזילות בבנייה ישנה', desc: 'יקנעם עילית כוללת שכונות ותיקות עם צנרת ישנה. בתים שנבנו לפני שנות ה-90 עשויים לסבול מצינורות מחוזקים שנשחקו עם השנים.' },
+              { title: 'נזילות בצנרת חיצונית', desc: 'אזור יקנעם חם בקיץ וגשום בחורף. הפרשי הטמפרטורות יוצרים לחץ על צנרת חיצונית ועל חיבורים בין הצינורות.' },
+              { title: 'נזילות גג ומרפסת', desc: 'בחורף הגשום של אזור יקנעם, גגות שטוחים עם אטימה שהתבלתה גורמים לחדירת מים לתקרה ולקירות הפנימיים.' },
+              { title: 'נזילות בגינה', desc: 'בשכונות עם גינות גדולות, נזילות במערכת ההשקיה שכיחות. לעתים נזילה בגינה נמשכת חודשים לפני שמבחינים בעלייה בחשבון המים.' },
+            ].map((item, i) => (
+              <motion.div key={i} variants={fadeInUp} className="border border-gray-100 rounded-xl p-5 shadow-sm">
+                <h3 className="text-lg font-bold text-blue-800 mb-2">{item.title}</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* שאלות נפוצות */}
+      <motion.section
+        id="faq"
+        className="mb-16"
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, margin: '-100px' }}
+        variants={staggerChildren}
+      >
+        <div className="bg-white rounded-2xl p-8 shadow-lg">
+          <motion.h2
+            variants={fadeInUp}
+            className="text-3xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900"
+          >
+            שאלות נפוצות — איתור נזילות ביקנעם
+          </motion.h2>
+          <div className="space-y-4">
+            {[
+              { q: 'כמה עולה איתור נזילות ביקנעם?', a: 'עלות האיתור נעה בין 400 ל-900 ש"ח. הצעת מחיר מפורטת ניתנת לפני תחילת הבדיקה, ללא הפתעות.' },
+              { q: 'האם מגיעים גם לאזור תעשייה יקנעם?', a: 'כן — אנו מספקים שירות גם לעסקים ולמבני תעשייה באזור יקנעם, כולל מחסנים ומבני מסחר.' },
+              { q: 'כמה זמן לוקח לאתר נזילה ביקנעם?', a: 'ברוב המקרים 30–60 דקות עם ציוד מתקדם. נזילות בצנרת ישנה עשויות לקחת עד שעה וחצי.' },
+              { q: 'האם הביטוח מכסה נזקי מים ביקנעם?', a: 'רוב פוליסות ביטוח הבית מכסות נזק פתאומי ממים. אנו מספקים דוח מקצועי לביטוח שמקל על הגשת התביעה.' },
+              { q: 'מה לעשות בנזילה דחופה בלילה ביקנעם?', a: 'סגרו את ברז הראשי הביתי, כבו חשמל באזור הרטוב, והתקשרו אלינו — פועלים 24/7 כולל שישי, שבת וחגים.' },
+            ].map((item, i) => (
+              <details key={i} className="border border-gray-200 rounded-xl overflow-hidden">
+                <summary className="p-5 font-bold text-blue-800 cursor-pointer hover:bg-blue-50 transition-colors">
+                  {item.q}
+                </summary>
+                <p className="px-5 pb-5 text-gray-600 leading-relaxed border-t border-gray-100 pt-3">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* אזורי שירות */}
+      <motion.section
+        id="areas"
+        className="mb-16"
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true, margin: '-100px' }}
+        variants={staggerChildren}
+      >
+        <div className="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-8 shadow-lg">
+          <motion.h2
+            variants={fadeInUp}
+            className="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900"
+          >
+            אזורי שירות — יקנעם וסביבה
+          </motion.h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {[
+              'יקנעם עילית', 'יקנעם המושבה', 'אזור תעשייה יקנעם', 'מגידו',
+              'גבעת אלה', 'קיבוץ מגידו', 'נוף הגליל', 'קריית טבעון',
+              'חיפה', 'טירת כרמל', 'מגדל העמק', 'עפולה',
+            ].map((area, i) => (
+              <div
+                key={i}
+                className="flex items-center gap-2 bg-white rounded-lg px-4 py-2 shadow-sm text-sm font-medium text-gray-700"
+              >
+                <span className="text-blue-500">✓</span>
+                {area}
+              </div>
+            ))}
+          </div>
         </div>
       </motion.section>
     </LeakDetectionLayout>

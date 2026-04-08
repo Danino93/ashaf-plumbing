@@ -193,6 +193,11 @@ export default function NofHagilLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'ג׳מאל מנסור', rating: 5, text: 'שירות מקצועי בנוף הגליל. הגיעו מהר ואיתרו נזילה נסתרת ללא פגיעה בריצוף.', location: 'מרכז נוף הגליל' },
+        { name: 'אסתר בנימין', rating: 5, text: 'מקצועיים, ישרים ואמינים. הסבירו הכל לפני ואחרי העבודה.', location: 'שכונת הנחל, נוף הגליל' },
+        { name: 'רמי לוי', rating: 5, text: 'ממליץ בחום! תוצאות מצוינות עם מינימום נזק לבית.', location: 'נוף הגליל' },
+      ]}
     >
       {/* Main Content */}
       <div className="space-y-12">

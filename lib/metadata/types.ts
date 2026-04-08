@@ -56,6 +56,9 @@ export interface SchemaOrgService {
       };
     }>;
   };
+  datePublished?: string;
+  dateModified?: string;
+  author?: { '@id': string } | { '@type': string; name: string };
   review?: {
     '@type': string;
     reviewRating: {

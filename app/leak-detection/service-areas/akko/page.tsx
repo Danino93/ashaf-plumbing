@@ -173,6 +173,11 @@ export default function AkkoLeakDetectionPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={[
+        { name: 'מוחמד עבאס', rating: 5, text: 'מקצועיים ומהירים, איתרו נזילה בקיר ללא שום הרס. שירות מצוין!', location: 'הוואדי, עכו' },
+        { name: 'רינה גולדשטיין', rating: 5, text: 'הגיעו תוך חצי שעה ופתרו את הבעיה מיד. מחיר הוגן ושירות אדיב.', location: 'שכונת וולפסון, עכו' },
+        { name: 'כרים חלבי', rating: 5, text: 'ממליץ בחום! איתרו נזילה מסתורית שסבלתי ממנה חודשים.', location: 'שכונת נווה אור, עכו' },
+      ]}
     >
       {/* Main Content */}
       <div className="space-y-12">
