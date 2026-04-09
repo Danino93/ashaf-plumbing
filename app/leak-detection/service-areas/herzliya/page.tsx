@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // קומפוננטת אנימציה לגלילה
 interface ScrollAnimationProps {
@@ -505,7 +506,12 @@ export default function HerzliyaLeakDetectionPage() {
 
         {/* FAQ אינטראקטיבי */}
         <ScrollAnimation>
-          <section id="faq" className="my-12">
+          <section 
+        <MidPageCTA
+          title="חשדו בנזילה בהרצליה?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq" className="my-12">
             <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
               שאלות נפוצות על איתור נזילות בהרצליה
             </h2>

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function OrAkivaLeakDetectionPage() {
   // Animation variants
@@ -576,7 +577,12 @@ export default function OrAkivaLeakDetectionPage() {
           </div>
         </div>
 
-        <div id="faq" className="my-8">
+        <div 
+        <MidPageCTA
+          title="חשדו בנזילה באור עקיבא?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq" className="my-8">
           <h3 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
             שאלות נפוצות - איתור נזילות באור עקיבא
           </h3>

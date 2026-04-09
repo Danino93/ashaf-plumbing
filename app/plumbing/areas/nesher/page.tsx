@@ -4,6 +4,7 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function NesherPlumberPage() {
   const serviceInfo: ServiceInfo = {
@@ -281,7 +282,13 @@ export default function NesherPlumberPage() {
         </section>
 
         {/* סקשן שאלות נפוצות */}
-        <section id="faq" className="bg-white rounded-2xl p-6 md:p-8 shadow-lg">
+        <section 
+        <MidPageCTA
+          title='צריכים אינסטלטור בnesher?'
+          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+          variant='dark'
+        />
+id="faq" className="bg-white rounded-2xl p-6 md:p-8 shadow-lg">
           <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">שאלות נפוצות</h2>
           <div className="space-y-4">
             <div className="border-b border-gray-200 pb-4">

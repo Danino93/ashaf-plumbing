@@ -3,6 +3,7 @@
 import PlumberLayout from '@/app/components/plumberlayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function KarmielPlumberPage() {
   // Service Info
@@ -520,7 +521,13 @@ export default function KarmielPlumberPage() {
       </section>
 
       {/* Section 5: שאלות נפוצות */}
-      <section id="faq" className="py-12">
+      <section 
+        <MidPageCTA
+          title='צריכים אינסטלטור בkarmiel?'
+          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+          variant='dark'
+        />
+id="faq" className="py-12">
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
           <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8 text-center">שאלות נפוצות על שירותי אינסטלציה בכרמיאל</h2>
           <div className="grid md:grid-cols-2 gap-6">

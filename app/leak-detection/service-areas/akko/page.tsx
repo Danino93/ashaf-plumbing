@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function AkkoLeakDetectionPage() {
   // Animation variants
@@ -533,7 +534,12 @@ export default function AkkoLeakDetectionPage() {
 
         {/* FAQ Section - NEW */}
         <motion.section 
-          id="faq"
+          
+        <MidPageCTA
+          title="חשדו בנזילה בעכו?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq"
           className="bg-white rounded-2xl p-8 shadow-lg"
           initial="initial"
           whileInView="animate"

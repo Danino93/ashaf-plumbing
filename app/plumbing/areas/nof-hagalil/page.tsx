@@ -4,6 +4,7 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function NofHagalilPlumberPage() {
   const serviceInfo: ServiceInfo = {
@@ -288,7 +289,13 @@ export default function NofHagalilPlumberPage() {
         </section>
 
         {/* השוואת מחירים וחבילות שירות */}
-        <section id="pricing" className="bg-green-50 rounded-2xl p-6 shadow-lg mt-12">
+        <section 
+        <MidPageCTA
+          title='צריכים אינסטלטור בnof hagalil?'
+          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+          variant='dark'
+        />
+id="pricing" className="bg-green-50 rounded-2xl p-6 shadow-lg mt-12">
           <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">מחירון שירותי אינסטלציה בנוף הגליל</h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-white p-6 rounded-xl shadow hover:shadow-lg transition-shadow">

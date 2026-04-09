@@ -6,6 +6,7 @@ import { useInView } from 'react-intersection-observer';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function LeakDetectionNahariyaPage() {
   // אנימציות בסיסיות
@@ -706,7 +707,12 @@ export default function LeakDetectionNahariyaPage() {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerChildren}
-          id="faq"
+          
+        <MidPageCTA
+          title="חשדו בנזילה בנהריה?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq"
           className="bg-white rounded-2xl p-8 shadow-lg my-8"
         >
           <motion.h2 

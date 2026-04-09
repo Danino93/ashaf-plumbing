@@ -5,6 +5,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 const serviceInfo: ServiceInfo = {
   id: 'leak-detection',
@@ -485,7 +486,12 @@ export default function KfarSabaLeakDetection() {
 
       {/* סקשן: שאלות נפוצות */}
       <motion.section
-        id="faq"
+        
+        <MidPageCTA
+          title="חשדו בנזילה בכפר סבא?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq"
         className="mb-16"
         initial="hidden"
         whileInView="visible"

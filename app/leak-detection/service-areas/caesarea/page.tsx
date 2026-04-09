@@ -5,6 +5,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
@@ -302,7 +303,12 @@ export default function CaesareaLeakDetectionPage() {
         </div>
       </article>
 
-      <article id="faq" className="bg-white rounded-xl p-8 shadow-lg mb-8">
+      <article 
+        <MidPageCTA
+          title="חשדו בנזילה בקיסריה?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq" className="bg-white rounded-xl p-8 shadow-lg mb-8">
         <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
           שאלות נפוצות - איתור נזילות בקיסריה
         </h2>

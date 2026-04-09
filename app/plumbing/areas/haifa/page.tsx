@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function HaifaPlumberPage() {
   // Service Info
@@ -852,7 +853,13 @@ export default function HaifaPlumberPage() {
         </motion.section>
 
         {/* יתרונות */}
-        <section className="py-16 bg-white" id="benefits">
+        <section className="py-16 bg-white" 
+        <MidPageCTA
+          title='צריכים אינסטלטור בחיפה?'
+          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+          variant='dark'
+        />
+id="benefits">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4">למה לבחור באשף האינסטלציה - האינסטלטור המוביל בחיפה?</h2>

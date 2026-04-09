@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // Animation variants
 const fadeInUp = {
@@ -570,7 +571,12 @@ export default function NofHagilLeakDetectionPage() {
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerChildren}
           className="bg-white rounded-2xl p-8 shadow-lg"
-          id="faq"
+          
+        <MidPageCTA
+          title="חשדו בנזילה בנוף הגליל?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq"
         >
           <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8 text-center">
             שאלות נפוצות על נזילות בנוף הגליל

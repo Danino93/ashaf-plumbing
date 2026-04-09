@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -490,7 +491,12 @@ export default function TiberiasLeakDetectionPage() {
 
       {/* FAQ מותאם לטבריה */}
       <motion.section 
-        id="faq"
+        
+        <MidPageCTA
+          title="חשדו בנזילה בטבריה?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq"
         className="mb-16 max-w-[--content-width] mx-auto"
         initial="initial"
         whileInView="animate"

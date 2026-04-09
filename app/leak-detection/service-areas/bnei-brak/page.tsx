@@ -4,6 +4,7 @@ import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function BneiBrakLeakDetection() {
   const serviceInfo: ServiceInfo = {
@@ -388,7 +389,12 @@ export default function BneiBrakLeakDetection() {
         </section>
 
         {/* סקשן 5: שאלות נפוצות */}
-        <section id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
+        <section 
+        <MidPageCTA
+          title="חשדו בנזילה בבני ברק?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
           <h2 className="text-4xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8">
             שאלות נפוצות על איתור נזילות בבני ברק
           </h2>

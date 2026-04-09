@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // הוספת variants לאנימציות
 const containerVariants = {
@@ -786,7 +787,13 @@ export default function KrayotPlumberPage() {
       </section>
 
       {/* סקשן 5: שאלות נפוצות */}
-      <section id="faq" className="py-12 md:py-16">
+      <section 
+        <MidPageCTA
+          title='צריכים אינסטלטור בkrayot?'
+          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+          variant='dark'
+        />
+id="faq" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

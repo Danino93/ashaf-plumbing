@@ -6,6 +6,7 @@ import { useInView } from 'react-intersection-observer';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // קומפוננטת עטיפה לאנימציות
 const AnimatedSection = ({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) => {
@@ -680,7 +681,12 @@ export default function LeakDetectionHaifaPage() {
 
         {/* מחירון */}
         <AnimatedSection>
-          <section id="pricing" className="scroll-mt-32">
+          <section 
+        <MidPageCTA
+          title="חשדו בנזילה בhaifa?"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="pricing" className="scroll-mt-32">
             <div className="bg-white rounded-2xl shadow-lg p-8">
               <motion.h2 
                 initial={{ opacity: 0, y: 20 }}

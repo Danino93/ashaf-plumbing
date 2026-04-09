@@ -5,6 +5,7 @@ import Image from 'next/image';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 const serviceInfo: ServiceInfo = {
   id: 'leak-detection',
@@ -1201,7 +1202,12 @@ export default function LeakDetectionHadera() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="py-20">
+      <section 
+        <MidPageCTA
+          title="חשדו בנזילה בחדרה?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq" className="py-20">
         <div className="container mx-auto px-4">
           <h2 className="text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">שאלות נפוצות</h2>
           <div className="space-y-6 max-w-4xl mx-auto">

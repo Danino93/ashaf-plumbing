@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function BatYamLeakDetection() {
   const serviceInfo: ServiceInfo = {
@@ -1194,7 +1195,12 @@ export default function BatYamLeakDetection() {
 
       {/* פורום שאלות ותשובות */}
       <motion.div 
-        id="faq"
+        
+        <MidPageCTA
+          title="חשדו בנזילה בבת ים?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq"
         className="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-2xl p-8 mb-12"
         initial="initial"
         whileInView="animate"

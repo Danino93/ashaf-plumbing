@@ -3,6 +3,7 @@
 import PlumberLayout from "@/app/components/plumberlayout";
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function TivonPlumberPage() {
   // Service Info
@@ -624,7 +625,13 @@ export default function TivonPlumberPage() {
         </section>
 
         {/* שאלות ותשובות נפוצות */}
-        <section id="faq" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 md:p-8 shadow-lg">
+        <section 
+        <MidPageCTA
+          title='צריכים אינסטלטור בtivon?'
+          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+          variant='dark'
+        />
+id="faq" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 md:p-8 shadow-lg">
           <h2 className="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">שאלות ותשובות נפוצות - אינסטלציה בטבעון</h2>
           <div className="grid gap-6">
             {[

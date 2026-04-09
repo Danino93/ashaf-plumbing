@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
@@ -513,7 +514,12 @@ export default function RamatYishaiLeakDetection() {
 
         {/* מחירון */}
         <motion.article 
-          id="pricing"
+          
+        <MidPageCTA
+          title="חשדו בנזילה בramat yishai?"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="pricing"
           className="bg-white rounded-2xl p-8 shadow-lg md:col-span-4 col-span-3"
           {...fadeInUp}
         >

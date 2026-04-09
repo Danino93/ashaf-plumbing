@@ -6,6 +6,7 @@ import { useInView } from 'react-intersection-observer';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -335,7 +336,12 @@ export default function TivonLeakDetectionPage() {
           </div>
 
           {/* סקשן FAQ */}
-          <div className="bg-white rounded-xl shadow-lg p-8 mb-8" id="faq">
+          <div className="bg-white rounded-xl shadow-lg p-8 mb-8" 
+        <MidPageCTA
+          title="חשדו בנזילה בטבעון?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq">
             <h3 className="text-2xl md:text-3xl xl:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
               שאלות נפוצות על איתור נזילות בטבעון
             </h3>

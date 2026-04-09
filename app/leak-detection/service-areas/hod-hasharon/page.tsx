@@ -5,6 +5,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 const serviceInfo: ServiceInfo = {
   id: 'leak-detection',
@@ -482,7 +483,12 @@ export default function HodHasharonLeakDetection() {
         {/*סקשן י שאלות נפוצות */}
         <motion.section 
           {...fadeInUp}
-          id="faq"
+          
+        <MidPageCTA
+          title="חשדו בנזילה בהוד השרון?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq"
           className="bg-white rounded-2xl p-8 shadow-lg"
         >
           <h2 className="text-3xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6">שאלות נפוצות על איתור נזילות בהוד השרון</h2>

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
@@ -596,7 +597,12 @@ export default function HolonLeakDetectionPage() {
 
         {/* FAQ Section */}
         <motion.div 
-          id="faq"
+          
+        <MidPageCTA
+          title="חשדו בנזילה בחולון?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq"
           className="bg-white rounded-xl shadow-lg p-8 mb-8"
           variants={staggerChildren}
           initial="initial"

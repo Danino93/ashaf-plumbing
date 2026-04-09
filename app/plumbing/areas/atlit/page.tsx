@@ -4,6 +4,7 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function AtlitPlumberPage() {
   // Service Info
@@ -664,7 +665,13 @@ export default function AtlitPlumberPage() {
         </section>
 
         {/* השוואת מחירים - משופר */}
-        <section id="pricing" className="bg-white rounded-2xl p-6 shadow-lg">
+        <section 
+        <MidPageCTA
+          title='צריכים אינסטלטור בatlit?'
+          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+          variant='dark'
+        />
+id="pricing" className="bg-white rounded-2xl p-6 shadow-lg">
           <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">מחירון שירותי אינסטלציה בעתלית - שקיפות מלאה</h2>
           <p className="text-gray-700 mb-6">
             כאינסטלטור מוביל בעתלית, חשוב לנו לספק שקיפות מלאה במחירים. הטבלה הבאה מציגה השוואת מחירים מפורטת, כולל את כל מרכיבי השירות.

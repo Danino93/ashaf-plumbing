@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function GivatayimLeakDetection() {
   const serviceInfo: ServiceInfo = {
@@ -601,7 +602,12 @@ export default function GivatayimLeakDetection() {
         </section>
 
         {/* FAQ Section */}
-        <section id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
+        <section 
+        <MidPageCTA
+          title="חשדו בנזילה בגבעתיים?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
           <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">שאלות נפוצות לאיתור נזילות בגבעתיים</h2>
           <div className="space-y-4">
             <div className="border-b border-gray-200 pb-4">

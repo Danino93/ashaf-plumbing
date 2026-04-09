@@ -4,6 +4,7 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function RamatYishaiPlumber() {
   const serviceInfo: ServiceInfo = {
@@ -680,7 +681,13 @@ export default function RamatYishaiPlumber() {
         </section>
 
         {/* סקשן חדש: השוואת מחירים */}
-        <section id="pricing" className="bg-white rounded-2xl p-8 shadow-lg">
+        <section 
+        <MidPageCTA
+          title='צריכים אינסטלטור בramat yishai?'
+          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+          variant='dark'
+        />
+id="pricing" className="bg-white rounded-2xl p-8 shadow-lg">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold mb-4">מחירון שקוף ותחרותי</h2>

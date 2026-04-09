@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // Animation variants
 const fadeInUp = {
@@ -411,7 +412,12 @@ export default function NetanyaLeakDetectionPage() {
 
         {/* FAQ Section */}
         <motion.section
-          id="faq"
+          
+        <MidPageCTA
+          title="חשדו בנזילה בנתניה?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // Animation variants
 const fadeInUp = {
@@ -616,7 +617,12 @@ export default function TelAvivLeakDetectionPage() {
           whileInView="animate"
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerChildren}
-          id="faq"
+          
+        <MidPageCTA
+          title="חשדו בנזילה בתל אביב?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq"
           className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-8 mt-8"
         >
           <motion.div variants={fadeInUp}>

@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function KfarVradimLeakDetection() {
   const serviceInfo: ServiceInfo = {
@@ -263,7 +264,12 @@ export default function KfarVradimLeakDetection() {
           </div>
 
           {/* Local Technology Section */}
-          <div id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg mb-8">
+          <div 
+        <MidPageCTA
+          title="חשדו בנזילה בכפר ורדים?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg mb-8">
             <h3 className="text-2xl font-bold text-gray-900 mb-6">הטכנולוגיה המתקדמת שלנו</h3>
             <div className="grid md:grid-cols-2 gap-8">
               <div>

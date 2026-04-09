@@ -4,6 +4,7 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function TiratCarmelPlumberPage() {
   const serviceInfo: ServiceInfo = {
@@ -340,7 +341,13 @@ export default function TiratCarmelPlumberPage() {
       </section>
 
       {/* שאלות ותשובות נפוצות */}
-      <section id="faq" className="py-16 bg-white">
+      <section 
+        <MidPageCTA
+          title='צריכים אינסטלטור בtirat carmel?'
+          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+          variant='dark'
+        />
+id="faq" className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">שאלות ותשובות נפוצות</h2>
           <div className="max-w-3xl mx-auto space-y-6">

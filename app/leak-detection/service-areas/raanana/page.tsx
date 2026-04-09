@@ -4,6 +4,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import { metadata } from './metadata';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 const serviceInfo: ServiceInfo = {
   id: 'leak-detection',
@@ -385,7 +386,12 @@ export default function RaananaLeakDetection() {
       </section>
 
       {/* סקשן: שאלות נפוצות */}
-      <section id="faq" className="mb-16">
+      <section 
+        <MidPageCTA
+          title="חשדו בנזילה ברעננה?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+id="faq" className="mb-16">
         <div className="bg-white rounded-2xl p-8 shadow-lg">
           <h2 className="text-3xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">
             שאלות נפוצות — איתור נזילות ברעננה
