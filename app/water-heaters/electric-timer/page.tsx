@@ -1063,7 +1063,7 @@ export default function ElectricTimerPage() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">צריכים עזרה עם שעון הדוד?</h2>
           <p className="text-xl mb-8">אנחנו כאן בשבילכם 24/7. התקשרו עכשיו ונגיע תוך 30 דקות!</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:052-4516082" className="inline-flex items-center justify-center gap-2 bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors">
+            <a href="tel:+972524516082" className="inline-flex items-center justify-center gap-2 bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>

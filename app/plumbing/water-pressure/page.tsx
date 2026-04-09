@@ -1063,7 +1063,7 @@ export default function WaterPressurePage() {
               צוות המומחים שלנו כאן בשבילכם. צרו קשר עכשיו לייעוץ חינם!
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:052-4516082" className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors">
+              <a href="tel:+972524516082" className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors">
                 התקשרו עכשיו
               </a>
               <a href="#contact" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold border-2 border-blue-600 hover:bg-blue-50 transition-colors">

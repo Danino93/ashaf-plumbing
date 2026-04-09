@@ -904,7 +904,7 @@ export default function QuickHeaterPage() {
                   <motion.a
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    href="tel:052-4516082"
+                    href="tel:+972524516082"
                     className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors"
                   >
                     <span>📞</span>
@@ -1112,7 +1112,7 @@ export default function QuickHeaterPage() {
               <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                href="tel:052-4516082"
+                href="tel:+972524516082"
                 className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 transition-colors inline-flex items-center gap-2"
               >
                 <span>📞</span>

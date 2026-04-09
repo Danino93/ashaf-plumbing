@@ -8,7 +8,7 @@ export default function StickyMobileCTA() {
     >
       <div className="flex border-t border-gray-200 shadow-2xl">
         <a
-          href="tel:052-4516082"
+          href="tel:+972524516082"
           className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white py-4 font-bold text-base active:bg-blue-700"
           aria-label="התקשר לאינסטלטור עכשיו"
         >

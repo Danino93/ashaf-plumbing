@@ -2,6 +2,7 @@ import PlumberLayout from '@/app/components/plumberlayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, PageMetadata } from '@/lib/metadata/types';
 import FAQSchema from '@/app/components/FAQSchema';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // Service Info
 const serviceInfo: ServiceInfo = {
@@ -323,6 +324,14 @@ export default function PlumbingPage() {
           </div>
         </div>
       </section>
+
+      <div className="container mx-auto px-4">
+        <MidPageCTA
+          title="צריכים אינסטלטור מקצועי? אנחנו כאן"
+          subtitle="הגעה תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה"
+          variant="dark"
+        />
+      </div>
 
       {/* סקשן 4: שירותים מיוחדים */}
       <section id="special-services" className="py-12 md:py-16 bg-gradient-to-br from-blue-900 to-blue-700 text-white">

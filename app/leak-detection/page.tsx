@@ -5,6 +5,7 @@ import { Metadata } from 'next';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import FAQSchema from '@/app/components/FAQSchema';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export const metadata: Metadata = {
   title: 'איתור נזילות מים מקצועי | בדיקת נזילות מים | אשף האינסטלציה',
@@ -409,6 +410,11 @@ export default function LeakDetectionPage() {
           </div>
         </section>
 
+        <MidPageCTA
+          title="חשדו בנזילה? אל תחכו — כל יום שעובר מגדיל את הנזק"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+
         {/* סקשן חדש: נזקי נזילות מים - מניעה וטיפול */}
         <section id="damage" className="bg-gradient-to-br from-red-50 to-white rounded-2xl p-8 shadow-lg">
           <h2 className="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">נזקי נזילות מים - מניעה וטיפול</h2>
@@ -789,7 +795,7 @@ export default function LeakDetectionPage() {
               <div className="bg-blue-50 p-6 rounded-xl">
                 <h3 className="text-xl font-bold mb-4 text-blue-800">יצירת קשר מהירה</h3>
                 <div className="space-y-3">
-                  <a href="tel:052-4516082" className="flex items-center gap-2 text-blue-700 hover:text-blue-800">
+                  <a href="tel:+972524516082" className="flex items-center gap-2 text-blue-700 hover:text-blue-800">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
@@ -851,7 +857,7 @@ export default function LeakDetectionPage() {
           <h2 className="text-3xl font-bold mb-4 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">זקוקים לעזרה באיתור נזילה?</h2>
           <p className="text-xl text-gray-600 mb-8">צוות המומחים שלנו זמין 24/7 לכל קריאה</p>
           <div className="flex justify-center gap-4">
-            <a href="tel:052-4516082" className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors">
+            <a href="tel:+972524516082" className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors">
               התקשרו עכשיו
             </a>
             <a href="#contact" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold border-2 border-blue-600 hover:bg-blue-50 transition-colors">

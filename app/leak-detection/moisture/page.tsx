@@ -441,7 +441,7 @@ export default function MoisturePage() {
           <p className="text-xl mb-8">אל תחכו שהנזק יחמיר. צרו קשר עכשיו לבדיקה מקצועית.</p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
-              href="tel:052-4516082"
+              href="tel:+972524516082"
               className="bg-white text-green-600 px-8 py-4 rounded-xl font-bold hover:bg-green-50 transition-colors inline-flex items-center gap-2"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

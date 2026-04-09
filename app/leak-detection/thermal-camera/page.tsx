@@ -911,7 +911,7 @@ export default function ThermalCameraLeakDetection() {
             צוות המומחים שלנו זמין 24/7 לכל קריאה. התקשרו עכשיו וקבלו שירות מקצועי ומהיר!
           </p>
           <motion.a
-            href="tel:052-4516082"
+            href="tel:+972524516082"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="inline-flex items-center gap-2 bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg shadow-lg hover:bg-blue-50 transition-all"

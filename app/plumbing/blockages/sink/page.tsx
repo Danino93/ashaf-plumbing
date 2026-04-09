@@ -905,7 +905,7 @@ export default function SinkBlockagePage() {
                 </h3>
                 <div className="space-y-4">
                   <motion.a
-                    href="tel:052-4516082"
+                    href="tel:+972524516082"
                     className="flex items-center gap-3 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}

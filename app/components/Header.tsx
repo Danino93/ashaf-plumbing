@@ -1557,7 +1557,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                 </Link>
                 <div className="px-4 py-2 border-t border-gray-100 mt-2">
                   <div className="text-sm text-gray-500">זמין 24/7 לקריאות חירום</div>
-                  <a href="tel:052-4516082" className="text-lg font-bold text-blue-600">
+                  <a href="tel:+972524516082" className="text-lg font-bold text-blue-600">
                     052-4516082
                   </a>
                 </div>

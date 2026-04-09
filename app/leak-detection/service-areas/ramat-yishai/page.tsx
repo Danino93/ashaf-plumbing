@@ -962,7 +962,7 @@ export default function RamatYishaiLeakDetection() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <motion.a
-                href="tel:052-4516082"
+                href="tel:+972524516082"
                 className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}

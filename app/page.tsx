@@ -264,7 +264,7 @@ export default function HomePage() {
               >
         <div className="flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-8 md:space-x-reverse">
                 <motion.a
-                  href="tel:052-4516082"
+                  href="tel:+972524516082"
             className="relative inline-flex group"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -939,7 +939,7 @@ export default function HomePage() {
                 whileHover={{ scale: 1.02 }}
               >
                 <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur-lg opacity-50 group-hover:opacity-100 transition-all duration-500" />
-                <a href="tel:052-4516082" className="relative block">
+                <a href="tel:+972524516082" className="relative block">
                   <div className="bg-gray-900/90 backdrop-blur-xl p-8 rounded-2xl h-full border border-white/10">
                     <div className="flex items-center justify-between mb-6">
                       <div className="p-3 bg-blue-500/10 rounded-xl">
@@ -1662,7 +1662,7 @@ export default function HomePage() {
                 }}
               />
               <a
-                href="tel:052-4516082"
+                href="tel:+972524516082"
                 className="relative block bg-gray-900/90 text-white px-8 py-4 rounded-xl border border-white/10 hover:scale-105 transition duration-200"
               >
                 <div className="text-xl font-bold mb-2">לא מצאת תשובה לשאלה שלך?</div>

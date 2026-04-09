@@ -944,7 +944,7 @@ export default function SewageBlockagePage() {
           <div className="mt-8 p-4 bg-blue-50 rounded-xl text-center">
             <p className="text-gray-700">
               יש לכם שאלה שלא מופיעה כאן? <br />
-              <a href="tel:052-4516082" className="text-blue-600 font-bold hover:text-blue-700 transition-colors">
+              <a href="tel:+972524516082" className="text-blue-600 font-bold hover:text-blue-700 transition-colors">
                 התקשרו אלינו עכשיו
               </a>
               {' '}ונשמח לעזור!
@@ -1208,7 +1208,7 @@ export default function SewageBlockagePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="tel:052-4516082"
+              href="tel:+972524516082"
               className="bg-white text-blue-900 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors inline-flex items-center justify-center gap-2"
             >
               <span className="text-xl">📞</span>

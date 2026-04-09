@@ -994,7 +994,7 @@ export default function ElectricWaterHeaterInstallation() {
           <h2 className="text-3xl font-bold mb-8 text-center">צרו קשר עכשיו</h2>
           <div className="text-center">
             <p className="text-xl mb-4">זמינים 24/7 לכל קריאה</p>
-            <a href="tel:052-4516082" className="inline-block bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-xl hover:bg-blue-50 transition-colors">
+            <a href="tel:+972524516082" className="inline-block bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-xl hover:bg-blue-50 transition-colors">
               התקשרו עכשיו: 052-4516082
             </a>
           </div>

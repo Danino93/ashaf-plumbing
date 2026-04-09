@@ -383,7 +383,7 @@ export default function LeakDetectionShlomiPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a
-                href="tel:052-4516082"
+                href="tel:+972524516082"
                 className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors"
               >
                 התקשרו עכשיו - 052-4516082

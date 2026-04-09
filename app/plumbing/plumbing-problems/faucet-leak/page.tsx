@@ -934,7 +934,7 @@ export default function FaucetLeakPage() {
         <section className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 shadow-lg text-white text-center">
           <h2 className="text-3xl font-bold mb-4">סובלים מנזילה בברז?</h2>
           <p className="text-xl mb-6">צוות המומחים שלנו זמין 24/7 לכל קריאה</p>
-          <a href="tel:052-4516082" className="inline-block bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 transition-colors">
+          <a href="tel:+972524516082" className="inline-block bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 transition-colors">
             התקשרו עכשיו
           </a>
         </section>

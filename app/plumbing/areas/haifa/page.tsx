@@ -357,7 +357,7 @@ export default function HaifaPlumberPage() {
                 אצלנו באשף האינסטלציה, אנחנו האינסטלטור בחיפה שעומד בכל הקריטריונים למקצועיות ואמינות
               </p>
               <a
-                href="tel:052-4516082"
+                href="tel:+972524516082"
                 className="inline-flex items-center gap-2 bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -526,7 +526,7 @@ export default function HaifaPlumberPage() {
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
                   <a
-                    href="tel:052-4516082"
+                    href="tel:+972524516082"
                     className="inline-flex items-center gap-2 bg-white text-blue-900 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

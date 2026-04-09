@@ -568,7 +568,7 @@ export default function HodHasharonLeakDetection() {
                   <span className="text-2xl">📞</span>
                   <div>
                     <h4 className="font-bold">טלפון</h4>
-                    <a href="tel:052-4516082" className="text-blue-600 hover:underline">052-4516082</a>
+                    <a href="tel:+972524516082" className="text-blue-600 hover:underline">052-4516082</a>
                   </div>
                 </li>
                 <li className="flex items-center gap-3">
@@ -1089,7 +1089,7 @@ export default function HodHasharonLeakDetection() {
           className="fixed bottom-8 right-8 z-50"
         >
           <a
-            href="tel:052-4516082"
+            href="tel:+972524516082"
             className="bg-blue-600 text-white px-6 py-3 rounded-full shadow-lg flex items-center gap-2"
           >
             <motion.span

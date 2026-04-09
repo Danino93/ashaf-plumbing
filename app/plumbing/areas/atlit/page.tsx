@@ -563,7 +563,7 @@ export default function AtlitPlumberPage() {
               <div className="space-y-3">
                 <p className="flex items-center gap-2">
                   <span>📞</span>
-                  <a href="tel:052-4516082" className="hover:text-blue-200">052-4516082</a>
+                  <a href="tel:+972524516082" className="hover:text-blue-200">052-4516082</a>
                 </p>
                 <p className="flex items-center gap-2">
                   <span>🕒</span>
@@ -582,7 +582,7 @@ export default function AtlitPlumberPage() {
                 התקשרו עכשיו וקבלו שירות מקצועי תוך 30 דקות!
               </p>
               <a
-                href="tel:052-4516082"
+                href="tel:+972524516082"
                 className="inline-block bg-white text-blue-800 px-6 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors"
               >
                 התקשרו עכשיו
@@ -954,7 +954,7 @@ export default function AtlitPlumberPage() {
                   בחודש הקרוב: 20% הנחה על התקנת מערכות חסכוניות במים לתושבי עתלית!
                 </p>
                 <a
-                  href="tel:052-4516082"
+                  href="tel:+972524516082"
                   className="inline-block bg-green-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-green-700 transition-colors"
                 >
                   התקשרו עכשיו לייעוץ חינם

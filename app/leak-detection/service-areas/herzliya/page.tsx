@@ -432,7 +432,7 @@ export default function HerzliyaLeakDetectionPage() {
           <h3 className="text-2xl font-bold mb-4">זקוקים לעזרה באיתור נזילות בהרצליה?</h3>
           <p className="mb-6">צוות המומחים שלנו זמין 24/7 לכל קריאה</p>
           <a
-            href="tel:052-4516082"
+            href="tel:+972524516082"
             className="inline-block bg-white text-blue-600 px-6 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors"
           >
             התקשרו עכשיו - 052-4516082

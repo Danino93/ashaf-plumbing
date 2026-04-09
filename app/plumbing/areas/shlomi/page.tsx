@@ -415,7 +415,7 @@ export default function ShlomiPlumberPage() {
                   <span className="text-2xl">📞</span>
                   <div>
                     <p className="font-bold">טלפון</p>
-                    <a href="tel:052-4516082" className="text-blue-100 hover:text-white">052-4516082</a>
+                    <a href="tel:+972524516082" className="text-blue-100 hover:text-white">052-4516082</a>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -930,7 +930,7 @@ export default function ShlomiPlumberPage() {
                     <span className="text-2xl">🚨</span>
                     <div>
                       <p className="font-bold">מוקד חירום 24/7</p>
-                      <a href="tel:052-4516082" className="text-white hover:text-red-100">052-4516082</a>
+                      <a href="tel:+972524516082" className="text-white hover:text-red-100">052-4516082</a>
                     </div>
                   </div>
                   <div className="flex items-center gap-4 bg-white/10 rounded-lg p-4">

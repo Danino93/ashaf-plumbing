@@ -960,7 +960,7 @@ export default function NofHagalilPlumberPage() {
                     </div>
                     <div>
                       <div className="font-bold text-gray-800">טלפון לחירום 24/7</div>
-                      <a href="tel:052-4516082" className="text-blue-600 text-lg font-bold">052-4516082</a>
+                      <a href="tel:+972524516082" className="text-blue-600 text-lg font-bold">052-4516082</a>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">

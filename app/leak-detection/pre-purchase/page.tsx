@@ -438,7 +438,7 @@ export default function PrePurchasePage() {
             <h2 className="text-3xl font-bold mb-4">מוכנים להגן על ההשקעה שלכם?</h2>
             <p className="text-xl mb-8">צרו קשר עכשיו לתיאום בדיקת צנרת מקצועית</p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href="tel:052-4516082" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors">
+              <a href="tel:+972524516082" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors">
                 התקשרו עכשיו - 052-4516082
               </a>
               <a href="#" className="bg-blue-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-400 transition-colors">

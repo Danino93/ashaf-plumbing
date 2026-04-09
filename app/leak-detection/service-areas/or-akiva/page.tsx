@@ -604,7 +604,7 @@ export default function OrAkivaLeakDetectionPage() {
             צריכים עזרה באיתור נזילה באור עקיבא? צוות המומחים שלנו זמין 24/7 לכל קריאה.
           </p>
           <div className="flex flex-wrap gap-4">
-            <a href="tel:052-4516082" className="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">
+            <a href="tel:+972524516082" className="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">
               התקשרו עכשיו: 052-4516082
             </a>
             <button className="bg-white text-blue-600 px-6 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors">

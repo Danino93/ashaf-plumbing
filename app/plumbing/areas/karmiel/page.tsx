@@ -607,7 +607,7 @@ export default function KarmielPlumberPage() {
                   </div>
                   <div>
                     <p className="font-bold">טלפון</p>
-                    <a href="tel:052-4516082" className="text-blue-600">052-4516082</a>
+                    <a href="tel:+972524516082" className="text-blue-600">052-4516082</a>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">

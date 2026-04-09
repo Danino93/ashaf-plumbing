@@ -459,7 +459,7 @@ export default function LeakDetectionHaifaPage() {
                 </div>
                 <div className="mt-8">
                   <a
-                    href="tel:052-4516082"
+                    href="tel:+972524516082"
                     className="inline-flex items-center gap-2 bg-red-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-600 transition-colors"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

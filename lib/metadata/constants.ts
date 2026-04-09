@@ -8,7 +8,7 @@ export const BUSINESS_INFO: BusinessInfo = {
   name: 'אשף האינסטלציה',
   legalName: 'אשף האינסטלציה בע"מ',
   logo: '/images/logo.png',
-  telephone: '052-4516082',
+  telephone: '+972-52-4516082',
   email: 'contact@ashaf-d.com',
   address: {
     streetAddress: 'קריות',

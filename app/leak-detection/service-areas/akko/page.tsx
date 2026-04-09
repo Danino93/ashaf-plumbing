@@ -313,7 +313,7 @@ export default function AkkoLeakDetectionPage() {
                   </li>
                 </ul>
                 <a
-                  href="tel:052-4516082"
+                  href="tel:+972524516082"
                   className="inline-block bg-white text-blue-600 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors"
                 >
                   התקשרו עכשיו: 052-4516082
@@ -419,7 +419,7 @@ export default function AkkoLeakDetectionPage() {
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <a
-                href="tel:052-4516082"
+                href="tel:+972524516082"
                 className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors"
               >
                 התקשרו עכשיו: 052-4516082

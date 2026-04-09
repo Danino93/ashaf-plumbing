@@ -850,7 +850,7 @@ export default function LeakDetectionLayout({
                       <motion.a
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        href="tel:052-4516082"
+                        href="tel:+972524516082"
                         className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-8 py-4 rounded-xl font-bold transition-all inline-flex items-center gap-2 shadow-lg hover:shadow-blue-500/50"
                       >
                         <motion.svg

@@ -443,7 +443,7 @@ export default function PipeBurstPage() {
               <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4">שירות חירום 24/7</h2>
               <p className="text-gray-600 mb-6">פיצוץ בצינור יכול לקרות בכל רגע. אנחנו זמינים 24/7 לתת מענה מהיר ומקצועי.</p>
               <div className="flex gap-4">
-                <a href="tel:052-4516082" className="bg-red-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-red-700 transition-colors">
+                <a href="tel:+972524516082" className="bg-red-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-red-700 transition-colors">
                   חייגו עכשיו
                 </a>
                 <a href="#contact" className="bg-white text-red-600 px-6 py-3 rounded-lg font-bold border-2 border-red-600 hover:bg-red-50 transition-colors">
@@ -702,7 +702,7 @@ export default function PipeBurstPage() {
               <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4">צרו איתנו קשר</h2>
               <p className="text-gray-600 mb-6">אנחנו כאן 24/7 לכל שאלה או בעיה. צוות המומחים שלנו ישמח לעזור.</p>
               <div className="space-y-4">
-                <a href="tel:052-4516082" className="flex items-center gap-3 text-lg">
+                <a href="tel:+972524516082" className="flex items-center gap-3 text-lg">
                   <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
@@ -908,7 +908,7 @@ export default function PipeBurstPage() {
               >
                 <h3 className="text-2xl font-bold text-blue-600 mb-4">מספרי חירום חשובים</h3>
                 <div className="space-y-4">
-                  <a href="tel:052-4516082" className="flex items-center gap-4 p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                  <a href="tel:+972524516082" className="flex items-center gap-4 p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
                     <div className="bg-blue-100 p-3 rounded-full">
                       <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />

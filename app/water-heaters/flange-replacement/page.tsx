@@ -614,7 +614,7 @@ export default function FlangeReplacementPage() {
                     <div className="text-2xl">📞</div>
                     <div>
                       <div className="font-bold">מוקד חירום 24/7</div>
-                      <a href="tel:052-4516082" className="text-blue-600 hover:underline">052-4516082</a>
+                      <a href="tel:+972524516082" className="text-blue-600 hover:underline">052-4516082</a>
                     </div>
                   </div>
                   <div className="flex items-center gap-4 bg-white p-3 rounded-lg">
@@ -911,7 +911,7 @@ export default function FlangeReplacementPage() {
                 צוות המומחים שלנו זמין 24/7 לכל שירות החלפת פלאנץ'. התקשרו עכשיו לקבלת שירות מקצועי ומהיר!
               </p>
               <div className="flex flex-col space-y-4">
-                <a href="tel:052-4516082" className="inline-flex items-center gap-2 bg-white text-blue-800 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors">
+                <a href="tel:+972524516082" className="inline-flex items-center gap-2 bg-white text-blue-800 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors">
                   <span className="text-xl">📞</span>
                   052-4516082
                 </a>

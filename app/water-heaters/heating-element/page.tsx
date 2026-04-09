@@ -677,7 +677,7 @@ export default function HeatingElementPage() {
             <h2 className="text-3xl font-bold mb-4">זקוקים להחלפת גוף חימום?</h2>
             <p className="text-xl mb-6">צוות המומחים שלנו זמין 24/7 לכל קריאה</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:052-4516082" className="inline-flex items-center justify-center px-6 py-3 border-2 border-white rounded-xl text-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+              <a href="tel:+972524516082" className="inline-flex items-center justify-center px-6 py-3 border-2 border-white rounded-xl text-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
                 התקשרו עכשיו
               </a>
               <a href="#contact-form" className="inline-flex items-center justify-center px-6 py-3 bg-white text-blue-600 rounded-xl text-lg font-semibold hover:bg-blue-50 transition-colors">

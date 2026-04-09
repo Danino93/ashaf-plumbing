@@ -831,7 +831,7 @@ export default function SmartSwitchPage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <a
-                    href="tel:052-4516082"
+                    href="tel:+972524516082"
                     className="flex-1 bg-green-600 text-white py-3 px-6 rounded-xl font-bold hover:bg-green-700 transition-colors text-center"
                   >
                     התקשרו לייעוץ

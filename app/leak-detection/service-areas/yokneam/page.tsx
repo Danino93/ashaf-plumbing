@@ -695,7 +695,7 @@ export default function YokneamLeakDetectionPage() {
               </p>
             </div>
             <a
-              href="tel:052-4516082"
+              href="tel:+972524516082"
               className="bg-red-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-red-700 transition-colors flex items-center gap-2"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

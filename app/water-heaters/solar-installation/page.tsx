@@ -1102,7 +1102,7 @@ export default function SolarInstallationPage() {
           <h2 className="text-4xl font-bold text-white mb-4">צריכים התקנת דוד שמש?</h2>
           <p className="text-xl text-blue-100 mb-8">צרו קשר עכשיו וקבלו הצעת מחיר משתלמת!</p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <a href="tel:052-4516082" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors">
+            <a href="tel:+972524516082" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors">
               התקשרו עכשיו
             </a>
             <a href="#contact" className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold hover:bg-white/10 transition-colors">

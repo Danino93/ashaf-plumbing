@@ -179,7 +179,7 @@ export default function Sidebar() {
                   יש לכם נזילה דחופה? אנחנו כאן 24 שעות ביממה, 7 ימים בשבוע
                 </p>
                 <motion.a
-                  href="tel:052-4516082"
+                  href="tel:+972524516082"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="bg-gradient-to-r from-blue-500 to-blue-600 text-white w-full py-3 rounded-lg font-bold text-center block hover:from-blue-600 hover:to-blue-700 transition-all shadow-lg hover:shadow-xl border border-white/10"

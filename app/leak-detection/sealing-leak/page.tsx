@@ -500,7 +500,7 @@ export default function SealingLeakPage() {
                     className="inline-block"
                   >
                     <a
-                      href="tel:052-4516082"
+                      href="tel:+972524516082"
                       className="group relative inline-flex items-center justify-center gap-2 bg-white text-blue-600 px-6 py-3 rounded-full text-lg font-bold shadow-lg hover:shadow-xl transform transition-all duration-300 hover:-translate-y-1"
                     >
                       {/* Shine Effect */}

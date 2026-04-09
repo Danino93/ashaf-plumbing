@@ -756,7 +756,7 @@ export default function WaterPipesPage() {
                   </div>
                   <div>
                     <div className="font-medium text-sm text-blue-200">טלפון</div>
-                    <a href="tel:052-4516082" className="text-lg hover:text-blue-200 transition-colors">052-4516082</a>
+                    <a href="tel:+972524516082" className="text-lg hover:text-blue-200 transition-colors">052-4516082</a>
                   </div>
                 </div>
 

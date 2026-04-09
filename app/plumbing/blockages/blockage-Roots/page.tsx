@@ -1574,7 +1574,7 @@ export default function BlockageRootsPage() {
               צוות המומחים שלנו זמין 24/7 לכל בעיית שורשים בביוב. התקשרו עכשיו לייעוץ חינם!
             </motion.p>
             <motion.a
-              href="tel:052-4516082"
+              href="tel:+972524516082"
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}

@@ -790,7 +790,7 @@ export default function WaterHeatersPage() {
           <h2 className="text-3xl md:text-4xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-white mb-4">צריכים עזרה עם דוד השמש?</h2>
           <p className="text-xl text-blue-100 mb-8">אנחנו כאן בשבילכם 24/7. צרו קשר עכשיו לקבלת שירות מקצועי ומהיר.</p>
           <div className="flex flex-col md:flex-row gap-4 justify-center">
-            <a href="tel:052-4516082" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 transition-colors">
+            <a href="tel:+972524516082" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 transition-colors">
               התקשרו עכשיו
             </a>
             <button className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition-colors">

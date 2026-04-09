@@ -1283,7 +1283,7 @@ export default function LowWaterPressurePage() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                     <span className="font-medium text-gray-900">אשף האינסטלציה - 24/7</span>
-                    <a href="tel:052-4516082" className="text-blue-600 font-bold hover:text-blue-700">052-4516082</a>
+                    <a href="tel:+972524516082" className="text-blue-600 font-bold hover:text-blue-700">052-4516082</a>
                   </div>
                   <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                     <span className="font-medium text-gray-900">מוקד עירוני</span>
@@ -1308,7 +1308,7 @@ export default function LowWaterPressurePage() {
                   צוות החירום שלנו זמין 24/7 לכל בעיית לחץ מים. אנו מתחייבים להגיע תוך 30 דקות באזור חיפה והקריות.
                 </p>
                 <a
-                  href="tel:052-4516082"
+                  href="tel:+972524516082"
                   className="inline-flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1428,7 +1428,7 @@ export default function LowWaterPressurePage() {
                 </p>
                 <div className="mt-4 flex flex-wrap gap-4">
                   <a
-                    href="tel:052-4516082"
+                    href="tel:+972524516082"
                     className="inline-flex items-center gap-2 bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-colors"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

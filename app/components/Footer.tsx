@@ -304,7 +304,7 @@ export default function Footer() {
             {/* Social Links */}
             <div className="flex justify-center gap-4 mt-6">
               <motion.a
-                href="tel:052-4516082"
+                href="tel:+972524516082"
                 whileHover={{ scale: 1.2, rotateZ: 10 }}
                 className="w-12 h-12 bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 rounded-full flex items-center justify-center shadow-lg transform transition-all duration-300 border border-white/10"
               >
@@ -937,7 +937,7 @@ export default function Footer() {
             {/* Social Links */}
             <div className="flex justify-center gap-6 mb-6">
               <motion.a
-                href="tel:052-4516082"
+                href="tel:+972524516082"
                 whileHover={{
                   scale: 1.2,
                   backgroundColor: "rgba(59, 130, 246, 0.3)",

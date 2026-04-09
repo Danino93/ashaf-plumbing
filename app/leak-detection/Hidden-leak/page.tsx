@@ -483,7 +483,7 @@ export default function HiddenLeakDetectionPage() {
                     אל תחכו! נזילה סמויה יכולה לגרום לנזק משמעותי למבנה. צרו קשר עוד היום לבדיקה מקצועית.
                   </p>
                   <a
-                    href="tel:052-4516082"
+                    href="tel:+972524516082"
                     className="inline-flex items-center gap-2 bg-red-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-red-600 transition-colors"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -725,7 +725,7 @@ export default function HiddenLeakDetectionPage() {
                   צוות המומחים שלנו מוכן לעזור לכם באיתור וטיפול בנזילה הסמויה
                 </p>
                 <a
-                  href="tel:052-4516082"
+                  href="tel:+972524516082"
                   className="inline-flex items-center gap-2 bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1177,7 +1177,7 @@ export default function HiddenLeakDetectionPage() {
                   צרו קשר עכשיו לבדיקה מקצועית ומקיפה של מערכת האינסטלציה שלכם
                 </p>
                 <a
-                  href="tel:052-4516082"
+                  href="tel:+972524516082"
                   className="inline-flex items-center gap-2 bg-white text-red-600 px-8 py-4 rounded-xl font-bold hover:bg-red-50 transition-colors"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1396,7 +1396,7 @@ export default function HiddenLeakDetectionPage() {
                   הצוות המקצועי שלנו ישמח לסייע לכם בתהליך התביעה מול חברת הביטוח
                 </p>
                 <a
-                  href="tel:052-4516082"
+                  href="tel:+972524516082"
                   className="inline-flex items-center gap-2 bg-white text-purple-600 px-8 py-4 rounded-xl font-bold hover:bg-purple-50 transition-colors"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1710,7 +1710,7 @@ export default function HiddenLeakDetectionPage() {
                   הזמינו בדיקה מקצועית ותקבלו תכנית תחזוקה מותאמת אישית
                 </p>
                 <a
-                  href="tel:052-4516082"
+                  href="tel:+972524516082"
                   className="inline-flex items-center gap-2 bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1874,7 +1874,7 @@ export default function HiddenLeakDetectionPage() {
                     צוות המומחים שלנו זמין 24/7 לכל שאלה. אנחנו כאן כדי לעזור ולתת מענה מקצועי לכל בעיה.
                   </p>
                   <a
-                    href="tel:052-4516082"
+                    href="tel:+972524516082"
                     className="inline-flex items-center gap-2 bg-green-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-green-600 transition-colors"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

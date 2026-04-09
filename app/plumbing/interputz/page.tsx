@@ -1000,7 +1000,7 @@ export default function InterputzPage() {
             <motion.div variants={slideFromLeft}>
               <p className="text-lg mb-6">צריכים עזרה עם התקנת או החלפת אינטרפוץ? אנחנו כאן בשבילכם 24/7!</p>
               <div className="space-y-4">
-                <a href="tel:052-4516082" className="flex items-center gap-3 text-xl font-bold hover:text-blue-200 transition-colors">
+                <a href="tel:+972524516082" className="flex items-center gap-3 text-xl font-bold hover:text-blue-200 transition-colors">
                   <span>📞</span>
                   <span>052-4516082</span>
                 </a>

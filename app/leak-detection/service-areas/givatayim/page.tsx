@@ -630,7 +630,7 @@ export default function GivatayimLeakDetection() {
           <h2 className="text-3xl font-bold mb-4">זקוקים לעזרה באיתור נזילה?</h2>
           <p className="text-xl mb-8">צוות המומחים שלנו זמין 24/7 לכל קריאה</p>
           <div className="flex justify-center gap-4">
-            <a href="tel:052-4516082" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors">
+            <a href="tel:+972524516082" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors">
               התקשרו עכשיו
             </a>
             <a href="#contact" className="bg-blue-700 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-800 transition-colors">

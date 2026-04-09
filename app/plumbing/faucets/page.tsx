@@ -1425,7 +1425,7 @@ export default function FaucetsPage() {
                   </div>
                   <div>
                     <div className="font-bold">טלפון</div>
-                    <a href="tel:052-4516082" className="text-blue-200 hover:text-white">052-4516082</a>
+                    <a href="tel:+972524516082" className="text-blue-200 hover:text-white">052-4516082</a>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
