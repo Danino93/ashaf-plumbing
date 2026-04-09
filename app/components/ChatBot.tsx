@@ -12,34 +12,37 @@ const ChatBot: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
-  const { messages: aiMessages, input, handleInputChange, handleSubmit, isLoading, append } = useChat({
-    api: '/api/chat',
-    initialMessages: [
-      {
-        id: '1',
-        role: 'assistant',
-        content: 'שלום! אני דווינצ\'י, יועץ האינסטלציה שלך! צריכים עזרה דחופה או מתעניינים במחירים? 🔧\nכיצד אוכל לעזור לך היום?',
-      }
-    ]
-  });
+  const { messages: aiMessages, status, sendMessage, error } = useChat();
+  const isLoading = status === 'submitted' || status === 'streaming';
 
-  const messages: Message[] = aiMessages.map((msg, idx) => ({
-    id: msg.id as any,
-    text: msg.content,
-    isUser: msg.role === 'user',
-    timestamp: msg.createdAt || new Date(),
-    type: idx === 0 ? 'option' : 'text',
-    options: idx === 0 ? [
+  const WELCOME: Message = {
+    id: 'welcome',
+    text: 'שלום! אני דווינצ\'י, יועץ האינסטלציה שלך! צריכים עזרה דחופה או מתעניינים במחירים? 🔧\nכיצד אוכל לעזור לך היום?',
+    isUser: false,
+    timestamp: new Date(),
+    type: 'option' as any,
+    options: [
       'אני צריך שירות דחוף',
       'כמה יעלה פתיחת סתימה?',
       'מחירון איטום ודודי שמש',
-    ] : undefined,
+    ],
+    isTyping: false,
+  };
+
+  const aiMappedMessages: Message[] = aiMessages.map((msg) => ({
+    id: msg.id as any,
+    text: (msg.parts as any[])?.find((p: any) => p.type === 'text')?.text ?? '',
+    isUser: msg.role === 'user',
+    timestamp: new Date(),
+    type: 'text' as any,
     isTyping: false,
   }));
 
   const [inputText, setInputText] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [isTyping, setIsTyping] = useState(false);
+
+  const displayMessages = [WELCOME, ...aiMappedMessages];
 
   const quickResponses: { [key: string]: string } = {
     'איך מזהים נזילה?': 'סימנים נפוצים לנזילה כוללים: כתמי רטיבות, עובש, חשבון מים גבוה, וירידת לחץ מים. האם זיהית אחד מהסימנים האלה?',
@@ -265,7 +268,7 @@ const ChatBot: React.FC = () => {
   };
 
   const handleOptionClick = (option: string) => {
-    append({ role: 'user', content: option });
+    sendMessage({ text: option });
   };
 
   // OLD fallback logic
@@ -274,26 +277,10 @@ const ChatBot: React.FC = () => {
   };
 
   useEffect(() => {
-    if (messagesEndRef.current) {
-      const scrollContainer = messagesEndRef.current.parentElement;
-      if (scrollContainer) {
-        const scrollOptions = {
-          top: scrollContainer.scrollHeight,
-          behavior: 'smooth' as ScrollBehavior,
-          duration: 500
-        };
-        
-        const animation = scrollContainer.animate([
-          { scrollTop: scrollContainer.scrollTop },
-          { scrollTop: scrollContainer.scrollHeight }
-        ], {
-          duration: 500,
-          easing: 'ease-in-out',
-          fill: 'forwards'
-        });
-      }
+    if (aiMessages.length > 0) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages]);
+  }, [aiMessages]);
 
   const handleCopyMessage = (text: string) => {
     navigator.clipboard.writeText(text);
@@ -308,7 +295,7 @@ const ChatBot: React.FC = () => {
   };
 
   const messageVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 1, y: 0 },
     visible: { opacity: 1, y: 0 },
     exit: { opacity: 0, x: 100 }
   };
@@ -331,19 +318,6 @@ const ChatBot: React.FC = () => {
     }).format(date);
   };
 
-  useEffect(() => {
-    // סימון הודעות כנקראו
-    if (isOpen) {
-      const unreadMessages = messages.some(msg => msg.isUser && !msg.isRead);
-      if (unreadMessages) {
-        setMessages(prevMessages => 
-          prevMessages.map(msg => 
-            msg.isUser && !msg.isRead ? { ...msg, isRead: true } : msg
-          )
-        );
-      }
-    }
-  }, [isOpen]);
 
   // שיפור אנימציות המעבר
   const chatVariants = {
@@ -818,7 +792,7 @@ const ChatBot: React.FC = () => {
 
                 <div className="h-[400px] overflow-y-auto p-6 space-y-4 bg-gradient-to-b from-white/30 via-white/20 to-white/30 backdrop-filter backdrop-blur-xl relative">
                   <div className="absolute inset-0 bg-grid-pattern opacity-5" />
-              {messages.map((message) => (
+              {displayMessages.map((message) => (
                     <motion.div
                   key={message.id}
                       variants={messageVariants}
@@ -1045,6 +1019,10 @@ const ChatBot: React.FC = () => {
                       )}
                     </motion.div>
               ))}
+              {error && (
+                <div className="text-center text-xs text-red-400 py-2">שגיאה: {error.message}</div>
+              )}
+              <div ref={messagesEndRef} />
             </div>
 
                 <div className="p-6 border-t border-gray-200/30 bg-gradient-to-b from-white/95 via-white/90 to-gray-50/95 backdrop-blur-lg">
@@ -1057,12 +1035,14 @@ const ChatBot: React.FC = () => {
                     />
                 <input
                   type="text"
-                  value={input}
-                  onChange={handleInputChange}
+                  value={inputText}
+                  onChange={(e) => setInputText(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault();
-                      handleSubmit(e as any);
+                      if (!inputText.trim() || isLoading) return;
+                      sendMessage({ text: inputText });
+                      setInputText('');
                     }
                   }}
                   placeholder="הקלד הודעה..."
@@ -1071,7 +1051,12 @@ const ChatBot: React.FC = () => {
                   disabled={isLoading}
                 />
                     <motion.button
-                  onClick={(e) => handleSubmit(e as any)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (!inputText.trim() || isLoading) return;
+                    sendMessage({ text: inputText });
+                    setInputText('');
+                  }}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       className="relative bg-gradient-to-br from-blue-500/90 via-blue-600/90 to-blue-700/90 backdrop-blur-lg text-white p-4 rounded-2xl hover:shadow-lg transition-all shadow-md hover:from-blue-600/90 hover:to-blue-700/90 flex items-center justify-center overflow-hidden group"

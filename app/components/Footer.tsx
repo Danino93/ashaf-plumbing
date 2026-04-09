@@ -983,7 +983,7 @@ export default function Footer() {
               whileHover={{ color: "#60A5FA" }}
               transition={{ duration: 0.3 }}
             >
-              © 2024 אשף האינסטלציה. כל הזכויות שמורות.
+              © 2026 אשף האינסטלציה. כל הזכויות שמורות.
             </motion.p>
           </motion.div>
         </div>

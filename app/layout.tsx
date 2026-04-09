@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Heebo } from 'next/font/google'
 import { SpeedInsights } from '@vercel/speed-insights/next'
+import Script from 'next/script'
 import './globals.css'
 import RootTemplate from './template'
 import { GoogleTagManagerScript, GoogleTagManagerNoScript } from './components/GoogleTagManager'
@@ -146,7 +147,28 @@ export default function RootLayout({
         <SpeedInsights />
         
         {/* מערכת הגנה מפני קליקים מזויפים */}
-        <script src="/js/fraud-detection.js" defer></script>
+        <Script src="/js/fraud-detection.js" strategy="afterInteractive" />
+        
+        {/* סקריפט ניקוי אוטומטי למחיקת כתוביות שנזרקות מ-GTM */}
+        <Script id="clean-gtm-rogue-text" strategy="afterInteractive">
+          {`
+            (function() {
+              const cleanRogueText = () => {
+                const iter = document.createNodeIterator(document.body, NodeFilter.SHOW_TEXT);
+                let node;
+                while (node = iter.nextNode()) {
+                  if (node.nodeValue && node.nodeValue.includes('Fraud Detection Script')) {
+                    node.nodeValue = '';
+                  }
+                }
+              };
+              // מריץ פעמיים לוודא שזה נמחק גם אם נטען באיחור ע"י GTM
+              setTimeout(cleanRogueText, 500);
+              setTimeout(cleanRogueText, 2500);
+              setTimeout(cleanRogueText, 5000);
+            })();
+          `}
+        </Script>
       </body>
     </html>
   )

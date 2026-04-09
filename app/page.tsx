@@ -622,10 +622,10 @@ export default function HomePage() {
                 />
                 <div className="relative aspect-video rounded-xl overflow-hidden">
                 <Image
-                  src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e"
+                  src="/images/leak-detection/thermal-wall.png"
                   alt="אחריות ושירות"
-                  layout="fill"
-                  objectFit="cover"
+                  fill
+                  style={{ objectFit: 'cover' }}
                     className="rounded-xl transform group-hover:scale-105 transition-transform duration-300"
                 />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent" />
@@ -1352,7 +1352,7 @@ export default function HomePage() {
           {/* Reviews Stats */}
           <div className="flex justify-between items-center max-w-xl mx-auto mb-12 bg-blue-900/30 rounded-xl p-6">
             <div className="text-center">
-              <div className="text-4xl font-bold text-blue-100">573</div>
+              <div className="text-4xl font-bold text-blue-100">736</div>
               <div className="text-blue-200/80 text-sm">המלצות באתר המקצוענים</div>
               </div>
             <div className="text-center">
