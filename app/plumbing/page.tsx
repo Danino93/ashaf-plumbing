@@ -52,6 +52,9 @@ export const metadata = {
     'אינסטלטור בחיפה',
     'אינסטלטור בקריות'
   ],
+  alternates: {
+    canonical: 'https://ashaf-d.com/plumbing',
+  },
   openGraph: {
     title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה',
     description: serviceInfo.shortDescription,
@@ -60,6 +63,11 @@ export const metadata = {
     locale: 'he_IL',
     siteName: 'אשף האינסטלציה',
     images: serviceInfo.images
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה',
+    description: serviceInfo.shortDescription,
   },
   schema: createServiceSchema(serviceInfo)
 } satisfies PageMetadata;

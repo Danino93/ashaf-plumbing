@@ -28,6 +28,21 @@ export const metadata: Metadata = {
     description: 'שירותי אינסטלציה מקצועיים בכל אזור חיפה והצפון. זמינות 24/7 לקריאות חירום.',
     type: 'website',
     locale: 'he_IL',
+    url: 'https://ashaf-d.com',
+    siteName: 'אשף האינסטלציה',
+    images: [
+      {
+        url: 'https://ashaf-d.com/images/logo.png',
+        width: 200,
+        height: 60,
+        alt: 'אשף האינסטלציה - שירותי אינסטלציה ואיתור נזילות',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'אשף האינסטלציה - שירותי אינסטלציה מקצועיים',
+    description: 'שירותי אינסטלציה ואיתור נזילות מקצועיים 24/7 בחיפה והצפון.',
   },
   robots: 'index, follow',
 }
@@ -62,7 +77,7 @@ export default function RootLayout({
                     "caption": "אשף האינסטלציה"
                   },
                   "image": { "@id": "https://ashaf-d.com/#logo" },
-                  "telephone": "052-4516082",
+                  "telephone": "+972-52-4516082",
                   "email": "contact@ashaf-d.com",
                   "address": {
                     "@type": "PostalAddress",
@@ -77,8 +92,8 @@ export default function RootLayout({
                   },
                   "areaServed": {
                     "@type": "GeoCircle",
-                    "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 32.0, "longitude": 34.9 },
-                    "geoRadius": "150000"
+                    "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 32.7940, "longitude": 34.9896 },
+                    "geoRadius": "100000"
                   },
                   "sameAs": [
                     "https://www.facebook.com/ashaf.danino",

@@ -10,10 +10,22 @@ export const metadata: Metadata = {
   title: 'איתור נזילות מים מקצועי | בדיקת נזילות מים | אשף האינסטלציה',
   description: 'שירות איתור נזילות מים מקצועי עם ציוד מתקדם: מצלמה טרמית, סיב אופטי וגלאי נזילות. מומחים באיתור נזילות בקירות, רצפה וצנרת. שירות 24/7 בפריסה ארצית.',
   keywords: 'איתור נזילות מים, בדיקת נזילות, גילוי נזילות, נזילות מים בקירות, איתור נזילות בצנרת, מצלמה טרמית לאיתור נזילות',
+  alternates: {
+    canonical: 'https://ashaf-d.com/leak-detection',
+  },
   openGraph: {
     title: 'איתור נזילות מים מקצועי | מומחים בגילוי נזילות',
     description: 'שירות איתור נזילות מים מקצועי עם ציוד מתקדם. מומחים באיתור נזילות בקירות, רצפה וצנרת. שירות 24/7.',
-    images: ['/images/leak-detection-hero.jpg'],
+    url: 'https://ashaf-d.com/leak-detection',
+    type: 'website',
+    locale: 'he_IL',
+    siteName: 'אשף האינסטלציה',
+    images: [{ url: '/images/leak-detection-hero.jpg', width: 1920, height: 1080, alt: 'איתור נזילות מים מקצועי' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'איתור נזילות מים מקצועי | אשף האינסטלציה',
+    description: 'מומחים באיתור נזילות עם מצלמה טרמית וסיב אופטי. שירות 24/7.',
   },
 };
 
