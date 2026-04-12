@@ -62,7 +62,7 @@ export default function RaananaLeakDetection() {
   const heroData = {
     title: 'איתור נזילות ברעננה',
     subtitle: 'שירות מקצועי 24/7',
-    description: 'צוות מומחים עם ציוד מתקדם לאיתור נזילות מים בקירות, רצפה וצנרת. זמינות מיידית, מחירים הוגנים ושירות מהיר.',
+    description: 'רעננה — עיר איכות חיים עם בתים פרטיים ושכונות יוקרה. גינות גדולות ומערכות השקייה יוצרות נזילות תת-קרקעיות. מאתרים בדיוק ללא הרס. לא מאתרים — לא משלמים.',
     mainImage: {
       src: '/images/leak-detection-raanana.jpg',
       alt: 'איתור נזילות ברעננה - אשף האינסטלציה',
@@ -112,7 +112,7 @@ export default function RaananaLeakDetection() {
   const mainTitleData = {
     title: 'איתור נזילות ברעננה',
     subtitle: 'שירות מקצועי לאיתור נזילה בכל שכונות רעננה',
-    description: 'צוות מומחים עם ציוד מתקדם לאיתור נזילות מים בקירות, רצפה וצנרת. זמינות מיידית, מחירים הוגנים ושירות מהיר.',
+    description: 'רעננה — עיר איכות חיים עם בתים פרטיים ושכונות יוקרה. גינות גדולות ומערכות השקייה יוצרות נזילות תת-קרקעיות. מאתרים בדיוק ללא הרס. לא מאתרים — לא משלמים.',
     mainImage: {
       src: '/images/leak-detection-raanana.jpg',
       alt: 'איתור נזילות ברעננה - אשף האינסטלציה',
@@ -386,11 +386,11 @@ export default function RaananaLeakDetection() {
       </section>
 
       {/* סקשן: שאלות נפוצות */}
-      <section 
-        <MidPageCTA
-          title="חשדו בנזילה ברעננה?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
-        />
+      <MidPageCTA
+      title="חשדו בנזילה ברעננה?‬"
+      subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+      />
+      <section
 id="faq" className="mb-16">
         <div className="bg-white rounded-2xl p-8 shadow-lg">
           <h2 className="text-3xl font-bold mb-8 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">

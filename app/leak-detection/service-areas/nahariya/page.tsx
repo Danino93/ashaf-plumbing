@@ -93,8 +93,8 @@ export default function LeakDetectionNahariyaPage() {
 
   // SEO Data
   const seoData = {
-    title: 'איתור נזילות בנהריה | שירות מקצועי 24/7 | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות בנהריה והסביבה ✓ מומחים באיתור נזילות בקירות ומתחת לריצוף ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
+    title: 'איתור נזילות בנהריה | לא מאתרים לא משלמים | 24/7',
+    description: 'כתמי רטיבות בנהריה? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בנהריה',
       'איתור נזילה בנהריה',
@@ -106,8 +106,8 @@ export default function LeakDetectionNahariyaPage() {
       'מצלמה תרמית נהריה'
     ],
     openGraph: {
-      title: 'איתור נזילות בנהריה | שירות מקצועי 24/7',
-      description: 'שירות מקצועי לאיתור נזילות בנהריה. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה 24/7.',
+      title: 'איתור נזילות בנהריה | לא מאתרים לא משלמים | 24/7',
+      description: 'כתמי רטיבות בנהריה? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/nahariya',
       images: [
         {
@@ -125,7 +125,7 @@ export default function LeakDetectionNahariyaPage() {
   const mainTitleData = {
     title: 'איתור נזילות מקצועי בנהריה',
     subtitle: 'המומחים לאיתור נזילה בנהריה',
-    description: 'שירות מקצועי לאיתור נזילות בנהריה עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
+    description: 'הקרבה לים בנהריה גורמת לשחיקת צנרת מהירה ולנזילות סמויות. מאתרים בכל שכונות נהריה: מרכז, גבעת זיו, נאות רבין. ציוד תרמי מתקדם, ללא הרס, ערבות: לא מאתרים — לא משלמים.'
   };
 
   // Hero Section Data
@@ -702,16 +702,16 @@ export default function LeakDetectionNahariyaPage() {
         </motion.section>
 
         {/* שאלות נפוצות */}
+        <MidPageCTA
+          title="חשדו בנזילה בנהריה?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
         <motion.section
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerChildren}
           
-        <MidPageCTA
-          title="חשדו בנזילה בנהריה?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
-        />
 id="faq"
           className="bg-white rounded-2xl p-8 shadow-lg my-8"
         >

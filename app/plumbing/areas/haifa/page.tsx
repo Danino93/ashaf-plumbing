@@ -50,8 +50,8 @@ export default function HaifaPlumberPage() {
 
   // SEO Data
   const seoData = {
-    title: "אינסטלטור בחיפה | שירות 24/7 | אשף האינסטלציה",
-    description: "אינסטלטור מקצועי בחיפה - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, איתור נזילות, תיקוני צנרת ושירותי ביוב. צריכים אינסטלטור בחיפה? התקשרו עכשיו!",
+    title: "אינסטלטור בחיפה | הגעה ב-30 דקות | מחיר מוסכם מראש",
+    description: "סתימה? נזילה? ברז שבור בחיפה? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
     keywords: [
       "אינסטלטור בחיפה",
       "שירותי אינסטלציה בחיפה",
@@ -61,8 +61,8 @@ export default function HaifaPlumberPage() {
       "ביובית בחיפה"
     ],
     openGraph: {
-      title: "אינסטלטור מקצועי בחיפה - שירות 24/7 | אשף האינסטלציה",
-      description: "צריכים אינסטלטור אמין בחיפה? אשף האינסטלציה מספק שירות מקצועי 24/7 עם הגעה מהירה והתחייבות למחיר הוגן. התקשרו עכשיו!",
+      title: "אינסטלטור בחיפה | הגעה ב-30 דקות | מחיר מוסכם מראש",
+      description: "סתימה? נזילה? ברז שבור בחיפה? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
       url: "https://ashaf-d.com/plumbing/areas/haifa",
       type: "website",
       locale: "he_IL",
@@ -82,7 +82,7 @@ export default function HaifaPlumberPage() {
   const heroData = {
     title: "אינסטלטור מקצועי בחיפה",
     subtitle: "שירות מקצועי 24/7 עם הגעה תוך 30 דקות",
-    description: "צוות האינסטלטורים המקצועי שלנו בחיפה מספק שירותי אינסטלציה מקצועיים עם מחירים הוגנים וזמינות מלאה. אינסטלטור בחיפה מקצועי ואמין זמין עבורכם 24/7 לכל בעיית אינסטלציה!",
+    description: "מפתיחת סתימות בהדר הכרמל ועד תיקון צנרת ישנה בנווה שאנן — אינסטלטור מקצועי עם 15+ שנות ניסיון משרת את כל שכונות חיפה: קריית חיים, כרמל מזרחי, בת גלים ונווה דוד. מחיר מוסכם מראש, אחריות מלאה, הגעה תוך 30 דקות.",
     mainImage: {
       src: "/images/plumber-haifa-hero.jpg",
       alt: "אינסטלטור מקצועי בחיפה בעבודה"
@@ -853,13 +853,12 @@ export default function HaifaPlumberPage() {
         </motion.section>
 
         {/* יתרונות */}
-        <section className="py-16 bg-white" 
-        <MidPageCTA
-          title='צריכים אינסטלטור בחיפה?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="benefits">
+      <MidPageCTA
+        title='צריכים אינסטלטור בחיפה?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section className="py-16 bg-white" id="benefits">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4">למה לבחור באשף האינסטלציה - האינסטלטור המוביל בחיפה?</h2>
@@ -998,6 +997,27 @@ id="benefits">
     );
   };
 
+  const reviews = [
+      {
+        "name": "רמי ב.",
+        "location": "הדר הכרמל, חיפה",
+        "rating": 5,
+        "text": "שירות מדהים! הגיעו תוך 20 דקות לתיקון נזילה תחת הכיור. מקצועיים ולא השאירו אחריהם בלגן."
+      },
+      {
+        "name": "יעל כ.",
+        "location": "נווה שאנן, חיפה",
+        "rating": 5,
+        "text": "פתחו סתימה קשה שכלים אחרים לא הצליחו. הסבירו מה עשו ונתנו מחיר לפני כן. ממליצה בחום!"
+      },
+      {
+        "name": "משה ד.",
+        "location": "רמת שאול, חיפה",
+        "rating": 5,
+        "text": "החלפת מכשיר דיוד במים – טכנאי מנוסה, עבד מהר ובצורה נקייה. שירות 24/7 ממש מציל חיים."
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -1005,6 +1025,7 @@ id="benefits">
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       <CustomContent />
     </PlumberLayout>

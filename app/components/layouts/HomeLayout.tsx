@@ -5,7 +5,6 @@ import { motion, useAnimation, useScroll, useTransform, useSpring, useMotionValu
 import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
 import Footer from '../Footer';
-import Header from '../Header';
 import ProfessionalDictionary from '../milon';
 
 interface HomeLayoutProps {
@@ -13,15 +12,10 @@ interface HomeLayoutProps {
 }
 
 export default function HomeLayout({ children }: HomeLayoutProps) {
-  const [isMounted, setIsMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const [cursorVariant, setCursorVariant] = useState("default");
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   // Parallax and scroll effects
   const { scrollYProgress } = useScroll({
@@ -64,10 +58,6 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
     };
   };
 
-  if (!isMounted) {
-    return null;
-  }
-
   return (
     <div ref={containerRef} className="relative min-h-screen overflow-hidden bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900">
       {/* Floating Particles */}
@@ -76,20 +66,20 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
           key={`particle-${index}`}
           className="absolute w-1 h-1 rounded-full bg-blue-400/30"
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
+            left: `${((index * 41) % 100)}%`,
+            top: `${((index * 67) % 100)}%`,
           }}
           animate={{
             y: [0, -30, 0],
-            x: [0, Math.random() * 20 - 10, 0],
+            x: [0, ((index % 5) - 2) * 4, 0],
             scale: [1, 1.5, 1],
             opacity: [0.3, 0.6, 0.3],
           }}
           transition={{
-            duration: 3 + Math.random() * 2,
+            duration: 3 + (index % 4),
             repeat: Infinity,
             ease: "easeInOut",
-            delay: Math.random() * 2,
+            delay: index * 0.07,
           }}
         />
       ))}

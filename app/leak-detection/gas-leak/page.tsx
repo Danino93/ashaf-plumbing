@@ -4,6 +4,7 @@ import React from 'react';
 import LeakDetectionPageTemplate from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function GasLeakDetectionPage() {
   const serviceInfo: ServiceInfo = {
@@ -711,6 +712,12 @@ export default function GasLeakDetectionPage() {
             </div>
           </div>
         </article>
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="זקוקים לאיתור נזילה מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+
         {/* FAQ Section */}
         <article id="faq" className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden scroll-mt-32 mb-8">
           <div className="container mx-auto px-4 py-12">

@@ -78,8 +78,8 @@ const cityInfo: CityInfo = {
 
 export default function HolonLeakDetectionPage() {
   const seoData = {
-    title: 'איתור נזילות בחולון | מומחים לאיתור נזילות מים 24/7',
-    description: 'שירות מקצועי לאיתור נזילות בחולון והסביבה 📱 זמינים 24/7 ⭐ מצלמה תרמית מתקדמת ⭐ מכשור מתקדם לגילוי נזילות ⭐ מחירים הוגנים ⭐ הגעה תוך 30 דקות',
+    title: 'איתור נזילות בחולון | מצלמה תרמית | שירות 24/7',
+    description: 'כתמי רטיבות בחולון? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בחולון',
       'איתור נזילות מים בחולון',
@@ -90,8 +90,8 @@ export default function HolonLeakDetectionPage() {
       'מאתר נזילות בחולון'
     ],
     openGraph: {
-      title: 'איתור נזילות בחולון | שירות מקצועי 24/7',
-      description: 'שירות מקצועי לאיתור נזילות בחולון. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות מים. הגעה מהירה ומחירים הוגנים.',
+      title: 'איתור נזילות בחולון | מצלמה תרמית | שירות 24/7',
+      description: 'כתמי רטיבות בחולון? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/holon',
       images: [
         {
@@ -109,7 +109,7 @@ export default function HolonLeakDetectionPage() {
   const mainTitleData = {
     title: 'איתור נזילות מקצועי בחולון',
     subtitle: 'המומחים לאיתור נזילה בחולון',
-    description: 'שירות מקצועי לאיתור נזילות בחולון עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
+    description: 'בניינים ישנים וחדשים בחולון — תשתיות עירוניות ובנייה רוויה. נזילות בצנרת משותפת ופרטית. מאתרים בדיוק מלא ללא הרס בכל שכונות חולון. לא מאתרים — לא משלמים.'
   };
 
   const heroData = {
@@ -596,12 +596,12 @@ export default function HolonLeakDetectionPage() {
         </motion.div>
 
         {/* FAQ Section */}
-        <motion.div 
-          
         <MidPageCTA
           title="חשדו בנזילה בחולון?‬"
           subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
+        <motion.div 
+          
 id="faq"
           className="bg-white rounded-xl shadow-lg p-8 mb-8"
           variants={staggerChildren}

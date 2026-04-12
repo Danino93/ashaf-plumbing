@@ -4,6 +4,7 @@ import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function WaterPipeLeakDetectionPage() {
   // SEO Data
@@ -964,6 +965,12 @@ export default function WaterPipeLeakDetectionPage() {
         </section>
 
         {/* Section 8: FAQ */}
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="זקוקים לאיתור נזילה מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+
         <section id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">

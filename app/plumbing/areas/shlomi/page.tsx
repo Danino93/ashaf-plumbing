@@ -47,8 +47,8 @@ export default function ShlomiPlumberPage() {
 
   // SEO Data
   const seoData = {
-    title: "אינסטלטור בשלומי | שירות 24/7 | מחירים הוגנים | ⭐ אשף האינסטלציה",
-    description: "אינסטלטור מקצועי בשלומי - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, איתור נזילות, תיקוני צנרת ושירותי ביוב. התקשרו עכשיו ☎️",
+    title: "אינסטלטור בשלומי | שירות 24/7 | מחיר הוגן ושקוף",
+    description: "בעיית אינסטלציה בשלומי? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
     keywords: [
       "אינסטלטור בשלומי",
       "שירותי אינסטלציה בשלומי",
@@ -58,8 +58,8 @@ export default function ShlomiPlumberPage() {
       "ביובית בשלומי"
     ],
     openGraph: {
-      title: "אינסטלטור בשלומי - שירות מקצועי 24/7 | אשף האינסטלציה",
-      description: "שירותי אינסטלציה מקצועיים בשלומי והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו לייעוץ חינם!",
+      title: "אינסטלטור בשלומי | שירות 24/7 | מחיר הוגן ושקוף",
+      description: "בעיית אינסטלציה בשלומי? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
       image: "/images/plumber-shlomi-og.jpg",
       url: "https://ashaf-d.com/plumbing/areas/shlomi"
     },
@@ -71,7 +71,7 @@ export default function ShlomiPlumberPage() {
   const heroData = {
     title: "אינסטלטור מקצועי בשלומי",
     subtitle: "שירות 24/7 | הגעה תוך 30 דקות",
-    description: "צוות המומחים שלנו מספק שירותי אינסטלציה מקצועיים בשלומי והסביבה. זמינים 24/7 לכל קריאה, עם מחירים הוגנים ושירות אמין.",
+    description: "שירות אינסטלציה מקצועי בשלומי ובגליל המערבי — מרכז שלומי, שכונות המזרח. הגשמים הכבדים בצפון גורמים לנזילות ולהצפות — אינסטלטור מנוסה עם פתרונות מותאמים. הגעה מהירה.",
     mainImage: {
       src: "/images/plumber-shlomi-hero.jpg",
       alt: "אינסטלטור מקצועי בשלומי בעבודה"
@@ -176,6 +176,27 @@ export default function ShlomiPlumberPage() {
     description: "אנו מספקים שירותי אינסטלציה מקיפים בשלומי והסביבה, כולל פתיחת סתימות, איתור נזילות, תיקוני צנרת ושירותי ביוב. הצוות המקצועי שלנו זמין 24/7 לכל קריאה."
   };
 
+  const reviews = [
+      {
+        "name": "שרית א.",
+        "location": "מרכז שלומי",
+        "rating": 5,
+        "text": "שירות מצוין גם לישובים קטנים! הגיעו לתיקון נזילה תוך שעה. מקצועיים ומחיר הוגן."
+      },
+      {
+        "name": "בנימין כ.",
+        "location": "שכונת הצבר, שלומי",
+        "rating": 5,
+        "text": "פתחו סתימה קשה עם ציוד מיוחד. הסבירו מה עשו ונתנו אחריות. שירות 10/10!"
+      },
+      {
+        "name": "רות ב.",
+        "location": "שלומי",
+        "rating": 5,
+        "text": "תיקון צנרת ישנה בבית. עבדו עם תכנון מוקדם, בצורה נקייה ומסודרת. ממליצה!"
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -183,6 +204,7 @@ export default function ShlomiPlumberPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       {/* תוכן עשיר לקידום SEO */}
       <div className="space-y-12">
@@ -340,13 +362,12 @@ export default function ShlomiPlumberPage() {
         </section>
 
         {/* סקשן 5: שאלות נפוצות */}
-        <section 
-        <MidPageCTA
-          title='צריכים אינסטלטור בshlomi?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="faq" className="bg-white rounded-2xl p-6 md:p-8 shadow-lg">
+      <MidPageCTA
+        title='צריכים אינסטלטור בשלומי?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section id="faq" className="bg-white rounded-2xl p-6 md:p-8 shadow-lg">
           <h2 className="text-2xl md:text-3xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6">שאלות נפוצות - אינסטלטור בשלומי</h2>
           <div className="space-y-4">
             {[

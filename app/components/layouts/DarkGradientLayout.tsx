@@ -1,6 +1,6 @@
 "use client"
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ReactNode, useRef } from "react";
 import Header from "../Header";
@@ -26,9 +26,20 @@ export default function DarkGradientLayout({
 }: DarkGradientLayoutProps) {
   const heroRef = useRef(null);
   const { scrollY } = useScroll();
-  
+
   const heroOpacity = useTransform(scrollY, [0, 300], [1, 0]);
   const heroScale = useTransform(scrollY, [0, 300], [1, 0.8]);
+
+  // Pre-generate random values once to avoid SSR/client hydration mismatch
+  const particles = useMemo(() =>
+    Array.from({ length: 30 }).map(() => ({
+      left: Math.random() * 100,
+      top: Math.random() * 100,
+      xMove: Math.random() * 20 - 10,
+      duration: 3 + Math.random() * 2,
+      delay: Math.random() * 2,
+    })),
+  []);
 
   return (
     <ErrorBoundary>
@@ -46,25 +57,25 @@ export default function DarkGradientLayout({
             className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20"
           >
             {/* Floating Particles */}
-            {Array.from({ length: 30 }).map((_, index) => (
+            {particles.map((p, index) => (
               <motion.div
                 key={`particle-${index}`}
                 className="absolute w-1 h-1 rounded-full bg-blue-400/30"
                 style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
+                  left: `${p.left}%`,
+                  top: `${p.top}%`,
                 }}
                 animate={{
                   y: [0, -30, 0],
-                  x: [0, Math.random() * 20 - 10, 0],
+                  x: [0, p.xMove, 0],
                   scale: [1, 1.5, 1],
                   opacity: [0.3, 0.6, 0.3],
                 }}
                 transition={{
-                  duration: 3 + Math.random() * 2,
+                  duration: p.duration,
                   repeat: Infinity,
                   ease: "easeInOut",
-                  delay: Math.random() * 2,
+                  delay: p.delay,
                 }}
               />
             ))}

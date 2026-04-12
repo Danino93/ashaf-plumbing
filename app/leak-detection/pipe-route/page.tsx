@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function PipeRoutePage() {
   // SEO Data
@@ -319,6 +320,12 @@ export default function PipeRoutePage() {
           ))}
         </div>
       </article>
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="זקוקים לאיתור נזילה מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+
 
       {/* FAQ Section */}
       <article id="faq" className="bg-white rounded-2xl shadow-lg p-8">

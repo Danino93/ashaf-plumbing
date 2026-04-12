@@ -197,10 +197,23 @@ const NEARBY_CITIES_MAP: Record<string, { name: string; slug: string }[]> = {
     { name: 'חיפה', slug: 'haifa' },
     { name: 'קריות', slug: 'krayot' },
     { name: 'טבעון', slug: 'tivon' },
+    { name: 'טירת הכרמל', slug: 'tirat-carmel' },
   ],
   'tirat-carmel': [
     { name: 'חיפה', slug: 'haifa' },
     { name: 'קריות', slug: 'krayot' },
+    { name: 'עתלית', slug: 'atlit' },
+  ],
+  atlit: [
+    { name: 'טירת הכרמל', slug: 'tirat-carmel' },
+    { name: 'חיפה', slug: 'haifa' },
+    { name: 'קיסריה', slug: 'caesarea' },
+  ],
+  'petah-tikva': [
+    { name: 'הוד השרון', slug: 'hod-hasharon' },
+    { name: 'בני ברק', slug: 'bnei-brak' },
+    { name: 'רמת גן', slug: 'ramat-gan' },
+    { name: 'תל אביב', slug: 'tel-aviv' },
   ],
 };
 
@@ -236,6 +249,10 @@ const ALL_LEAK_DETECTION_CITIES = [
   { name: 'בני ברק', slug: 'bnei-brak' },
   { name: 'חולון', slug: 'holon' },
   { name: 'בת ים', slug: 'bat-yam' },
+  { name: 'נשר', slug: 'nesher' },
+  { name: 'טירת הכרמל', slug: 'tirat-carmel' },
+  { name: 'עתלית', slug: 'atlit' },
+  { name: 'פתח תקווה', slug: 'petah-tikva' },
 ];
 
 // רכיב ערים לתתי-שירות — מקשר מעמוד שירות ספציפי לכל 30 ערי השירות
@@ -1319,6 +1336,112 @@ export default function LeakDetectionLayout({
             </div>
           </div>
         </section>
+
+        {/* Guarantee Banner */}
+        <section className="py-10 bg-gradient-to-r from-blue-900 to-blue-700" dir="rtl">
+          <div className="container mx-auto px-4">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto">
+              <div className="flex items-center gap-4">
+                <span className="text-5xl">🔍</span>
+                <div>
+                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-1">לא מאתרים — לא משלמים</h3>
+                  <p className="text-blue-200 text-lg">ערבות מלאה: אם לא איתרנו את הנזילה, לא תשלמו דבר</p>
+                </div>
+              </div>
+              <a
+                href="tel:0524516082"
+                className="flex-shrink-0 bg-white text-blue-900 font-bold text-lg px-8 py-4 rounded-2xl shadow-lg hover:bg-blue-50 transition-colors"
+              >
+                📞 052-4516082
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section id="faq" className="py-16 bg-white" dir="rtl">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <div className="text-center mb-10">
+              <span className="inline-block bg-blue-100 text-blue-800 px-4 py-1 rounded-full text-sm font-semibold mb-3">שאלות נפוצות</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+                שאלות נפוצות על איתור נזילות{cityNameHebrew ? ` ב${cityNameHebrew}` : ''}
+              </h2>
+              <p className="text-gray-500 text-lg">כל מה שרצית לדעת לפני שמזמינים שירות</p>
+            </div>
+            <div className="space-y-4">
+              {[
+                {
+                  q: `כמה עולה איתור נזילות${cityNameHebrew ? ` ב${cityNameHebrew}` : ''}?`,
+                  a: `עלות איתור נזילות${cityNameHebrew ? ` ב${cityNameHebrew}` : ''} נעה בדרך כלל בין 400 ל-900 ש"ח, תלוי בסוג הבדיקה ובמורכבות הנזילה. הצעת מחיר ניתנת לפני תחילת העבודה ללא הפתעות.`,
+                },
+                {
+                  q: 'האם צריך לשבור קיר כדי לאתר נזילה?',
+                  a: 'לא. עם מצלמה תרמית וגלאי אקוסטי מתקדם מאתרים את מיקום הנזילה המדויק ללא הרס. רק לאחר האיתור מחליטים על שיטת התיקון המינימלית.',
+                },
+                {
+                  q: `כמה זמן לוקח לאתר נזילה${cityNameHebrew ? ` ב${cityNameHebrew}` : ''}?`,
+                  a: `ברוב המקרים, איתור נזילה לוקח 30–60 דקות עם ציוד מתקדם. נזילות מורכבות בצנרת ישנה עשויות להימשך עד שעה וחצי.`,
+                },
+                {
+                  q: 'האם ביטוח הבית מכסה נזילה?',
+                  a: 'רוב פוליסות ביטוח הבית מכסות נזק מים בגין נזילה פתאומית. חשוב לדווח לביטוח תוך 72 שעות ולשמור תיעוד. אנו מספקים דוח מקצועי לביטוח.',
+                },
+                {
+                  q: `האם אתם זמינים 24/7${cityNameHebrew ? ` ב${cityNameHebrew}` : ''}?`,
+                  a: `כן, אנו זמינים 24 שעות ביממה, 7 ימים בשבוע${cityNameHebrew ? ` ב${cityNameHebrew}` : ''} וסביבתה, כולל שישי, שבת וחגים. הגעה תוך 30–45 דקות מהשיחה.`,
+                },
+                {
+                  q: 'מה ההבדל בין מאתר נזילות לאינסטלטור?',
+                  a: 'מאתר נזילות הוא מומחה עם ציוד תרמי ואקוסטי לאיתור נזילות סמויות ללא הרס. אינסטלטור מטפל בתיקון הצנרת לאחר האיתור. לעיתים אחד מבצע את שניהם.',
+                },
+              ].map((item, i) => (
+                <details key={i} className="group bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
+                  <summary className="flex justify-between items-center p-5 cursor-pointer font-semibold text-gray-800 text-lg list-none hover:bg-blue-50 transition-colors">
+                    <span>{item.q}</span>
+                    <span className="text-blue-500 text-2xl font-light group-open:rotate-45 transition-transform duration-200">+</span>
+                  </summary>
+                  <div className="px-5 pb-5 pt-1 text-gray-600 leading-relaxed border-t border-gray-200">
+                    {item.a}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Customer Reviews Section */}
+        {reviews && reviews.length > 0 && (
+          <section className="py-14 bg-gradient-to-br from-blue-50 to-white" dir="rtl">
+            <div className="container mx-auto px-4">
+              <h2 className="text-3xl font-bold text-center mb-3 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">
+                לקוחות מרוצים מספרים
+              </h2>
+              <p className="text-center text-gray-500 mb-10">ביקורות אמיתיות מלקוחות שקיבלו שירות</p>
+              <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                {reviews.map((review, i) => (
+                  <div key={i} className="bg-white rounded-2xl shadow-md p-6 flex flex-col gap-3 border border-blue-50">
+                    {/* Stars */}
+                    <div className="flex gap-0.5 text-yellow-400 text-xl">
+                      {'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}
+                    </div>
+                    {/* Quote */}
+                    <p className="text-gray-700 leading-relaxed flex-1">"{review.text}"</p>
+                    {/* Author */}
+                    <div className="flex items-center gap-3 pt-2 border-t border-gray-100">
+                      <div className="w-9 h-9 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm shrink-0">
+                        {review.name.charAt(0)}
+                      </div>
+                      <div>
+                        <div className="font-semibold text-gray-800 text-sm">{review.name}</div>
+                        <div className="text-gray-400 text-xs">{review.location}</div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Success Stories Section */}
         <LeakDetectionGallery />

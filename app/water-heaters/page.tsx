@@ -4,6 +4,7 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import FAQSchema from '@/app/components/FAQSchema';
+import MidPageCTA from '@/app/components/MidPageCTA';
 import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 
 export default function WaterHeatersPage() {
@@ -666,6 +667,13 @@ export default function WaterHeatersPage() {
             ))}
           </div>
         </section>
+
+        {/* CTA before FAQ */}
+        <MidPageCTA
+          title="צריכים התקנה או תיקון דוד? אנחנו כאן!"
+          subtitle="מגיעים אליכם תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה"
+          variant="dark"
+        />
 
         {/* סקשן 5: שאלות נפוצות */}
         <section id="faq" className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 md:p-8 shadow-lg">

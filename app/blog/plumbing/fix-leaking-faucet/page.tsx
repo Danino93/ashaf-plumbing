@@ -74,6 +74,35 @@ export default async function ArticlePage() {
   }
 
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": frontmatter.title,
+            "description": frontmatter.description,
+            "datePublished": frontmatter.date,
+            "dateModified": frontmatter.date,
+            "author": {
+              "@type": "Person",
+              "name": frontmatter.author || "אשף האינסטלציה",
+              "url": "https://ashaf-d.com"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "אשף האינסטלציה",
+              "url": "https://ashaf-d.com"
+            },
+            "url": "https://ashaf-d.com/blog/plumbing/fix-leaking-faucet",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://ashaf-d.com/blog/plumbing/fix-leaking-faucet"
+            }
+          })
+        }}
+      />
     <DarkGradientLayout
       title={frontmatter.title}
       subtitle={frontmatter.description}
@@ -85,5 +114,6 @@ export default async function ArticlePage() {
         navigation={navigation}
       />
     </DarkGradientLayout>
+    </>
   )
 } 

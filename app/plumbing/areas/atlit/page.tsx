@@ -51,8 +51,8 @@ export default function AtlitPlumberPage() {
 
   // SEO Data
   const seoData = {
-    title: "אינסטלטור בעתלית | שירותי אינסטלציה 24/7 | אשף האינסטלציה",
-    description: "אינסטלטור מקצועי בעתלית - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. ☎ 052-4516082",
+    title: "אינסטלטור בעתלית | שירות אינסטלציה מהיר | 24/7",
+    description: "תקלת אינסטלציה בעתלית? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
     keywords: [
       'אינסטלטור בעתלית',
       'שירותי אינסטלציה בעתלית',
@@ -66,8 +66,8 @@ export default function AtlitPlumberPage() {
       'שירות אינסטלציה 24/7 בעתלית'
     ],
     openGraph: {
-      title: "אינסטלטור בעתלית - שירות מקצועי 24/7 | אשף האינסטלציה",
-      description: "שירותי אינסטלציה מקצועיים בעתלית והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      title: "אינסטלטור בעתלית | שירות אינסטלציה מהיר | 24/7",
+      description: "תקלת אינסטלציה בעתלית? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
       images: [
         {
           url: 'https://ashaf-d.com/images/plumber-atlit-hero.jpg',
@@ -89,7 +89,7 @@ export default function AtlitPlumberPage() {
   const heroData = {
     title: "אינסטלטור מקצועי בעתלית",
     subtitle: "שירות 24/7 עם הגעה תוך 30 דקות",
-    description: "צוות מקצועי ומנוסה של אינסטלטורים בעתלית לשירותכם 24/7. מומחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב. עם ציוד מתקדם וטכנולוגיה חדישה.",
+    description: "שירות אינסטלציה מהיר ומקצועי ביישוב עתלית ובסביבת חוף הכרמל. הקרבה לים מגבירה שחיקת צנרת — אינסטלטור מנוסה עם פתרונות מותאמים לאקלים חוף, הגעה תוך 30 דקות.",
     mainImage: {
       src: "/images/plumber-atlit-main.jpg",
       alt: "אינסטלטור מקצועי בעתלית בפעולה"
@@ -181,6 +181,27 @@ export default function AtlitPlumberPage() {
     description: "אנחנו באשף האינסטלציה מספקים שירותי אינסטלציה מקיפים בעתלית והסביבה. הצוות המקצועי שלנו מצויד בידע, ניסיון וכלים מתקדמים לטיפול בכל בעיית אינסטלציה."
   };
 
+  const reviews = [
+      {
+        "name": "ורד נ.",
+        "location": "מרכז עתלית",
+        "rating": 5,
+        "text": "תיקון מהיר של ברז דולף בסוף שבוע. הגיעו תוך 30 דקות ועבדו בצורה מקצועית. ממליצה!"
+      },
+      {
+        "name": "מרדכי ב.",
+        "location": "שכונת הגנים, עתלית",
+        "rating": 5,
+        "text": "פתיחת ביוב סתום בדחיפות. הגיע אינסטלטור מנוסה, פתר מהר ומחיר הוגן. תודה רבה!"
+      },
+      {
+        "name": "לילי א.",
+        "location": "עתלית הישנה",
+        "rating": 5,
+        "text": "שיפוץ אינסטלציה שלם בדירה. עבדו מסודר עם תכנון מוקדם. תוצאה נפלאה ומחיר הוגן."
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -188,6 +209,7 @@ export default function AtlitPlumberPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       {/* תוכן עשיר לקידום SEO */}
       <div className="space-y-12">
@@ -665,13 +687,12 @@ export default function AtlitPlumberPage() {
         </section>
 
         {/* השוואת מחירים - משופר */}
-        <section 
-        <MidPageCTA
-          title='צריכים אינסטלטור בatlit?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="pricing" className="bg-white rounded-2xl p-6 shadow-lg">
+      <MidPageCTA
+        title='צריכים אינסטלטור בעתלית?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section id="pricing" className="bg-white rounded-2xl p-6 shadow-lg">
           <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">מחירון שירותי אינסטלציה בעתלית - שקיפות מלאה</h2>
           <p className="text-gray-700 mb-6">
             כאינסטלטור מוביל בעתלית, חשוב לנו לספק שקיפות מלאה במחירים. הטבלה הבאה מציגה השוואת מחירים מפורטת, כולל את כל מרכיבי השירות.

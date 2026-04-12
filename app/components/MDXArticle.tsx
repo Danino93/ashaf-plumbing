@@ -8,6 +8,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import ProfessionalDictionary from './milon'
 import MDXArticleClient from './MDXArticleClient'
+import MidPageCTA from './MidPageCTA'
 
 // קומפוננטת גלריית תמונות
 const Gallery = ({ images }: { images: { src: string; alt: string }[] }) => {
@@ -341,6 +342,17 @@ export default function MDXArticle({ source, frontmatter, navigation }: MDXArtic
       {/* Article Header */}
       {frontmatter && (
         <header className="mb-12">
+          {frontmatter.image && (
+            <div className="relative w-full h-[300px] md:h-[400px] mb-8 rounded-2xl overflow-hidden">
+              <Image
+                src={frontmatter.image}
+                alt={frontmatter.title}
+                fill
+                className="object-cover"
+                priority
+              />
+            </div>
+          )}
           <div className="flex flex-wrap gap-2 mb-4">
             {frontmatter.tags.map(tag => (
               <span
@@ -389,6 +401,15 @@ export default function MDXArticle({ source, frontmatter, navigation }: MDXArtic
       {/* Article Content */}
       <div className="prose prose-invert max-w-none">
         <MDXRemote {...source} components={components} />
+      </div>
+
+      {/* CTA after article content */}
+      <div className="mt-10">
+        <MidPageCTA
+          title="צריכים עזרה מקצועית? אנחנו כאן!"
+          subtitle="מגיעים אליכם תוך 30 דקות · שירות 24/7 · מחיר סופי ללא הפתעות"
+          variant="gradient"
+        />
       </div>
 
       {/* Article Navigation */}

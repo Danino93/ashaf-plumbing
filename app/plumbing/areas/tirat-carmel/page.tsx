@@ -46,8 +46,8 @@ export default function TiratCarmelPlumberPage() {
 
   // SEO Data
   const seoData = {
-    title: "אינסטלטור בטירת הכרמל | שירות 24/7 | אשף האינסטלציה",
-    description: "אינסטלטור מקצועי בטירת הכרמל - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. ☎ 052-4516082",
+    title: "אינסטלטור בטירת הכרמל | שירות מהיר | 24/7",
+    description: "סתימה? נזילה בטירת הכרמל? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
     keywords: [
       "אינסטלטור בטירת הכרמל",
       "שירותי אינסטלציה בטירת הכרמל",
@@ -57,8 +57,8 @@ export default function TiratCarmelPlumberPage() {
       "שירותי ביוב בטירת הכרמל"
     ],
     openGraph: {
-      title: "אינסטלטור מקצועי בטירת הכרמל - שירות 24/7 | אשף האינסטלציה",
-      description: "שירותי אינסטלציה מקצועיים בטירת הכרמל. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      title: "אינסטלטור בטירת הכרמל | שירות מהיר | 24/7",
+      description: "סתימה? נזילה בטירת הכרמל? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
       image: "/images/plumber-tirat-carmel.jpg",
       url: "https://ashaf-d.com/plumbing/areas/tirat-carmel"
     },
@@ -70,7 +70,7 @@ export default function TiratCarmelPlumberPage() {
   const heroData = {
     title: "אינסטלטור מקצועי בטירת הכרמל",
     subtitle: "שירות 24/7 | הגעה תוך 30 דקות",
-    description: "צוות מקצועי ומנוסה של אינסטלטורים בטירת הכרמל, מספקים שירות מהיר ואמין לכל בעיות האינסטלציה. אחריות מלאה על כל עבודה!",
+    description: "אינסטלטור מקצועי בטירת הכרמל — מרכז, כרמל ים ושכונת הנמל. מומחים בצנרת ישנה ובבעיות לחץ מים האופייניות לערים על הכרמל. הגעה תוך 30 דקות, מחיר שקוף.",
     mainImage: {
       src: "/images/plumber-tirat-carmel-hero.jpg",
       alt: "אינסטלטור מקצועי בטירת הכרמל בעבודה"
@@ -341,13 +341,12 @@ export default function TiratCarmelPlumberPage() {
       </section>
 
       {/* שאלות ותשובות נפוצות */}
-      <section 
-        <MidPageCTA
-          title='צריכים אינסטלטור בtirat carmel?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="faq" className="py-16 bg-white">
+      <MidPageCTA
+        title='צריכים אינסטלטור בטירת כרמל?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section id="faq" className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">שאלות ותשובות נפוצות</h2>
           <div className="max-w-3xl mx-auto space-y-6">
@@ -877,6 +876,27 @@ id="faq" className="py-16 bg-white">
     </>
   );
 
+  const reviews = [
+      {
+        "name": "נועה ב.",
+        "location": "מרכז טירת כרמל",
+        "rating": 5,
+        "text": "תיקון נזילה מתחת לרצפה בלי להרוס את הריצוף. מצאו המיקום המדויק עם ציוד מתקדם. אלופים!"
+      },
+      {
+        "name": "מאיר ח.",
+        "location": "שכונת גנים, טירת כרמל",
+        "rating": 5,
+        "text": "פתיחת סתימה כרונית בשירותים. הגיעו תוך 30 דקות, פתרו מהר ומחיר הוגן. ממליץ!"
+      },
+      {
+        "name": "חן ר.",
+        "location": "השכונה הוותיקה, טירת כרמל",
+        "rating": 5,
+        "text": "החלפת כל הצנרת הישנה בדירה. עבדו בצורה מסודרת ונקייה. תוצאה מצוינת!"
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -884,6 +904,7 @@ id="faq" className="py-16 bg-white">
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       {richContent}
     </PlumberLayout>

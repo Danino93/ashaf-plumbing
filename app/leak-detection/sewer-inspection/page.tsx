@@ -5,6 +5,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { SewerInspectionPageProps, LeakDetectionLayoutProps } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function SewerInspectionPage() {
   const seoData = {
@@ -805,6 +806,12 @@ export default function SewerInspectionPage() {
         </section>
 
         {/* סקשן 9: שאלות נפוצות */}
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="זקוקים לאיתור נזילה מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+
         <section id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

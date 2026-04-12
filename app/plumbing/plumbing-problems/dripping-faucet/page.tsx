@@ -5,6 +5,7 @@ import LeakDetectionPageTemplate from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -1150,6 +1151,13 @@ export default function DrippingFaucetPage() {
         </section>
 
         {/* סקשן 6: שאלות נפוצות */}
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="צריכים אינסטלטור מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · שירות 24/7 · מחיר סופי ללא הפתעות"
+          variant="dark"
+        />
+
         <section id="faq" className="bg-white rounded-2xl p-6 shadow-lg">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8">שאלות נפוצות</h2>

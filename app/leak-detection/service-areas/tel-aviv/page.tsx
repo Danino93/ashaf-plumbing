@@ -88,8 +88,8 @@ export default function TelAvivLeakDetectionPage() {
 
   // SEO Data
   const seoData = {
-    title: 'איתור נזילות בתל אביב | מצלמה תרמית | שירות 24/7 | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות בתל אביב והסביבה ✓ מצלמה תרמית מתקדמת ✓ איתור נזילות בקירות ומתחת לריצוף ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ צוות מקצועי 24/7',
+    title: 'איתור נזילות בתל אביב | לא מאתרים לא משלמים | מהיר',
+    description: 'חשבון מים גבוה בתל אביב? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בתל אביב',
       'איתור נזילות מים בתל אביב',
@@ -100,8 +100,8 @@ export default function TelAvivLeakDetectionPage() {
       'איתור נזילות מתחת לריצוף תל אביב'
     ],
     openGraph: {
-      title: 'איתור נזילות בתל אביב | מומחים לאיתור נזילות מים',
-      description: 'שירות מקצועי לאיתור נזילות בתל אביב עם מצלמה תרמית. מומחים באיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה 24/7 לכל שכונות תל אביב.',
+      title: 'איתור נזילות בתל אביב | לא מאתרים לא משלמים | מהיר',
+      description: 'חשבון מים גבוה בתל אביב? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
       images: [
         {
           url: 'https://ashaf-d.com/images/tel-aviv-leak-detection.jpg',
@@ -123,7 +123,7 @@ export default function TelAvivLeakDetectionPage() {
   const heroData = {
     title: 'איתור נזילות בתל אביב',
     subtitle: 'מומחים לאיתור נזילות מים בתל אביב והסביבה',
-    description: 'שירות מקצועי לאיתור נזילות בתל אביב עם מצלמה תרמית מתקדמת. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות לכל שכונות תל אביב.',
+    description: 'תל אביב — העיר הלבנה עם בניינים ותיקים ובנייה צפופה. נזילות סמויות בקירות ישנים, בצנרת ראשית ובמרתפים. מאתרים ללא הרס בכל שכונות תל אביב. לא מאתרים — לא משלמים.',
     mainImage: {
       src: '/images/tel-aviv-leak-detection.jpg',
       alt: 'איתור נזילות בתל אביב - אשף האינסטלציה'
@@ -612,16 +612,16 @@ export default function TelAvivLeakDetectionPage() {
         </motion.section>
 
         {/* FAQ Section */}
+        <MidPageCTA
+          title="חשדו בנזילה בתל אביב?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
         <motion.section
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerChildren}
           
-        <MidPageCTA
-          title="חשדו בנזילה בתל אביב?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
-        />
 id="faq"
           className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-8 mt-8"
         >

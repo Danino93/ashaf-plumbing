@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function RainLeakDetectionPage() {
   // SEO Data
@@ -532,6 +533,12 @@ export default function RainLeakDetectionPage() {
       </article>
 
       {/* 2. שאלות ותשובות נפוצות */}
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="זקוקים לאיתור נזילה מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+
       <article id="faq" className="bg-white rounded-2xl shadow-lg p-8 mb-8">
         <div className="prose max-w-none">
           <h2 className="text-3xl md:text-4xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6">

@@ -17,7 +17,7 @@ export default function SitemapPage() {
     { id: "areas", title: "אזורי שירות אינסטלטור", icon: FaMapMarkerAlt, count: 14 },
     { id: "professional", title: "אינסטלטור מקצועי", icon: FaUserTie, count: 8 },
     { id: "problems", title: "בעיות אינסטלציה", icon: FaExclamationTriangle, count: 9 },
-    { id: "articles", title: "מאמרים מקצועיים", icon: FaBook, count: 15 },
+    { id: "articles", title: "מאמרים מקצועיים", icon: FaBook, count: 21 },
     { id: "info", title: "מידע נוסף", icon: FaInfoCircle, count: 12 },
   ];
 
@@ -358,9 +358,15 @@ export default function SitemapPage() {
                 <li><Link href="/blog/plumbing/fix-leaking-faucet" className="hover:text-blue-400 transition-colors">תיקון ברז דולף</Link></li>
                 <li><Link href="/blog/plumbing/no-water-at-home" className="hover:text-blue-400 transition-colors">אין מים בבית</Link></li>
                 <li><Link href="/blog/plumbing/old-pipes-replacement" className="hover:text-blue-400 transition-colors">החלפת צנרת ישנה</Link></li>
+                <li><Link href="/blog/plumbing/low-water-pressure" className="hover:text-blue-400 transition-colors">לחץ מים נמוך</Link></li>
+                <li><Link href="/blog/plumbing/hidden-toilet-leaks" className="hover:text-blue-400 transition-colors">נזילה סמויה בניאגרה</Link></li>
                 <li><Link href="/blog/leak-detection/hidden-leaks" className="hover:text-blue-400 transition-colors">איתור נזילות נסתרות</Link></li>
                 <li><Link href="/blog/leak-detection/wall-leaks" className="hover:text-blue-400 transition-colors">איתור נזילות בקירות</Link></li>
                 <li><Link href="/blog/leak-detection/water-pipe-detection" className="hover:text-blue-400 transition-colors">איתור נזילות בצנרת</Link></li>
+                <li><Link href="/blog/leak-detection/thermal-camera-leak-detection" className="hover:text-blue-400 transition-colors">איתור במצלמה תרמית</Link></li>
+                <li><Link href="/blog/leak-detection/under-floor-moisture" className="hover:text-blue-400 transition-colors">רטיבות תחת הריצוף</Link></li>
+                <li><Link href="/blog/leak-detection/gas-leak-detection" className="hover:text-blue-400 transition-colors">איתור נזילה מים בגז</Link></li>
+                <li><Link href="/blog/leak-detection/water-bill-jump" className="hover:text-blue-400 transition-colors">חשבון מים מנופח</Link></li>
                 <li><Link href="/blog/renovations/bathroom-renovation-haifa" className="hover:text-blue-400 transition-colors">שיפוץ חדר אמבטיה בחיפה</Link></li>
                 <li><Link href="/blog/renovations/complete-apartment-renovation" className="hover:text-blue-400 transition-colors">שיפוץ דירה מלא</Link></li>
                 <li><Link href="/blog/renovations/balcony-waterproofing" className="hover:text-blue-400 transition-colors">איטום מרפסות</Link></li>

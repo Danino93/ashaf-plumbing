@@ -46,8 +46,8 @@ export default function RamatYishaiPlumber() {
 
   // נתוני SEO
   const seoData = {
-    title: "אינסטלטור ברמת ישי | שירותי אינסטלציה 24/7 | אשף האינסטלציה",
-    description: "אינסטלטור מקצועי ברמת ישי - שירות 24/7, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב. התקשרו עכשיו 052-4516082",
+    title: "אינסטלטור ברמת ישי | שירות אינסטלציה מקצועי",
+    description: "ברז מטפטף? סתימה ברמת ישי? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ שירות 24/7 כולל שבת ✓ מחיר מוסכם. 052-4516082",
     keywords: [
       "אינסטלטור ברמת ישי",
       "שירותי אינסטלציה ברמת ישי",
@@ -56,8 +56,8 @@ export default function RamatYishaiPlumber() {
       "החלפת צנרת ברמת ישי"
     ],
     openGraph: {
-      title: "אינסטלטור ברמת ישי - שירות מקצועי 24/7",
-      description: "שירותי אינסטלציה מקצועיים ברמת ישי והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      title: "אינסטלטור ברמת ישי | שירות אינסטלציה מקצועי",
+      description: "ברז מטפטף? סתימה ברמת ישי? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ שירות 24/7 כולל שבת ✓ מחיר מוסכם. 052-4516082",
       image: "/images/plumber-ramat-yishai.jpg",
       url: "https://ashaf-d.com/plumbing/areas/ramat-yishai"
     },
@@ -69,7 +69,7 @@ export default function RamatYishaiPlumber() {
   const heroData = {
     title: "אינסטלטור מקצועי ברמת ישי",
     subtitle: "שירות 24/7 | הגעה תוך 30 דקות",
-    description: "צוות מקצועי ומנוסה של אינסטלטורים ברמת ישי לשירותכם 24/7. מומחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב. אחריות מלאה על כל עבודה!",
+    description: "אינסטלטור מקצועי ברמת ישי ובעמק יזרעאל — מרכז, שכונה צפונית ואזור נחל חיפה. מומחים בבתים פרטיים עם גינות, צנרת חיצונית ובעיות לחץ מים. הגעה מהירה.",
     mainImage: {
       src: "/images/plumber-ramat-yishai-hero.jpg",
       alt: "אינסטלטור מקצועי ברמת ישי בעבודה"
@@ -126,6 +126,27 @@ export default function RamatYishaiPlumber() {
     description: "אנו מספקים שירותי אינסטלציה מקצועיים ברמת ישי והסביבה. הצוות שלנו מוסמך ומנוסה, עם דגש על שירות אמין, מהיר ומקצועי."
   };
 
+  const reviews = [
+      {
+        "name": "שלמה ד.",
+        "location": "מרכז רמת ישי",
+        "rating": 5,
+        "text": "פתרו בעיית לחץ מים כרונית בבית. הגיעו, אבחנו ותיקנו ביום אחד. מקצוענים אמיתיים!"
+      },
+      {
+        "name": "אפרת מ.",
+        "location": "שכונת הגנים, רמת ישי",
+        "rating": 5,
+        "text": "תיקון ברז גרם מדרגות. הגיעו מהר, עבדו נקי ומחיר הוגן. שירות מקצועי ואדיב."
+      },
+      {
+        "name": "גדי ל.",
+        "location": "רמת ישי",
+        "rating": 5,
+        "text": "הגיעו לנזילה בלילה. שירות 24/7 אמיתי! תיקנו מהר ובאחריות. ממליץ בחום לכולם."
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -133,6 +154,7 @@ export default function RamatYishaiPlumber() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       {/* תוכן מותאם לרמת ישי */}
       <div className="space-y-12">
@@ -681,13 +703,12 @@ export default function RamatYishaiPlumber() {
         </section>
 
         {/* סקשן חדש: השוואת מחירים */}
-        <section 
-        <MidPageCTA
-          title='צריכים אינסטלטור בramat yishai?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="pricing" className="bg-white rounded-2xl p-8 shadow-lg">
+      <MidPageCTA
+        title='צריכים אינסטלטור ברמת ישי?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section id="pricing" className="bg-white rounded-2xl p-8 shadow-lg">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold mb-4">מחירון שקוף ותחרותי</h2>

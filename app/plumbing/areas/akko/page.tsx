@@ -55,8 +55,8 @@ export default function AkkoPlumberPage() {
 
   // SEO Data
   const seoData = {
-    title: "אינסטלטור בעכו | שירותי אינסטלציה מקצועיים 24/7 | אשף האינסטלציה",
-    description: "אינסטלטור מקצועי בעכו - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. התקשרו עכשיו ✆ 052-4516082",
+    title: "אינסטלטור בעכו | פתיחת סתימות ותיקון נזילות | 24/7",
+    description: "סתימה דחופה? נזילה בעכו? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
     keywords: [
       'אינסטלטור בעכו',
       'שירותי אינסטלציה בעכו',
@@ -70,8 +70,8 @@ export default function AkkoPlumberPage() {
       'שירות אינסטלציה 24/7 בעכו'
     ],
     openGraph: {
-      title: "אינסטלטור בעכו - שירות מקצועי 24/7 | אשף האינסטלציה",
-      description: "שירותי אינסטלציה מקצועיים בעכו והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      title: "אינסטלטור בעכו | פתיחת סתימות ותיקון נזילות | 24/7",
+      description: "סתימה דחופה? נזילה בעכו? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
       images: [
         {
           url: 'https://ashaf-d.com/images/plumber-akko-hero.jpg',
@@ -93,7 +93,7 @@ export default function AkkoPlumberPage() {
   const heroData = {
     title: "אינסטלטור מקצועי בעכו",
     subtitle: "שירות 24/7 עם הגעה תוך 30 דקות",
-    description: "צוות מקצועי ומנוסה של אינסטלטורים בעכו והסביבה. מתמחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב. זמינים 24/7 לכל קריאה!",
+    description: "אינסטלטור מקצועי בעכו — מהעיר העתיקה ועד שכונת וולפסון, אפק ושכונת הגנים. מומחים בצנרת ישנה, מבנים היסטוריים ובנייה עם לחות גבוהה מהים. הגעה מהירה, מחיר שקוף.",
     mainImage: {
       src: "/images/plumber-akko-hero.jpg",
       alt: "אינסטלטור מקצועי בעכו בפעולה"
@@ -200,6 +200,27 @@ export default function AkkoPlumberPage() {
     description: "אנחנו באשף האינסטלציה מספקים שירותי אינסטלציה מקצועיים בעכו והסביבה. עם ניסיון של שנים בענף, אנו מתמחים במגוון רחב של שירותים, כולל פתיחת סתימות, תיקון נזילות, החלפת צנרת ועוד."
   };
 
+  const reviews = [
+      {
+        "name": "אחמד ח.",
+        "location": "אכו העתיקה, עכו",
+        "rating": 5,
+        "text": "הגיעו מהר לתיקון קו מים שפרץ. מקצוענים אמיתיים, עבדו עם ציוד מודרני ונתנו אחריות."
+      },
+      {
+        "name": "שרה ל.",
+        "location": "וולפסון, עכו",
+        "rating": 5,
+        "text": "פתיחת סתימת ביוב בלילה – הגיעו תוך חצי שעה ופתרו הכל. תודה על השירות המהיר!"
+      },
+      {
+        "name": "יוסף מ.",
+        "location": "שכונת רמות, עכו",
+        "rating": 5,
+        "text": "תיקון צנרת ישנה בבית. עבדו בצורה מסודרת, הסבירו הכל ולא הפריזו במחיר. אלופים!"
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -207,6 +228,7 @@ export default function AkkoPlumberPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       {/* תקשן 1: אודות השירות בעכו */}
       <section id="about" className="py-12 md:py-16">
@@ -371,13 +393,12 @@ export default function AkkoPlumberPage() {
       </section>
 
       {/* סקשן 5: שאלות נפוצות */}
-      <section 
-        <MidPageCTA
-          title='צריכים אינסטלטור בakko?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="faq" className="py-12">
+      <MidPageCTA
+        title='צריכים אינסטלטור בעכו?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section id="faq" className="py-12">
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
           <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 text-center mb-12">שאלות נפוצות</h2>
           <div className="space-y-6">

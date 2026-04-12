@@ -72,8 +72,8 @@ export default function RamatYishaiLeakDetection() {
 
   // SEO Data
   const seoData = {
-    title: 'איתור נזילות ברמת ישי | איתור נזילה ברמת ישי | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות ברמת ישי. מומחים באיתור נזילה בקירות ומתחת לריצוף ברמת ישי ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים',
+    title: 'איתור נזילות ברמת ישי | לא מאתרים לא משלמים',
+    description: 'כתמי רטיבות ברמת ישי? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות ברמת ישי',
       'איתור נזילה ברמת ישי',
@@ -85,8 +85,8 @@ export default function RamatYishaiLeakDetection() {
       'שירות איתור נזילות ברמת ישי'
     ],
     openGraph: {
-      title: 'איתור נזילות ברמת ישי | שירות מקצועי עם מצלמה תרמית',
-      description: 'שירות מקצועי לאיתור נזילות ברמת ישי. צוות מומחים מקומי עם ציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. שירות מהיר ומקצועי לתושבי רמת ישי.',
+      title: 'איתור נזילות ברמת ישי | לא מאתרים לא משלמים',
+      description: 'כתמי רטיבות ברמת ישי? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
       images: [{ url: 'https://ashaf-d.com/images/leak-detection-ramat-yishai.jpg' }],
       url: 'https://ashaf-d.com/leak-detection/service-areas/ramat-yishai',
       type: 'website',
@@ -101,7 +101,7 @@ export default function RamatYishaiLeakDetection() {
   const heroData = {
     title: 'איתור נזילות ברמת ישי',
     subtitle: 'שירות מקצועי לאיתור נזילה בכל שכונות רמת ישי',
-    description: 'צוות מומחים עם ציוד מתקדם לאיתור נזילות מים בקירות, רצפה וצנרת. זמינות מיידית, מחירים הוגנים ושירות מהיר.',
+    description: 'בתים פרטיים ברמת ישי ובעמק יזרעאל — צנרת חיצונית, גינות ומערכות השקייה. נזילות תת-קרקעיות שלא נראות לעין. מאתרים עם ציוד מתקדם. לא מאתרים — לא משלמים.',
     mainImage: {
       src: '/images/leak-detection-ramat-yishai.jpg',
       alt: 'איתור נזילות ברמת ישי - אשף האינסטלציה'
@@ -513,12 +513,12 @@ export default function RamatYishaiLeakDetection() {
         </motion.article>
 
         {/* מחירון */}
-        <motion.article 
-          
         <MidPageCTA
-          title="חשדו בנזילה בramat yishai?"
+          title="חשדו בנזילה ברמת ישי?"
           subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
+        <motion.article 
+          
 id="pricing"
           className="bg-white rounded-2xl p-8 shadow-lg md:col-span-4 col-span-3"
           {...fadeInUp}

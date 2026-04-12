@@ -266,11 +266,10 @@ export default function RootTemplate({
         {showScrollTop && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ 
-              opacity: 1, 
+            animate={{
+              opacity: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 0 : 1,
               y: 0,
               x: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 100 : 0,
-              opacity: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 0 : 1
             }}
             exit={{ opacity: 0, y: 20 }}
             className="fixed bottom-8 left-8 z-50 group md:!translate-x-0 md:!opacity-100"

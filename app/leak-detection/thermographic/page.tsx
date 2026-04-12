@@ -5,6 +5,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import Image from 'next/image';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function ThermographicPage() {
   // SEO Data
@@ -397,6 +398,12 @@ export default function ThermographicPage() {
             </div>
           </div>
         </section>
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="זקוקים לאיתור נזילה מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+
 
         {/* FAQ Section */}
         <section id="faq" className="bg-white rounded-2xl shadow-lg p-8">

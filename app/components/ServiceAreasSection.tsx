@@ -124,6 +124,24 @@ const serviceAreas: ServiceArea[] = [
         population: '55,900',
         description: 'שירות מקיף לעפולה והסביבה',
         isPopular: true
+      },
+      {
+        name: 'איתור נזילה בנשר',
+        href: '/leak-detection/service-areas/nesher',
+        population: '24,000',
+        description: 'שירות מקצועי לנשר, רמות יצחק ותל חנן'
+      },
+      {
+        name: 'איתור נזילה בטירת הכרמל',
+        href: '/leak-detection/service-areas/tirat-carmel',
+        population: '24,000',
+        description: 'בדיקות רטיבות ונזילות בטירת הכרמל וחוף הכרמל'
+      },
+      {
+        name: 'איתור נזילה בעתלית',
+        href: '/leak-detection/service-areas/atlit',
+        population: '10,000',
+        description: 'איתור נזילות לבתים פרטיים והרחבות בעתלית'
       }
     ]
   },
@@ -231,6 +249,13 @@ const serviceAreas: ServiceArea[] = [
         href: '/leak-detection/service-areas/or-akiva',
         population: '19,900',
         description: 'שירות מקיף לאור עקיבא והסביבה'
+      },
+      {
+        name: 'איתור נזילה בפתח תקווה',
+        href: '/leak-detection/service-areas/petah-tikva',
+        population: '255,000',
+        description: 'שירות מקצועי לשכונות פתח תקווה והמרכז',
+        isPopular: true
       }
     ]
   }

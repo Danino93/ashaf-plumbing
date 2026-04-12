@@ -46,8 +46,8 @@ export default function NesherPlumberPage() {
 
   // SEO Data
   const seoData = {
-    title: "אינסטלטור בנשר | שירותי אינסטלציה מקצועיים 24/7 | אשף האינסטלציה",
-    description: "אינסטלטור מקצועי בנשר - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. ☎ 052-4516082",
+    title: "אינסטלטור בנשר | שירות מהיר ואמין | מחיר שקוף",
+    description: "נזילה? סתימה בנשר? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
     keywords: [
       "אינסטלטור בנשר",
       "שירותי אינסטלציה בנשר",
@@ -57,8 +57,8 @@ export default function NesherPlumberPage() {
       "ביובית בנשר"
     ],
     openGraph: {
-      title: "אינסטלטור בנשר - שירות מקצועי 24/7 | אשף האינסטלציה",
-      description: "שירותי אינסטלציה מקצועיים בנשר והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      title: "אינסטלטור בנשר | שירות מהיר ואמין | מחיר שקוף",
+      description: "נזילה? סתימה בנשר? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
       image: "/images/plumber-nesher-hero.jpg",
       url: "https://ashaf-d.com/plumbing/areas/nesher"
     },
@@ -70,7 +70,7 @@ export default function NesherPlumberPage() {
   const heroData = {
     title: "אינסטלטור מקצועי בנשר",
     subtitle: "שירות 24/7 | הגעה תוך 30 דקות",
-    description: "צוות מקצועי ומנוסה של אינסטלטורים בנשר לשירותכם 24/7. מומחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב. אחריות מלאה על כל עבודה!",
+    description: "אינסטלטור מקצועי בנשר ובסביבת רכס הכרמל — שכונת הגפן, שכונת הצבי ורמת נשר. מומחים בצנרת ישנה, פתיחת סתימות ותיקוני חירום. קרוב לחיפה — הגעה תוך 30 דקות.",
     mainImage: {
       src: "/images/plumber-nesher-hero.jpg",
       alt: "אינסטלטור מקצועי בנשר בעבודה"
@@ -167,6 +167,27 @@ export default function NesherPlumberPage() {
     description: "אנחנו באשף האינסטלציה מספקים שירותי אינסטלציה מקצועיים בנשר והסביבה. הצוות שלנו מוסמך ומנוסה, עם דגש על שירות מהיר, אמין ומקצועי. אנחנו מתמחים בכל סוגי עבודות האינסטלציה, כולל פתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב."
   };
 
+  const reviews = [
+      {
+        "name": "שני ל.",
+        "location": "מרכז נשר",
+        "rating": 5,
+        "text": "פתרו בעיית לחץ מים נמוך שסבלתי ממנה שנים. מקצועיים, יעילים ומחיר הוגן. תודה!"
+      },
+      {
+        "name": "דוד פ.",
+        "location": "גבעת אורה, נשר",
+        "rating": 5,
+        "text": "תיקון ברז גרם מדרגות שדלף. הגיעו מהר, עשו עבודה מסודרת ונקייה. שירות מעולה!"
+      },
+      {
+        "name": "אורן נ.",
+        "location": "שכונת פרחים, נשר",
+        "rating": 5,
+        "text": "הגיעו לסתימה בביוב בשעת לילה. שירות 24/7 אמיתי! פתרו מהר ובמחיר הוגן."
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -174,6 +195,7 @@ export default function NesherPlumberPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       {/* תוכן נוסף וסקשנים */}
       <div className="space-y-12 md:space-y-24">
@@ -282,13 +304,12 @@ export default function NesherPlumberPage() {
         </section>
 
         {/* סקשן שאלות נפוצות */}
-        <section 
-        <MidPageCTA
-          title='צריכים אינסטלטור בnesher?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="faq" className="bg-white rounded-2xl p-6 md:p-8 shadow-lg">
+      <MidPageCTA
+        title='צריכים אינסטלטור בנשר?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section id="faq" className="bg-white rounded-2xl p-6 md:p-8 shadow-lg">
           <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">שאלות נפוצות</h2>
           <div className="space-y-4">
             <div className="border-b border-gray-200 pb-4">

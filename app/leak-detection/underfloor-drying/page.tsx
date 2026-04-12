@@ -5,6 +5,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function UnderfloorDryingPage() {
   // SEO Configuration
@@ -337,6 +338,12 @@ export default function UnderfloorDryingPage() {
             </div>
           </div>
         </section>
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="זקוקים לאיתור נזילה מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+
 
         {/* שאלות נפוצות */}
         <section id="faq" className="scroll-mt-32">

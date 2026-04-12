@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function PipeBurstPage() {
   // Service Info
@@ -1242,6 +1243,12 @@ export default function PipeBurstPage() {
           </motion.div>
         </motion.section>
       </motion.div>
-    </PlumberLayout>
+    
+      <MidPageCTA
+        title="צריכים אינסטלטור מקצועי?"
+        subtitle="מגיעים אליכם תוך 30 דקות · שירות 24/7 · מחיר סופי ללא הפתעות"
+        variant="dark"
+      />
+</PlumberLayout>
   );
 }

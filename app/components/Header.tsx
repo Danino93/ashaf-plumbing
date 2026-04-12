@@ -177,6 +177,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
   ];
 
   const aboutUsItems = [
+    { href: "/dvinchi-ai", text: "DvinChi-AI — אבחון נזילות חכם" },
     { href: "/about/recommended", text: "אינסטלטור מומלץ" },
     { href: "/about/emergency", text: "אינסטלטור חירום" },
     { href: "/about/24hours", text: "אינסטלטור 24 שעות" },

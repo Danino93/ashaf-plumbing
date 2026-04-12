@@ -80,6 +80,14 @@ interface PlumberLayoutProps {
     subtitle: string;
     description: string;
   };
+
+  // Reviews Props
+  reviews?: Array<{
+    name: string;
+    location: string;
+    rating: number;
+    text: string;
+  }>;
 }
 
 export default function LeakDetectionPageTemplate({
@@ -88,7 +96,8 @@ export default function LeakDetectionPageTemplate({
   expertData,
   navigationData,
   children,
-  mainTitleData
+  mainTitleData,
+  reviews
 }: PlumberLayoutProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -139,10 +148,80 @@ export default function LeakDetectionPageTemplate({
     return () => clearTimeout(timer);
   }, []);
 
+  // חילוץ שם העיר מה-title (פורמט: "אינסטלטור ב{עיר} | ...")
+  const cityNameHebrew = (() => {
+    const firstPart = seoData.title.split(' | ')[0] || '';
+    const match = firstPart.match(/אינסטלטור ב(.+)/);
+    return match ? match[1].trim() : '';
+  })();
+
   // SEO Optimization
   useEffect(() => {
     document.title = seoData.title || 'אשף האינסטלציה';
-    
+
+    // FAQ Schema דינמי לפי עיר — אינסטלציה
+    document.head.querySelector('script[data-schema="faq"]')?.remove();
+    const cityLabel = cityNameHebrew || 'האזור';
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: `כמה עולה אינסטלטור ב${cityLabel}?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `עלות קריאת שירות של אינסטלטור ב${cityLabel} נעה בין 150 ל-350 ש"ח, ועבודות כגון פתיחת סתימות בין 200 ל-500 ש"ח. המחיר הסופי ניתן לפני תחילת העבודה ללא הפתעות.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: `האם יש שירות אינסטלציה חירום 24/7 ב${cityLabel}?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `כן, אנו מספקים שירות אינסטלציה חירום 24 שעות ביממה, 7 ימים בשבוע ב${cityLabel} וסביבתה, כולל שישי-שבת וחגים. הגעה תוך 30 דקות מהשיחה.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: `מה ההבדל בין אינסטלטור למאתר נזילות?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'אינסטלטור מטפל בתיקוני צנרת, פתיחת סתימות, התקנת ברזים ואסלות. מאתר נזילות הוא מומחה עם ציוד תרמי ואקוסטי לאיתור נזילות סמויות ללא הרס. לעיתים נדרשים שניהם.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: `כמה זמן לוקח תיקון נזילה ב${cityLabel}?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `תיקון נזילה פשוטה ב${cityLabel} לוקח בין 30 דקות לשעה. עבודות מורכבות יותר כגון החלפת צנרת עשויות להימשך מספר שעות. תמיד נודיע מראש על משך הזמן הצפוי.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: `האם אתם מגיעים לכל שכונות ${cityLabel}?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `כן, אנו מכסים את כל שכונות ${cityLabel} וערי הסביבה. לאחר קבלת הפנייה נאשר זמן הגעה מדויק בהתאם לכתובתכם.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: `האם יש אחריות על עבודות האינסטלציה?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'כן, כל עבודות האינסטלציה מגיעות עם אחריות מלאה. אנו מתחייבים לתיקון ללא עלות נוספת אם הבעיה חוזרת בתוך תקופת האחריות.',
+          },
+        },
+      ],
+    };
+    const faqScript = document.createElement('script');
+    faqScript.type = 'application/ld+json';
+    faqScript.setAttribute('data-schema', 'faq');
+    faqScript.text = JSON.stringify(faqSchema);
+    document.head.appendChild(faqScript);
+
     const metaTags = [
       { name: 'description', content: seoData.description },
       { name: 'keywords', content: Array.isArray(seoData.keywords) ? seoData.keywords.join(', ') : seoData.keywords },
@@ -184,14 +263,15 @@ export default function LeakDetectionPageTemplate({
       document.head.appendChild(meta);
     });
 
-    // Schema.org JSON-LD
-    const existingScript = document.head.querySelector('script[type="application/ld+json"]');
+    // Schema.org JSON-LD for this page only. Do not remove global site schema.
+    const existingScript = document.head.querySelector('script[data-schema="plumber-page"]');
     if (existingScript) {
       existingScript.remove();
     }
 
     const scriptTag = document.createElement('script');
     scriptTag.type = 'application/ld+json';
+    scriptTag.setAttribute('data-schema', 'plumber-page');
     scriptTag.text = JSON.stringify(seoData);
     document.head.appendChild(scriptTag);
 
@@ -209,10 +289,11 @@ export default function LeakDetectionPageTemplate({
     return () => {
       // ניקוי בעת unmount
       document.head.querySelectorAll('meta[data-dynamic="true"]').forEach(tag => tag.remove());
-      document.head.querySelector('script[type="application/ld+json"]')?.remove();
+      document.head.querySelector('script[data-schema="plumber-page"]')?.remove();
+      document.head.querySelector('script[data-schema="faq"]')?.remove();
       document.head.querySelector('link[rel="canonical"]')?.remove();
     };
-  }, [seoData]);
+  }, [seoData, cityNameHebrew]);
 
   return (
     <ErrorBoundary>
@@ -945,6 +1026,86 @@ export default function LeakDetectionPageTemplate({
             </div>
           </div>
         </section>
+
+        {/* FAQ Section */}
+        <section id="faq" className="py-16 bg-white" dir="rtl">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <div className="text-center mb-10">
+              <span className="inline-block bg-blue-100 text-blue-800 px-4 py-1 rounded-full text-sm font-semibold mb-3">שאלות נפוצות</span>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+                שאלות נפוצות על אינסטלטור{cityNameHebrew ? ` ב${cityNameHebrew}` : ''}
+              </h2>
+              <p className="text-gray-500 text-lg">כל מה שרצית לדעת לפני שמזמינים שירות</p>
+            </div>
+            <div className="space-y-4">
+              {[
+                {
+                  q: `כמה עולה אינסטלטור${cityNameHebrew ? ` ב${cityNameHebrew}` : ''}?`,
+                  a: `קריאת שירות נעה בין 150–350 ש"ח, פתיחת סתימות 200–500 ש"ח, תיקון נזילות 300–800 ש"ח. המחיר הסופי ניתן לפני תחילת העבודה, ללא הפתעות.`,
+                },
+                {
+                  q: `האם יש שירות חירום 24/7${cityNameHebrew ? ` ב${cityNameHebrew}` : ''}?`,
+                  a: `כן — 24 שעות ביממה, 7 ימים בשבוע כולל שישי, שבת וחגים. הגעה תוך 30 דקות מהשיחה.`,
+                },
+                {
+                  q: `כמה זמן לוקח תיקון נזילה?`,
+                  a: `תיקון פשוט לוקח 30–60 דקות. עבודות מורכבות כגון החלפת צנרת עשויות להימשך מספר שעות. תמיד נודיע מראש.`,
+                },
+                {
+                  q: `האם יש אחריות על העבודה?`,
+                  a: `כן — כל עבודה מגיעה עם אחריות מלאה. אם הבעיה חוזרת בתוך תקופת האחריות — מתקנים ללא עלות נוספת.`,
+                },
+                {
+                  q: `מה ההבדל בין אינסטלטור למאתר נזילות?`,
+                  a: `אינסטלטור מטפל בצנרת, סתימות, ברזים ואסלות. מאתר נזילות הוא מומחה עם ציוד תרמי ואקוסטי לנזילות סמויות ללא הרס. לעיתים נדרשים שניהם.`,
+                },
+                {
+                  q: `האם מגיעים לכל שכונות${cityNameHebrew ? ` ${cityNameHebrew}` : ' העיר'}?`,
+                  a: `כן, מכסים את כל השכונות והיישובים בסביבה. לאחר הפנייה נאשר זמן הגעה מדויק בהתאם לכתובת.`,
+                },
+              ].map((item, i) => (
+                <details key={i} className="group bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
+                  <summary className="flex justify-between items-center p-5 cursor-pointer font-semibold text-gray-800 text-lg list-none hover:bg-blue-50 transition-colors">
+                    <span>{item.q}</span>
+                    <span className="text-blue-500 text-2xl font-light group-open:rotate-45 transition-transform duration-200">+</span>
+                  </summary>
+                  <div className="px-5 pb-5 pt-1 text-gray-600 leading-relaxed border-t border-gray-200">
+                    {item.a}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Visual Reviews Section */}
+        {reviews && reviews.length > 0 && (
+          <section className="py-14 bg-gradient-to-br from-blue-50 to-white" dir="rtl">
+            <div className="container mx-auto px-4">
+              <h2 className="text-3xl font-bold text-center text-gray-800 mb-2">לקוחות מרוצים מספרים</h2>
+              <p className="text-center text-gray-500 mb-10">ביקורות אמיתיות מלקוחות שקיבלו שירות אינסטלציה</p>
+              <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                {reviews.map((review, i) => (
+                  <div key={i} className="bg-white rounded-2xl shadow-md p-6 flex flex-col gap-3 border border-blue-50 hover:shadow-lg transition-shadow">
+                    <div className="flex gap-0.5 text-yellow-400 text-xl">
+                      {'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}
+                    </div>
+                    <p className="text-gray-700 text-sm leading-relaxed flex-1">"{review.text}"</p>
+                    <div className="flex items-center gap-3 pt-3 border-t border-gray-100">
+                      <div className="w-9 h-9 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-base shrink-0">
+                        {review.name.charAt(0)}
+                      </div>
+                      <div>
+                        <div className="font-semibold text-gray-800 text-sm">{review.name}</div>
+                        <div className="text-gray-400 text-xs">{review.location}</div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Success Stories Section */}
         <PlumberGallery />

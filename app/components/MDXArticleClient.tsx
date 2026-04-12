@@ -5,8 +5,10 @@ import { motion } from 'framer-motion'
 import ProfessionalDictionary from './milon'
 
 // קומפוננטת גלריית תמונות
-const Gallery = ({ images }: { images: { src: string; alt: string }[] }) => {
+const Gallery = ({ images = [] }: { images?: { src: string; alt: string }[] }) => {
   const [selectedImage, setSelectedImage] = useState<number | null>(null)
+
+  if (!images || images.length === 0) return null
 
   return (
     <div className="my-8">
@@ -48,7 +50,9 @@ const Gallery = ({ images }: { images: { src: string; alt: string }[] }) => {
 }
 
 // קומפוננטת טבלת השוואת מחירים
-const PriceComparison = ({ items }: { items: { name: string; price: string; description: string }[] }) => (
+const PriceComparison = ({ items = [] }: { items?: { name: string; price: string; description: string }[] }) => {
+  if (!items || items.length === 0) return null
+  return (
   <div className="my-8 overflow-x-auto">
     <table className="w-full border-collapse">
       <thead>
@@ -69,7 +73,8 @@ const PriceComparison = ({ items }: { items: { name: string; price: string; desc
       </tbody>
     </table>
   </div>
-)
+  )
+}
 
 // קומפוננטת טיפ
 const Tip = ({ children }: { children: React.ReactNode }) => (
@@ -252,7 +257,7 @@ const DictionaryButton = () => {
       </motion.button>
 
       {showDictionary && (
-        <ProfessionalDictionary onClose={() => setShowDictionary(false)} />
+        <ProfessionalDictionary />
       )}
     </>
   )

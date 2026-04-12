@@ -46,8 +46,8 @@ export default function YokneamPlumberPage() {
 
   // SEO Data
   const seoData = {
-    title: "אינסטלטור ביוקנעם ⭐ שירות 24/7 ⚡ מחירים הוגנים",
-    description: "אינסטלטור מקצועי ביוקנעם - שירות 24/7, הגעה תוך 30 דקות, מחירים הוגנים ושקופים. מומחים בפתיחת סתימות, תיקון נזילות, והחלפת צנרת. התקשרו עכשיו!",
+    title: "אינסטלטור ביוקנעם | שירות 24/7 | הגעה ב-30 דקות",
+    description: "תקלת אינסטלציה ביוקנעם? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
     keywords: [
       "אינסטלטור ביוקנעם",
       "שירותי אינסטלציה ביוקנעם",
@@ -56,8 +56,8 @@ export default function YokneamPlumberPage() {
       "החלפת צנרת ביוקנעם"
     ],
     openGraph: {
-      title: "אינסטלטור ביוקנעם - שירות מקצועי 24/7",
-      description: "שירותי אינסטלציה מקצועיים ביוקנעם והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ואחריות מלאה על כל עבודה.",
+      title: "אינסטלטור ביוקנעם | שירות 24/7 | הגעה ב-30 דקות",
+      description: "תקלת אינסטלציה ביוקנעם? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
       url: "https://ashaf-d.com/plumbing/areas/yokneam",
       type: "website",
       locale: "he_IL",
@@ -79,7 +79,7 @@ export default function YokneamPlumberPage() {
   const heroData = {
     title: "אינסטלטור מקצועי ביוקנעם",
     subtitle: "שירות 24/7 | הגעה תוך 30 דקות",
-    description: "צוות האינסטלטורים המקצועי שלנו ביוקנעם עומד לשירותכם 24/7 לכל בעיית אינסטלציה. אנו מתחייבים להגעה מהירה, מחירים הוגנים ושקופים, ומקצועיות ללא פשרות.",
+    description: "אינסטלטור מקצועי ביוקנעם עילית וביוקנעם המושבה. מומחים בבניינים חדשים ובבתים ישנים, פתיחת סתימות, תיקון נזילות, החלפת צנרת. הגעה מהירה מחיפה.",
     mainImage: {
       src: "/images/plumber-yokneam-hero.jpg",
       alt: "אינסטלטור מקצועי בעבודה ביוקנעם"
@@ -131,6 +131,27 @@ export default function YokneamPlumberPage() {
     description: "אנו מספקים שירותי אינסטלציה מקיפים ביוקנעם והסביבה, כולל פתיחת סתימות, תיקון נזילות, החלפת צנרת, התקנת דודי שמש ועוד. הצוות המקצועי שלנו זמין 24/7 לכל קריאה."
   };
 
+  const reviews = [
+      {
+        "name": "רחל ס.",
+        "location": "מרכז יוקנעם",
+        "rating": 5,
+        "text": "פתחו סתימה קשה במטבח. הגיעו מהר, הסבירו הכל ונתנו מחיר הוגן לפני תחילת העבודה."
+      },
+      {
+        "name": "אייל ל.",
+        "location": "יוקנעם עילית",
+        "rating": 5,
+        "text": "תיקון דוד חשמלי שהתפוצץ בלילה. הגיעו תוך 40 דקות ותיקנו מהר. שירות 24/7 אמיתי!"
+      },
+      {
+        "name": "תמר כ.",
+        "location": "שכונת הגבעה, יוקנעם",
+        "rating": 5,
+        "text": "אינסטלציה לדירה חדשה – עבדו בצורה מסודרת ועם כל האישורים. מקצועיים ברמה הגבוהה ביותר."
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -138,6 +159,7 @@ export default function YokneamPlumberPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       {/* אודות - About Section */}
       <section id="about" className="mb-16">
@@ -356,13 +378,12 @@ export default function YokneamPlumberPage() {
       </section>
 
       {/* שאלות נפוצות - FAQ Section */}
-      <section 
-        <MidPageCTA
-          title='צריכים אינסטלטור בyokneam?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="faq" className="mb-16">
+      <MidPageCTA
+        title='צריכים אינסטלטור ביוקנעם?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section id="faq" className="mb-16">
         <div className="bg-white rounded-2xl p-6 md:p-8 shadow-lg">
           <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8 text-center">שאלות נפוצות</h2>
           <div className="space-y-4">

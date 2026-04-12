@@ -93,8 +93,8 @@ export default function TivonLeakDetectionPage() {
 
   // SEO Data
   const seoData = {
-    title: 'איתור נזילות בטבעון | מומחה לאיתור נזילות מים בקרית טבעון | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות בטבעון והסביבה 24/7 ⭐ מצלמה תרמית מתקדמת ⭐ מכשור חדשני לאיתור נזילות בקירות וברצפה ⭐ מחירים הוגנים ⭐ הגעה תוך 30 דקות ⭐ מומחים באיתור נזילות בקרית טבעון',
+    title: 'איתור נזילות בטבעון | ללא הרס | לא מאתרים לא משלמים',
+    description: 'ריח עובש? נזילה בטבעון? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בטבעון',
       'איתור נזילות בקרית טבעון',
@@ -106,8 +106,8 @@ export default function TivonLeakDetectionPage() {
       'איתור נזילות מתחת לריצוף טבעון'
     ],
     openGraph: {
-      title: 'איתור נזילות בטבעון - שירות מקצועי 24/7 | מומחה לאיתור נזילות בקרית טבעון',
-      description: 'מומחים לאיתור נזילות בטבעון עם ציוד מתקדם ומצלמה תרמית. איתור מדויק של נזילות מים בקירות, רצפה וצנרת תת קרקעית. שירות מהיר ומקצועי 24/7 בקרית טבעון והסביבה.',
+      title: 'איתור נזילות בטבעון | ללא הרס | לא מאתרים לא משלמים',
+      description: 'ריח עובש? נזילה בטבעון? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
       images: [
         {
           url: 'https://ashaf-d.com/images/tivon-leak-detection.jpg',
@@ -142,7 +142,7 @@ export default function TivonLeakDetectionPage() {
   const mainTitleData = {
     title: "איתור נזילות בטבעון",
     subtitle: "שירות מקצועי לאיתור נזילה בכל שכונות טבעון",
-    description: "צוות מומחים עם ציוד מתקדם לאיתור נזילות מים בקירות, רצפה וצנרת. זמינות מיידית, מחירים הוגנים ושירות מהיר.",
+    description: "בתים פרטיים יוקרתיים בטבעון עם גינות גדולות ומערכות השקייה — נזילות בצנרת חיצונית ותת-קרקעית. מאתרים בדיוק מלא ללא הרס לגינה ולרצפה. לא מאתרים — לא משלמים.",
     mainImage: {
       src: "/images/leak-detection-tivon.jpg",
       alt: "איתור נזילות בטבעון - אשף האינסטלציה"
@@ -336,12 +336,11 @@ export default function TivonLeakDetectionPage() {
           </div>
 
           {/* סקשן FAQ */}
-          <div className="bg-white rounded-xl shadow-lg p-8 mb-8" 
-        <MidPageCTA
-          title="חשדו בנזילה בטבעון?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
-        />
-id="faq">
+          <MidPageCTA
+            title="חשדו בנזילה בטבעון?"
+            subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          />
+          <div className="bg-white rounded-xl shadow-lg p-8 mb-8" id="faq">
             <h3 className="text-2xl md:text-3xl xl:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
               שאלות נפוצות על איתור נזילות בטבעון
             </h3>

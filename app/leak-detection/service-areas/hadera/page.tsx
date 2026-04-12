@@ -57,12 +57,12 @@ const cityInfo: CityInfo = {
 
 export default function LeakDetectionHadera() {
   const seoData = {
-    title: 'איתור נזילות בחדרה | שירות מקצועי 24/7 | אשף אינסטלציה',
-    description: 'שירות איתור נזילות מקצועי בחדרה והסביבה עם ציוד מתקדם: מצלמה טרמית, סיב אופטי ועוד. זיהוי מדויק ומהיר של נזילות מים.',
+    title: 'איתור נזילות בחדרה | לא מאתרים לא משלמים | מהיר',
+    description: 'חשד לנזילה בחדרה? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
     keywords: ['איתור נזילות בחדרה', 'בדיקת נזילות בחדרה', 'גילוי נזילות בחדרה', 'תיקון נזילות בחדרה'],
     openGraph: {
-      title: 'איתור נזילות בחדרה - שירות מקצועי 24/7',
-      description: 'שירות איתור נזילות מקצועי בחדרה והסביבה עם ציוד מתקדם',
+      title: 'איתור נזילות בחדרה | לא מאתרים לא משלמים | מהיר',
+      description: 'חשד לנזילה בחדרה? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/hadera',
       images: [
         {
@@ -80,13 +80,13 @@ export default function LeakDetectionHadera() {
   const mainTitleData = {
     title: 'איתור נזילות מקצועי בחדרה',
     subtitle: 'שירות 24/7 בכל חדרה והסביבה',
-    description: 'צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות. הגעה מהירה, שירות מקצועי ומחירים הוגנים.'
+    description: 'חדרה — עיר עם שכונות ותיקות וחדשות, תשתיות מגוונות. נזילות בצנרת ישנה ובצנרת חדשה כאחד. מאתרים בדיוק ללא הרס בכל אזורי חדרה. לא מאתרים — לא משלמים.'
   };
 
   const heroData = {
     title: 'איתור נזילות מקצועי בחדרה',
     subtitle: 'שירות 24/7 בכל חדרה והסביבה',
-    description: 'צוות מומחים עם ציוד מתקדם לאיתור מדויק של נזילות. הגעה מהירה, שירות מקצועי ומחירים הוגנים.',
+    description: 'חדרה — עיר עם שכונות ותיקות וחדשות, תשתיות מגוונות. נזילות בצנרת ישנה ובצנרת חדשה כאחד. מאתרים בדיוק ללא הרס בכל אזורי חדרה. לא מאתרים — לא משלמים.',
     mainImage: {
       src: '/images/leak-detection-hero.jpg',
       alt: 'איתור נזילות בחדרה'
@@ -1202,11 +1202,11 @@ export default function LeakDetectionHadera() {
       </section>
 
       {/* FAQ */}
-      <section 
-        <MidPageCTA
-          title="חשדו בנזילה בחדרה?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
-        />
+      <MidPageCTA
+      title="חשדו בנזילה בחדרה?‬"
+      subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+      />
+      <section
 id="faq" className="py-20">
         <div className="container mx-auto px-4">
           <h2 className="text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">שאלות נפוצות</h2>

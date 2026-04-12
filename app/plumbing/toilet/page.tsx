@@ -5,6 +5,7 @@ import PlumberLayout from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -1027,6 +1028,13 @@ export default function ToiletInstallationPage() {
         </section>
 
         {/* סקשן 4: שאלות נפוצות */}
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="צריכים אינסטלטור מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · שירות 24/7 · מחיר סופי ללא הפתעות"
+          variant="dark"
+        />
+
         <section id="faq" className="bg-gray-50 rounded-2xl p-6">
           <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">שאלות נפוצות על התקנת אסלה</h2>
           <div className="space-y-4">

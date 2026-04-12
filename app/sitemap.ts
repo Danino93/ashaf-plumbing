@@ -8,6 +8,7 @@ const leakDetectionCities = [
   'karmiel', 'kfar-saba', 'kfar-vradim', 'krayot', 'maalot', 'migdal-haemek',
   'nahariya', 'netanya', 'nof-hagalil', 'or-akiva', 'raanana', 'ramat-gan',
   'ramat-yishai', 'shlomi', 'tel-aviv', 'tiberias', 'tivon', 'yokneam',
+  'nesher', 'tirat-carmel', 'atlit', 'petah-tikva',
 ];
 
 const plumbingCities = [
@@ -23,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: BASE_URL,                          lastModified: now, changeFrequency: 'weekly',  priority: 1.0 },
     { url: `${BASE_URL}/contact`,             lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/pricing`,             lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/dvinchi-ai`,            lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/hotdeals`,            lastModified: now, changeFrequency: 'weekly',  priority: 0.6 },
     { url: `${BASE_URL}/gallery`,             lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/sitemap`,             lastModified: now, changeFrequency: 'monthly', priority: 0.3 },
@@ -156,10 +158,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/blog/leak-detection/hidden-leaks`,                  lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/leak-detection/wall-leaks`,                    lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/blog/leak-detection/water-pipe-detection`,          lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/blog/leak-detection/thermal-camera-leak-detection`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/blog/leak-detection/under-floor-moisture`,          lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/blog/leak-detection/gas-leak-detection`,            lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/blog/leak-detection/water-bill-jump`,               lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     // plumbing
     { url: `${BASE_URL}/blog/plumbing/fix-leaking-faucet`,                  lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/blog/plumbing/no-water-at-home`,                    lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/blog/plumbing/old-pipes-replacement`,               lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE_URL}/blog/plumbing/low-water-pressure`,                  lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE_URL}/blog/plumbing/hidden-toilet-leaks`,                 lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     // renovations
     { url: `${BASE_URL}/blog/renovations/balcony-waterproofing`,            lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/blog/renovations/bathroom-renovation-haifa`,        lastModified: now, changeFrequency: 'monthly', priority: 0.6 },

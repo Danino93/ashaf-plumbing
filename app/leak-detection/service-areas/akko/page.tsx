@@ -78,12 +78,12 @@ export default function AkkoLeakDetectionPage() {
 
   // SEO Data
   const seoData = {
-    title: 'איתור נזילות בעכו | מצלמה תרמית | שומחה לאיתור נזילה בעכו',
-    description: '✓ איתור נזילות בעכו ✓ מצלמה תרמית בעכו ✓ מומחה לאיתור נזילה בעכו ✓ איתור נזילות מים בעכו ✓ בדיקת נזילות בעכו ✓ הגעה תוך 30 דקות 📱 שירות 24/7 ⭐ מחירים הוגנים',
+    title: 'איתור נזילות בעכו | מצלמה תרמית | ללא שבירת קיר',
+    description: 'ריח עובש בעכו? נזילה סמויה? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
     keywords: ['איתור נזילות בעכו', 'איתור נזילה בעכו', 'מצלמה תרמית בעכו', 'איתור נזילות מים בעכו', 'בדיקת נזילות בעכו', 'מאתר נזילות בעכו', 'חברת איתור נזילות בעכו', 'איתור נזילות בקירות בעכו', 'איתור נזילות מתחת לריצוף בעכו'],
     openGraph: {
-      title: 'איתור נזילות בעכו | מצלמה תרמית | מומחה מקצועי לאיתור נזילה',
-      description: 'שירות מקצועי לאיתור נזילות בעכו. מומחים עם מצלמה תרמית מתקדמת לאיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה לכל מקום בעכו תוך 30 דקות 24/7.',
+      title: 'איתור נזילות בעכו | מצלמה תרמית | ללא שבירת קיר',
+      description: 'ריח עובש בעכו? נזילה סמויה? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/akko',
       type: 'website',
       locale: 'he_IL',
@@ -108,7 +108,7 @@ export default function AkkoLeakDetectionPage() {
   const heroData = {
     title: 'איתור נזילות בעכו',
     subtitle: 'מומחים לאיתור נזילות מים בעכו והסביבה',
-    description: 'שירות מקצועי ומהיר לאיתור נזילות בעכו. צוות מומחים עם צצלמה תרמית מתקדמת לאיתור מדויק של נזילות בקירות, מתחת לריצוף ובצנרת. הגעה תוך 30 דקות לכל מקום בעכו, 24/7.',
+    description: 'בנייה עתיקה בעיר העתיקה, מבנים היסטוריים ולחות גבוהה מהים — עכו מאתגרת אינסטלטורים רגילים. מאתרי נזילות מוסמכים עם ציוד תרמי ואקוסטי, מנוסים בבנייה ישנה. לא מאתרים — לא משלמים.',
     mainImage: {
       src: '/images/akko-leak-detection.jpg',
       alt: 'איתור נזילות בעכו - מצלמה תרמית מתקדמת',
@@ -285,7 +285,7 @@ export default function AkkoLeakDetectionPage() {
 
         {/* Special Offer Section */}
         <section className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-8 text-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-[url('/images/pattern.png')] opacity-10"></div>
+          <div className="absolute inset-0 bg-[url('/images/circuit-pattern.png')] opacity-10"></div>
           <div className="relative z-10">
             <h2 className="text-3xl font-bold mb-6">מבצע מיוחד לתושבי עכו!</h2>
             <div className="grid md:grid-cols-2 gap-8 items-center">
@@ -512,6 +512,10 @@ export default function AkkoLeakDetectionPage() {
             </div>
             <div className="relative">
               <div className="aspect-square relative rounded-2xl overflow-hidden shadow-2xl">
+                <MidPageCTA
+                  title="חשדו בנזילה בעכו?‬"
+                  subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+                />
                 <Image
                   src="/images/thermal-camera.jpg"
                   alt="מצלמה תרמית לאיתור נזילות בעכו"
@@ -533,12 +537,7 @@ export default function AkkoLeakDetectionPage() {
         </section>
 
         {/* FAQ Section - NEW */}
-        <motion.section 
-          
-        <MidPageCTA
-          title="חשדו בנזילה בעכו?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
-        />
+        <motion.section
 id="faq"
           className="bg-white rounded-2xl p-8 shadow-lg"
           initial="initial"

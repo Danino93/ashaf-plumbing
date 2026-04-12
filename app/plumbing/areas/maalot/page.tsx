@@ -48,8 +48,8 @@ export default function MaalotPlumberPage() {
 
   // SEO Data
   const seoData = {
-    title: "אינסטלטור במעלות תרשיחא | שירות 24/7 | אשף האינסטלציה",
-    description: "אינסטלטור מקצועי במעלות תרשיחא - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, איתור נזילות, תיקוני צנרת ושירותי ביוב. ☎ התקשרו עכשיו!",
+    title: "אינסטלטור במעלות תרשיחא | שירות מקצועי 24/7",
+    description: "בעיית אינסטלציה במעלות? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
     keywords: [
       "אינסטלטור במעלות",
       "אינסטלטור במעלות תרשיחא",
@@ -59,8 +59,8 @@ export default function MaalotPlumberPage() {
       "תיקון צנרת במעלות"
     ],
     openGraph: {
-      title: "אינסטלטור במעלות תרשיחא - שירות מקצועי 24/7",
-      description: "שירותי אינסטלציה מקצועיים במעלות תרשיחא. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו לייעוץ חינם!",
+      title: "אינסטלטור במעלות תרשיחא | שירות מקצועי 24/7",
+      description: "בעיית אינסטלציה במעלות? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
       url: "https://ashaf-d.com/plumbing/areas/maalot",
       type: "website",
       locale: "he_IL",
@@ -80,7 +80,7 @@ export default function MaalotPlumberPage() {
   const heroData = {
     title: "אינסטלטור מקצועי במעלות תרשיחא",
     subtitle: "שירות 24/7 | הגעה תוך 30 דקות",
-    description: "צוות האינסטלטורים המקצועי שלנו במעלות תרשיחא מספק שירות מהיר, אמין ומקצועי. אנחנו כאן בשבילכם 24/7 עם פתרונות לכל בעיות האינסטלציה.",
+    description: "שירות אינסטלציה מקצועי במעלות ובתרשיחא — מרכז העיר, שכונות מזרח ומערב. מומחים בבתים פרטיים ובניינים, פתיחת סתימות, תיקון נזילות, החלפת צנרת. הגעה מהירה מחיפה ומהצפון.",
     mainImage: {
       src: "/images/plumber-maalot-hero.jpg",
       alt: "אינסטלטור מקצועי במעלות תרשיחא"
@@ -195,6 +195,27 @@ export default function MaalotPlumberPage() {
     description: "אנחנו באשף האינסטלציה מספקים שירותי אינסטלציה מקצועיים בכל מעלות תרשיחא והסביבה. הצוות שלנו מומחה בפתיחת סתימות, איתור נזילות, תיקוני צנרת ועוד. אנחנו מתחייבים למחירים הוגנים, שירות מקצועי ואחריות מלאה על כל עבודה."
   };
 
+  const reviews = [
+      {
+        "name": "כרמית ל.",
+        "location": "מעלות-תרשיחא",
+        "rating": 5,
+        "text": "שירות מעולה לתיקון ברז ראשי. הגיעו מהר גם אל הפריפריה. מקצועיים ומחיר הוגן מאוד."
+      },
+      {
+        "name": "ישראל ד.",
+        "location": "מרכז מעלות",
+        "rating": 5,
+        "text": "פתחו סתימה שסבלנו ממנה חודשים. ציוד מתקדם, עבודה יעילה ומחיר שהפתיע לטובה."
+      },
+      {
+        "name": "יפה ש.",
+        "location": "שכונת הדקל, מעלות",
+        "rating": 5,
+        "text": "תיקון נזילה מתחת לכיור בלי לשבור את הרצפה. מצאו בדיוק ותיקנו. שירות 10/10!"
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -202,6 +223,7 @@ export default function MaalotPlumberPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       {/* תוכן מותאם למעלות */}
       <div className="space-y-12">
@@ -921,13 +943,12 @@ export default function MaalotPlumberPage() {
         </section>
 
         {/* סקשן 5: שאלות נפוצות */}
-        <section 
-        <MidPageCTA
-          title='צריכים אינסטלטור בmaalot?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="faq" className="bg-white rounded-2xl p-6 md:p-8 shadow-lg">
+      <MidPageCTA
+        title='צריכים אינסטלטור במעלות?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section id="faq" className="bg-white rounded-2xl p-6 md:p-8 shadow-lg">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8 text-center">שאלות נפוצות</h2>
             <div className="space-y-6">

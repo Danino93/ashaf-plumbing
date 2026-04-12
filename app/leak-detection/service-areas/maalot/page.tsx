@@ -78,8 +78,8 @@ export default function MaalotLeakDetectionPage() {
   };
 
   const seoData = {
-    title: 'איתור נזילות במעלות תרשיחא | שירות מקצועי 24/7 | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא והסביבה ✓ מומחים באיתור נזילות בקירות ומתחת לריצוף ✓ מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ שירות 24/7',
+    title: 'איתור נזילות במעלות תרשיחא | מצלמה תרמית | 24/7',
+    description: 'מד מים מסתובב במעלות? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות במעלות',
       'איתור נזילות במעלות תרשיחא',
@@ -92,8 +92,8 @@ export default function MaalotLeakDetectionPage() {
       'מצלמה תרמית מעלות'
     ],
     openGraph: {
-      title: 'איתור נזילות במעלות תרשיחא | שירות מקצועי 24/7',
-      description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא. צוות מומחים עם מצלמה תרמית וציוד מתקדם לאיתור נזילות בקירות ומתחת לריצוף. הגעה מהירה 24/7.',
+      title: 'איתור נזילות במעלות תרשיחא | מצלמה תרמית | 24/7',
+      description: 'מד מים מסתובב במעלות? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/maalot',
       images: [
         {
@@ -111,7 +111,7 @@ export default function MaalotLeakDetectionPage() {
   const mainTitleData = {
     title: 'איתור נזילות מקצועי במעלות תרשיחא',
     subtitle: 'המומחים לאיתור נזילה במעלות',
-    description: 'שירות מקצועי לאיתור נזילות במעלות תרשיחא עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
+    description: 'בתים פרטיים ובניינים במעלות תרשיחא — שכבות סלע בצפון יוצרות נזילות תת-קרקעיות קשות לאיתור. מאתרים עם מצלמה תרמית וגלאי אקוסטי, ללא הרס. לא מאתרים — לא משלמים.'
   };
 
   // Hero Section Data
@@ -520,11 +520,11 @@ export default function MaalotLeakDetectionPage() {
         </motion.section>
 
         {/* FAQ Section */}
-        <section 
         <MidPageCTA
-          title="חשדו בנזילה במעלות?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        title="חשדו בנזילה במעלות?‬"
+        subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
+        <section
 id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
           <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
             שאלות ותשובות נפוצות - איתור נזילות במעלות

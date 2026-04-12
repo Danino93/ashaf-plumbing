@@ -46,8 +46,8 @@ export default function NofHagalilPlumberPage() {
 
   // SEO Data
   const seoData = {
-    title: "אינסטלטור בנוף הגליל | שירות 24/7 | אשף האינסטלציה",
-    description: "אינסטלטור מקצועי בנוף הגליל - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. ☎ 052-4516082",
+    title: "אינסטלטור בנוף הגליל | שירות 24/7 | הגעה מהירה",
+    description: "תקלת אינסטלציה בנוף הגליל? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
     keywords: [
       "אינסטלטור בנוף הגליל",
       "שירותי אינסטלציה בנוף הגליל",
@@ -57,8 +57,8 @@ export default function NofHagalilPlumberPage() {
       "ביובית בנוף הגליל"
     ],
     openGraph: {
-      title: "אינסטלטור בנוף הגליל - שירות מקצועי 24/7",
-      description: "שירותי אינסטלציה מקצועיים בנוף הגליל. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      title: "אינסטלטור בנוף הגליל | שירות 24/7 | הגעה מהירה",
+      description: "תקלת אינסטלציה בנוף הגליל? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
       image: "/images/plumber-nof-hagalil.jpg",
       url: "https://ashaf-d.com/plumbing/areas/nof-hagalil"
     },
@@ -70,7 +70,7 @@ export default function NofHagalilPlumberPage() {
   const heroData = {
     title: "אינסטלטור מקצועי בנוף הגליל",
     subtitle: "שירות 24/7 | הגעה תוך 30 דקות",
-    description: "צוות האינסטלטורים המקצועי שלנו בנוף הגליל מספק שירות מהיר, אמין ומקצועי לכל בעיות האינסטלציה שלכם. אנחנו כאן בשבילכם 24/7!",
+    description: "שירות אינסטלציה מקצועי בנוף הגליל — שכונת ספיר, מצפה ואזורי המגורים החדשים. בניינים מתקופת הקמת העיר דורשים מומחה בצנרת ישנה. הגעה תוך 30 דקות, מחיר שקוף.",
     mainImage: {
       src: "/images/plumber-nof-hagalil-hero.jpg",
       alt: "אינסטלטור מקצועי בנוף הגליל"
@@ -172,6 +172,27 @@ export default function NofHagalilPlumberPage() {
     description: "אנחנו מספקים שירותי אינסטלציה מקצועיים בנוף הגליל והסביבה, כולל פתיחת סתימות, תיקון נזילות, החלפת צנרת ועוד. הצוות שלנו זמין 24/7 לכל קריאה."
   };
 
+  const reviews = [
+      {
+        "name": "חיים מ.",
+        "location": "מרכז נוף הגליל",
+        "rating": 5,
+        "text": "תיקון נזילה בצנרת מרכזית. הגיעו מהר, מצאו הבעיה עם ציוד מתקדם ותיקנו ביעילות."
+      },
+      {
+        "name": "רינת ב.",
+        "location": "נצרת עילית, נוף הגליל",
+        "rating": 5,
+        "text": "פתיחת ביוב סתום בחצות הלילה. שירות מדהים! מהירים, מקצועיים ומחיר הוגן."
+      },
+      {
+        "name": "שמעון א.",
+        "location": "הגבעה, נוף הגליל",
+        "rating": 5,
+        "text": "החלפת צנרת ישנה בבית. עבדו מסודר ונקי, הסבירו כל שלב. תוצאה מצוינת!"
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -179,6 +200,7 @@ export default function NofHagalilPlumberPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       {/* תוכן עשיר לקידום SEO */}
       <div className="space-y-12">
@@ -289,13 +311,12 @@ export default function NofHagalilPlumberPage() {
         </section>
 
         {/* השוואת מחירים וחבילות שירות */}
-        <section 
-        <MidPageCTA
-          title='צריכים אינסטלטור בnof hagalil?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="pricing" className="bg-green-50 rounded-2xl p-6 shadow-lg mt-12">
+      <MidPageCTA
+        title='צריכים אינסטלטור בנוף הגליל?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section id="pricing" className="bg-green-50 rounded-2xl p-6 shadow-lg mt-12">
           <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">מחירון שירותי אינסטלציה בנוף הגליל</h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="bg-white p-6 rounded-xl shadow hover:shadow-lg transition-shadow">

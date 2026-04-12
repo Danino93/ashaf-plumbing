@@ -4,6 +4,7 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function WaterPipesPage() {
   // Service Info
@@ -712,6 +713,13 @@ export default function WaterPipesPage() {
       </section>
 
       {/* Section 7: שאלות נפוצות */}
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="צריכים אינסטלטור מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · שירות 24/7 · מחיר סופי ללא הפתעות"
+          variant="dark"
+        />
+
       <section id="faq" className="py-8 md:py-12">
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">שאלות נפוצות</h2>

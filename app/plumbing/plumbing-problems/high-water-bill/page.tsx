@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function HighWaterBillPage() {
   // Service Info
@@ -1093,6 +1094,13 @@ export default function HighWaterBillPage() {
       </section>
 
       {/* סקשן 6: שאלות נפוצות */}
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="צריכים אינסטלטור מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · שירות 24/7 · מחיר סופי ללא הפתעות"
+          variant="dark"
+        />
+
       <section id="faq" className="py-12 md:py-16 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-4xl mx-auto">
           <motion.div

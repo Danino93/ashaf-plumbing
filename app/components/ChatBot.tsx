@@ -16,7 +16,7 @@ const ChatBot: React.FC = () => {
   const isLoading = status === 'submitted' || status === 'streaming';
 
   const WELCOME: Message = {
-    id: 'welcome',
+    id: 0,
     text: 'שלום! אני דווינצ\'י, יועץ האינסטלציה שלך! צריכים עזרה דחופה או מתעניינים במחירים? 🔧\nכיצד אוכל לעזור לך היום?',
     isUser: false,
     timestamp: new Date(),
@@ -51,40 +51,6 @@ const ChatBot: React.FC = () => {
     'אני רוצה לקבוע בדיקה': 'אשמח לעזור לך לקבוע בדיקה. האם תוכל לשתף איתי את הפרטים הבאים:\n1. שם מלא\n2. מספר טלפון\n3. כתובת\n4. תיאור קצר של הבעיה',
   };
 
-  const handleUserResponse = (text: string) => {
-    const userMessage: Message = {
-      id: messages.length + 1,
-      text,
-      isUser: true,
-      timestamp: new Date(),
-    };
-    setMessages(prev => [...prev, userMessage]);
-
-    setIsTyping(true);
-    const typingMessage: Message = {
-      id: messages.length + 2,
-      text: '',
-      isUser: false,
-      timestamp: new Date(),
-      isTyping: true,
-    };
-    setMessages(prev => [...prev, typingMessage]);
-
-    const botResponse = quickResponses[text] || generateResponse(text);
-
-    setTimeout(() => {
-      setIsTyping(false);
-      setMessages(prev => prev.filter(msg => !msg.isTyping));
-      const responseMessage: Message = {
-        id: messages.length + 2,
-        text: botResponse,
-        isUser: false,
-        timestamp: new Date(),
-        type: 'text',
-      };
-      setMessages(prev => [...prev, responseMessage]);
-    }, 1500);
-  };
 
   const generateResponse = (text: string) => {
     const lowercaseText = text.toLowerCase();
@@ -235,45 +201,8 @@ const ChatBot: React.FC = () => {
     return 'אשמח לעזור לך. האם תוכל לפרט יותר על מה שאתה מחפש? אני יכול לתת לך מידע על:\n\n1. מחירי שירותים\n2. הסברים על מונחים מקצועיים\n3. קביעת ביקור\n4. מידע על שירותי חירום';
   };
 
-  const handleError = (type: 'network' | 'timeout' | 'general') => {
-    const errorMessage: Message = {
-      id: messages.length + 1,
-      text: type === 'network' 
-        ? 'מצטער, נראה שיש בעיית תקשורת. האם תרצה לנסות שוב?' 
-        : type === 'timeout'
-        ? 'התגובה לוקחת יותר זמן מהצפוי. האם תרצה לנסות שוב?'
-        : 'מצטער, משהו השתבש. האם תרצה לנסות שוב?',
-      isUser: false,
-      timestamp: new Date(),
-      type: 'error',
-      error: {
-        type,
-        retry: () => handleUserResponse(inputText)
-      }
-    };
-    setMessages(prev => [...prev, errorMessage]);
-  };
-
-  const oldHandleSendMessage = async () => {
-    if (!inputText.trim()) return;
-    setIsLoading(true);
-    try {
-      await handleUserResponse(inputText);
-    } catch (error) {
-      handleError('network');
-    } finally {
-      setIsLoading(false);
-      setInputText('');
-    }
-  };
-
   const handleOptionClick = (option: string) => {
     sendMessage({ text: option });
-  };
-
-  // OLD fallback logic
-  const handleOptionClickOld = (option: string) => {
-    handleUserResponse(option);
   };
 
   useEffect(() => {
@@ -587,7 +516,7 @@ const ChatBot: React.FC = () => {
               <div className="relative">
                 <div className="p-6 border-b border-gray-200/30 bg-gradient-to-br from-blue-500/90 via-blue-600/90 to-blue-700/90 backdrop-blur-md text-white rounded-t-3xl md:rounded-t-3xl relative overflow-hidden">
                   <motion.div 
-                    className="absolute inset-0 bg-[url('/images/pattern.png')] opacity-10"
+                    className="absolute inset-0 bg-[url('/images/circuit-pattern.png')] opacity-10"
                     animate={{
                       backgroundPosition: ['0% 0%', '100% 100%'],
                     }}

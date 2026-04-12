@@ -67,8 +67,8 @@ export default function LeakDetectionShlomiPage() {
 
   // SEO Data
   const seoData = {
-    title: 'איתור נזילות בשלומי | מומחים לאיתור נזילות מים 24/7 | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור נזילות בשלומי והסביבה. מצלמה תרמית מתקדמת, סיב אופטי וציוד חדשני לאיתור נזילות בקירות וצנרת תת קרקעית. הגעה תוך 30 דקות 24/7 ✓ מחירים הוגנים ✓ 100% הצלחה',
+    title: 'איתור נזילות בשלומי | מצלמה תרמית | שירות מהיר',
+    description: 'חשד לנזילה בשלומי? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בשלומי',
       'איתור נזילות מים בשלומי',
@@ -79,8 +79,8 @@ export default function LeakDetectionShlomiPage() {
       'מומחה לאיתור נזילות בשלומי'
     ],
     openGraph: {
-      title: 'איתור נזילות בשלומי - שירות מקצועי 24/7 | אשף האינסטלציה',
-      description: 'מומחים לאיתור נזילות בשלומי עם ציוד מתקדם ומצלמה תרמית. איתור נזילות בקירות, מרצפות וצנרת תת קרקעית. שירות מקצועי ואמין עם אחריות מלאה.',
+      title: 'איתור נזילות בשלומי | מצלמה תרמית | שירות מהיר',
+      description: 'חשד לנזילה בשלומי? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
       images: [{ url: '/images/shlomi-leak-detection.jpg' }],
       url: 'https://ashaf-d.com/leak-detection/service-areas/shlomi',
       type: 'website',
@@ -95,7 +95,7 @@ export default function LeakDetectionShlomiPage() {
   const heroData = {
     title: 'איתור נזילות בשלומי',
     subtitle: 'מומחים לאיתור נזילה בשלומי',
-    description: 'שירות מקצועי לאיתור נזילות בשלומי עם מצלמה תרמית וציוד מתקדם. מומחים באיתור נזילה בשלומי, איתור נזילות מים בשלומי ובדיקת נזילות בשלומי. הגעה מהירה תוך 30 דקות 24/7.',
+    description: 'גבול הצפון — שלומי ואזור הגליל המערבי. גשמים כבדים בחורף וצנרת ישנה בבתים פרטיים גורמים לנזילות קשות לאיתור. מאתרים בדיוק ללא הרס. לא מאתרים — לא משלמים.',
     mainImage: {
       src: '/images/thermal-imaging.jpg',
       alt: 'איתור נזילות בשלומי עם מצלמה תרמית'
@@ -661,16 +661,16 @@ export default function LeakDetectionShlomiPage() {
         </motion.section>
 
         {/* FAQ Forum */}
+        <MidPageCTA
+          title="חשדו בנזילה בשלומי?‬"
+          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
         <motion.section
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerChildren}
           
-        <MidPageCTA
-          title="חשדו בנזילה בשלומי?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
-        />
 id="faq"
           className="bg-white rounded-2xl p-8 shadow-lg"
         >

@@ -5,6 +5,7 @@ import PlumberLayout from '@/app/components/plumberlayout';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
@@ -1407,6 +1408,13 @@ export default function SPPipePage() {
           </motion.div>
         </motion.section>
       </div>
-    </PlumberLayout>
+    
+      {/* MidPage CTA */}
+      <MidPageCTA
+        title="צריכים אינסטלטור מקצועי?"
+        subtitle="מגיעים אליכם תוך 30 דקות · שירות 24/7 · מחיר סופי ללא הפתעות"
+        variant="dark"
+      />
+</PlumberLayout>
   );
 }

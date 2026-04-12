@@ -4,6 +4,7 @@ import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 export default function WaterManifoldPage() {
   // Service Info
@@ -932,6 +933,13 @@ export default function WaterManifoldPage() {
         </section>
 
         {/* סקשן 4: שאלות נפוצות */}
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="צריכים אינסטלטור מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · שירות 24/7 · מחיר סופי ללא הפתעות"
+          variant="dark"
+        />
+
         <section id="faq" className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 md:p-8 shadow-lg">
           <h2 className="text-2xl md:text-3xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6">שאלות נפוצות</h2>
           <div className="space-y-4">

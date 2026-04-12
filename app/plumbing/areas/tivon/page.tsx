@@ -49,8 +49,8 @@ export default function TivonPlumberPage() {
 
   // נתוני SEO
   const seoData = {
-    title: "אינסטלטור בטבעון | שירותי אינסטלציה 24/7 | אשף האינסטלציה",
-    description: "אינסטלטור מקצועי בטבעון - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והחלפת צנרת. התקשרו עכשיו ✆ 052-4516082",
+    title: "אינסטלטור בטבעון | פתרון מהיר לכל בעיית אינסטלציה",
+    description: "ברז שבור? סתימה בטבעון? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
     keywords: [
       "אינסטלטור בטבעון",
       "שירותי אינסטלציה בטבעון",
@@ -60,8 +60,8 @@ export default function TivonPlumberPage() {
       "החלפת צנרת בטבעון"
     ],
     openGraph: {
-      title: "אינסטלטור בטבעון - שירות מקצועי 24/7 | אשף האינסטלציה",
-      description: "שירותי אינסטלציה מקצועיים בטבעון והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      title: "אינסטלטור בטבעון | פתרון מהיר לכל בעיית אינסטלציה",
+      description: "ברז שבור? סתימה בטבעון? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
       image: "/images/plumber-tivon-hero.jpg",
       url: "https://ashaf-d.com/plumbing/areas/tivon"
     },
@@ -73,7 +73,7 @@ export default function TivonPlumberPage() {
   const heroData = {
     title: "אינסטלטור מקצועי בטבעון",
     subtitle: "שירות 24/7 עם הגעה תוך 30 דקות",
-    description: "צוות מקצועי ומנוסה עם מעל 20 שנות ניסיון בתחום האינסטלציה. אנחנו מתמחים בפתיחת סתימות, תיקון נזילות, והחלפת צנרת בטבעון והסביבה.",
+    description: "שירות אינסטלציה מקצועי בטבעון — קריית טבעון, נופים ועין השופט. מומחים בבתים פרטיים עם גינות, מערכות השקייה ובעיות צנרת חיצונית. הגעה תוך 30 דקות.",
     mainImage: {
       src: "/images/plumber-tivon-hero.jpg",
       alt: "אינסטלטור מקצועי בטבעון בעבודה"
@@ -183,6 +183,27 @@ export default function TivonPlumberPage() {
     description: "אנחנו באשף האינסטלציה מספקים שירותי אינסטלציה מקיפים בטבעון והסביבה. הצוות המקצועי שלנו מומחה בפתיחת סתימות, תיקון נזילות, החלפת צנרת ועוד. אנחנו מחויבים לאיכות, מקצועיות ושירות מעולה."
   };
 
+  const reviews = [
+      {
+        "name": "אמיר ד.",
+        "location": "קרית טבעון",
+        "rating": 5,
+        "text": "שירות אינסטלציה מצוין! תיקנו ברז ראשי שדלף בשעת חירום. מהירים ומקצועיים."
+      },
+      {
+        "name": "שירה ב.",
+        "location": "אבטין, טבעון",
+        "rating": 5,
+        "text": "פתרו בעיית ביוב שהטרידה אותנו. הגיעו עם ציוד מיוחד ופתרו בצורה מקצועית. תודה רבה!"
+      },
+      {
+        "name": "יאיר מ.",
+        "location": "נוף יגאל, טבעון",
+        "rating": 5,
+        "text": "תיקון נזילה בקיר בלי נזק גדול לטיח. מצאו את הבעיה בדיוק. שירות מקצועי ומחיר הוגן."
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -190,6 +211,7 @@ export default function TivonPlumberPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       {/* תוכן מותאם לטבעון */}
       <div className="space-y-8 md:space-y-12">
@@ -625,13 +647,12 @@ export default function TivonPlumberPage() {
         </section>
 
         {/* שאלות ותשובות נפוצות */}
-        <section 
-        <MidPageCTA
-          title='צריכים אינסטלטור בtivon?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="faq" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 md:p-8 shadow-lg">
+      <MidPageCTA
+        title='צריכים אינסטלטור בטבעון?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section id="faq" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 md:p-8 shadow-lg">
           <h2 className="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">שאלות ותשובות נפוצות - אינסטלציה בטבעון</h2>
           <div className="grid gap-6">
             {[

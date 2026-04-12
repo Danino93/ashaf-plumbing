@@ -43,8 +43,8 @@ export default function NahariyaPlumberPage() {
 
   // SEO Data
   const seoData = {
-    title: "אינסטלטור בנהריה | שירות 24/7 | אשף האינסטלציה",
-    description: "אינסטלטור מקצועי בנהריה - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. התקשרו עכשיו 052-4516082",
+    title: "אינסטלטור בנהריה | 15+ שנות ניסיון | שירות 24/7",
+    description: "מים לא מגיעים? נזילה בנהריה? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
     keywords: [
       "אינסטלטור בנהריה",
       "שירותי אינסטלציה בנהריה",
@@ -53,8 +53,8 @@ export default function NahariyaPlumberPage() {
       "החלפת צנרת בנהריה"
     ],
     openGraph: {
-      title: "אינסטלטור בנהריה - שירות מקצועי 24/7",
-      description: "שירותי אינסטלציה מקצועיים בנהריה והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      title: "אינסטלטור בנהריה | 15+ שנות ניסיון | שירות 24/7",
+      description: "מים לא מגיעים? נזילה בנהריה? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
       image: "/images/plumber-nahariya.jpg",
       url: "https://ashaf-d.com/plumbing/areas/nahariya"
     },
@@ -66,7 +66,7 @@ export default function NahariyaPlumberPage() {
   const heroData = {
     title: "אינסטלטור מקצועי בנהריה",
     subtitle: "שירות 24/7 | הגעה תוך 30 דקות",
-    description: "צוות מקצועי ומנוסה של אינסטלטורים בנהריה לשירותכם 24/7. מומחים בפתיחת סתימות, תיקון נזילות, החלפת צנרת ושירותי ביוב. אחריות מלאה על כל עבודה!",
+    description: "שירות אינסטלציה מקצועי בכל שכונות נהריה: מרכז העיר, גבעת זיו, נאות רבין ושכונת הבנים. הלחות הגבוהה מהים גורמת לנזילות ולשחיקת צנרת מהירה — אינסטלטור מנוסה עם ציוד מתאים, הגעה תוך 30 דקות.",
     mainImage: {
       src: "/images/plumber-nahariya-hero.jpg",
       alt: "אינסטלטור מקצועי בנהריה בעבודה"
@@ -164,6 +164,27 @@ export default function NahariyaPlumberPage() {
     description: "אנחנו מספקים שירותי אינסטלציה מקיפים בנהריה והסביבה. הצוות שלנו מוסמך ומנוסה, עם דגש על שירות מקצועי, אמין ומהיר. אנחנו מתחייבים להגיע תוך 30 דקות בלבד!"
   };
 
+  const reviews = [
+      {
+        "name": "דנה ר.",
+        "location": "מרכז נהריה",
+        "rating": 5,
+        "text": "קראתי להם לנזילה נסתרת בקיר – מצאו אותה עם מצלמה ותיקנו בלי לשבור יותר מידי. פנטסטי!"
+      },
+      {
+        "name": "עמית ש.",
+        "location": "שכונת גאולה, נהריה",
+        "rating": 5,
+        "text": "החלפת ברז ראשי בשעת חירום. הגיעו מהר, עבדו מסודר ומחיר הוגן. ממליץ לכולם."
+      },
+      {
+        "name": "מירב כ.",
+        "location": "הצוק, נהריה",
+        "rating": 5,
+        "text": "שירות נהדר! פתרו סתימה כרונית בשירותים שהטרידה אותנו חודשים. מקצועיים ואדיבים."
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -171,6 +192,7 @@ export default function NahariyaPlumberPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       {/* תקשן 1: אודות השירות בנהריה */}
       <section id="about" className="py-12 md:py-16">
@@ -381,13 +403,12 @@ export default function NahariyaPlumberPage() {
       </section>
 
       {/* סקשן 5: שאלות נפוצות */}
-      <section 
-        <MidPageCTA
-          title='צריכים אינסטלטור בnahariya?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="faq" className="py-12">
+      <MidPageCTA
+        title='צריכים אינסטלטור בנהריה?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section id="faq" className="py-12">
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
           <h2 className="text-3xl md:text-4xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8">שאלות נפוצות - אינסטלטור בנהריה</h2>
           <div className="space-y-6">

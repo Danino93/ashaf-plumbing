@@ -47,12 +47,12 @@ export default function KarmielPlumberPage() {
 
   // SEO Data
   const seoData = {
-    title: "אינסטלטור בכרמיאל | שירות 24/7 | אשף האינסטלציה",
-    description: "אינסטלטור מקצועי בכרמיאל - שירות 24/7, מחירים הוגנים, הגעה תוך 30 דקות. מומחים בפתיחת סתימות, תיקון נזילות, והתקנת צנרת. ☎ 052-4516082",
+    title: "אינסטלטור בכרמיאל | שירות 24/7 | אחריות מלאה",
+    description: "ברז מטפטף? צינור פצוע בכרמיאל? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
     keywords: "אינסטלטור בכרמיאל, שירותי אינסטלציה בכרמיאל, אינסטלטור מקצועי בכרמיאל, פתיחת סתימות בכרמיאל, תיקון נזילות בכרמיאל",
     openGraph: {
-      title: "אינסטלטור בכרמיאל - שירות מקצועי 24/7 | אשף האינסטלציה",
-      description: "שירותי אינסטלציה מקצועיים בכרמיאל והסביבה. זמינות 24/7, הגעה מהירה, מחירים הוגנים ושירות אמין. התקשרו עכשיו!",
+      title: "אינסטלטור בכרמיאל | שירות 24/7 | אחריות מלאה",
+      description: "ברז מטפטף? צינור פצוע בכרמיאל? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
       url: "https://ashaf-d.com/plumbing/areas/karmiel",
       type: "website",
       locale: "he_IL",
@@ -72,7 +72,7 @@ export default function KarmielPlumberPage() {
   const heroData = {
     title: "אינסטלטור מקצועי בכרמיאל",
     subtitle: "שירות 24/7 | הגעה תוך 30 דקות",
-    description: "צוות המומחים שלנו מספק שירותי אינסטלציה מקצועיים בכרמיאל והסביבה. אנחנו מתמחים בפתיחת סתימות, תיקון נזילות, התקנת צנרת ושירותי ביוב. זמינים 24/7 לכל קריאה.",
+    description: "אינסטלטור מקצועי בכרמיאל ובסביבתה — גבעה א׳, גבעה ב׳, גבעה ג׳ ורמות. מומחים בפתיחת סתימות עמוקות, תיקון נזילות ותחזוקת צנרת בבניינים חדשים וישנים. הגעה תוך 30 דקות, מחיר שקוף, אחריות מלאה.",
     mainImage: {
       src: "/images/plumber-karmiel-hero.jpg",
       alt: "אינסטלטור מקצועי בכרמיאל בעבודה"
@@ -130,6 +130,27 @@ export default function KarmielPlumberPage() {
     description: "אנחנו מספקים שירותי אינסטלציה מקצועיים בכרמיאל והסביבה. הצוות שלנו מוסמך ומנוסה בטיפול בכל סוגי בעיות האינסטלציה."
   };
 
+  const reviews = [
+      {
+        "name": "רון ב.",
+        "location": "גבעת הגפן, כרמיאל",
+        "rating": 5,
+        "text": "אינסטלטור מצוין! הגיע לתיקון ברז דולף ועשה עבודה מושלמת. מחיר הוגן וזמן תגובה מהיר."
+      },
+      {
+        "name": "ליאת ד.",
+        "location": "רובע ג', כרמיאל",
+        "rating": 5,
+        "text": "פתיחת סתימה קשה עם ציוד מיוחד. הסבירו מה הבעיה לפני שהתחילו. שירות 10/10!"
+      },
+      {
+        "name": "ניר א.",
+        "location": "מרכז כרמיאל",
+        "rating": 5,
+        "text": "תיקון צינור פרוץ מתחת לרצפה. מצאו את המיקום המדויק ותיקנו עם נזק מינימלי. תותחים!"
+      }
+    ];
+
   return (
     <PlumberLayout
       seoData={seoData}
@@ -137,6 +158,7 @@ export default function KarmielPlumberPage() {
       expertData={expertData}
       navigationData={navigationData}
       mainTitleData={mainTitleData}
+      reviews={reviews}
     >
       {/* Section 1: אודות השירות */}
       <section id="about" className="py-12 md:py-16">
@@ -521,13 +543,12 @@ export default function KarmielPlumberPage() {
       </section>
 
       {/* Section 5: שאלות נפוצות */}
-      <section 
-        <MidPageCTA
-          title='צריכים אינסטלטור בkarmiel?'
-          subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
-          variant='dark'
-        />
-id="faq" className="py-12">
+      <MidPageCTA
+        title='צריכים אינסטלטור בכרמיאל?'
+        subtitle='מגיעים תוך 30 דקות · שירות 24/7 · מחיר סופי לפני תחילת עבודה'
+        variant='dark'
+      />
+      <section id="faq" className="py-12">
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
           <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8 text-center">שאלות נפוצות על שירותי אינסטלציה בכרמיאל</h2>
           <div className="grid md:grid-cols-2 gap-6">

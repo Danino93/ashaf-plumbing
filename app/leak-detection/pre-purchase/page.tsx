@@ -4,6 +4,7 @@ import React from 'react';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
+import MidPageCTA from '@/app/components/MidPageCTA';
 
 
 export default function PrePurchasePage() {
@@ -396,6 +397,12 @@ export default function PrePurchasePage() {
           </div>
         </div>
       </section>
+        {/* MidPage CTA */}
+        <MidPageCTA
+          title="זקוקים לאיתור נזילה מקצועי?"
+          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        />
+
 
       {/* FAQ Section */}
       <section id="faq" className="mb-16">
