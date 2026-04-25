@@ -81,13 +81,9 @@ export default function DarkGradientLayout({
             ))}
 
             <div className="relative z-10 container mx-auto px-4 flex flex-col items-center justify-center">
-              {/* Title with Glow Effect */}
+              {/* Title — H1 is the LCP element, render plain so it paints on first frame */}
               {title && (
-                <motion.h1
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-4xl md:text-5xl font-bold text-center mb-8"
-                >
+                <h1 className="text-4xl md:text-5xl font-bold text-center mb-8">
                   <span className="relative">
                     <motion.span
                       className="absolute -inset-2 bg-gradient-to-r from-blue-600/30 to-cyan-500/30 rounded-lg blur-xl"
@@ -105,29 +101,19 @@ export default function DarkGradientLayout({
                       {title}
                     </span>
                   </span>
-                </motion.h1>
+                </h1>
               )}
 
               {subtitle && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="inline-block bg-gradient-to-r from-blue-500 to-blue-400 text-white px-6 py-2 rounded-full text-sm font-medium mb-6 border border-white/10 backdrop-blur-sm"
-                >
+                <div className="inline-block bg-gradient-to-r from-blue-500 to-blue-400 text-white px-6 py-2 rounded-full text-sm font-medium mb-6 border border-white/10 backdrop-blur-sm">
                   {subtitle}
-                </motion.div>
+                </div>
               )}
 
               {description && (
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                  className="text-lg text-gray-400 mb-12 max-w-4xl mx-auto text-center"
-                >
+                <p className="text-lg text-gray-400 mb-12 max-w-4xl mx-auto text-center">
                   {description}
-                </motion.p>
+                </p>
               )}
 
               {/* Statistics with Enhanced Glow Effect */}

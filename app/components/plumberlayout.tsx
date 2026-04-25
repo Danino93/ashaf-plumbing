@@ -376,8 +376,8 @@ export default function LeakDetectionPageTemplate({
               <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
                 <div className="w-full lg:w-1/2 text-center lg:text-right">
                   <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ y: 20 }}
+                    animate={{ y: 0 }}
                     transition={{ duration: 0.8 }}
                   >
                     <motion.div
@@ -392,23 +392,14 @@ export default function LeakDetectionPageTemplate({
                       {heroData.subtitle}
                     </motion.div>
 
-                    <motion.h1
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.2, duration: 0.8 }}
-                      className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6 leading-tight"
-                    >
+                    {/* H1 is the LCP element — render plain so it's painted on first frame */}
+                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6 leading-tight">
                       {heroData.title}
-                    </motion.h1>
+                    </h1>
 
-                    <motion.p
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.6, duration: 0.8 }}
-                      className="text-lg md:text-xl text-blue-100 mb-20 md:mb-32 leading-relaxed"
-                    >
+                    <p className="text-lg md:text-xl text-blue-100 mb-20 md:mb-32 leading-relaxed">
                       {heroData.description}
-                    </motion.p>
+                    </p>
 
                     <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
                       <motion.a

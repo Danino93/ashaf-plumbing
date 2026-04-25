@@ -68,10 +68,10 @@ export default function HomePage() {
         <Header isScrolled={isHeaderScrolled} isDarkMode={true} />
       </div>
       
-      {/* Title and Statistics Section */}
+      {/* Title and Statistics Section — initial state without opacity:0 so the H1 (LCP) paints on first frame */}
         <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ y: 50 }}
+        animate={{ y: 0 }}
         transition={{ duration: 1 }}
         className="relative max-w-3xl mx-auto mt-20 mb-24 text-center"
       >

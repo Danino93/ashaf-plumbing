@@ -828,8 +828,8 @@ export default function LeakDetectionLayout({
               <div className="flex flex-wrap items-center justify-between">
                 <div className="w-full lg:w-1/2">
                   <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ y: 20 }}
+                    animate={{ y: 0 }}
                     transition={{ duration: 0.8 }}
                   >
                     <motion.div
@@ -844,23 +844,14 @@ export default function LeakDetectionLayout({
                       {heroData.subtitle}
                     </motion.div>
 
-                    <motion.h1
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.2, duration: 0.8 }}
-                      className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight"
-                    >
+                    {/* H1 is the LCP element — render plain so it's painted on first frame */}
+                    <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
                       {heroData.title}
-                    </motion.h1>
+                    </h1>
 
-                    <motion.p
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.6, duration: 0.8 }}
-                      className="text-xl text-blue-100 mb-8 leading-relaxed"
-                    >
+                    <p className="text-xl text-blue-100 mb-8 leading-relaxed">
                       {heroData.description}
-                    </motion.p>
+                    </p>
 
                     <div className="flex flex-wrap gap-4">
                       <motion.a
