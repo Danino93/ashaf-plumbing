@@ -4,7 +4,13 @@ import React, { useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Script from 'next/script';
-import BlogComponent from './blog/blogcompon-in';
+import dynamic from 'next/dynamic';
+
+// Swiper-based gallery — heavy, below the fold. Load on the client only.
+const BlogComponent = dynamic(() => import('./blog/blogcompon-in'), {
+  ssr: false,
+  loading: () => <div className="min-h-[400px]" />,
+});
 
 export default function PlumberGallery() {
   // יצירת מערך קבוע של נקודות עם מיקומים

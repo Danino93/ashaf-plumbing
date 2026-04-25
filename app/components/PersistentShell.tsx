@@ -2,10 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "framer-motion";
-import AccessibilityButton from './components/AccessibilityButton';
-import ChatBot from './components/ChatBot';
+import dynamic from 'next/dynamic';
 
-export default function RootTemplate({
+// Heavy, non-critical UI — render only on the client after the page is interactive.
+const AccessibilityButton = dynamic(() => import('./AccessibilityButton'), { ssr: false });
+const ChatBot = dynamic(() => import('./ChatBot'), { ssr: false });
+
+export default function PersistentShell({
   children,
 }: {
   children: React.ReactNode

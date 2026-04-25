@@ -5,7 +5,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Header from '@/app/components/Header';
-import ChatBot from '@/app/components/ChatBot';
 import Footer from '@/app/components/Footer';
 import Sidebar from '@/app/components/Sidebar';
 import PlumberGallery from '@/app/components/plumbergallery';

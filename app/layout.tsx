@@ -3,7 +3,7 @@ import { Heebo } from 'next/font/google'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 import './globals.css'
-import RootTemplate from './template'
+import PersistentShell from './components/PersistentShell'
 import { GoogleTagManagerScript, GoogleTagManagerNoScript } from './components/GoogleTagManager'
 import StickyMobileCTA from './components/StickyMobileCTA'
 
@@ -164,15 +164,15 @@ export default function RootLayout({
             דלג לתחתית העמוד
           </a>
         </div>
-        <RootTemplate>{children}</RootTemplate>
+        <PersistentShell>{children}</PersistentShell>
         <StickyMobileCTA />
         <SpeedInsights />
         
         {/* מערכת הגנה מפני קליקים מזויפים */}
-        <Script src="/js/fraud-detection.js" strategy="afterInteractive" />
-        
+        <Script src="/js/fraud-detection.js" strategy="lazyOnload" />
+
         {/* סקריפט ניקוי אוטומטי למחיקת כתוביות שנזרקות מ-GTM */}
-        <Script id="clean-gtm-rogue-text" strategy="afterInteractive">
+        <Script id="clean-gtm-rogue-text" strategy="lazyOnload">
           {`
             (function() {
               const cleanRogueText = () => {

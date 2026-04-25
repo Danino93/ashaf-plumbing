@@ -44,36 +44,21 @@ const redirects = new Map([
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
-  
-  // לוגים לדיבאג
-  console.log('Current pathname:', pathname)
-  console.log('Encoded pathname:', encodeURI(pathname))
-  console.log('Has in redirects:', redirects.has(pathname))
-  
-  // ניסיון להתמודד עם קידוד URL
-  const decodedPath = decodeURIComponent(pathname)
-  console.log('Decoded pathname:', decodedPath)
-  console.log('Has decoded in redirects:', redirects.has(decodedPath))
-
-  // בדיקה עם הנתיב המקודד והלא מקודד
-  if (redirects.has(decodedPath)) {
-    const newUrl = new URL(redirects.get(decodedPath)!, request.url)
-    console.log('Redirecting to:', newUrl.toString())
-    return NextResponse.redirect(newUrl, { status: 308 })
-  }
 
   if (redirects.has(pathname)) {
-    const newUrl = new URL(redirects.get(pathname)!, request.url)
-    console.log('Redirecting to:', newUrl.toString())
-    return NextResponse.redirect(newUrl, { status: 308 })
+    return NextResponse.redirect(new URL(redirects.get(pathname)!, request.url), { status: 308 })
+  }
+
+  const decodedPath = decodeURIComponent(pathname)
+  if (decodedPath !== pathname && redirects.has(decodedPath)) {
+    return NextResponse.redirect(new URL(redirects.get(decodedPath)!, request.url), { status: 308 })
   }
 
   return NextResponse.next()
 }
 
-// עדכון ה-matcher כדי לתפוס גם URLs מקודדים
 export const config = {
   matcher: [
-    '/((?!api|_next/static|_next/image|favicon.ico).*)',
-  ]
-} 
+    '/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|.*\\.[a-zA-Z0-9]+$).*)',
+  ],
+}

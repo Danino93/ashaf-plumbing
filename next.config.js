@@ -11,6 +11,9 @@ const nextConfig = {
     root: __dirname,
   },
   pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
+  compress: true,
+  poweredByHeader: false,
+  reactStrictMode: false,
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.pexels.com' },
