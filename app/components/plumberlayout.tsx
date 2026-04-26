@@ -4,14 +4,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import dynamic from 'next/dynamic';
 import Header from '@/app/components/Header';
-import Footer from '@/app/components/Footer';
 import Sidebar from '@/app/components/Sidebar';
-import PlumberGallery from '@/app/components/plumbergallery';
-import PlumberPrice from '@/app/components/plumberprice';
-import PlumberAreas from '@/app/components/plumberareas';   
-import PlumberServices from '@/app/components/plumberservices';
 import ErrorBoundary from '@/app/components/ErrorBoundary';
+
+// Below-fold sections — code-split into separate chunks. ssr: true keeps SEO content in SSR HTML.
+const Footer = dynamic(() => import('@/app/components/Footer'), { loading: () => null });
+const PlumberGallery = dynamic(() => import('@/app/components/plumbergallery'), { loading: () => null });
+const PlumberPrice = dynamic(() => import('@/app/components/plumberprice'), { loading: () => null });
+const PlumberAreas = dynamic(() => import('@/app/components/plumberareas'), { loading: () => null });
+const PlumberServices = dynamic(() => import('@/app/components/plumberservices'), { loading: () => null });
 import { PageMetadata, SchemaOrgService } from '@/lib/metadata/types';
 
 interface PlumberLayoutProps {

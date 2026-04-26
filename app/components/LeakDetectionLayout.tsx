@@ -3,15 +3,19 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import dynamic from 'next/dynamic';
 import Header from '@/app/components/Header';
-import Footer from '@/app/components/Footer';
 import Sidebar from '@/app/components/Sidebar';
-import PriceSection from '@/app/components/PriceSection';
-import ServiceAreasSection from '@/app/components/ServiceAreasSection';
-import ServicesSection from '@/app/components/ServicesSection';
-import LeakDetectionGallery from '@/app/components/LeakDetectionGallery';
 import ErrorBoundary from '@/app/components/ErrorBoundary';
 import Link from 'next/link';
+
+// Below-fold sections — code-split into separate chunks so the initial JS bundle is small.
+// ssr: true keeps the SEO content in the SSR HTML; only the client JS is deferred.
+const Footer = dynamic(() => import('@/app/components/Footer'), { loading: () => null });
+const PriceSection = dynamic(() => import('@/app/components/PriceSection'), { loading: () => null });
+const ServiceAreasSection = dynamic(() => import('@/app/components/ServiceAreasSection'), { loading: () => null });
+const ServicesSection = dynamic(() => import('@/app/components/ServicesSection'), { loading: () => null });
+const LeakDetectionGallery = dynamic(() => import('@/app/components/LeakDetectionGallery'), { loading: () => null });
 import { PageMetadata, SchemaOrgService } from '@/lib/metadata/types';
 
 // מפת קרבה גיאוגרפית — כל עיר עם ערים שכנות

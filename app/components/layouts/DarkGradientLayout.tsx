@@ -3,9 +3,12 @@
 import React, { useMemo } from 'react';
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ReactNode, useRef } from "react";
+import dynamic from 'next/dynamic';
 import Header from "../Header";
-import Footer from "../Footer";
 import ErrorBoundary from "../ErrorBoundary";
+
+// Footer is below-the-fold — code-split it
+const Footer = dynamic(() => import("../Footer"), { loading: () => null });
 
 interface DarkGradientLayoutProps {
   children: ReactNode;

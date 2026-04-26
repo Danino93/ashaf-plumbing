@@ -4,8 +4,11 @@ import React from 'react';
 import { motion, useAnimation, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
-import Footer from '../Footer';
-import ProfessionalDictionary from '../milon';
+import dynamic from 'next/dynamic';
+
+// Below-fold — code-split
+const Footer = dynamic(() => import('../Footer'), { loading: () => null });
+const ProfessionalDictionary = dynamic(() => import('../milon'), { loading: () => null });
 
 interface HomeLayoutProps {
   children: React.ReactNode;
