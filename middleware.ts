@@ -1,6 +1,52 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
+const cityKeywordToSlug: Array<[string, string]> = [
+  ['תל אביב', 'tel-aviv'],
+  ['פתח תקווה', 'petah-tikva'],
+  ['רמת גן', 'ramat-gan'],
+  ['רמת ישי', 'ramat-yishai'],
+  ['בת ים', 'bat-yam'],
+  ['בני ברק', 'bnei-brak'],
+  ['הוד השרון', 'hod-hasharon'],
+  ['כפר סבא', 'kfar-saba'],
+  ['כפר ורדים', 'kfar-vradim'],
+  ['מגדל העמק', 'migdal-haemek'],
+  ['נוף הגליל', 'nof-hagalil'],
+  ['אור עקיבא', 'or-akiva'],
+  ['טירת הכרמל', 'tirat-carmel'],
+  ['טירת כרמל', 'tirat-carmel'],
+  ['הרצליה', 'herzliya'],
+  ['גבעתיים', 'givatayim'],
+  ['רעננה', 'raanana'],
+  ['נתניה', 'netanya'],
+  ['חולון', 'holon'],
+  ['חדרה', 'hadera'],
+  ['חיפה', 'haifa'],
+  ['קריות', 'krayot'],
+  ['נהריה', 'nahariya'],
+  ['עכו', 'akko'],
+  ['כרמיאל', 'karmiel'],
+  ['טבריה', 'tiberias'],
+  ['עפולה', 'afula'],
+  ['נשר', 'nesher'],
+  ['טבעון', 'tivon'],
+  ['יוקנעם', 'yokneam'],
+  ['עתלית', 'atlit'],
+  ['בנימינה', 'binyamina'],
+  ['קיסריה', 'caesarea'],
+  ['מעלות', 'maalot'],
+  ['שלומי', 'shlomi'],
+]
+
+function findCitySlug(text: string): string | null {
+  const normalized = text.normalize('NFKC')
+  for (const [hebrew, slug] of cityKeywordToSlug) {
+    if (normalized.includes(hebrew)) return slug
+  }
+  return null
+}
+
 const redirects = new Map([
   ['/קצת-עלינו', '/about'],
   ['/צור-קשר', '/contact'],
@@ -43,7 +89,7 @@ const redirects = new Map([
 ])
 
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl
+  const { pathname, searchParams } = request.nextUrl
 
   if (redirects.has(pathname)) {
     return NextResponse.redirect(new URL(redirects.get(pathname)!, request.url), { status: 308 })
@@ -52,6 +98,20 @@ export function middleware(request: NextRequest) {
   const decodedPath = decodeURIComponent(pathname)
   if (decodedPath !== pathname && redirects.has(decodedPath)) {
     return NextResponse.redirect(new URL(redirects.get(decodedPath)!, request.url), { status: 308 })
+  }
+
+  if (pathname === '/leak-detection') {
+    const cityParam = searchParams.get('city')
+    if (cityParam) {
+      const slug = findCitySlug(cityParam)
+      if (slug) {
+        const target = new URL(`/leak-detection/service-areas/${slug}`, request.url)
+        searchParams.forEach((value, key) => {
+          if (key !== 'city') target.searchParams.set(key, value)
+        })
+        return NextResponse.redirect(target, { status: 307 })
+      }
+    }
   }
 
   return NextResponse.next()
