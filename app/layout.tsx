@@ -6,6 +6,7 @@ import './globals.css'
 import PersistentShell from './components/PersistentShell'
 import { GoogleTagManagerScript, GoogleTagManagerNoScript } from './components/GoogleTagManager'
 import StickyMobileCTA from './components/StickyMobileCTA'
+import ConversionTracking from './components/ConversionTracking'
 
 const heebo = Heebo({ 
   subsets: ['hebrew'],
@@ -166,6 +167,7 @@ export default function RootLayout({
         </div>
         <PersistentShell>{children}</PersistentShell>
         <StickyMobileCTA />
+        <ConversionTracking />
         <SpeedInsights />
         
         {/* מערכת הגנה מפני קליקים מזויפים */}
