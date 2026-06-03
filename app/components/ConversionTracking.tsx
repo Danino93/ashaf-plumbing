@@ -6,14 +6,93 @@ import { useEffect } from "react";
 const GADS_ID = process.env.NEXT_PUBLIC_GADS_ID || "AW-621305810";
 const PHONE_LABEL = process.env.NEXT_PUBLIC_GADS_PHONE_LABEL || "sbemCMv01qocENK_oagC";
 const WHATSAPP_LABEL = process.env.NEXT_PUBLIC_GADS_WHATSAPP_LABEL || "sbemCMv01qocENK_oagC";
+// לייבל ייעודי לשליחת טופס ליד - פעולת ההמרה "שליחת טופס לפרטי לידים" בחשבון Google Ads
+const FORM_LABEL = process.env.NEXT_PUBLIC_GADS_FORM_LABEL || "Rm4NCMHow7gcENK_oagC";
 const CONVERSION_VALUE = Number(process.env.NEXT_PUBLIC_GADS_CONVERSION_VALUE || 1);
 const CONVERSION_CURRENCY = process.env.NEXT_PUBLIC_GADS_CONVERSION_CURRENCY || "ILS";
+// ערך גבוה יותר לטופס - ליד מלא עם פרטים שווה יותר מקליק
+const FORM_CONVERSION_VALUE = Number(process.env.NEXT_PUBLIC_GADS_FORM_VALUE || 3);
 
 declare global {
   interface Window {
     dataLayer: Record<string, unknown>[];
     gtag: (...args: unknown[]) => void;
   }
+}
+
+/** מזהה ייחודי להמרה - מונע ספירה כפולה של אותה פעולה ומאפשר התאמה אופליין */
+function newTransactionId(prefix = "click") {
+  return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+/** נרמול מספר טלפון ישראלי לפורמט E.164 (+972...) - נדרש להמרות משופרות */
+export function normalizePhoneIL(raw: string): string | undefined {
+  if (!raw) return undefined;
+  let digits = raw.replace(/[^\d+]/g, "");
+  if (digits.startsWith("+")) return digits;
+  digits = digits.replace(/\D/g, "");
+  if (digits.startsWith("972")) return `+${digits}`;
+  if (digits.startsWith("0")) return `+972${digits.slice(1)}`;
+  if (digits.length >= 8 && digits.length <= 9) return `+972${digits}`;
+  return digits ? `+${digits}` : undefined;
+}
+
+type LeadUserData = {
+  name?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+};
+
+/**
+ * ההמרה החשובה: שליחת טופס ליד עם מידע אישי (Enhanced Conversions).
+ * gtag מנרמל ומצפין (SHA-256) בצד הלקוח אוטומטית כשהמרות משופרות פעילות בחשבון.
+ * נקרא מעמוד /contact אחרי שהשרת אישר את קליטת הליד.
+ */
+export function fireLeadConversion(data: LeadUserData, leadId?: string) {
+  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+
+  const transaction_id = leadId || newTransactionId("lead");
+  const nameParts = (data.name || "").trim().split(/\s+/).filter(Boolean);
+  const first_name = nameParts[0];
+  const last_name = nameParts.slice(1).join(" ") || undefined;
+  const email = data.email?.trim().toLowerCase() || undefined;
+  const phone_number = normalizePhoneIL(data.phone || "");
+
+  // מזינים את המידע האישי לפני ירי ההמרה - זה מה שהופך אותה ל"משופרת"
+  window.gtag("set", "user_data", {
+    ...(email ? { email } : {}),
+    ...(phone_number ? { phone_number } : {}),
+    address: {
+      ...(first_name ? { first_name } : {}),
+      ...(last_name ? { last_name } : {}),
+      country: "IL",
+    },
+  });
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: "lead_form_submit",
+    lead_channel: "form",
+    transaction_id,
+    page_path: window.location.pathname,
+  });
+
+  if (GADS_ID && FORM_LABEL) {
+    window.gtag("event", "conversion", {
+      send_to: `${GADS_ID}/${FORM_LABEL}`,
+      value: FORM_CONVERSION_VALUE,
+      currency: CONVERSION_CURRENCY,
+      transaction_id,
+    });
+  }
+
+  window.gtag("event", "generate_lead", {
+    method: "form",
+    value: FORM_CONVERSION_VALUE,
+    currency: CONVERSION_CURRENCY,
+    transaction_id,
+  });
 }
 
 export default function ConversionTracking() {
@@ -30,27 +109,40 @@ export default function ConversionTracking() {
       const isPhone = href.startsWith("tel:");
       const isWhatsApp = /wa\.me|whatsapp\.com/.test(href);
       const channel = isPhone ? "phone" : isWhatsApp ? "whatsapp" : "other";
+      const transaction_id = newTransactionId(channel);
 
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: "lead_click",
         lead_channel: channel,
         lead_target: href,
+        transaction_id,
         page_path: window.location.pathname,
       });
 
       if (typeof window.gtag === "function" && GADS_ID) {
         const label = isPhone ? PHONE_LABEL : isWhatsApp ? WHATSAPP_LABEL : "";
+
+        // טלפון: אם מספר היעד מופיע ב-tel: - מזינים אותו כמידע אישי להמרה משופרת
+        if (isPhone) {
+          const phone_number = normalizePhoneIL(href.replace(/^tel:/, ""));
+          if (phone_number) {
+            window.gtag("set", "user_data", { phone_number });
+          }
+        }
+
         if (label) {
           window.gtag("event", "conversion", {
             send_to: `${GADS_ID}/${label}`,
             value: CONVERSION_VALUE,
             currency: CONVERSION_CURRENCY,
+            transaction_id,
           });
         }
         window.gtag("event", "generate_lead", {
           method: channel,
           page_path: window.location.pathname,
+          transaction_id,
         });
       }
     };
@@ -74,7 +166,7 @@ export default function ConversionTracking() {
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('js', new Date());
-          gtag('config', '${GADS_ID}');
+          gtag('config', '${GADS_ID}', { 'allow_enhanced_conversions': true });
         `}
       </Script>
     </>

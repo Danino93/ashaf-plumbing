@@ -8,6 +8,7 @@ import Image from "next/image";
 import Footer from '../components/Footer';
 import Head from 'next/head';
 import CountUp from 'react-countup';
+import { fireLeadConversion } from '../components/ConversionTracking';
 
 // Schema Markup for Contact Page
 const contactSchema = {
@@ -35,6 +36,8 @@ export default function Contact() {
     message: "",
     address: ""
   });
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
   
   const heroRef = useRef(null);
   const { scrollY } = useScroll();
@@ -50,10 +53,45 @@ export default function Contact() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // כאן יהיה הלוגיקה לשליחת הטופס
-    console.log(formData);
+    if (status === "submitting") return;
+    setStatus("submitting");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          page: typeof window !== "undefined" ? window.location.pathname : "/contact",
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || "send_failed");
+      }
+
+      // ✅ ההמרה החשובה: ירי המרה משופרת עם המידע האישי של הליד
+      fireLeadConversion(
+        {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          address: formData.address,
+        },
+        data.leadId
+      );
+
+      setStatus("success");
+    } catch (err) {
+      console.error("lead submit failed:", err);
+      setErrorMsg("אירעה שגיאה בשליחה. אפשר להתקשר אלינו ישירות או לנסות שוב.");
+      setStatus("error");
+    }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -274,6 +312,36 @@ export default function Contact() {
                     </div>
                   </div>
 
+                  {status === "success" ? (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="text-center py-12"
+                    >
+                      <div className="w-20 h-20 mx-auto bg-green-500/10 rounded-full flex items-center justify-center text-5xl mb-6">
+                        ✅
+                      </div>
+                      <h3 className="text-2xl font-bold mb-3">תודה! הפנייה התקבלה</h3>
+                      <p className="text-gray-600 mb-8 max-w-sm mx-auto">
+                        קיבלנו את הפרטים שלך ונחזור אליך בהקדם, בדרך כלל תוך פחות משעה בשעות הפעילות.
+                        לעניין דחוף אפשר להתקשר אלינו ישירות.
+                      </p>
+                      <div className="flex flex-wrap gap-4 justify-center">
+                        <a
+                          href="tel:+972524516082"
+                          className="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold hover:shadow-lg transition-all"
+                        >
+                          📞 חייגו עכשיו
+                        </a>
+                        <a
+                          href="https://wa.me/972524516082"
+                          className="px-6 py-3 rounded-xl bg-green-500 text-white font-bold hover:shadow-lg transition-all"
+                        >
+                          💬 WhatsApp
+                        </a>
+                      </div>
+                    </motion.div>
+                  ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-6">
                       <motion.div
@@ -451,16 +519,24 @@ export default function Contact() {
                       </span>
                     </motion.div>
 
+                    {status === "error" && (
+                      <div className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3 text-center">
+                        {errorMsg}
+                      </div>
+                    )}
+
                     <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
+                      whileHover={{ scale: status === "submitting" ? 1 : 1.02 }}
+                      whileTap={{ scale: status === "submitting" ? 1 : 0.98 }}
                       type="submit"
-                      className="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-bold hover:shadow-lg transition-all relative overflow-hidden group"
+                      disabled={status === "submitting"}
+                      className="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-bold hover:shadow-lg transition-all relative overflow-hidden group disabled:opacity-70 disabled:cursor-not-allowed"
                     >
-                      <span className="relative z-10">שליחה</span>
+                      <span className="relative z-10">{status === "submitting" ? "שולח..." : "שליחה"}</span>
                       <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </motion.button>
                   </form>
+                  )}
 
                   <div className="mt-6 text-sm text-gray-500 text-center">
                     המידע מאובטח ולא יועבר לגורמים שלישיים

@@ -7,6 +7,7 @@ import PersistentShell from './components/PersistentShell'
 import { GoogleTagManagerScript, GoogleTagManagerNoScript } from './components/GoogleTagManager'
 import StickyMobileCTA from './components/StickyMobileCTA'
 import ConversionTracking from './components/ConversionTracking'
+import { ConsentModeScript, CookieConsentBanner } from './components/ConsentMode'
 
 const heebo = Heebo({ 
   subsets: ['hebrew'],
@@ -63,6 +64,8 @@ export default function RootLayout({
   return (
     <html lang="he" dir="rtl">
       <head>
+        {/* Consent Mode v2 - חייב להיטען לפני כל תג אחר */}
+        <ConsentModeScript />
         <GoogleTagManagerScript />
         <script
           type="application/ld+json"
@@ -168,6 +171,7 @@ export default function RootLayout({
         <PersistentShell>{children}</PersistentShell>
         <StickyMobileCTA />
         <ConversionTracking />
+        <CookieConsentBanner />
         <SpeedInsights />
         
         {/* מערכת הגנה מפני קליקים מזויפים */}
