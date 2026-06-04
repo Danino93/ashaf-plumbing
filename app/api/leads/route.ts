@@ -111,31 +111,17 @@ async function deliverLead(lead: Lead, leadId: string): Promise<boolean> {
     return res.ok;
   }
 
-  // מפתח ציבורי של Web3Forms (מיועד לשימוש בצד לקוח) - שולח לידים למייל החשבון
-  const web3Key = process.env.WEB3FORMS_KEY || "6122eaf5-46f9-4dbd-b577-66f040ce60ce";
-  if (web3Key) {
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: web3Key,
-        subject,
-        from_name: "אתר אשף האינסטלציה",
-        // reply-to: כתובת הלקוח, כדי שאפשר יהיה להשיב לו ישירות
-        email: lead.email || undefined,
-        name: lead.name,
-        phone: lead.phone,
-        message: text,
-      }),
-    });
-    return res.ok;
-  }
-
-  // Fallback: אין ספק מוגדר עדיין — לא חוסם את ההמרה
-  console.warn("[leads] No email provider configured (RESEND_API_KEY / WEB3FORMS_KEY). Lead logged only:", {
+  // הערה: שליחת המייל בפועל מתבצעת בצד הלקוח דרך Web3Forms (שחוסם קריאות שרת בתוכנית החינמית).
+  // ה-route הזה משמש כלוג/גיבוי שרת, ומוכן לחיבור Resend בעתיד (RESEND_API_KEY).
+  console.info("[leads] lead received (email delivered client-side via Web3Forms):", {
     leadId,
-    ...lead,
+    name: lead.name,
+    phone: lead.phone,
+    email: lead.email,
+    service: lead.service,
   });
+  // נשמר ל-text לשימוש עתידי (Resend)
+  void text;
   return false;
 }
 
