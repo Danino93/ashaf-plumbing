@@ -1,0 +1,103 @@
+"use client";
+
+import { useEffect } from "react";
+
+/**
+ * רובד מדידה מתקדם (2026) — אותות שגוגל אוהבת:
+ *  • Core Web Vitals (LCP, INP, CLS, FCP, TTFB) → GA4
+ *  • מיקרו-המרות של כוונה: עומק גלילה, זמן מעורבות, בקשות הצעת מחיר, צ'אט, מיילטו
+ *  • צפייה בעמודי כוונה גבוהה (מחירון/מבצעים)
+ * כל האירועים נשלחים גם ל-dataLayer (GTM) וגם ל-gtag (GA4 / Google Ads).
+ */
+function track(event: string, params: Record<string, unknown> = {}) {
+  if (typeof window === "undefined") return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event, ...params });
+  if (typeof window.gtag === "function") {
+    window.gtag("event", event, params);
+  }
+}
+
+export default function AnalyticsEnhancements() {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const path = () => window.location.pathname;
+
+    // 1) Core Web Vitals → GA4 (LCP / INP / CLS / FCP / TTFB)
+    let cancelled = false;
+    import("web-vitals")
+      .then(({ onLCP, onINP, onCLS, onFCP, onTTFB }) => {
+        if (cancelled) return;
+        const report = (m: { name: string; value: number; rating: string; id: string }) => {
+          track("web_vitals", {
+            metric_name: m.name,
+            // CLS מדווח כמספר קטן; מכפילים ב-1000 לערך שלם נוח
+            metric_value: Math.round(m.name === "CLS" ? m.value * 1000 : m.value),
+            metric_rating: m.rating, // good / needs-improvement / poor
+            metric_id: m.id,
+            page_path: path(),
+          });
+        };
+        onLCP(report);
+        onINP(report);
+        onCLS(report);
+        onFCP(report);
+        onTTFB(report);
+      })
+      .catch(() => {});
+
+    // 2) עומק גלילה (25/50/75/90%)
+    const thresholds = [25, 50, 75, 90];
+    const firedScroll = new Set<number>();
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const pct = Math.round((doc.scrollTop / scrollable) * 100);
+      for (const t of thresholds) {
+        if (pct >= t && !firedScroll.has(t)) {
+          firedScroll.add(t);
+          track("scroll_depth", { percent: t, page_path: path() });
+        }
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // 3) זמן מעורבות (>30 שניות) — אות איכות תנועה
+    const engagedTimer = window.setTimeout(() => {
+      track("engaged_session", { engagement_time_msec: 30000, page_path: path() });
+    }, 30000);
+
+    // 4) קליקים בעלי כוונה גבוהה (CTA / הצעת מחיר / צ'אט / מייל)
+    const QUOTE_RE = /(הצעת מחיר|נצל את ההטבה|השאיר|הזמ|בקשת|קבל הצעה)/;
+    const CHAT_RE = /(צ'אט|chat|בוט|שאל)/i;
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest("a, button") as HTMLElement | null;
+      if (!el) return;
+      const txt = (el.textContent || "").trim().slice(0, 50);
+      const href = el.getAttribute("href") || "";
+      if (href.startsWith("mailto:")) {
+        track("email_click", { page_path: path() });
+      } else if (QUOTE_RE.test(txt)) {
+        track("quote_intent", { cta_text: txt, page_path: path() });
+      } else if (CHAT_RE.test(txt) || el.closest("[class*='chat'],[id*='chat']")) {
+        track("chat_open", { page_path: path() });
+      }
+    };
+    document.addEventListener("click", onClick, { capture: true });
+
+    // 5) עמודי כוונה גבוהה (מחירון / מבצעים)
+    if (/\/(pricing|hotdeals)/.test(path())) {
+      track("high_intent_pageview", { page_path: path() });
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("click", onClick, { capture: true });
+      window.clearTimeout(engagedTimer);
+    };
+  }, []);
+
+  return null;
+}

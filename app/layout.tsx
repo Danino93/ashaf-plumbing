@@ -8,6 +8,7 @@ import { GoogleTagManagerScript, GoogleTagManagerNoScript } from './components/G
 import StickyMobileCTA from './components/StickyMobileCTA'
 import ConversionTracking from './components/ConversionTracking'
 import { ConsentModeScript, CookieConsentBanner } from './components/ConsentMode'
+import AnalyticsEnhancements from './components/AnalyticsEnhancements'
 
 const heebo = Heebo({ 
   subsets: ['hebrew'],
@@ -171,6 +172,7 @@ export default function RootLayout({
         <PersistentShell>{children}</PersistentShell>
         <StickyMobileCTA />
         <ConversionTracking />
+        <AnalyticsEnhancements />
         <CookieConsentBanner />
         <SpeedInsights />
         
