@@ -111,7 +111,8 @@ async function deliverLead(lead: Lead, leadId: string): Promise<boolean> {
     return res.ok;
   }
 
-  const web3Key = process.env.WEB3FORMS_KEY;
+  // מפתח ציבורי של Web3Forms (מיועד לשימוש בצד לקוח) - שולח לידים למייל החשבון
+  const web3Key = process.env.WEB3FORMS_KEY || "6122eaf5-46f9-4dbd-b577-66f040ce60ce";
   if (web3Key) {
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -120,7 +121,10 @@ async function deliverLead(lead: Lead, leadId: string): Promise<boolean> {
         access_key: web3Key,
         subject,
         from_name: "אתר אשף האינסטלציה",
-        email: LEAD_TO_EMAIL,
+        // reply-to: כתובת הלקוח, כדי שאפשר יהיה להשיב לו ישירות
+        email: lead.email || undefined,
+        name: lead.name,
+        phone: lead.phone,
         message: text,
       }),
     });
