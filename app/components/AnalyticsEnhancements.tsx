@@ -2,6 +2,10 @@
 
 import { useEffect } from "react";
 
+const GADS_ID = process.env.NEXT_PUBLIC_GADS_ID || "AW-621305810";
+// פעולת המרה משנית "הגשת בקשה להצעת מחיר" (Secondary) בחשבון Google Ads
+const QUOTE_LABEL = process.env.NEXT_PUBLIC_GADS_QUOTE_LABEL || "z5OOCKX2qrkcENK_oagC";
+
 /**
  * רובד מדידה מתקדם (2026) — אותות שגוגל אוהבת:
  *  • Core Web Vitals (LCP, INP, CLS, FCP, TTFB) → GA4
@@ -80,6 +84,14 @@ export default function AnalyticsEnhancements() {
         track("email_click", { page_path: path() });
       } else if (QUOTE_RE.test(txt)) {
         track("quote_intent", { cta_text: txt, page_path: path() });
+        // המרה משנית ל-Google Ads (אות כוונה גבוהה, observation)
+        if (typeof window.gtag === "function" && QUOTE_LABEL) {
+          window.gtag("event", "conversion", {
+            send_to: `${GADS_ID}/${QUOTE_LABEL}`,
+            value: 2,
+            currency: "ILS",
+          });
+        }
       } else if (CHAT_RE.test(txt) || el.closest("[class*='chat'],[id*='chat']")) {
         track("chat_open", { page_path: path() });
       }
