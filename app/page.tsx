@@ -65,10 +65,6 @@ export default function HomePage() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  if (!isMounted) {
-    return null;
-  }
-
   return (
     <HomeLayout>
       <JsonLd data={faqPageSchema(HOME_FAQS)} />
