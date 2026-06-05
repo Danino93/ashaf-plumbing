@@ -13,6 +13,22 @@ const QUOTE_LABEL = process.env.NEXT_PUBLIC_GADS_QUOTE_LABEL || "z5OOCKX2qrkcENK
  *  • צפייה בעמודי כוונה גבוהה (מחירון/מבצעים)
  * כל האירועים נשלחים גם ל-dataLayer (GTM) וגם ל-gtag (GA4 / Google Ads).
  */
+/**
+ * קורא את ה-GCLID שנשמר (תוקף 90 יום) — לשימוש בהמרות אופליין (Enhanced Conversions for Leads).
+ * מצורף לכל ליד כדי שאפשר יהיה להעלות חזרה לגוגל את הלידים שנסגרו לעסקה.
+ */
+export function getStoredGclid(): string | undefined {
+  try {
+    const raw = localStorage.getItem("ashaf_gclid");
+    if (!raw) return undefined;
+    const { gclid, t } = JSON.parse(raw);
+    if (!gclid || Date.now() - t > 90 * 24 * 60 * 60 * 1000) return undefined;
+    return gclid;
+  } catch {
+    return undefined;
+  }
+}
+
 function track(event: string, params: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
@@ -26,6 +42,15 @@ export default function AnalyticsEnhancements() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const path = () => window.location.pathname;
+
+    // 0) לכידת GCLID/GBRAID מה-URL ושמירה (90 יום) — תשתית להמרות אופליין
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const gclid = params.get("gclid") || params.get("gbraid") || params.get("wbraid");
+      if (gclid) {
+        localStorage.setItem("ashaf_gclid", JSON.stringify({ gclid, t: Date.now() }));
+      }
+    } catch {}
 
     // 1) Core Web Vitals → GA4 (LCP / INP / CLS / FCP / TTFB)
     let cancelled = false;

@@ -637,8 +637,9 @@ export default function HomePage() {
                 <div className="relative aspect-video rounded-xl overflow-hidden">
                 <Image
                   src="/images/leak-detection/thermal-wall.png"
-                  alt="אחריות ושירות"
+                  alt="איתור נזילות במצלמה תרמית - אשף האינסטלציה"
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   style={{ objectFit: 'cover' }}
                     className="rounded-xl transform group-hover:scale-105 transition-transform duration-300"
                 />

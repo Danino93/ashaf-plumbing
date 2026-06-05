@@ -9,6 +9,7 @@ import Footer from '../components/Footer';
 import Head from 'next/head';
 import CountUp from 'react-countup';
 import { fireLeadConversion } from '../components/ConversionTracking';
+import { getStoredGclid } from '../components/AnalyticsEnhancements';
 import { JsonLd, faqPageSchema } from '../components/JsonLd';
 
 const CONTACT_FAQS = [
@@ -19,6 +20,12 @@ const CONTACT_FAQS = [
   { question: "האם אתם נותנים הצעת מחיר מראש?", answer: "כן, לאחר בדיקה ראשונית נספק הצעת מחיר מפורטת וללא התחייבות. המחיר הסופי יהיה תואם להצעה." },
   { question: "מה כולל השירות שלכם?", answer: "השירות שלנו כולל אבחון מקיף, תיקון מקצועי, ניקיון של אזור העבודה, ואחריות מלאה על העבודה." },
 ];
+
+// קישור להשארת ביקורת בגוגל (הגורם החזק ביותר ל-SEO מקומי / Map Pack)
+// מומלץ להגדיר את הקישור המדויק (writereview?placeid=...) דרך משתנה סביבה
+const GOOGLE_REVIEW_URL =
+  process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ||
+  "https://www.google.com/maps/search/?api=1&query=%D7%90%D7%A9%D7%A3%20%D7%94%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%A6%D7%99%D7%94";
 
 // Web3Forms - מפתח ציבורי לשליחת לידים למייל (חייב לרוץ מצד הלקוח)
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "6122eaf5-46f9-4dbd-b577-66f040ce60ce";
@@ -112,6 +119,7 @@ export default function Contact() {
           "פרטי הפנייה": formData.message,
           leadId,
           page,
+          gclid: getStoredGclid() || "",
         }),
       });
       const data = await res.json().catch(() => ({} as { success?: boolean }));
@@ -391,6 +399,26 @@ export default function Contact() {
                           className="px-6 py-3 rounded-xl bg-green-500 text-white font-bold hover:shadow-lg transition-all"
                         >
                           💬 WhatsApp
+                        </a>
+                      </div>
+
+                      {/* בקשת ביקורת — הגורם החזק ביותר לדירוג מקומי בגוגל */}
+                      <div className="mt-8 pt-6 border-t border-gray-100">
+                        <p className="text-gray-600 text-sm mb-3">
+                          קיבלתם שירות טוב מאיתנו בעבר? ⭐ ביקורת קצרה בגוגל עוזרת לנו המון
+                        </p>
+                        <a
+                          href={GOOGLE_REVIEW_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => {
+                            if (typeof window !== "undefined" && typeof window.gtag === "function") {
+                              window.gtag("event", "review_click", { page_path: "/contact" });
+                            }
+                          }}
+                          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-yellow-400 text-gray-900 font-bold hover:bg-yellow-300 hover:shadow-lg transition-all"
+                        >
+                          ⭐ השאירו ביקורת בגוגל
                         </a>
                       </div>
                     </motion.div>
