@@ -88,14 +88,19 @@ const redirects = new Map([
   ['/אינסטלטור-בחיפה-והקריות-כך-תמנעו-מהפת', '/plumbing/areas/haifa'],
 ])
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl
 
   if (redirects.has(pathname)) {
     return NextResponse.redirect(new URL(redirects.get(pathname)!, request.url), { status: 308 })
   }
 
-  const decodedPath = decodeURIComponent(pathname)
+  let decodedPath = pathname
+  try {
+    decodedPath = decodeURIComponent(pathname)
+  } catch {
+    decodedPath = pathname
+  }
   if (decodedPath !== pathname && redirects.has(decodedPath)) {
     return NextResponse.redirect(new URL(redirects.get(decodedPath)!, request.url), { status: 308 })
   }
