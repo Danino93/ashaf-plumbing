@@ -75,11 +75,14 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@graph": [
                 {
-                  "@type": "Organization",
+                  "@type": ["Organization", "Plumber", "LocalBusiness"],
                   "@id": "https://ashaf-d.com/#organization",
                   "name": "אשף האינסטלציה",
                   "legalName": "אשף האינסטלציה בע\"מ",
                   "url": "https://ashaf-d.com",
+                  "priceRange": "₪₪",
+                  "currenciesAccepted": "ILS",
+                  "paymentAccepted": "מזומן, כרטיס אשראי, העברה בנקאית",
                   "logo": {
                     "@type": "ImageObject",
                     "@id": "https://ashaf-d.com/#logo",
@@ -102,11 +105,26 @@ export default function RootLayout({
                     "latitude": 32.7940,
                     "longitude": 34.9896
                   },
-                  "areaServed": {
-                    "@type": "GeoCircle",
-                    "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 32.7940, "longitude": 34.9896 },
-                    "geoRadius": "100000"
-                  },
+                  "areaServed": [
+                    { "@type": "City", "name": "חיפה" },
+                    { "@type": "City", "name": "נתניה" },
+                    { "@type": "City", "name": "הרצליה" },
+                    { "@type": "City", "name": "רעננה" },
+                    { "@type": "City", "name": "כפר סבא" },
+                    { "@type": "City", "name": "הוד השרון" },
+                    { "@type": "City", "name": "חדרה" }
+                  ],
+                  "openingHoursSpecification": [
+                    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday","Monday","Tuesday","Wednesday","Thursday"], "opens": "08:00", "closes": "20:00" },
+                    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:00", "closes": "14:00" }
+                  ],
+                  "makesOffer": [
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "איתור נזילות" } },
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "פתיחת סתימות" } },
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "החלפת צנרת" } },
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "התקנת דוד שמש" } },
+                    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "שיפוץ חדרי אמבטיה" } }
+                  ],
                   "sameAs": [
                     "https://www.facebook.com/ashaf.danino",
                     "https://www.instagram.com/ashaf.danino"

@@ -49,10 +49,12 @@ type LeadUserData = {
  * gtag מנרמל ומצפין (SHA-256) בצד הלקוח אוטומטית כשהמרות משופרות פעילות בחשבון.
  * נקרא מעמוד /contact אחרי שהשרת אישר את קליטת הליד.
  */
-export function fireLeadConversion(data: LeadUserData, leadId?: string) {
+export function fireLeadConversion(data: LeadUserData, leadId?: string, value?: number) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") return;
 
   const transaction_id = leadId || newTransactionId("lead");
+  // ערך דינמי לפי סוג הליד (Value-Based) — נופל ל-ברירת מחדל אם לא הוזן
+  const convValue = typeof value === "number" && value > 0 ? value : FORM_CONVERSION_VALUE;
   const nameParts = (data.name || "").trim().split(/\s+/).filter(Boolean);
   const first_name = nameParts[0];
   const last_name = nameParts.slice(1).join(" ") || undefined;
@@ -81,7 +83,7 @@ export function fireLeadConversion(data: LeadUserData, leadId?: string) {
   if (GADS_ID && FORM_LABEL) {
     window.gtag("event", "conversion", {
       send_to: `${GADS_ID}/${FORM_LABEL}`,
-      value: FORM_CONVERSION_VALUE,
+      value: convValue,
       currency: CONVERSION_CURRENCY,
       transaction_id,
     });
@@ -89,7 +91,7 @@ export function fireLeadConversion(data: LeadUserData, leadId?: string) {
 
   window.gtag("event", "generate_lead", {
     method: "form",
-    value: FORM_CONVERSION_VALUE,
+    value: convValue,
     currency: CONVERSION_CURRENCY,
     transaction_id,
   });

@@ -9,6 +9,16 @@ import Footer from '../components/Footer';
 import Head from 'next/head';
 import CountUp from 'react-countup';
 import { fireLeadConversion } from '../components/ConversionTracking';
+import { JsonLd, faqPageSchema } from '../components/JsonLd';
+
+const CONTACT_FAQS = [
+  { question: "כמה זמן לוקח עד שמגיעים?", answer: "בקריאות חירום אנחנו מגיעים תוך שעה. בקריאות רגילות, זמן ההגעה הוא עד 4 שעות." },
+  { question: "האם אתם נותנים אחריות על העבודה?", answer: "כן, אנחנו נותנים אחריות מלאה על כל עבודה למשך שנה. האחריות כוללת את העבודה והחלקים שהותקנו." },
+  { question: "האם אתם עובדים בשבת?", answer: "בשבת אנחנו מטפלים רק בקריאות חירום כמו פיצוצי צנרת, הצפות או סתימות חמורות." },
+  { question: "איך מתבצע התשלום?", answer: "אנחנו מקבלים תשלום במזומן, כרטיסי אשראי, והעברה בנקאית. ניתן לשלם עד 6 תשלומים ללא ריבית." },
+  { question: "האם אתם נותנים הצעת מחיר מראש?", answer: "כן, לאחר בדיקה ראשונית נספק הצעת מחיר מפורטת וללא התחייבות. המחיר הסופי יהיה תואם להצעה." },
+  { question: "מה כולל השירות שלכם?", answer: "השירות שלנו כולל אבחון מקיף, תיקון מקצועי, ניקיון של אזור העבודה, ואחריות מלאה על העבודה." },
+];
 
 // Web3Forms - מפתח ציבורי לשליחת לידים למייל (חייב לרוץ מצד הלקוח)
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "6122eaf5-46f9-4dbd-b577-66f040ce60ce";
@@ -19,6 +29,16 @@ const SERVICE_LABELS: Record<string, string> = {
   emergency: "קריאת חירום",
   maintenance: "תחזוקה שוטפת",
   consultation: "ייעוץ מקצועי",
+};
+
+// ערך המרה דינמי לפי סוג הליד (Value-Based Bidding) — ליד חירום/שיפוץ שווה יותר
+const SERVICE_VALUES: Record<string, number> = {
+  emergency: 10,
+  renovation: 8,
+  leaks: 7,
+  plumbing: 5,
+  maintenance: 4,
+  consultation: 2,
 };
 
 // Schema Markup for Contact Page
@@ -73,6 +93,7 @@ export default function Contact() {
     const leadId = `lead_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const page = typeof window !== "undefined" ? window.location.pathname : "/contact";
     const serviceHe = SERVICE_LABELS[formData.service] || formData.service || "—";
+    const leadValue = SERVICE_VALUES[formData.service] ?? 3;
 
     try {
       // 1) שליחת הליד למייל דרך Web3Forms (מצד הלקוח)
@@ -108,7 +129,8 @@ export default function Contact() {
       // 3) ✅ ההמרה המשופרת עם המידע האישי של הליד
       fireLeadConversion(
         { name: formData.name, email: formData.email, phone: formData.phone, address: formData.address },
-        leadId
+        leadId,
+        leadValue
       );
 
       setStatus("success");
@@ -117,7 +139,8 @@ export default function Contact() {
       // עדיין יורים המרה ומציגים תודה - הפנייה התקבלה גם אם המייל נכשל
       fireLeadConversion(
         { name: formData.name, email: formData.email, phone: formData.phone, address: formData.address },
-        leadId
+        leadId,
+        leadValue
       );
       setStatus("success");
     }
@@ -133,6 +156,7 @@ export default function Contact() {
 
   return (
     <>
+      <JsonLd data={faqPageSchema(CONTACT_FAQS)} />
       <Head>
         <title>צור קשר - אשף האינסטלציה</title>
         <meta name="description" content="צרו קשר עם אשף האינסטלציה - שירות מקצועי ואמין 24/7" />

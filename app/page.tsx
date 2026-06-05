@@ -8,6 +8,19 @@ import Header from './components/Header';
 import Script from 'next/script';
 import { metadata } from './metadata';
 import Blogcompon from './components/blog/blogcompon';
+import { JsonLd, faqPageSchema } from './components/JsonLd';
+
+// שאלות נפוצות לסכמת FAQPage (תוצאות עשירות בגוגל)
+const HOME_FAQS = [
+  { question: "כמה עולה ביקור אינסטלטור?", answer: "עלות ביקור אינסטלטור מתחילה מ-180 ₪. המחיר הסופי תלוי בסוג העבודה, מורכבותה ומשך הביצוע." },
+  { question: "האם אתם נותנים אחריות על העבודה?", answer: "כן, אנחנו נותנים אחריות מלאה על כל עבודה. אחריות לחצי שנה על פתיחת סתימות, שנה על התקנות ו-3 שנים על החלפת צנרת." },
+  { question: "מה לעשות במקרה של הצפה?", answer: "סגרו מיד את ברז המים הראשי, נתקו חשמל מהאזור המוצף, והתקשרו אלינו לטיפול מיידי 24/7." },
+  { question: "כמה זמן לוקח להגיע לקריאת שירות?", answer: "בקריאות חירום אנחנו מגיעים תוך שעה. בקריאות רגילות, ההגעה היא באותו יום או למחרת, בתיאום מראש." },
+  { question: "האם אתם עובדים גם בסופי שבוע וחגים?", answer: "כן, אנחנו זמינים 24/7, כולל סופי שבוע וחגים. בקריאות חירום אנחנו מגיעים בכל שעה." },
+  { question: "איך אני יודע אם יש לי נזילה סמויה?", answer: "סימנים לנזילה סמויה כוללים: עלייה חריגה בחשבון המים, כתמי רטיבות, עובש, וריח של טחב. אנחנו מבצעים בדיקה עם מצלמה תרמית לאיתור מדויק." },
+  { question: "האם אתם מספקים הצעת מחיר מראש?", answer: "כן, לאחר בדיקה ראשונית אנחנו נותנים הצעת מחיר מדויקת וללא הפתעות. המחיר כולל את כל העבודה והחומרים הנדרשים." },
+  { question: "מה כולל שיפוץ חדר אמבטיה?", answer: "שיפוץ כולל: פירוק והריסה, החלפת צנרת, איטום מקצועי, ריצוף וחיפוי, התקנת כלים סניטריים, ועבודות גמר. כל שיפוץ מקבל אחריות ל-3 שנים." },
+];
 // הוספת סגנונות מותאמים אישית עבור ההדר בדף הראשי
 const headerStyles = {
   background: 'transparent',
@@ -58,6 +71,7 @@ export default function HomePage() {
 
   return (
     <HomeLayout>
+      <JsonLd data={faqPageSchema(HOME_FAQS)} />
       {/* Scroll Progress Bar */}
         <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-500 z-50 origin-left"
