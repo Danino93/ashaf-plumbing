@@ -9,6 +9,7 @@ import Script from 'next/script';
 import { metadata } from './metadata';
 import Blogcompon from './components/blog/blogcompon';
 import { JsonLd, faqPageSchema } from './components/JsonLd';
+import ExpertBadge from './components/ExpertBadge';
 
 // שאלות נפוצות לסכמת FAQPage (תוצאות עשירות בגוגל)
 const HOME_FAQS = [
@@ -151,6 +152,11 @@ export default function HomePage() {
                 </motion.div>
         </div>
           </motion.div>
+
+          {/* Expert Badge — תמונת המומחה הבולטת */}
+          <div className="max-w-xl mx-auto mb-16 px-4">
+            <ExpertBadge />
+          </div>
 
       {/* Immediate Value Promise */}
           <motion.div

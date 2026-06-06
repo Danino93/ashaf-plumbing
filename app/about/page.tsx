@@ -8,6 +8,7 @@ import CountUp from "react-countup";
 import ProfessionalDictionary from "../components/milon";
 import dynamic from 'next/dynamic';
 import DarkGradientLayout from "../components/layouts/DarkGradientLayout";
+import ExpertBadge from "../components/ExpertBadge";
 import Logo from "../components/logo";
 import BlogPage from "../components/blog/BlogPage";
 
@@ -103,6 +104,11 @@ export default function About() {
         subtitle="ברוכים הבאים לאשף האינסטלציה"
         description="כבר למעלה מ-15 שנה שאנחנו מספקים שירותי אינסטלציה מקצועיים, אמינים ומהירים. הניסיון והמקצועיות שלנו הם הערובה שלכם לעבודה איכותית ולשקט נפשי."
       >
+        {/* Expert Badge — תמונת המומחה הבולטת */}
+        <div className="container mx-auto px-4 pt-8">
+          <ExpertBadge />
+        </div>
+
         {/* Our Story Section */}
         <section className="py-20 relative overflow-hidden">
           <div className="container mx-auto px-4">
