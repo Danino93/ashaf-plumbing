@@ -2028,7 +2028,7 @@ export default function HomePage() {
             >
               <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl opacity-50 group-hover:opacity-100 blur group-hover:blur-md transition-all duration-300" />
               <div className="relative bg-blue-900/10 backdrop-blur-sm p-6 rounded-2xl border border-blue-500/10 text-center">
-                <div className="text-3xl mb-2 bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100">20+</div>
+                <div className="text-3xl mb-2 bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100">15+</div>
                 <div className="font-bold text-white">שנות ניסיון</div>
                 <div className="text-sm text-blue-200/80">בתחום האינסטלציה</div>
               </div>

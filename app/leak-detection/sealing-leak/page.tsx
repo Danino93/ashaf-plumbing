@@ -12,7 +12,7 @@ export default function SealingLeakPage() {
   // SEO Data
   const seoData = {
     title: 'איתור נזילות מבעיות איטום | איתור רטיבות בקירות וגגות | אשף האינסטלציה',
-    description: 'מומחים באיתור נזילות ורטיבות מבעיות איטום בקירות, גגות ומרתפים. שימוש במצלמה תרמית לאיתור מוקדי רטיבות ✓ פתרונות איטום מקצועיים ✓ 20 שנות ניסיון',
+    description: 'מומחים באיתור נזילות ורטיבות מבעיות איטום בקירות, גגות ומרתפים. שימוש במצלמה תרמית לאיתור מוקדי רטיבות ✓ פתרונות איטום מקצועיים ✓ 15 שנות ניסיון',
     keywords: 'איתור נזילות מאיטום, איתור רטיבות בקירות, בעיות איטום בגג, נזילות מבעיות איטום, רטיבות בקירות חיצוניים, איתור נזילות בגג, רטיבות במרתף, בדיקת איטום',
     canonicalUrl: 'https://ashaf-d.com/leak-detection/sealing-leak',
     openGraph: {
@@ -154,7 +154,7 @@ export default function SealingLeakPage() {
               </h2>
               <p className="text-lg text-gray-600">
                 אנו מתמחים באיתור נזילות ואיטום מקצועי, תוך שימוש בטכנולוגיות המתקדמות ביותר בשוק.
-                הצוות המקצועי שלנו מביא איתו ניסיון של למעלה מ-20 שנה בתחום.
+                הצוות המקצועי שלנו מביא איתו ניסיון של למעלה מ-15 שנה בתחום.
               </p>
             </div>
 
@@ -168,7 +168,7 @@ export default function SealingLeakPage() {
                     <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>ניסיון של למעלה מ-20 שנה בתחום</span>
+                    <span>ניסיון של למעלה מ-15 שנה בתחום</span>
                   </li>
                   <li className="flex items-center gap-3">
                     <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

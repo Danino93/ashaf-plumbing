@@ -24,7 +24,7 @@ export default function GivatayimLeakDetection() {
     benefits: [
       'הגעה תוך 30 דקות',
       'מחירים הוגנים',
-      '20 שנות ניסיון',
+      '15 שנות ניסיון',
       'ציוד מתקדם'
     ],
     images: [

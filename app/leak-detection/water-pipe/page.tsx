@@ -160,7 +160,7 @@ export default function WaterPipeLeakDetectionPage() {
             </h2>
             <div className="prose max-w-none space-y-6">
               <p className="text-lg text-gray-700 leading-relaxed">
-                אנו מתמחים באיתור נזילות בצנרת מים באמצעות טכנולוגיה מתקדמת וצוות מקצועי עם ניסיון של למעלה מ-20 שנה. השירות שלנו מציע פתרון מהיר ומדויק לכל סוגי הנזילות בצנרת, תוך שימוש בציוד המתקדם ביותר בשוק.
+                אנו מתמחים באיתור נזילות בצנרת מים באמצעות טכנולוגיה מתקדמת וצוות מקצועי עם ניסיון של למעלה מ-15 שנה. השירות שלנו מציע פתרון מהיר ומדויק לכל סוגי הנזילות בצנרת, תוך שימוש בציוד המתקדם ביותר בשוק.
               </p>
 
               <div className="bg-blue-50 rounded-xl p-6">
@@ -490,7 +490,7 @@ export default function WaterPipeLeakDetectionPage() {
           </h2>
           <div className="grid md:grid-cols-4 gap-6">
             {[
-              { title: 'מקצועיות', icon: '🏆', description: '20+ שנות ניסיון' },
+              { title: 'מקצועיות', icon: '🏆', description: '15+ שנות ניסיון' },
               { title: 'זמינות', icon: '⚡', description: 'שירות 24/7' },
               { title: 'טכנולוגיה', icon: '🔬', description: 'ציוד מתקדם' },
               { title: 'אחריות', icon: '✅', description: 'אחריות מלאה' }

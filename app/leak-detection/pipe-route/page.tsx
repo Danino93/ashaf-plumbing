@@ -17,7 +17,7 @@ export default function PipeRoutePage() {
     canonicalUrl: 'https://ashaf-d.com/leak-detection/pipe-route',
     openGraph: {
       title: 'איתור תוואי צנרת מים | טכנולוגיה מתקדמת | אשף האינסטלציה',
-      description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים. שימוש בטכנולוגיה מתקדמת לאיתור מדויק של צנרת מים וביוב. מומחים עם 20+ שנות ניסיון.',
+      description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים. שימוש בטכנולוגיה מתקדמת לאיתור מדויק של צנרת מים וביוב. מומחים עם 15+ שנות ניסיון.',
       url: 'https://ashaf-d.com/leak-detection/pipe-route',
       type: 'website',
       image: 'https://ashaf-d.com/images/pipe-route-detection.jpg'
@@ -55,7 +55,7 @@ export default function PipeRoutePage() {
   const heroData = {
     title: 'איתור תוואי צנרת מים',
     subtitle: 'מיפוי מדויק של צנרת מים וביוב',
-    description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים בבית ובחצר. צוות מומחים עם 20+ שנות ניסיון, ציוד מתקדם ודיוק מרבי.',
+    description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים בבית ובחצר. צוות מומחים עם 15+ שנות ניסיון, ציוד מתקדם ודיוק מרבי.',
     mainImage: {
       src: '/images/pipe-route-detection.jpg',
       alt: 'איתור תוואי צנרת מים מקצועי'
@@ -85,7 +85,7 @@ export default function PipeRoutePage() {
         icon: '📍'
       },
       {
-        value: '20+',
+        value: '15+',
         label: 'שנות ניסיון',
         icon: '⭐'
       },
@@ -767,7 +767,7 @@ export default function PipeRoutePage() {
   const mainTitleData = {
     title: 'איתור תוואי צנרת מים',
     subtitle: 'מיפוי מדויק של צנרת מים וביוב',
-    description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים בבית ובחצר. צוות מומחים עם 20+ שנות ניסיון, ציוד מתקדם ודיוק מרבי.',
+    description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים בבית ובחצר. צוות מומחים עם 15+ שנות ניסיון, ציוד מתקדם ודיוק מרבי.',
     mainImage: {
       src: '/images/pipe-route-detection.jpg',
       alt: 'איתור תוואי צנרת מים מקצועי'

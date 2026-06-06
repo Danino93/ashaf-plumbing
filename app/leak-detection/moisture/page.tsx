@@ -49,7 +49,7 @@ export default function MoisturePage() {
   // SEO Data
   const seoData = {
     title: 'איתור רטיבות מקצועי בצפון והמרכז | מצלמה תרמית לאיתור רטיבות | אשף האינסטלציה',
-    description: 'שירות מקצועי לאיתור רטיבות בקירות ומתחת לריצוף. מומחים באיתור רטיבות באמצעות מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ 20 שנות ניסיון',
+    description: 'שירות מקצועי לאיתור רטיבות בקירות ומתחת לריצוף. מומחים באיתור רטיבות באמצעות מצלמה תרמית ✓ הגעה תוך 30 דקות ✓ מחירים הוגנים ✓ 15 שנות ניסיון',
     keywords: [
       'איתור רטיבות',
       'איתור רטיבות בקירות',
@@ -110,7 +110,7 @@ export default function MoisturePage() {
   const heroData = {
     title: 'איתור רטיבות מקצועי',
     subtitle: 'מומחים באיתור רטיבות בקירות ומתחת לריצוף',
-    description: 'שירות מקצועי לאיתור רטיבות באמצעות מצלמה תרמית וציוד מתקדם. צוות מומחים עם 20+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.',
+    description: 'שירות מקצועי לאיתור רטיבות באמצעות מצלמה תרמית וציוד מתקדם. צוות מומחים עם 15+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.',
     mainImage: {
       src: '/images/moisture-detection.jpg',
       alt: 'איתור רטיבות באמצעות מצלמה תרמית'
@@ -258,7 +258,7 @@ export default function MoisturePage() {
                   <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span>20 שנות ניסיון בתחום</span>
+                  <span>15 שנות ניסיון בתחום</span>
                 </li>
               </ul>
             </div>

@@ -128,7 +128,7 @@ export default function YokneamLeakDetectionPage() {
   // Expert Section Data
   const expertData = {
     title: 'השירות המקצועי ביותר לאיתור נזילות ביקנעם',
-    subtitle: 'מומחים באיתור נזילות ביקנעם למעלה מ-20 שנה',
+    subtitle: 'מומחים באיתור נזילות ביקנעם למעלה מ-15 שנה',
     description: 'אנו מספקים שירות מקצועי לאיתור נזילות ביקנעם והסביבה, תוך שימוש בטכנולוגיה המתקדמת ביותר. הצוות שלנו מצויד במצלמה תרמית FLIR, מכשור מתקדם לאיתור נזילות וציוד מקצועי נוסף לשירות מושלם ביקנעם.',
     image: {
       src: '/images/yokneam-expert.jpg',

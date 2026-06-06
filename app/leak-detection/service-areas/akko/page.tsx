@@ -50,7 +50,7 @@ export default function AkkoLeakDetectionPage() {
     benefits: [
       'הגעה תוך 30 דקות',
       'מחירים הוגנים',
-      '20 שנות ניסיון',
+      '15 שנות ניסיון',
       'ציוד מתקדם'
     ],
     images: [
@@ -143,7 +143,7 @@ export default function AkkoLeakDetectionPage() {
       'שירות 24/7',
       'אחריות על העבודה',
       'מחירים הוגנים',
-      '20 שנות ניסיון',
+      '15 שנות ניסיון',
       'ציוד מתקדם ביותר'
     ]
   };

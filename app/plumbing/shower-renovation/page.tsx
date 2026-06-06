@@ -82,7 +82,7 @@ export default function ShowerRenovationPage() {
 
   const expertData: ExpertData = {
     title: "המומחים לשיפוץ חדרי מקלחת",
-    subtitle: "ניסיון של למעלה מ-20 שנה",
+    subtitle: "ניסיון של למעלה מ-15 שנה",
     description: "הצוות המקצועי שלנו מתמחה בשיפוץ חדרי מקלחת ואמבטיה, עם דגש על איכות, אסתטיקה ופונקציונליות.",
     image: {
       src: "/images/bathroom-expert.jpg",

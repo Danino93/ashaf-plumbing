@@ -233,7 +233,7 @@ export default function TelAvivLeakDetectionPage() {
                   <div className="grid grid-cols-2 gap-4">
                     {[
                       { icon: "⚡", text: "הגעה תוך 30 דקות" },
-                      { icon: "🏆", text: "20+ שנות ניסיון" },
+                      { icon: "🏆", text: "15+ שנות ניסיון" },
                       { icon: "🔍", text: "ציוד מתקדם" },
                       { icon: "✅", text: "אחריות מלאה" }
                     ].map((item, index) => (
@@ -291,7 +291,7 @@ export default function TelAvivLeakDetectionPage() {
                 {
                   icon: "👨‍🔧",
                   title: "צוות מקצועי",
-                  description: "צוות מומחים עם ניסיון של למעלה מ-20 שנה"
+                  description: "צוות מומחים עם ניסיון של למעלה מ-15 שנה"
                 },
                 {
                   icon: "🔬",

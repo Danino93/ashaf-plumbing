@@ -1286,7 +1286,7 @@ export default function Contact() {
                 {
                   name: "יוסי כהן",
                   role: "מנהל מקצועי",
-                  experience: "20 שנות ניסיון",
+                  experience: "15 שנות ניסיון",
                   image: "/team/yossi.jpg",
                   specialties: ["אינסטלציה", "איתור נזילות", "שיפוצים"],
                   certifications: ["רישיון קבלן רשום", "הסמכת אינסטלטור מוסמך"],

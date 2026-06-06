@@ -53,7 +53,7 @@ export default function ProfessionalsPage() {
   return (
     <DarkGradientLayout
       title="אינסטלטור המקצוענים"
-      subtitle="צוות מומחים עם ניסיון של 20+ שנה"
+      subtitle="צוות מומחים עם ניסיון של 15+ שנה"
       description="פתרונות אינסטלציה מתקדמים בשילוב טכנולוגיה חדשנית ומקצועיות ללא פשרות"
     >
       <main className="container mx-auto px-4 py-16">
@@ -75,7 +75,7 @@ export default function ProfessionalsPage() {
                 {[
                   {
                     text: "צוות מומחים מוסמך ומנוסה",
-                    subtext: "20+ שנות ניסיון עם למעלה מ-15,000 פרויקטים מוצלחים"
+                    subtext: "15+ שנות ניסיון עם למעלה מ-15,000 פרויקטים מוצלחים"
                   },
                   {
                     text: "טכנולוגיה מתקדמת ביותר",

@@ -147,7 +147,7 @@ export default function MigdalHaemekLeakDetectionPage() {
       'איתור נזילות בקירות ומתחת לריצוף',
       'שירות מקצועי 24/7',
       'הגעה מהירה תוך 30 דקות',
-      'צוות מומחים עם 20+ שנות ניסיון',
+      'צוות מומחים עם 15+ שנות ניסיון',
       'מחירים הוגנים וללא הפתעות'
     ],
     benefits: [
@@ -254,7 +254,7 @@ export default function MigdalHaemekLeakDetectionPage() {
                 </div>
                 <h3 className="text-xl font-bold">מקצועיות</h3>
               </div>
-              <p className="text-gray-600">צוות מקצועי עם ניסיון של למעלה מ-20 שנה בתחום</p>
+              <p className="text-gray-600">צוות מקצועי עם ניסיון של למעלה מ-15 שנה בתחום</p>
             </div>
 
             <div className="bg-green-50 rounded-xl p-6">

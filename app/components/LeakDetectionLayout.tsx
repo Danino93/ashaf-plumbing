@@ -612,7 +612,7 @@ export default function LeakDetectionLayout({
       aggregateRating: {
         '@type': 'AggregateRating',
         ratingValue: '4.9',
-        reviewCount: '565',
+        reviewCount: '35',
         bestRating: '5',
         worstRating: '1',
       },

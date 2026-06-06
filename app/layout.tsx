@@ -134,7 +134,7 @@ export default function RootLayout({
                   "aggregateRating": {
                     "@type": "AggregateRating",
                     "ratingValue": "4.9",
-                    "reviewCount": "565",
+                    "reviewCount": "35",
                     "bestRating": "5",
                     "worstRating": "1"
                   },
@@ -143,7 +143,7 @@ export default function RootLayout({
                     "@id": "https://ashaf-d.com/#expert",
                     "name": "אלירן דנינו",
                     "jobTitle": "מומחה אינסטלציה ואיתור נזילות",
-                    "description": "מומחה אינסטלציה ואיתור נזילות עם 20+ שנות ניסיון, מוסמך ומורשה על ידי מדינת ישראל",
+                    "description": "מומחה אינסטלציה ואיתור נזילות עם 15+ שנות ניסיון, מוסמך ומורשה על ידי מדינת ישראל",
                     "worksFor": { "@id": "https://ashaf-d.com/#organization" },
                     "knowsAbout": ["איתור נזילות", "אינסטלציה", "מצלמה תרמית", "צנרת"],
                     "hasCredential": {

@@ -12,7 +12,7 @@ export default function LiquidityCertifiedPage() {
   const serviceInfo: ServiceInfo = {
     id: 'certified-leak-detector',
     name: 'מאתר נזילות מוסמך',
-    description: 'שירות מקצועי לאיתור נזילות על ידי מאתר מוסמך עם הסמכה רשמית ו-20 שנות ניסיון',
+    description: 'שירות מקצועי לאיתור נזילות על ידי מאתר מוסמך עם הסמכה רשמית ו-15 שנות ניסיון',
     priceRange: '₪₪₪',
     images: [
       {
@@ -50,7 +50,7 @@ export default function LiquidityCertifiedPage() {
   // SEO Data
   const seoData = {
     title: 'מאתר נזילות מוסמך | מומחה לאיתור נזילות מים | אשף האינסטלציה',
-    description: 'מאתר נזילות מוסמך עם 20 שנות ניסיון ✓ איתור נזילות מקצועי עם ציוד מתקדם ✓ מומחה מוסמך לאיתור נזילות מים ✓ הגעה תוך 30 דקות ✓ שירות 24/7',
+    description: 'מאתר נזילות מוסמך עם 15 שנות ניסיון ✓ איתור נזילות מקצועי עם ציוד מתקדם ✓ מומחה מוסמך לאיתור נזילות מים ✓ הגעה תוך 30 דקות ✓ שירות 24/7',
     keywords: [
       'מאתר נזילות מוסמך',
       'מאתר נזילות מקצועי',
@@ -81,7 +81,7 @@ export default function LiquidityCertifiedPage() {
   const mainTitleData = {
     title: 'מאתר נזילות מוסמך',
     subtitle: 'מומחה מקצועי לאיתור נזילות',
-    description: 'שירות מקצועי ומוסמך לאיתור נזילות מים עם ציוד מתקדם וניסיון של 20 שנה'
+    description: 'שירות מקצועי ומוסמך לאיתור נזילות מים עם ציוד מתקדם וניסיון של 15 שנה'
   };
 
   // Expert Section Data
@@ -96,7 +96,7 @@ export default function LiquidityCertifiedPage() {
     features: [
       'הסמכה רשמית ממשרד העבודה',
       'ציוד מתקדם לאיתור מדויק',
-      '20 שנות ניסיון בתחום'
+      '15 שנות ניסיון בתחום'
     ],
     benefits: [
       'איתור מדויק ללא הרס',
@@ -109,7 +109,7 @@ export default function LiquidityCertifiedPage() {
   const heroData = {
     title: 'מאתר נזילות מוסמך',
     subtitle: 'מומחה מקצועי לאיתור נזילות',
-    description: 'שירות מקצועי ומוסמך לאיתור נזילות מים עם ציוד מתקדם וניסיון של 20 שנה. הגעה מהירה, מחירים הוגנים ואחריות מלאה על העבודה.',
+    description: 'שירות מקצועי ומוסמך לאיתור נזילות מים עם ציוד מתקדם וניסיון של 15 שנה. הגעה מהירה, מחירים הוגנים ואחריות מלאה על העבודה.',
     mainImage: {
       src: '/images/certified-leak-detector.jpg',
       alt: 'מאתר נזילות מוסמך בעבודה'
@@ -152,7 +152,7 @@ export default function LiquidityCertifiedPage() {
             </h2>
             <div className="prose max-w-none">
               <p className="text-lg text-gray-700 leading-relaxed">
-                כמאתר נזילות מוסמך עם למעלה מ-20 שנות ניסיון, אני מספק שירות מקצועי ואמין לאיתור נזילות בכל רחבי הארץ. 
+                כמאתר נזילות מוסמך עם למעלה מ-15 שנות ניסיון, אני מספק שירות מקצועי ואמין לאיתור נזילות בכל רחבי הארץ. 
                 השילוב של הסמכה רשמית, ניסיון עשיר וציוד מתקדם מאפשר לי לאתר נזילות במהירות ובדיוק מרבי.
               </p>
               <div className="grid md:grid-cols-2 gap-8 mt-8">
@@ -175,7 +175,7 @@ export default function LiquidityCertifiedPage() {
                       <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
-                      <span>20 שנות ניסיון בתחום</span>
+                      <span>15 שנות ניסיון בתחום</span>
                     </li>
                   </ul>
                 </div>
