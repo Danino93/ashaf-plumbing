@@ -214,13 +214,13 @@ export default function PlumberAreas() {
             </motion.div>
 
             <div className="relative">
-              <motion.h1
+              <motion.h2
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4"
               >
                 שירותי אינסטלציה בצפון הארץ
-              </motion.h1>
+              </motion.h2>
               <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}

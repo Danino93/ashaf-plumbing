@@ -8,6 +8,7 @@ import dynamic from 'next/dynamic';
 import Header from '@/app/components/Header';
 import Sidebar from '@/app/components/Sidebar';
 import ErrorBoundary from '@/app/components/ErrorBoundary';
+import { JsonLd, breadcrumbSchema } from '@/app/components/JsonLd';
 
 // Below-fold sections — code-split into separate chunks. ssr: true keeps SEO content in SSR HTML.
 const Footer = dynamic(() => import('@/app/components/Footer'), { loading: () => null });
@@ -355,6 +356,17 @@ export default function LeakDetectionPageTemplate({
           </div>
 
           <div className="container mx-auto px-4 relative z-10">
+            {/* BreadcrumbList Schema (Rich Snippets) */}
+            {heroData.breadcrumbs && heroData.breadcrumbs.length > 0 && (
+              <JsonLd
+                data={breadcrumbSchema(
+                  heroData.breadcrumbs.map((c) => ({
+                    name: c.label,
+                    url: `https://ashaf-d.com${c.href}`,
+                  }))
+                )}
+              />
+            )}
             {/* Breadcrumbs */}
             <nav className="flex text-sm mb-4 md:mb-8 overflow-x-auto">
               <ol className="flex items-center gap-2 text-gray-600">

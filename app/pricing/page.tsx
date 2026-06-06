@@ -1998,7 +1998,7 @@ export default function Pricing() {
 
         <div className="relative z-10 container mx-auto px-4">
           {/* Title with Glow Effect */}
-          <motion.h1
+          <motion.h2
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold text-center mb-8"
@@ -2020,7 +2020,7 @@ export default function Pricing() {
                 מחירון שירותים
               </span>
             </span>
-          </motion.h1>
+          </motion.h2>
 
           {/* Category Buttons with Enhanced Animation */}
           <div className="flex flex-wrap justify-center gap-4 mb-8">

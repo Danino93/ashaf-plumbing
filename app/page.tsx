@@ -116,6 +116,9 @@ export default function HomePage() {
                 אשף האינסטלציה
               </span>
             </span>
+            <span className="block text-2xl md:text-4xl font-semibold text-blue-100 mt-4">
+              אינסטלטור ואיתור נזילות בחיפה והצפון
+            </span>
           </h1>
           
           {/* Strong Value Proposition */}
