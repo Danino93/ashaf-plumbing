@@ -129,7 +129,7 @@ export default function RootLayout({
                     "https://www.facebook.com/ashaf.danino",
                     "https://www.instagram.com/ashaf.danino"
                   ],
-                  "foundingDate": "2005",
+                  "foundingDate": "2011",
                   "knowsAbout": ["איתור נזילות", "אינסטלציה", "דוד שמש", "פתיחת סתימות", "תיקון צנרת"],
                   "aggregateRating": {
                     "@type": "AggregateRating",
