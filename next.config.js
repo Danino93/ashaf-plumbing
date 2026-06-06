@@ -227,17 +227,17 @@ const nextConfig = {
       },
       {
         source: '/תיקוןהתקנת-דודים',
-        destination: '/plumbing/water-heaters',
+        destination: '/water-heaters',
         permanent: true,
       },
       {
         source: '/תיקון-ניאגרות-סמויות-כל-מה-שחשוב-לדעת',
-        destination: '/plumbing/water-heaters',
+        destination: '/plumbing/concealed-tank',
         permanent: true,
       },
       {
         source: '/תיקון-ברזים-וניאגרות',
-        destination: '/plumbing/concealed-tank',
+        destination: '/plumbing/faucets',
         permanent: true,
       },
       {
