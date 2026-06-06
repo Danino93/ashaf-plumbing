@@ -42,10 +42,10 @@ export const metadata: Metadata = {
     siteName: 'אשף האינסטלציה',
     images: [
       {
-        url: 'https://ashaf-d.com/images/logo.png',
-        width: 200,
-        height: 60,
-        alt: 'אשף האינסטלציה - שירותי אינסטלציה ואיתור נזילות',
+        url: 'https://ashaf-d.com/images/eliran-danino.jpg',
+        width: 600,
+        height: 600,
+        alt: 'אלירן דנינו - מומחה איתור נזילות ואינסטלציה, אשף האינסטלציה',
       },
     ],
   },
@@ -53,6 +53,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'אשף האינסטלציה - שירותי אינסטלציה מקצועיים',
     description: 'שירותי אינסטלציה ואיתור נזילות מקצועיים 24/7 בחיפה והצפון.',
+    images: ['https://ashaf-d.com/images/eliran-danino.jpg'],
   },
   robots: 'index, follow',
 }
@@ -143,6 +144,7 @@ export default function RootLayout({
                     "@id": "https://ashaf-d.com/#expert",
                     "name": "אלירן דנינו",
                     "jobTitle": "מומחה אינסטלציה ואיתור נזילות",
+                    "image": "https://ashaf-d.com/images/eliran-danino.jpg",
                     "description": "מומחה אינסטלציה ואיתור נזילות עם 15+ שנות ניסיון, מוסמך ומורשה על ידי מדינת ישראל",
                     "worksFor": { "@id": "https://ashaf-d.com/#organization" },
                     "knowsAbout": ["איתור נזילות", "אינסטלציה", "מצלמה תרמית", "צנרת"],

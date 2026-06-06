@@ -560,9 +560,10 @@ export default function LeakDetectionLayout({
       { name: 'format-detection', content: 'telephone=no' },
       { name: 'theme-color', content: '#1E40AF' },
       { property: 'og:site_name', content: seoData.openGraph?.site_name || 'אשף האינסטלציה' },
-      { property: 'og:image', content: seoData.openGraph?.images?.[0]?.url || '/images/logo.png' },
-      { property: 'og:image:width', content: seoData.openGraph?.images?.[0]?.width?.toString() || '1200' },
-      { property: 'og:image:height', content: seoData.openGraph?.images?.[0]?.height?.toString() || '630' },
+      { property: 'og:image', content: 'https://ashaf-d.com/images/eliran-danino.jpg' },
+      { property: 'og:image:width', content: '600' },
+      { property: 'og:image:height', content: '600' },
+      { property: 'og:image:alt', content: 'אלירן דנינו - מומחה איתור נזילות ואינסטלציה' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: seoData.title },
       { name: 'twitter:description', content: seoData.description }
