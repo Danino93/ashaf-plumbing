@@ -182,7 +182,7 @@
 ## ✅ גל 3 — רידיירקטים (דיפלוי 2: `a201ea5`)
 - **שורש הבעיה אובחן:** `proxy.ts` קומפל אבל **לא נרשם** (middleware-manifest ריק `{}`) → לא רץ בפרודקשן. config redirects (next.config.js) רצים אך נכשלים על encoding של עברית.
 - **הפתרון:** הועברו כל הרידיירקטים ל-**`vercel.json` `redirects`** (רמת Vercel edge, עוקף את proxy לגמרי). **+ תוקנו 3 יעדים שבורים** ב-next.config.js: `/תיקוןהתקנת-דודים`→`/water-heaters` (היה `/plumbing/water-heaters` שלא קיים!), ו-niagarot/berazim שהיו מוחלפים.
-- ⚠️ **דורש אימות חי בפרודקשן** — לא ניתן לאמת התנהגות Vercel-edge מקומית (`next start` לא תומך ב-`output: standalone`). **בדוק אחרי הדיפלוי:** `curl -I https://ashaf-d.com/מחירים` (מקודד) → צריך 301 ל-/pricing.
+- ✅ **אומת חי בפרודקשן** — `curl https://ashaf-d.com/%D7%9E%D7%97%D7%99%D7%A8%D7%99%D7%9D` → **308 → /pricing**, וה-URL הארוך מתוצאות החיפוש (`/השירותים-שלנו/.../איתור-נזילות-בחיפה` מקודד) → **308 → /leak-detection/service-areas/haifa**. crawlers שולחים תמיד מקודד → מקבלים 308 (גוגל מתייחס ל-308 כמו 301). הצורה ה"גולמית" (raw bytes) עדיין 404 אך זה לא רלוונטי ל-crawlers אמיתיים.
 
 ## ✅ אי-עקביות עובדתית — תוקן (דיפלוי 3: `98d255e`)
 - **`reviewCount`: 565 → 35** (תואם GBP; הצהרת 565 הייתה סיכון לעונש structured-data). תוקן בשתי הסכמות + הצגות שמסומנות "גוגל".
