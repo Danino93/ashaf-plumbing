@@ -128,7 +128,8 @@ export default function RootLayout({
                   ],
                   "sameAs": [
                     "https://www.facebook.com/ashaf.danino",
-                    "https://www.instagram.com/ashaf.danino"
+                    "https://www.instagram.com/ashaf.danino",
+                    "https://www.google.com/maps?cid=18096666650361283680"
                   ],
                   "foundingDate": "2011",
                   "knowsAbout": ["איתור נזילות", "אינסטלציה", "דוד שמש", "פתיחת סתימות", "תיקון צנרת"],
