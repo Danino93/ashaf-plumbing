@@ -807,9 +807,9 @@ id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
                 התקשרו עכשיו - 052-4516082
               </a>
               <a
-                href="#contact"
+                href="https://wa.me/972524516082?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A9%D7%90%D7%99%D7%A8%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%95%D7%9C%D7%A7%D7%91%D7%9C%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8"
                 className="bg-blue-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-400 transition-colors"
-              >
+               target="_blank" rel="noopener noreferrer">
                 השאירו פרטים
               </a>
             </div>

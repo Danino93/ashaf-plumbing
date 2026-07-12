@@ -148,7 +148,7 @@ export default function TwentyFourHoursPage() {
                     title: "שביעות רצון",
                     desc: "המלצות חמות מלקוחות מרוצים",
                     icon: "⭐",
-                    stat: "דירוג 4.9 ב-Google"
+                    stat: "דירוג 4.87 ב-Google"
                   }
                 ].map((item, index) => (
                   <motion.div

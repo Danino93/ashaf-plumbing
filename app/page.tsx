@@ -145,7 +145,7 @@ export default function HomePage() {
             <div className="text-center">
               <div className="flex items-center justify-center text-yellow-400 text-3xl">
                 <span className="hidden md:inline">★★★★★</span>
-                <span className="text-blue-100 mr-2 text-4xl">4.9</span>
+                <span className="text-blue-100 mr-2 text-4xl">4.87</span>
               </div>
               <div className="text-blue-200/80 text-lg">דירוג בגוגל</div>
             </div>
@@ -1377,7 +1377,7 @@ export default function HomePage() {
               </div>
             <div className="text-center">
               <div className="flex items-center text-4xl font-bold text-blue-100">
-                4.88
+                4.87
                 <span className="text-yellow-400 text-2xl mr-2">★</span>
                         </div>
               <div className="text-blue-200/80 text-sm">דירוג ממוצע</div>

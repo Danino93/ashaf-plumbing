@@ -158,8 +158,8 @@ export default function HodHasharonLeakDetection() {
     },
     "aggregateRating": {
       "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "89",
+      "ratingValue": "4.87",
+      "reviewCount": "766",
       "bestRating": "5",
       "worstRating": "1"
     }

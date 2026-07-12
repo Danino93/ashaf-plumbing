@@ -94,7 +94,7 @@ export default function RootLayout({
                   },
                   "image": { "@id": "https://ashaf-d.com/#logo" },
                   "telephone": "+972-52-4516082",
-                  "email": "contact@ashaf-d.com",
+                  "email": "danino93@gmail.com",
                   "address": {
                     "@type": "PostalAddress",
                     "addressLocality": "חיפה",
@@ -135,8 +135,8 @@ export default function RootLayout({
                   "knowsAbout": ["איתור נזילות", "אינסטלציה", "דוד שמש", "פתיחת סתימות", "תיקון צנרת"],
                   "aggregateRating": {
                     "@type": "AggregateRating",
-                    "ratingValue": "4.9",
-                    "reviewCount": "35",
+                    "ratingValue": "4.87",
+                    "reviewCount": "766",
                     "bestRating": "5",
                     "worstRating": "1"
                   },

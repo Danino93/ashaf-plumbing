@@ -29,8 +29,8 @@ export function createBusinessSchema(additionalData = {}) {
     description: BUSINESS_INFO.description,
     aggregateRating: {
       '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '565',
+      ratingValue: '4.87',
+      reviewCount: '766',
       bestRating: '5',
       worstRating: '1'
     },

@@ -160,7 +160,7 @@ export default function ExpertPlumberPage() {
                     title: "שביעות רצון",
                     desc: "המלצות חמות מלקוחות קבועים",
                     icon: "⭐",
-                    stat: "דירוג 5.0 ב-Google"
+                    stat: "דירוג 4.87 ב-Google"
                   }
                 ].map((item, index) => (
                   <motion.div

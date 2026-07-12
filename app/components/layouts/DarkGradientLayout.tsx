@@ -197,7 +197,7 @@ export default function DarkGradientLayout({
                   <div className="relative px-6 py-3 bg-gray-900/90 backdrop-blur-sm rounded-full leading-none flex items-center divide-x divide-gray-600">
                     <span className="flex items-center space-x-3 pl-2">
                       <span className="text-yellow-400 text-xl ml-2">★★★★★</span>
-                      <span className="text-2xl text-gray-100 group-hover:text-cyan-200 transition duration-200">4.9</span>
+                      <span className="text-2xl text-gray-100 group-hover:text-cyan-200 transition duration-200">4.87</span>
                     </span>
                     <span className="text-blue-400 group-hover:text-cyan-300 transition duration-200 pr-4 pl-4">דירוג בגוגל</span>
                   </div>

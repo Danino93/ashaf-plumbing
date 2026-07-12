@@ -247,7 +247,7 @@ export default function Footer() {
                     transition: { duration: 0.1 },
                   }}
                 >
-                  24 שעות, 5 ימים בשבוע
+                  24 שעות, 7 ימים בשבוע
                 </motion.span>
               </motion.li>
               <motion.li

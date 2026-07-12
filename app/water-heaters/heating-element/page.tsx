@@ -680,7 +680,7 @@ export default function HeatingElementPage() {
               <a href="tel:+972524516082" className="inline-flex items-center justify-center px-6 py-3 border-2 border-white rounded-xl text-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
                 התקשרו עכשיו
               </a>
-              <a href="#contact-form" className="inline-flex items-center justify-center px-6 py-3 bg-white text-blue-600 rounded-xl text-lg font-semibold hover:bg-blue-50 transition-colors">
+              <a href="https://wa.me/972524516082?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A9%D7%90%D7%99%D7%A8%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%95%D7%9C%D7%A7%D7%91%D7%9C%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8" className="inline-flex items-center justify-center px-6 py-3 bg-white text-blue-600 rounded-xl text-lg font-semibold hover:bg-blue-50 transition-colors" target="_blank" rel="noopener noreferrer">
                 השאירו פרטים
               </a>
             </div>

@@ -776,8 +776,8 @@ export default function FaucetLeakPage() {
                   <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg">
                     <span className="text-2xl">⭐</span>
                     <div>
-                      <h4 className="font-semibold text-gray-900">דירוג Google 4.9</h4>
-                      <p className="text-sm text-gray-600">מתוך למעלה מ-200 ביקורות</p>
+                      <h4 className="font-semibold text-gray-900">דירוג Google 4.87</h4>
+                      <p className="text-sm text-gray-600">מתוך למעלה מ-766 ביקורות</p>
                     </div>
                   </div>
                 </div>

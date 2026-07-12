@@ -995,7 +995,7 @@ export default function ConcealedTankPage() {
                 התקשרו עכשיו: 052-4516082
               </a>
               
-              <a href="#contact-form" className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-xl text-xl font-bold flex items-center gap-2 transition-all">
+              <a href="https://wa.me/972524516082?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A9%D7%90%D7%99%D7%A8%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%95%D7%9C%D7%A7%D7%91%D7%9C%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8" className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-xl text-xl font-bold flex items-center gap-2 transition-all" target="_blank" rel="noopener noreferrer">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>

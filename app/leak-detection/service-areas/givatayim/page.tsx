@@ -169,8 +169,8 @@ export default function GivatayimLeakDetection() {
     },
     "aggregateRating": {
       "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "120",
+      "ratingValue": "4.87",
+      "reviewCount": "766",
       "bestRating": "5",
       "worstRating": "1"
     }
@@ -639,7 +639,7 @@ id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
             <a href="tel:+972524516082" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors">
               התקשרו עכשיו
             </a>
-            <a href="#contact" className="bg-blue-700 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-800 transition-colors">
+            <a href="https://wa.me/972524516082?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A9%D7%90%D7%99%D7%A8%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%95%D7%9C%D7%A7%D7%91%D7%9C%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8" className="bg-blue-700 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-800 transition-colors" target="_blank" rel="noopener noreferrer">
               השאירו פרטים
             </a>
           </div>
