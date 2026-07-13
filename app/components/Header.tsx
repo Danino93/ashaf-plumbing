@@ -1081,12 +1081,13 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                 >
                   זמין 24/7 לקריאות חום
                 </motion.span>
-                <motion.span 
+                <motion.a
+                  href="tel:+972524516082"
                   className="text-lg font-bold text-blue-600"
                   whileHover={{ scale: 1.05 }}
                 >
                   052-4516082
-                </motion.span>
+                </motion.a>
               </div>
             </motion.div>
           </div>

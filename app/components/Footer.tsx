@@ -308,6 +308,7 @@ export default function Footer() {
                 whileHover={{ scale: 1.2, rotateZ: 10 }}
                 className="w-12 h-12 bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 rounded-full flex items-center justify-center shadow-lg transform transition-all duration-300 border border-white/10"
               >
+                <span className="sr-only">052-4516082</span>
                 <svg
                   className="w-6 h-6 text-blue-400"
                   fill="none"
@@ -945,6 +946,7 @@ export default function Footer() {
                 whileTap={{ scale: 0.9 }}
                 className="bg-blue-500/10 p-3 rounded-full transition-all duration-300"
               >
+                <span className="sr-only">052-4516082</span>
                 <svg
                   className="w-6 h-6 text-blue-400"
                   fill="none"
