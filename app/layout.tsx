@@ -9,6 +9,7 @@ import StickyMobileCTA from './components/StickyMobileCTA'
 import ConversionTracking from './components/ConversionTracking'
 import { ConsentModeScript, CookieConsentBanner } from './components/ConsentMode'
 import AnalyticsEnhancements from './components/AnalyticsEnhancements'
+import ClixtellTracking from './components/ClixtellTracking'
 
 const heebo = Heebo({ 
   subsets: ['hebrew'],
@@ -178,6 +179,7 @@ export default function RootLayout({
         />
       </head>
       <body className={heebo.className}>
+        <ClixtellTracking />
         <GoogleTagManagerNoScript />
         <div className="skip-links">
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 bg-blue-600 text-white px-4 py-2 rounded-lg z-50">

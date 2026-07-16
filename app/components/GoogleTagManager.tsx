@@ -5,12 +5,12 @@ const GTM_ID = 'GTM-TFD9NP3S'
 export function GoogleTagManagerScript() {
   return (
     <>
-      <Script id="gtm-datalayer" strategy="lazyOnload">
+      <Script id="gtm-datalayer" strategy="afterInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
         `}
       </Script>
-      <Script id="google-tag-manager" strategy="lazyOnload">
+      <Script id="google-tag-manager" strategy="afterInteractive">
         {`
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
           new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
