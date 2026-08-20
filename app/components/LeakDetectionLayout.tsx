@@ -615,7 +615,7 @@ export default function LeakDetectionLayout({
       aggregateRating: {
         '@type': 'AggregateRating',
         ratingValue: '4.87',
-        reviewCount: '766',
+        reviewCount: '780',
         bestRating: '5',
         worstRating: '1',
       },
@@ -667,7 +667,7 @@ export default function LeakDetectionLayout({
           name: `כמה עולה איתור נזילות ב${cityLabel}?`,
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `עלות איתור נזילות ב${cityLabel} נעה בדרך כלל בין 400 ל-900 ש"ח, תלוי בסוג הבדיקה ובמורכבות הנזילה. הצעת מחיר ניתנת לפני תחילת העבודה ללא הפתעות.`,
+            text: `עלות איתור נזילות ב${cityLabel} נעה בדרך כלל בין 1,200 ל-2,400 ש"ח, תלוי בהיקף הבדיקה והטכנולוגיה הנדרשת (ראו מחירון מפורט בעמוד). הצעת מחיר סופית ניתנת לפני תחילת העבודה ללא הפתעות.`,
           },
         },
         {
@@ -888,6 +888,11 @@ export default function LeakDetectionLayout({
                       >
                         למידע נוסף
                       </motion.a>
+                    </div>
+
+                    <div className="flex items-center gap-2 mt-5 text-blue-100 text-sm font-semibold">
+                      <span className="text-lg">🔍</span>
+                      <span>לא מאתרים — לא משלמים</span>
                     </div>
                   </motion.div>
                 </div>
@@ -1369,7 +1374,7 @@ export default function LeakDetectionLayout({
               {[
                 {
                   q: `כמה עולה איתור נזילות${cityNameHebrew ? ` ב${cityNameHebrew}` : ''}?`,
-                  a: `עלות איתור נזילות${cityNameHebrew ? ` ב${cityNameHebrew}` : ''} נעה בדרך כלל בין 400 ל-900 ש"ח, תלוי בסוג הבדיקה ובמורכבות הנזילה. הצעת מחיר ניתנת לפני תחילת העבודה ללא הפתעות.`,
+                  a: `עלות איתור נזילות${cityNameHebrew ? ` ב${cityNameHebrew}` : ''} נעה בדרך כלל בין 1,200 ל-2,400 ש"ח, תלוי בהיקף הבדיקה והטכנולוגיה הנדרשת (ראו מחירון מפורט בעמוד). הצעת מחיר סופית ניתנת לפני תחילת העבודה ללא הפתעות.`,
                 },
                 {
                   q: 'האם צריך לשבור קיר כדי לאתר נזילה?',

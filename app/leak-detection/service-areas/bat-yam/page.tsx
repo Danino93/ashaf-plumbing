@@ -162,7 +162,7 @@ export default function BatYamLeakDetection() {
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: '4.87',
-      reviewCount: '766',
+      reviewCount: '780',
       bestRating: '5',
       worstRating: '1'
     }

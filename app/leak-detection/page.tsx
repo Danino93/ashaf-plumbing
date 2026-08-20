@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { Metadata } from 'next';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
-import FAQSchema from '@/app/components/FAQSchema';
 import MidPageCTA from '@/app/components/MidPageCTA';
 import PhoneCallLink from '@/app/components/PhoneCallLink';
 import PhoneNumberText from '@/app/components/PhoneNumberText';
@@ -536,28 +535,6 @@ export default function LeakDetectionPage() {
           </div>
         </section>
 
-        {/* סקשן 4: יתרונות */}
-        <section id="advantages" className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 shadow-lg text-white">
-          <h2 className="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-blue-100 via-blue-200 to-blue-100">למה לבחור בנו?</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="space-y-4">
-              <div className="text-4xl">⚡</div>
-              <h3 className="text-xl font-bold">מהירות תגובה</h3>
-              <p>הגעה מהירה תוך 30 דקות בממוצע לכל קריאה דחופה</p>
-            </div>
-            <div className="space-y-4">
-              <div className="text-4xl">💪</div>
-              <h3 className="text-xl font-bold">מקצועיות</h3>
-              <p>צוות מוסמך עם ניסיון של מעל 15 שנה באיתור נזילות</p>
-            </div>
-            <div className="space-y-4">
-              <div className="text-4xl">🎯</div>
-              <h3 className="text-xl font-bold">דיוק מרבי</h3>
-              <p>שימוש בטכנולוגיה מתקדמת לאיתור מדויק של הנזילה</p>
-            </div>
-          </div>
-        </section>
-
         {/* סקשן חדש: מדריך לבחירת איש מקצוע */}
         <section id="expert-guide" className="bg-white rounded-2xl p-8 shadow-lg">
           <h2 className="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">איך לבחור איש מקצוע לאיתור נזילות?</h2>
@@ -812,45 +789,6 @@ export default function LeakDetectionPage() {
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* סקשן 5: שאלות נפוצות */}
-        <section id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
-          <FAQSchema items={[
-            { question: 'כמה זמן לוקח לאתר נזילת מים?', answer: 'זמן האיתור תלוי במורכבות המקרה, אך ברוב המקרים האיתור מתבצע תוך 30-60 דקות.' },
-            { question: 'האם יש צורך בהרס לצורך איתור הנזילה?', answer: 'בזכות הטכנולוגיה המתקדמת שלנו כולל מצלמה טרמית וסיב אופטי, ברוב המקרים אין צורך בהרס כלל.' },
-            { question: 'האם אתם נותנים אחריות על העבודה?', answer: 'כן, אנו מעניקים אחריות מלאה על כל עבודת איתור נזילות.' },
-            { question: 'מה ההבדל בין גלאי נזילות למצלמה טרמית?', answer: 'גלאי נזילות מזהה רטיבות בקיר, בעוד שמצלמה טרמית מאתרת הבדלי טמפרטורה הנגרמים ממים דולפים. אנו משתמשים בשתי הטכנולוגיות לאיתור מדויק.' },
-            { question: 'האם שירות איתור נזילות מכוסה על ידי הביטוח?', answer: 'במקרים רבים חברת הביטוח מכסה נזקי נזילות. אנו מספקים דוח מקצועי לצורך תביעת ביטוח.' },
-            { question: 'כמה עולה שירות איתור נזילות?', answer: 'המחיר תלוי בסוג הנזילה ומורכבות האיתור. אנו מספקים הצעת מחיר שקופה לפני תחילת העבודה. צרו קשר לקבלת הצעת מחיר ללא התחייבות.' },
-          ]} />
-          <h2 className="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">שאלות נפוצות</h2>
-          <div className="space-y-4">
-            <details className="bg-gray-50 p-4 rounded-lg">
-              <summary className="font-bold cursor-pointer">כמה זמן לוקח לאתר נזילת מים?</summary>
-              <p className="mt-2 text-gray-600">זמן האיתור תלוי במורכבות המקרה, אך ברוב המקרים האיתור מתבצע תוך 30-60 דקות.</p>
-            </details>
-            <details className="bg-gray-50 p-4 rounded-lg">
-              <summary className="font-bold cursor-pointer">האם יש צורך בהרס לצורך איתור הנזילה?</summary>
-              <p className="mt-2 text-gray-600">בזכות הטכנולוגיה המתקדמת שלנו כולל מצלמה טרמית וסיב אופטי, ברוב המקרים אין צורך בהרס כלל.</p>
-            </details>
-            <details className="bg-gray-50 p-4 rounded-lg">
-              <summary className="font-bold cursor-pointer">האם אתם נותנים אחריות על העבודה?</summary>
-              <p className="mt-2 text-gray-600">כן, אנו מעניקים אחריות מלאה על כל עבודת איתור נזילות.</p>
-            </details>
-            <details className="bg-gray-50 p-4 rounded-lg">
-              <summary className="font-bold cursor-pointer">מה ההבדל בין גלאי נזילות למצלמה טרמית?</summary>
-              <p className="mt-2 text-gray-600">גלאי נזילות מזהה רטיבות בקיר, בעוד שמצלמה טרמית מאתרת הבדלי טמפרטורה הנגרמים ממים דולפים. אנו משתמשים בשתי הטכנולוגיות לאיתור מדויק.</p>
-            </details>
-            <details className="bg-gray-50 p-4 rounded-lg">
-              <summary className="font-bold cursor-pointer">האם שירות איתור נזילות מכוסה על ידי הביטוח?</summary>
-              <p className="mt-2 text-gray-600">במקרים רבים חברת הביטוח מכסה נזקי נזילות. אנו מספקים דוח מקצועי לצורך תביעת ביטוח.</p>
-            </details>
-            <details className="bg-gray-50 p-4 rounded-lg">
-              <summary className="font-bold cursor-pointer">כמה עולה שירות איתור נזילות?</summary>
-              <p className="mt-2 text-gray-600">המחיר תלוי בסוג הנזילה ומורכבות האיתור. אנו מספקים הצעת מחיר שקופה לפני תחילת העבודה. צרו קשר לקבלת הצעת מחיר ללא התחייבות.</p>
-            </details>
           </div>
         </section>
 

@@ -2,8 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
+import { useDynamicPhone } from '@/app/lib/useDynamicPhone';
 
 export default function PriceSection() {
+  const phone = useDynamicPhone();
   const particles = useRef(Array.from({ length: 30 }).map(() => ({
     top: Math.random() * 100,
     left: Math.random() * 100,
@@ -256,7 +258,7 @@ export default function PriceSection() {
                     <button className="w-full py-3 rounded-xl font-bold transition-all duration-300 relative overflow-hidden group-hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/25"
                       onClick={() => {
                         if (typeof window !== 'undefined') {
-                          window.location.href = 'tel:+972527979779';
+                          window.location.href = `tel:${phone.tel}`;
                         }
                       }}>
                       <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-20 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
@@ -467,7 +469,7 @@ export default function PriceSection() {
                           <button className="w-full bg-gradient-to-r from-blue-600 to-blue-400 hover:from-blue-700 hover:to-blue-500 text-white py-4 rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg hover:shadow-blue-500/25 relative overflow-hidden group"
                             onClick={() => {
                               if (typeof window !== 'undefined') {
-                                window.location.href = 'tel:+972527979779';
+                                window.location.href = `tel:${phone.tel}`;
                               }
                             }}>
                             <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-20 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
@@ -542,7 +544,7 @@ export default function PriceSection() {
                     <button className="w-full py-2 border-2 border-blue-500 text-blue-600 rounded-xl font-medium transition-all duration-300 relative overflow-hidden group-hover:bg-blue-500 group-hover:text-white"
                       onClick={() => {
                         if (typeof window !== 'undefined') {
-                          window.location.href = 'tel:+972527979779';
+                          window.location.href = `tel:${phone.tel}`;
                         }
                       }}>
                       <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/50 to-white/0 opacity-0 group-hover:opacity-20 transform translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
