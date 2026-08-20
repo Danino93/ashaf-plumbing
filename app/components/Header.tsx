@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '../components/logo';
+import { useDynamicPhone } from '../lib/useDynamicPhone';
 
 interface HeaderProps {
   isScrolled: boolean;
@@ -11,6 +12,7 @@ interface HeaderProps {
 }
 
 export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) {
+  const phone = useDynamicPhone();
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [activeNestedDropdown, setActiveNestedDropdown] = useState<string | null>(null);
   const [activeProblemsDropdown, setActiveProblemsDropdown] = useState(false);
@@ -1082,11 +1084,11 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                   זמין 24/7 לקריאות חום
                 </motion.span>
                 <motion.a
-                  href="tel:+972524516082"
+                  href={`tel:${phone.tel}`}
                   className="text-lg font-bold text-blue-600"
                   whileHover={{ scale: 1.05 }}
                 >
-                  052-4516082
+                  {phone.display}
                 </motion.a>
               </div>
             </motion.div>

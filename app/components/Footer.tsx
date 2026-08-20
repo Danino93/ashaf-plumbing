@@ -4,8 +4,10 @@ import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Logo from "./logo";
+import { useDynamicPhone } from "../lib/useDynamicPhone";
 
 export default function Footer() {
+  const phone = useDynamicPhone();
   return (
     <div className="relative mt-24">
       <footer id="main-footer" className="bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white py-16 relative">
@@ -304,11 +306,11 @@ export default function Footer() {
             {/* Social Links */}
             <div className="flex justify-center gap-4 mt-6">
               <motion.a
-                href="tel:+972524516082"
+                href={`tel:${phone.tel}`}
                 whileHover={{ scale: 1.2, rotateZ: 10 }}
                 className="w-12 h-12 bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 rounded-full flex items-center justify-center shadow-lg transform transition-all duration-300 border border-white/10"
               >
-                <span className="sr-only">052-4516082</span>
+                <span className="sr-only">{phone.display}</span>
                 <svg
                   className="w-6 h-6 text-blue-400"
                   fill="none"
@@ -938,7 +940,7 @@ export default function Footer() {
             {/* Social Links */}
             <div className="flex justify-center gap-6 mb-6">
               <motion.a
-                href="tel:+972524516082"
+                href={`tel:${phone.tel}`}
                 whileHover={{
                   scale: 1.2,
                   backgroundColor: "rgba(59, 130, 246, 0.3)",
@@ -946,7 +948,7 @@ export default function Footer() {
                 whileTap={{ scale: 0.9 }}
                 className="bg-blue-500/10 p-3 rounded-full transition-all duration-300"
               >
-                <span className="sr-only">052-4516082</span>
+                <span className="sr-only">{phone.display}</span>
                 <svg
                   className="w-6 h-6 text-blue-400"
                   fill="none"

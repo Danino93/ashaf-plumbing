@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "framer-motion";
 import dynamic from 'next/dynamic';
+import { useDynamicPhone } from '../lib/useDynamicPhone';
 
 // Heavy, non-critical UI — render only on the client after the page is interactive.
 const AccessibilityButton = dynamic(() => import('./AccessibilityButton'), { ssr: false });
@@ -13,6 +14,7 @@ export default function PersistentShell({
 }: {
   children: React.ReactNode
 }) {
+  const phone = useDynamicPhone();
   const [mounted, setMounted] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -138,7 +140,7 @@ export default function PersistentShell({
         
         {/* Main Button */}
         <motion.a
-          href="tel:+972524516082"
+          href={`tel:${phone.tel}`}
           className="relative flex items-center gap-3 bg-gradient-to-br from-blue-700/95 via-blue-600/95 to-blue-700/95 text-white p-4 md:p-4 p-3 rounded-full shadow-lg hover:shadow-blue-600/50 transition-shadow backdrop-blur-sm border border-white/10"
           style={{
             boxShadow: '0 0 25px rgba(29, 78, 216, 0.6)',
@@ -258,7 +260,7 @@ export default function PersistentShell({
                 ease: "easeInOut"
               }}
             >
-              052-4516082
+              {phone.display}
             </motion.span>
           </motion.div>
         </motion.a>

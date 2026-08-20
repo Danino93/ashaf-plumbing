@@ -1,6 +1,9 @@
 "use client";
 
+import { useDynamicPhone } from "../lib/useDynamicPhone";
+
 export default function StickyMobileCTA() {
+  const phone = useDynamicPhone();
   return (
     <div
       className="fixed bottom-0 left-0 right-0 z-40 md:hidden"
@@ -8,7 +11,7 @@ export default function StickyMobileCTA() {
     >
       <div className="flex border-t border-gray-200 shadow-2xl">
         <a
-          href="tel:+972524516082"
+          href={`tel:${phone.tel}`}
           className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white py-4 font-bold text-base active:bg-blue-700"
           aria-label="התקשר לאינסטלטור עכשיו"
         >

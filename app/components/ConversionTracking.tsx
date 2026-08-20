@@ -2,12 +2,15 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
+import { DEFAULT_PHONE, setPhone } from "../lib/dynamicPhone";
 
 const GADS_ID = process.env.NEXT_PUBLIC_GADS_ID || "AW-621305810";
 const PHONE_LABEL = process.env.NEXT_PUBLIC_GADS_PHONE_LABEL || "sbemCMv01qocENK_oagC";
 const WHATSAPP_LABEL = process.env.NEXT_PUBLIC_GADS_WHATSAPP_LABEL || "sbemCMv01qocENK_oagC";
 // לייבל ייעודי לשליחת טופס ליד - פעולת ההמרה "שליחת טופס לפרטי לידים" בחשבון Google Ads
 const FORM_LABEL = process.env.NEXT_PUBLIC_GADS_FORM_LABEL || "Rm4NCMHow7gcENK_oagC";
+// לייבל פעולת ההמרה "התקשרות (052-4516082)" - שיחה אמיתית שנענתה, מזוהה ע"י מספר מעקב (DNI)
+const CALL_LABEL = process.env.NEXT_PUBLIC_GADS_CALL_LABEL || "Zv18CJyOs8cZENK_oagC";
 const CONVERSION_VALUE = Number(process.env.NEXT_PUBLIC_GADS_CONVERSION_VALUE || 1);
 const CONVERSION_CURRENCY = process.env.NEXT_PUBLIC_GADS_CONVERSION_CURRENCY || "ILS";
 // ערך גבוה יותר לטופס - ליד מלא עם פרטים שווה יותר מקליק
@@ -151,6 +154,48 @@ export default function ConversionTracking() {
 
     document.addEventListener("click", handleClick, { capture: true });
     return () => document.removeEventListener("click", handleClick, { capture: true });
+  }, []);
+
+  /**
+   * מספר מעקב דינמי (DNI) לשיחות אמיתיות: הסריקה האוטומטית של גוגל לא
+   * מוצאת את המספר בפריסה הזו (אתר React עם עשרות ניסוחים שונים לאותו
+   * מספר), אז במקום זה נרשמים ל-phone_conversion_callback - קולבק שגוגל
+   * קורא לו ישירות ברגע שיש ביקור שהגיע ממודעה, עם המספר הייעודי להצגה.
+   * אין כאן שום קליק/אירוע - זו רק החלפת התצוגה; המרת "התקשרות" עצמה
+   * נספרת ע"י גוגל בצד השרת כשמתקבלת שיחה אמיתית למספר המעקב.
+   */
+  useEffect(() => {
+    if (typeof window === "undefined" || !GADS_ID || !CALL_LABEL) return;
+
+    let cancelled = false;
+    let pollId: number | undefined;
+
+    const register = () => {
+      if (typeof window.gtag !== "function") return false;
+      window.gtag("config", `${GADS_ID}/${CALL_LABEL}`, {
+        phone_conversion_number: DEFAULT_PHONE.display,
+        phone_conversion_callback: (formattedNumber: string, mobileNumber: string) => {
+          if (cancelled || !formattedNumber) return;
+          const tel = normalizePhoneIL(mobileNumber || formattedNumber) || DEFAULT_PHONE.tel;
+          setPhone({ display: formattedNumber, tel });
+        },
+      });
+      return true;
+    };
+
+    if (!register()) {
+      pollId = window.setInterval(() => {
+        if (register() && pollId) window.clearInterval(pollId);
+      }, 200);
+      window.setTimeout(() => {
+        if (pollId) window.clearInterval(pollId);
+      }, 8000);
+    }
+
+    return () => {
+      cancelled = true;
+      if (pollId) window.clearInterval(pollId);
+    };
   }, []);
 
   if (!GADS_ID) return null;

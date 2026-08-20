@@ -4,6 +4,8 @@ import Image from 'next/image';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import FAQSchema from '@/app/components/FAQSchema';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import PhoneCallLink from '@/app/components/PhoneCallLink';
+import PhoneNumberText from '@/app/components/PhoneNumberText';
 
 export const metadata: Metadata = {
   title: 'מחיר איתור נזילות | כמה עולה איתור נזילה? | אשף האינסטלציה',
@@ -38,8 +40,6 @@ export const metadata: Metadata = {
   },
 };
 
-const phoneDisplay = '052-4516082';
-const phoneHref = 'tel:+972524516082';
 const whatsappHref = 'https://wa.me/972524516082';
 
 const faqItems = [
@@ -207,9 +207,9 @@ export default function LeakDetectionPricingPage() {
                 <div className="bg-gray-50 rounded-xl p-4 text-center mb-4">
                   <span className="font-bold text-blue-800">{option.priceLabel}</span>
                 </div>
-                <a href={phoneHref} className="bg-blue-600 text-white text-center px-5 py-3 rounded-xl font-bold hover:bg-blue-700 transition-colors">
+                <PhoneCallLink className="bg-blue-600 text-white text-center px-5 py-3 rounded-xl font-bold hover:bg-blue-700 transition-colors">
                   קבלת הערכת מחיר
-                </a>
+                </PhoneCallLink>
               </div>
             ))}
           </div>
@@ -330,9 +330,9 @@ export default function LeakDetectionPricingPage() {
             ))}
           </div>
           <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">
-            <a href={phoneHref} className="bg-blue-600 text-white px-8 py-4 rounded-xl text-center font-bold hover:bg-blue-700 transition-colors">
-              התקשרו {phoneDisplay}
-            </a>
+            <PhoneCallLink className="bg-blue-600 text-white px-8 py-4 rounded-xl text-center font-bold hover:bg-blue-700 transition-colors">
+              התקשרו <PhoneNumberText />
+            </PhoneCallLink>
             <a href={whatsappHref} className="bg-green-600 text-white px-8 py-4 rounded-xl text-center font-bold hover:bg-green-700 transition-colors">
               שליחת תמונות ב-WhatsApp
             </a>
@@ -358,9 +358,9 @@ export default function LeakDetectionPricingPage() {
           <h2 className="text-3xl font-bold mb-4">מחיר ברור מתחיל באבחון נכון</h2>
           <p className="text-xl text-blue-100 mb-7">ספרו לנו מה אתם רואים ונכוון אתכם לבדיקה המתאימה למקרה.</p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <a href={phoneHref} className="bg-white text-blue-700 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors">
+            <PhoneCallLink className="bg-white text-blue-700 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors">
               חייגו עכשיו
-            </a>
+            </PhoneCallLink>
             <a href={whatsappHref} className="bg-green-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-green-600 transition-colors">
               פנייה ב-WhatsApp
             </a>

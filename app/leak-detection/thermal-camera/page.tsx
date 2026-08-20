@@ -6,8 +6,10 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { SchemaOrgService } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { useDynamicPhone } from '@/app/lib/useDynamicPhone';
 
 export default function ThermalCameraLeakDetection() {
+  const phone = useDynamicPhone();
   const schema: SchemaOrgService = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -755,7 +757,7 @@ export default function ThermalCameraLeakDetection() {
                       </svg>
                       <div>
                         <div className="font-bold">אשף האינסטלציה - שירות 24/7</div>
-                        <div className="text-blue-600">052-4516082</div>
+                        <div className="text-blue-600">{phone.display}</div>
                       </div>
                     </li>
                     <li className="flex items-center gap-3">
@@ -918,7 +920,7 @@ export default function ThermalCameraLeakDetection() {
             צוות המומחים שלנו זמין 24/7 לכל קריאה. התקשרו עכשיו וקבלו שירות מקצועי ומהיר!
           </p>
           <motion.a
-            href="tel:+972524516082"
+            href={`tel:${phone.tel}`}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="inline-flex items-center gap-2 bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg shadow-lg hover:bg-blue-50 transition-all"
@@ -926,7 +928,7 @@ export default function ThermalCameraLeakDetection() {
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
-            התקשרו עכשיו - 052-4516082
+            התקשרו עכשיו - {phone.display}
           </motion.a>
         </div>
       </section>

@@ -3,8 +3,10 @@
 import { motion, useAnimation } from 'framer-motion';
 import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
+import { useDynamicPhone } from '../lib/useDynamicPhone';
 
 export default function Sidebar() {
+  const phone = useDynamicPhone();
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -179,12 +181,12 @@ export default function Sidebar() {
                   יש לכם נזילה דחופה? אנחנו כאן 24 שעות ביממה, 7 ימים בשבוע
                 </p>
                 <motion.a
-                  href="tel:+972524516082"
+                  href={`tel:${phone.tel}`}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="bg-gradient-to-r from-blue-500 to-blue-600 text-white w-full py-3 rounded-lg font-bold text-center block hover:from-blue-600 hover:to-blue-700 transition-all shadow-lg hover:shadow-xl border border-white/10"
                 >
-                  חייגו עכשיו: 052-4516082
+                  חייגו עכשיו: {phone.display}
                 </motion.a>
               </div>
             </div>

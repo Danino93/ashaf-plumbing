@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic';
 import Header from '@/app/components/Header';
 import Sidebar from '@/app/components/Sidebar';
 import ErrorBoundary from '@/app/components/ErrorBoundary';
+import { useDynamicPhone } from '@/app/lib/useDynamicPhone';
 import Link from 'next/link';
 
 // Below-fold sections — code-split into separate chunks so the initial JS bundle is small.
@@ -507,6 +508,7 @@ export default function LeakDetectionLayout({
   mainTitleData,
   reviews,
 }: LeakDetectionLayoutProps) {
+  const phone = useDynamicPhone();
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [selectedTab, setSelectedTab] = useState(navigationData[0]?.id || '');
@@ -862,7 +864,7 @@ export default function LeakDetectionLayout({
                       <motion.a
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        href="tel:+972524516082"
+                        href={`tel:${phone.tel}`}
                         className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-8 py-4 rounded-xl font-bold transition-all inline-flex items-center gap-2 shadow-lg hover:shadow-blue-500/50"
                       >
                         <motion.svg
@@ -875,7 +877,7 @@ export default function LeakDetectionLayout({
                         >
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                         </motion.svg>
-                        התקשרו עכשיו - 052-4516082
+                        התקשרו עכשיו - {phone.display}
                       </motion.a>
 
                       <motion.a
@@ -1344,10 +1346,10 @@ export default function LeakDetectionLayout({
                 </div>
               </div>
               <a
-                href="tel:0524516082"
+                href={`tel:${phone.tel}`}
                 className="flex-shrink-0 bg-white text-blue-900 font-bold text-lg px-8 py-4 rounded-2xl shadow-lg hover:bg-blue-50 transition-colors"
               >
-                📞 052-4516082
+                📞 {phone.display}
               </a>
             </div>
           </div>

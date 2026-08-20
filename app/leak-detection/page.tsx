@@ -6,6 +6,8 @@ import { createServiceSchema } from '@/lib/metadata/schemas';
 import type { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import FAQSchema from '@/app/components/FAQSchema';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import PhoneCallLink from '@/app/components/PhoneCallLink';
+import PhoneNumberText from '@/app/components/PhoneNumberText';
 
 export const metadata: Metadata = {
   title: 'איתור נזילות מים מקצועי | בדיקת נזילות מים | אשף האינסטלציה',
@@ -795,12 +797,12 @@ export default function LeakDetectionPage() {
               <div className="bg-blue-50 p-6 rounded-xl">
                 <h3 className="text-xl font-bold mb-4 text-blue-800">יצירת קשר מהירה</h3>
                 <div className="space-y-3">
-                  <a href="tel:+972524516082" className="flex items-center gap-2 text-blue-700 hover:text-blue-800">
+                  <PhoneCallLink className="flex items-center gap-2 text-blue-700 hover:text-blue-800">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
-                    <span className="font-bold">052-4516082</span>
-                  </a>
+                    <span className="font-bold"><PhoneNumberText /></span>
+                  </PhoneCallLink>
                   <a href="mailto:danino93@gmail.com" className="flex items-center gap-2 text-blue-700 hover:text-blue-800">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -857,9 +859,9 @@ export default function LeakDetectionPage() {
           <h2 className="text-3xl font-bold mb-4 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">זקוקים לעזרה באיתור נזילה?</h2>
           <p className="text-xl text-gray-600 mb-8">צוות המומחים שלנו זמין 24/7 לכל קריאה</p>
           <div className="flex justify-center gap-4">
-            <a href="tel:+972524516082" className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors">
+            <PhoneCallLink className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors">
               התקשרו עכשיו
-            </a>
+            </PhoneCallLink>
             <a href="https://wa.me/972524516082?text=%D7%94%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A9%D7%90%D7%99%D7%A8%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9C%D7%92%D7%91%D7%99%20%D7%90%D7%99%D7%AA%D7%95%D7%A8%20%D7%A0%D7%96%D7%99%D7%9C%D7%94" target="_blank" rel="noopener noreferrer" className="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold border-2 border-blue-600 hover:bg-blue-50 transition-colors">
               השאירו פרטים בוואטסאפ
             </a>

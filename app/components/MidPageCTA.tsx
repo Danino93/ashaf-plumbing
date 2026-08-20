@@ -1,5 +1,7 @@
 "use client";
 
+import { useDynamicPhone } from "../lib/useDynamicPhone";
+
 interface MidPageCTAProps {
   title?: string;
   subtitle?: string;
@@ -11,6 +13,7 @@ export default function MidPageCTA({
   subtitle = 'מגיעים אליכם תוך 30 דקות · שירות 24/7 · מחיר סופי ללא הפתעות',
   variant = 'gradient',
 }: MidPageCTAProps) {
+  const phone = useDynamicPhone();
   const bgClass =
     variant === 'dark'
       ? 'bg-gray-900'
@@ -29,7 +32,7 @@ export default function MidPageCTA({
       <div className="flex flex-col sm:flex-row justify-center gap-4">
         {/* Call button */}
         <a
-          href="tel:+972524516082"
+          href={`tel:${phone.tel}`}
           className="flex items-center justify-center gap-3 bg-white text-blue-700 hover:bg-blue-50 font-bold text-lg py-4 px-8 rounded-xl shadow-lg transition-all hover:scale-105 active:scale-95"
           aria-label="התקשר עכשיו"
         >
