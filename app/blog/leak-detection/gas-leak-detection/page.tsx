@@ -6,6 +6,12 @@ import { serialize } from 'next-mdx-remote/serialize'
 import DarkGradientLayout from '@/app/components/layouts/DarkGradientLayout'
 import MDXArticleWrapper from './MDXArticleWrapper'
 
+import { getArticleMetadata } from '../../utils/blogUtils'
+
+export async function generateMetadata() {
+  return getArticleMetadata('leak-detection', 'gas-leak-detection')
+}
+
 interface Frontmatter {
   title: string
   description: string

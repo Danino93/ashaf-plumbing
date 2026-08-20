@@ -1,6 +1,10 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import type { Metadata } from 'next';
+import { BASE_URL } from '@/lib/metadata/constants';
+
+const BRAND_NAME = 'אשף האינסטלציה';
 
 // ממשק למאמר
 export interface BlogPost {
@@ -109,6 +113,48 @@ export async function getPopularPosts(limit: number = 5): Promise<BlogPost[]> {
 export async function getRecentPosts(limit: number = 5): Promise<BlogPost[]> {
   const posts = await getAllPosts();
   return posts.slice(0, limit);
+}
+
+// פונקציה שמייצרת Next.js Metadata לעמוד מאמר בודד, ישירות מה-frontmatter של קובץ ה-MDX
+// (עוקפת תלות במשתנים המקומיים השונים בכל page.tsx וקוראת את הקובץ ישירות)
+export async function getArticleMetadata(category: string, slug: string): Promise<Metadata> {
+  const filePath = path.join(process.cwd(), 'app/blog', category, `${slug}.mdx`);
+
+  if (!fs.existsSync(filePath)) {
+    return {
+      title: `בלוג אינסטלציה | ${BRAND_NAME}`,
+    };
+  }
+
+  const fileContent = fs.readFileSync(filePath, 'utf8');
+  const { data } = matter(fileContent);
+
+  const rawTitle: string = data.title || 'מאמר בלוג';
+  const title = rawTitle.includes(BRAND_NAME) ? rawTitle : `${rawTitle} | ${BRAND_NAME}`;
+  const description: string | undefined = data.description;
+  const url = `${BASE_URL}/blog/${category}/${slug}`;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      type: 'article',
+      locale: 'he_IL',
+      siteName: BRAND_NAME,
+      images: data.image ? [{ url: data.image.startsWith('http') ? data.image : `${BASE_URL}${data.image}` }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+    },
+  };
 }
 
 // פונקציה לחיפוש מאמרים

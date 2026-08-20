@@ -64,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/leak-detection/non-destructive`,    lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/leak-detection/pre-purchase`,       lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/leak-detection/court-report`,       lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/leak-detection/pricing`,            lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/leak-detection/Liquidity-certified`,lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/leak-detection/sewer-inspection`,   lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/leak-detection/fiber-optic`,        lastModified: now, changeFrequency: 'monthly', priority: 0.8 },

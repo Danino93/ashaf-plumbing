@@ -5,6 +5,12 @@ import { serialize } from 'next-mdx-remote/serialize'
 import DarkGradientLayout from '@/app/components/layouts/DarkGradientLayout'
 import MDXArticleWrapper from './MDXArticleWrapper'
 
+import { getArticleMetadata } from '../../utils/blogUtils'
+
+export async function generateMetadata() {
+  return getArticleMetadata('plumbing', 'old-pipes-replacement')
+}
+
 export default async function ArticlePage() {
   const mdxFilePath = path.join(process.cwd(), 'app/blog/plumbing/old-pipes-replacement.mdx')
   const source = fs.readFileSync(mdxFilePath, 'utf-8')

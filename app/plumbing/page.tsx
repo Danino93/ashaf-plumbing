@@ -38,8 +38,8 @@ const serviceInfo: ServiceInfo = {
 
 // SEO Metadata
 export const metadata = {
-  title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה - מומחים בתיקון וחידוש צנרת',
-  description: serviceInfo.description,
+  title: 'אינסטלטור מקצועי בחיפה והצפון | תיקון וחידוש צנרת | אשף האינסטלציה',
+  description: 'שירותי אינסטלציה מקצועיים בחיפה, הקריות והצפון - תיקון וחידוש צנרת, פתיחת סתימות ועוד. 15+ שנות ניסיון, זמינות 24/7, אחריות מלאה.',
   keywords: [
     'אינסטלציה',
     'שירותי אינסטלציה',
@@ -57,8 +57,8 @@ export const metadata = {
     canonical: 'https://ashaf-d.com/plumbing',
   },
   openGraph: {
-    title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה',
-    description: serviceInfo.shortDescription,
+    title: 'אינסטלטור מקצועי בחיפה והצפון | תיקון וחידוש צנרת | אשף האינסטלציה',
+    description: 'שירותי אינסטלציה מקצועיים בחיפה, הקריות והצפון - תיקון וחידוש צנרת, פתיחת סתימות ועוד. 15+ שנות ניסיון, זמינות 24/7, אחריות מלאה.',
     url: 'https://ashaf-d.com/plumbing',
     type: 'website',
     locale: 'he_IL',
@@ -67,8 +67,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'שירותי אינסטלציה מקצועיים | אשף האינסטלציה',
-    description: serviceInfo.shortDescription,
+    title: 'אינסטלטור מקצועי בחיפה והצפון | תיקון וחידוש צנרת | אשף האינסטלציה',
+    description: 'שירותי אינסטלציה מקצועיים בחיפה, הקריות והצפון - תיקון וחידוש צנרת, פתיחת סתימות ועוד. 15+ שנות ניסיון, זמינות 24/7, אחריות מלאה.',
   },
   schema: createServiceSchema(serviceInfo)
 } satisfies PageMetadata;

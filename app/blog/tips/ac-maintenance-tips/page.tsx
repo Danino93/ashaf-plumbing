@@ -6,6 +6,12 @@ import { serialize } from 'next-mdx-remote/serialize'
 import DarkGradientLayout from '@/app/components/layouts/DarkGradientLayout'
 import MDXArticleWrapper from '../water-saving-tips/MDXArticleWrapper'
 
+import { getArticleMetadata } from '../../utils/blogUtils'
+
+export async function generateMetadata() {
+  return getArticleMetadata('tips', 'ac-maintenance-tips')
+}
+
 
 // הגדרת הטיפוס של ה-frontmatter
 interface Frontmatter {
