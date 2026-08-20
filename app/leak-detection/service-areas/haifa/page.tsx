@@ -700,7 +700,7 @@ id="pricing" className="scroll-mt-32">
                 {[
                   {
                     title: "בדיקה בסיסית",
-                    price: "החל מ-350 ₪",
+                    price: "1,200 ₪",
                     includes: [
                       "בדיקה ויזואלית",
                       "שימוש בגלאי רטיבות",
@@ -709,7 +709,7 @@ id="pricing" className="scroll-mt-32">
                   },
                   {
                     title: "בדיקה מקיפה",
-                    price: "החל מ-550 ₪",
+                    price: "1,800 ₪",
                     includes: [
                       "בדיקה עם מצלמה תרמית",
                       "בדיקת לחץ מים",
@@ -718,7 +718,7 @@ id="pricing" className="scroll-mt-32">
                   },
                   {
                     title: "חבילה מורחבת",
-                    price: "החל מ-750 ₪",
+                    price: "2,400 ₪",
                     includes: [
                       "שימוש בכל הטכנולוגיות",
                       "בדיקת תשתיות מקיפה",

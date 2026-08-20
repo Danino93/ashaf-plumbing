@@ -307,9 +307,9 @@ export default function NesherLeakDetectionPage() {
             <h2 className={sectionHeaderClasses}>מחירון שקוף לאיתור נזילות בנשר</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {[
-                { title: 'בדיקה בסיסית', price: 'החל מ-350 ₪', includes: ['בדיקה ויזואלית', 'גלאי רטיבות', 'דוח ממצאים בסיסי'] },
-                { title: 'בדיקה מקיפה', price: 'החל מ-550 ₪', includes: ['מצלמה תרמית', 'בדיקת לחץ מים', 'דוח מפורט עם המלצות'] },
-                { title: 'חבילה מורחבת', price: 'החל מ-750 ₪', includes: ['כל הטכנולוגיות', 'בדיקת צנרת בסיב אופטי', 'דוח מקצועי מלא'] },
+                { title: 'בדיקה בסיסית', price: '1,200 ₪', includes: ['בדיקה ויזואלית', 'גלאי רטיבות', 'דוח ממצאים בסיסי'] },
+                { title: 'בדיקה מקיפה', price: '1,800 ₪', includes: ['מצלמה תרמית', 'בדיקת לחץ מים', 'דוח מפורט עם המלצות'] },
+                { title: 'חבילה מורחבת', price: '2,400 ₪', includes: ['כל הטכנולוגיות', 'בדיקת צנרת בסיב אופטי', 'דוח מקצועי מלא'] },
               ].map((p, i) => (
                 <div key={i} className="bg-gradient-to-br from-blue-50 to-white rounded-xl p-6 shadow-md">
                   <h3 className="text-xl font-bold text-gray-900 mb-2">{p.title}</h3>

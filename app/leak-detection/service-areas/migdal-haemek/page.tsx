@@ -529,7 +529,7 @@ id="faq"
             <motion.details variants={slideIn} className="bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">
               <summary className="text-xl font-bold text-gray-900 cursor-pointer">מה העלות של איתור נזילה במגדל העמק?</summary>
               <p className="mt-4 text-gray-700">
-                העלות מתחילה מ-400 ₪ ומשתנה בהתאם למורכבות האיתור והטכנולוגיה הנדרשת. אנו מציעים הצעת מחיר מדויקת לאחר הבנת פרטי המקרה.
+                העלות נעה בדרך כלל בין 1,200 ל-2,400 ₪, בהתאם להיקף הבדיקה והטכנולוגיה הנדרשת (ראו מחירון מפורט בעמוד). אנו מציעים הצעת מחיר מדויקת לאחר הבנת פרטי המקרה.
               </p>
             </motion.details>
             <motion.details variants={slideIn} className="bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">

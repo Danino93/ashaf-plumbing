@@ -82,27 +82,26 @@ export default function LeakDetectionPage() {
   };
 
   const cityInfo: CityInfo = {
-    id: 'haifa',
-    name: 'חיפה והצפון',
-    nameInEnglish: 'Haifa and the North',
-    region: 'צפון',
-    description: 'שירות איתור נזילות מים מקצועי בחיפה והסביבה, כולל הקריות, עכו, והגליל המערבי',
+    id: 'israel-nationwide',
+    name: 'כל הארץ',
+    nameInEnglish: 'Nationwide (Israel)',
+    region: 'ארצי',
+    description: 'שירות איתור נזילות מים מקצועי בפריסה ארצית, מבסיס הפעילות בחיפה והצפון ועד גוש דן, השרון והמרכז',
     coordinates: {
       latitude: 32.794044,
       longitude: 34.989571
     },
     neighborhoods: [
-      'הדר',
-      'כרמל',
-      'נווה שאנן',
-      'קריית חיים',
-      'קריית ים'
+      'חיפה והקריות',
+      'הצפון והגליל',
+      'השרון',
+      'גוש דן והמרכז'
     ],
     nearbyAreas: [
-      'קריית ביאליק',
-      'קריית מוצקין',
-      'טירת הכרמל',
-      'נשר'
+      'תל אביב',
+      'רמת גן',
+      'נתניה',
+      'כרמיאל'
     ]
   };
 
@@ -119,7 +118,7 @@ export default function LeakDetectionPage() {
   const mainTitleData = {
     title: 'איתור נזילות מים מקצועי',
     subtitle: 'שירות 24/7 בכל הארץ',
-    description: 'צוות מומחים מקצועי עם ציוד מתקדם לאיתור מדויק של נזילות מים. אחריות מלאה על כל עבודה.',
+    description: 'יש רטיבות בקיר, בתקרה או ברצפה ולא יודעים מאיפה היא מגיעה? מאתרים את מקור הנזילה במדויק — מצלמה תרמית, ציוד אקוסטי ודוח מקצועי, בלי לשבור סתם.',
     mainImage: {
       src: '/images/leak-detection-hero.jpg',
       alt: 'איתור נזילות מים מקצועי'
