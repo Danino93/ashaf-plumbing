@@ -117,7 +117,10 @@ export default function TiratCarmelLeakDetectionPage() {
     { id: 'technology', label: 'טכנולוגיות איתור', href: '#technology' },
     { id: 'pricing', label: 'מחירון', href: '#pricing' },
     { id: 'water-saving', label: 'חיסכון במים', href: '#water-saving' },
+    { id: 'emergency', label: 'שירות חירום', href: '#emergency' },
+    { id: 'testimonials', label: 'לקוחות ממליצים', href: '#testimonials' },
     { id: 'faq', label: 'שאלות נפוצות', href: '#faq' },
+    { id: 'contact', label: 'צור קשר', href: '#contact' },
   ];
 
   return (
@@ -366,6 +369,89 @@ export default function TiratCarmelLeakDetectionPage() {
           </div>
         </section>
 
+        <section id="emergency" className="scroll-mt-32">
+          <div className="bg-gradient-to-br from-red-50 to-white rounded-2xl shadow-lg p-8">
+            <div className="flex flex-col md:flex-row items-center gap-8">
+              <div className="flex-1">
+                <h2 className={sectionHeaderClasses}>שירות חירום 24/7 בטירת הכרמל</h2>
+                <p className="text-lg text-gray-700 mb-6">
+                  בין אם מדובר בבניין ותיק במרכז העיר או בדירה חדשה בגלי כרמל, נזילת מים לא בוחרת שעה. אנחנו זמינים 24/7 לכל קריאת חירום.
+                </p>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                      <svg className="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900">זמן הגעה מהיר</h3>
+                      <p className="text-gray-600">הגעה תוך 30 דקות לכל מקום בטירת הכרמל</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                      <svg className="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900">זמינות מלאה</h3>
+                      <p className="text-gray-600">שירות 24/7 כולל שבתות וחגים</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-8">
+                  <a href="tel:+972524516082" className="inline-flex items-center gap-2 bg-red-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-600 transition-colors">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                    חייגו עכשיו - 052-4516082
+                  </a>
+                </div>
+              </div>
+              <div className="flex-1">
+                <div className="bg-white rounded-xl p-6 shadow-lg">
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">מקרי חירום נפוצים בטירת הכרמל</h3>
+                  <ul className="space-y-3">
+                    {[
+                      'נזילה בצנרת ראשית בבניין משותף',
+                      'כתם רטיבות שחוזר אחרי כל צביעה',
+                      'חשד לנזילה מתחת לריצוף בדירה חדשה',
+                      'ירידה פתאומית בלחץ המים',
+                    ].map((emergency, index) => (
+                      <li key={index} className="flex items-center gap-2 text-gray-700">
+                        <svg className="w-5 h-5 text-red-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                        {emergency}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="testimonials" className="scroll-mt-32">
+          <div className="bg-gradient-to-br from-blue-50 to-white rounded-2xl shadow-lg p-8">
+            <h2 className={sectionHeaderClasses}>לקוחות ממליצים מטירת הכרמל</h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                { name: 'שירה א.', location: 'מרכז טירת הכרמל', text: 'מצאו את הצנרת הישנה שהייתה הבעיה האמיתית, לא רק סימפטום.' },
+                { name: 'יובל כ.', location: 'גלי כרמל', text: 'בדקו הכל בזהירות ומצאו נקודה קטנה בלי לפרק את כל הריצוף.' },
+                { name: 'משה ט.', location: 'שכונת החותרים', text: 'נתנו דוח ברור שעזר לוועד הבית להחליט מי מטפל בתיקון.' },
+              ].map((t, i) => (
+                <div key={i} className="bg-white rounded-xl p-6 shadow-md">
+                  <div className="flex items-center gap-2 mb-4">
+                    {Array.from({ length: 5 }).map((_, idx) => (
+                      <svg key={idx} className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+                    ))}
+                  </div>
+                  <p className="text-gray-700 mb-4">"{t.text}"</p>
+                  <div className="text-sm">
+                    <p className="font-bold text-gray-900">{t.name}</p>
+                    <p className="text-gray-500">{t.location}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="faq" className="scroll-mt-32">
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <h2 className={sectionHeaderClasses}>שאלות נפוצות - איתור נזילות בטירת הכרמל</h2>
@@ -381,6 +467,40 @@ export default function TiratCarmelLeakDetectionPage() {
                   <p className="text-gray-600">{f.a}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="scroll-mt-32">
+          <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-8 shadow-lg text-white">
+            <h2 className="text-3xl font-bold mb-6 text-center">צור קשר - איתור נזילות בטירת הכרמל</h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 className="text-xl font-semibold mb-4">פרטי התקשרות</h3>
+                <div className="space-y-3">
+                  <p className="flex items-center gap-2">
+                    <span>📞</span>
+                    <a href="tel:+972524516082" className="hover:text-blue-200">052-4516082</a>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <span>🕒</span>
+                    <span>זמינות: 24/7 כולל שבתות וחגים</span>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <span>📍</span>
+                    <span>אזור שירות: טירת הכרמל והסביבה</span>
+                  </p>
+                </div>
+              </div>
+              <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
+                <h3 className="text-xl font-semibold mb-4">חשד לנזילה עכשיו?</h3>
+                <p className="text-blue-100 mb-4">
+                  במרכז העיר, בגלי כרמל או בכל שכונה אחרת — התקשרו עכשיו ונגיע תוך 30 דקות עם ציוד תרמי ואקוסטי.
+                </p>
+                <a href="tel:+972524516082" className="inline-block bg-white text-blue-800 px-6 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors">
+                  התקשרו עכשיו
+                </a>
+              </div>
             </div>
           </div>
         </section>
