@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'איתור נזילות ברמת ישי | מומחה לאיתור נזילה ברמת ישי | אשף האינסטלציה',
-  description: 'שירות איתור נזילות מקצועי ברמת ישי. מצלמה תרמית, סיב אופטי וגלאי אקוסטי. הגעה תוך 30 דקות, שירות 24/7, ללא הרס מיותר.',
+  title: 'איתור נזילות ברמת ישי מ-1,200 ₪ ✔️ 24/7 | אשף האינסטלציה',
+  description: 'נזילה ברמת ישי? מגיעים תוך 30 דקות עם מצלמה תרמית וסיב אופטי, איתור מדויק ללא הרס. מ-1,200 ₪, שירות 24/7 ואחריות מלאה על התוצאה. חייגו עכשיו לאבחון מהיר.',
   alternates: {
     canonical: 'https://ashaf-d.com/leak-detection/service-areas/ramat-yishai',
   },
   openGraph: {
-    title: 'איתור נזילות ברמת ישי | אשף האינסטלציה',
-    description: 'מומחים באיתור נזילות ברמת ישי. שירות מהיר ומקצועי 24/7.',
+    title: 'איתור נזילות ברמת ישי מ-1,200 ₪ | אשף האינסטלציה',
+    description: 'מומחים באיתור נזילות ברמת ישי. הגעה מהירה, ציוד מתקדם, מחיר הוגן מ-1,200 ₪. שירות 24/7.',
     url: 'https://ashaf-d.com/leak-detection/service-areas/ramat-yishai',
     type: 'website',
     locale: 'he_IL',
