@@ -1,6 +1,7 @@
 "use client";
 
 import PlumberLayout from '@/app/components/plumberlayout';
+import Link from 'next/link';
 import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
@@ -51,18 +52,18 @@ export default function HaifaPlumberPage() {
   // SEO Data
   const seoData = {
     title: "אינסטלטור בחיפה | הגעה ב-30 דקות | מחיר מוסכם מראש",
-    description: "סתימה? נזילה? ברז שבור בחיפה? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
+    description: "סתימה? נזילה? ברז שבור בחיפה? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 ת. ",
     keywords: [
       "אינסטלטור בחיפה",
       "שירותי אינסטלציה בחיפה",
       "פתיחת סתימות בחיפה",
-      "איתור נזילות בחיפה",
       "תיקון צנרת בחיפה",
+      "אינסטלטור המקצוענים בחיפה",
       "ביובית בחיפה"
     ],
     openGraph: {
       title: "אינסטלטור בחיפה | הגעה ב-30 דקות | מחיר מוסכם מראש",
-      description: "סתימה? נזילה? ברז שבור בחיפה? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 כולל שבת. 052-4516082",
+      description: "סתימה? נזילה? ברז שבור בחיפה? אינסטלטור מקצועי עם 15+ שנות ניסיון. ✓ הגעה תוך 30 דקות ✓ מחיר מוסכם לפני העבודה ✓ שירות 24/7 ת. ",
       url: "https://ashaf-d.com/plumbing/areas/haifa",
       type: "website",
       locale: "he_IL",
@@ -990,6 +991,74 @@ export default function HaifaPlumberPage() {
                   </button>
                 </motion.div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* אזורים קרובים */}
+        <section className="py-16 bg-gradient-to-br from-blue-50 to-white" id="nearby-areas">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4">אינסטלטור באזורים קרובים לחיפה</h2>
+              <p className="text-xl text-gray-600">אנחנו נותנים שירותי אינסטלציה מקצועיים גם בערים ובישובים הסמוכים</p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <Link href="/plumbing/areas/nesher" className="flex items-center gap-3 bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-shadow">
+                <div className="p-2 bg-blue-100 rounded-lg">
+                  <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <span className="font-semibold text-gray-800">אינסטלטור בנשר</span>
+              </Link>
+              <Link href="/plumbing/areas/tirat-carmel" className="flex items-center gap-3 bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-shadow">
+                <div className="p-2 bg-blue-100 rounded-lg">
+                  <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <span className="font-semibold text-gray-800">אינסטלטור בטירת הכרמל</span>
+              </Link>
+              <Link href="/plumbing/areas/krayot" className="flex items-center gap-3 bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-shadow">
+                <div className="p-2 bg-blue-100 rounded-lg">
+                  <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <span className="font-semibold text-gray-800">אינסטלטור בהקריות</span>
+              </Link>
+              <Link href="/plumbing/areas/atlit" className="flex items-center gap-3 bg-white rounded-xl p-4 shadow-md hover:shadow-lg transition-shadow">
+                <div className="p-2 bg-blue-100 rounded-lg">
+                  <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <span className="font-semibold text-gray-800">אינסטלטור בעתלית</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* מדריכים שיעניינו אתכם */}
+        <section className="py-16 bg-white" id="related-articles">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4">מדריכים שיעניינו אתכם</h2>
+              <p className="text-xl text-gray-600">טיפים ומידע מקצועי בנושאי אינסטלציה ושיפוצים</p>
+            </div>
+            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              <Link href="/blog/renovations/bathroom-renovation-haifa" className="block bg-gray-50 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">שיפוץ אמבטיה בחיפה: מדריך מקיף לתכנון וביצוע</h3>
+                <span className="text-blue-600 font-medium">קרא עוד ←</span>
+              </Link>
+              <Link href="/blog/plumbing/fix-leaking-faucet" className="block bg-gray-50 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">תיקון ברז דולף: מדריך מקיף לאיתור וטיפול בנזילות</h3>
+                <span className="text-blue-600 font-medium">קרא עוד ←</span>
+              </Link>
             </div>
           </div>
         </section>

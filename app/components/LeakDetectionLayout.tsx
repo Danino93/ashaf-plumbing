@@ -65,6 +65,7 @@ const NEARBY_CITIES_MAP: Record<string, { name: string; slug: string }[]> = {
   shlomi: [
     { name: 'נהריה', slug: 'nahariya' },
     { name: 'מעלות', slug: 'maalot' },
+    { name: 'עכו', slug: 'akko' },
   ],
   'kfar-vradim': [
     { name: 'כרמיאל', slug: 'karmiel' },
@@ -90,6 +91,7 @@ const NEARBY_CITIES_MAP: Record<string, { name: string; slug: string }[]> = {
   tiberias: [
     { name: 'נוף הגליל', slug: 'nof-hagalil' },
     { name: 'עפולה', slug: 'afula' },
+    { name: 'יוקנעם', slug: 'yokneam' },
   ],
   tivon: [
     { name: 'חיפה', slug: 'haifa' },

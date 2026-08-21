@@ -110,10 +110,10 @@ export default function RootLayout({
                   "areaServed": [
                     { "@type": "City", "name": "חיפה" },
                     { "@type": "City", "name": "נתניה" },
-                    { "@type": "City", "name": "הרצליה" },
+                    { "@type": "City", "name": "צפון" },
                     { "@type": "City", "name": "רעננה" },
-                    { "@type": "City", "name": "כפר סבא" },
-                    { "@type": "City", "name": "הוד השרון" },
+                    { "@type": "City", "name": "נהריה" },
+                    { "@type": "City", "name": "קריות" },
                     { "@type": "City", "name": "חדרה" }
                   ],
                   "openingHoursSpecification": [

@@ -941,6 +941,26 @@ id="faq"
         </motion.div>
 
       </article>
+      {/* מאמרים מקצועיים */}
+      <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <a
+            href="/blog/leak-detection/thermal-camera-leak-detection"
+            className="block rounded-lg bg-white border border-blue-100 p-4 hover:border-blue-300 hover:shadow-md transition"
+          >
+            <h3 className="font-bold text-blue-800">איתור נזילות במצלמה תרמית: המדריך המלא</h3>
+            <p className="mt-2 text-sm text-gray-600">המדריך המלא לאיתור נזילות ללא הרס באמצעות מצלמה תרמית — יתרונות, עלויות ומתי זה משתלם.</p>
+          </a>
+          <a
+            href="/blog/leak-detection/water-pipe-detection"
+            className="block rounded-lg bg-white border border-blue-100 p-4 hover:border-blue-300 hover:shadow-md transition"
+          >
+            <h3 className="font-bold text-blue-800">איתור צנרת מים: טכנולוגיות ושיטות מתקדמות</h3>
+            <p className="mt-2 text-sm text-gray-600">טכנולוגיות ושיטות מקצועיות לאיתור נזילות בצנרת המים.</p>
+          </a>
+        </div>
+      </section>
     </LeakDetectionLayout>
   );
 }

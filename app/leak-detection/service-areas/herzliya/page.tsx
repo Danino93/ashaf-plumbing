@@ -927,6 +927,26 @@ id="faq" className="my-12">
           </section>
         </ScrollAnimation>
       </div>
+      {/* מאמרים מקצועיים */}
+      <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <a
+            href="/blog/leak-detection/thermal-camera-leak-detection"
+            className="block rounded-lg bg-white border border-blue-100 p-4 hover:border-blue-300 hover:shadow-md transition"
+          >
+            <h3 className="font-bold text-blue-800">איתור נזילות במצלמה תרמית: המדריך המלא</h3>
+            <p className="mt-2 text-sm text-gray-600">המדריך המלא לאיתור נזילות ללא הרס באמצעות מצלמה תרמית — יתרונות, עלויות ומתי זה משתלם.</p>
+          </a>
+          <a
+            href="/blog/leak-detection/under-floor-moisture"
+            className="block rounded-lg bg-white border border-blue-100 p-4 hover:border-blue-300 hover:shadow-md transition"
+          >
+            <h3 className="font-bold text-blue-800">רטיבות מתחת לריצוף? כל הסימנים ואיך מתמודדים</h3>
+            <p className="mt-2 text-sm text-gray-600">כתמים סביב הפאנלים? אדמה קרה ורטובה? מדריך לזיהוי ותיקון רטיבות תת רצפתית.</p>
+          </a>
+        </div>
+      </section>
     </LeakDetectionLayout>
   );
 }
