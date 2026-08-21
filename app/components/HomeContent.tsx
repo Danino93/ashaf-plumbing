@@ -146,7 +146,7 @@ export default function HomeContent() {
                 <span className="hidden md:inline">★★★★★</span>
                 <span className="text-blue-100 mr-2 text-4xl">4.87</span>
               </div>
-              <div className="text-blue-200/80 text-lg">דירוג בגוגל</div>
+              <div className="text-blue-200/80 text-lg">דירוג (המקצוענים)</div>
             </div>
                 </motion.div>
         </div>
@@ -388,46 +388,20 @@ export default function HomeContent() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                title: "שיפוץ חדר מקלחת",
-                  icon: "🛁",
-                description: "שיפוץ מקיף ומקצועי של חדרי אמבטיה ומקלחות",
-                price: "החל מ-12,000 ₪",
-                  link: "/about/recommended",
-                features: [
-                  "תכנון והדמיה תלת מימדית",
-                  "החלפת צנרת וביוב",
-                  "איטום מקצועי נגד רטיבות",
-                  "חיפוי קירות וריצוף",
-                  "התקנת כלים סניטריים",
-                  "אחריות ל-3 שנים"
-                ],
-                includes: [
-                  "פירוק והריסה",
-                  "צנרת חדשה",
-                  "איטום מקצועי",
-                  "ריצוף וחיפוי"
-                  ],
-                  gradient: "from-blue-500 to-cyan-500"
-              },
-              {
                 title: "איתור נזילות",
                   icon: "🔍",
                 description: "איתור נזילות בטכנולוגיה חדשנית באמצעות מצלמה תרמית מקצועית ומיפוי תלת מימדי",
                 price: "החל מ-800 ₪",
                   link: "/about/recommended",
                 features: [
-                  "מצלמה תרמית FLIR מהדגמים המתקדמים ביותר",
-                  "מיפוי תלת מימדי של מוקדי הרטיבות",
-                  "איתור מדויק של נזילות ללא הרס",
-                  "זיהוי נזילות בצנרת מים וחימום",
-                  "בדיקת איטום ורטיבות בגגות",
+                  "מצלמה תרמית FLIR ומיפוי תלת מימדי של הרטיבות",
+                  "איתור מדויק וללא הרס בקירות, רצפות וגגות",
                   "דוח דיגיטלי מפורט כולל תמונות תרמיות"
                 ],
                 includes: [
-                  "סריקה תמצלמה טרמית",
-                  "צילום בסיב אופטי",
                   "בדיקת לחץ מים",
-                  "דוח מפורט עם תמונות"
+                  "צילום בסיב אופטי",
+                  "בדיקת איטום גגות ורטיבות"
                   ],
                   gradient: "from-purple-500 to-pink-500"
               },
@@ -452,6 +426,28 @@ export default function HomeContent() {
                   "בדיקת תקינות"
                   ],
                   gradient: "from-orange-500 to-red-500"
+              },
+              {
+                title: "שיפוץ חדר מקלחת",
+                  icon: "🛁",
+                description: "שיפוץ מקיף ומקצועי של חדרי אמבטיה ומקלחות",
+                price: "החל מ-12,000 ₪",
+                  link: "/about/recommended",
+                features: [
+                  "תכנון והדמיה תלת מימדית",
+                  "החלפת צנרת וביוב",
+                  "איטום מקצועי נגד רטיבות",
+                  "חיפוי קירות וריצוף",
+                  "התקנת כלים סניטריים",
+                  "אחריות ל-3 שנים"
+                ],
+                includes: [
+                  "פירוק והריסה",
+                  "צנרת חדשה",
+                  "איטום מקצועי",
+                  "ריצוף וחיפוי"
+                  ],
+                  gradient: "from-blue-500 to-cyan-500"
               }
             ].map((service, index) => (
               <motion.div
@@ -1105,8 +1101,11 @@ export default function HomeContent() {
               </motion.div>
             </div>
             <p className="text-xl text-blue-200/80 mt-8">
-              אלפי לקוחות מרוצים ממליצים על השירות המקצועי שלי
+              אני אלירן דנינו, ואני עומד אישית מאחורי כל עבודה שאני מבצע
             </p>
+            <div className="mt-8">
+              <ExpertBadge />
+            </div>
           </motion.div>
 
           {/* Benefits Grid */}
@@ -1961,28 +1960,24 @@ export default function HomeContent() {
                 title: "רישיון משרד העבודה",
                 description: "רישיון אינסטלטור מוסמך מטעם משרד העבודה",
                 icon: "📜",
-                number: "רישיון מס׳ 12345",
                 gradient: "from-blue-500 to-blue-600"
               },
               {
                 title: "ביטוח מקצועי",
                 description: "ביטוח צד ג׳ בהיקף של 5 מיליון ₪",
                 icon: "🛡️",
-                number: "פוליסה מס׳ 67890",
                 gradient: "from-blue-500 to-blue-600"
               },
               {
                 title: "הסמכת איתור נזילות",
                 description: "הסמכה לשימוש במצלמה תרמית ואיתור נזילות",
                 icon: "🔍",
-                number: "תעודה מס׳ 54321",
                 gradient: "from-blue-500 to-blue-600"
               },
               {
                 title: "תו תקן",
                 description: "עבודה לפי תקני מכון התקנים הישראלי",
                 icon: "✓",
-                number: "היתר מס׳ 98765",
                 gradient: "from-blue-500 to-blue-600"
               }
             ].map((cert, index) => (
@@ -2016,7 +2011,6 @@ export default function HomeContent() {
                   <p className="text-blue-200/80 mb-4 text-sm">
                     {cert.description}
                   </p>
-                  <div className="text-sm text-blue-300 font-medium">{cert.number}</div>
                 </div>
               </motion.div>
             ))}

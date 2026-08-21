@@ -132,12 +132,12 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
               מבצע מיוחד!
             </h3>
             <div className="text-blue-200 text-center mb-4">
-              בדיקת נזילות מקצועית
+              ביקור אבחון ובדיקה ראשונית
               <div className="text-3xl font-bold text-cyan-400 my-2">
                 ב-199 ₪ בלבד
               </div>
               <div className="text-sm text-blue-300/80">
-                *בהצגת קופון באתר
+                *איתור נזילה מלא (מצלמה תרמית) בהתאם לממצאים, החל מ-350 ₪
               </div>
             </div>
             <motion.div
