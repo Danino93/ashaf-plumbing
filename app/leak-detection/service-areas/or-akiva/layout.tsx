@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'איתור נזילות באור עקיבא מ-1,200 ₪ ✔️ 24/7 | אשף האינסטלציה',
-  description: 'נזילה באור עקיבא? מגיעים תוך 30 דקות עם מצלמה תרמית וסיב אופטי, איתור מדויק ללא הרס. מ-1,200 ₪, שירות 24/7 ואחריות מלאה על התוצאה. חייגו עכשיו לאבחון מהיר.',
+  description: 'איתור נזילות באור עקיבא מ-1,200 ₪ ✔️ מגיעים תוך 30 דקות עם מצלמה תרמית וסיב אופטי, ללא הרס. שירות 24/7 ואחריות מלאה. חייגו עכשיו.',
   alternates: {
     canonical: 'https://ashaf-d.com/leak-detection/service-areas/or-akiva',
   },
   openGraph: {
     title: 'איתור נזילות באור עקיבא מ-1,200 ₪ | אשף האינסטלציה',
-    description: 'מומחים באיתור נזילות באור עקיבא. הגעה מהירה, ציוד מתקדם, מחיר הוגן מ-1,200 ₪. שירות 24/7.',
+    description: 'איתור נזילות באור עקיבא מ-1,200 ₪ - הגעה מהירה, ציוד מתקדם, מחיר הוגן. שירות 24/7.',
     url: 'https://ashaf-d.com/leak-detection/service-areas/or-akiva',
     type: 'website',
     locale: 'he_IL',
