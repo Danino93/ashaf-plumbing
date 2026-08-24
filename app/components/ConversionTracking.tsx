@@ -6,7 +6,6 @@ import { DEFAULT_PHONE, setPhone } from "../lib/dynamicPhone";
 
 const GADS_ID = process.env.NEXT_PUBLIC_GADS_ID || "AW-621305810";
 const PHONE_LABEL = process.env.NEXT_PUBLIC_GADS_PHONE_LABEL || "sbemCMv01qocENK_oagC";
-const WHATSAPP_LABEL = process.env.NEXT_PUBLIC_GADS_WHATSAPP_LABEL || "sbemCMv01qocENK_oagC";
 // לייבל ייעודי לשליחת טופס ליד - פעולת ההמרה "שליחת טופס לפרטי לידים" בחשבון Google Ads
 const FORM_LABEL = process.env.NEXT_PUBLIC_GADS_FORM_LABEL || "Rm4NCMHow7gcENK_oagC";
 // לייבל פעולת ההמרה "התקשרות (052-4516082)" - שיחה אמיתית שנענתה, מזוהה ע"י מספר מעקב (DNI)
@@ -126,7 +125,11 @@ export default function ConversionTracking() {
       });
 
       if (typeof window.gtag === "function" && GADS_ID) {
-        const label = isPhone ? PHONE_LABEL : isWhatsApp ? WHATSAPP_LABEL : "";
+        // וואטסאפ נמדד כבר ע"י גוגל אנליטיקס (GA4) אוטומטית, ומעולם לא הוגדר
+        // לו label ייעודי משלו ב-Google Ads - PHONE_LABEL ו-WHATSAPP_LABEL
+        // מצביעים בפועל על אותו label, כך שקליקי וואטסאפ נספרו בטעות
+        // כהמרות "קליק לשיחה". לכן יורים המרת AW רק לטלפון.
+        const label = isPhone ? PHONE_LABEL : "";
 
         // טלפון: אם מספר היעד מופיע ב-tel: - מזינים אותו כמידע אישי להמרה משופרת
         if (isPhone) {
