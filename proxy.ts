@@ -1,6 +1,79 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
+// רשתות IPv6 שזוהו בדוחות Clixtell כמקור לביקורים חוזרים וחשודים.
+// המבקר מייצר סיומת אקראית בכל ביקור, ומדי כמה שבועות מקבל מהספק (Partner, AS12400) גם prefix חדש —
+// לכן חוסמים לפי רשת ולא לפי כתובת. אם תופיע וריאציה שלישית באותו אזור, שווה לשקול הרחבה ל-/43
+// (2a0d:6fc0:23a0::/43 מכסה גם את 23ae וגם את 23bd), אבל זה טווח רחב עם לקוחות אמיתיים — לא לפני שיש ראיה.
+const blockedIpv6Cidrs: string[] = [
+  '2a0d:6fc0:23ae:ce00::/64', // אוגוסט 2026: 6 ביקורים, כ-33 קליקים, כולל 21 קליקים על 9 עמודי נחיתה שונים תוך כ-3 שעות (20-21/8)
+  '2a0d:6fc0:23bd:0400::/64', // ספטמבר 2026: 3 ביקורים (3/9, 6/9, 9/9), כולם על אותו עמוד בדיוק
+]
+
+const adClickParams = ['gclid', 'gbraid', 'wbraid', 'msclkid']
+
+// מזהי קליק אמיתיים של Google/Microsoft הם מחרוזות ארוכות מ-[A-Za-z0-9_-] בלבד.
+// באוגוסט 2026 נרשמו פגיעות עם gclid מזויף ידנית ("TestClick123456789ABCDEFtest") — כלומר מישהו
+// בנה URL עם פרמטר קליק פיקטיבי כדי לזהם את נתוני ההמרות. כאן מזהים ומנטרלים את זה,
+// ללא תלות בכתובת ה-IP שממנה זה מגיע.
+// נבדק מול 170 מזהי קליק אמיתיים מהייצוא של Clixtell: 168 עברו, 2 המזויפים נתפסו, אפס התרעות שווא.
+const forgedClickIdMarkers = /test|sample|dummy|fake|example|placeholder/i
+
+function isForgedClickId(value: string): boolean {
+  if (value.length < 20) return true
+  if (!/^[A-Za-z0-9_-]+$/.test(value)) return true
+  return forgedClickIdMarkers.test(value)
+}
+
+function getClientIp(request: NextRequest): string {
+  const forwardedFor = request.headers.get('x-forwarded-for')
+  if (forwardedFor) return forwardedFor.split(',')[0].trim()
+  return request.headers.get('x-real-ip') ?? ''
+}
+
+// מפרק כתובת IPv6 לשמונה מספרים בני 16 ביט. מטפל בכיווץ "::" ובסיומת אזור ("%eth0").
+function expandIpv6(ip: string): number[] | null {
+  const clean = ip.split('%')[0].trim()
+  if (!clean.includes(':')) return null
+  const parts = clean.split('::')
+  if (parts.length > 2) return null
+  const head = parts[0] ? parts[0].split(':') : []
+  const tail = parts.length === 2 && parts[1] ? parts[1].split(':') : []
+  const missing = 8 - head.length - tail.length
+  if (missing < 0 || (parts.length === 1 && missing !== 0)) return null
+  const groups = [...head, ...Array(missing).fill('0'), ...tail]
+  if (groups.length !== 8) return null
+  const numeric: number[] = []
+  for (const group of groups) {
+    if (!/^[0-9a-fA-F]{1,4}$/.test(group)) return null
+    numeric.push(parseInt(group, 16))
+  }
+  return numeric
+}
+
+// השוואה ברמת ביט, כדי שהרשימה תוכל להכיל כל אורך prefix ולא רק /64.
+function matchesCidr(ipGroups: number[], cidr: string): boolean {
+  const [network, lengthPart] = cidr.split('/')
+  const prefixLength = Number(lengthPart)
+  if (!Number.isInteger(prefixLength) || prefixLength < 0 || prefixLength > 128) return false
+  const networkGroups = expandIpv6(network)
+  if (!networkGroups) return false
+  let remainingBits = prefixLength
+  for (let i = 0; i < 8 && remainingBits > 0; i++) {
+    const bits = Math.min(16, remainingBits)
+    const mask = bits === 16 ? 0xffff : (0xffff << (16 - bits)) & 0xffff
+    if ((ipGroups[i] & mask) !== (networkGroups[i] & mask)) return false
+    remainingBits -= bits
+  }
+  return true
+}
+
+function isBlockedIpv6(ip: string): boolean {
+  const ipGroups = expandIpv6(ip)
+  if (!ipGroups) return false
+  return blockedIpv6Cidrs.some((cidr) => matchesCidr(ipGroups, cidr))
+}
+
 const cityKeywordToSlug: Array<[string, string]> = [
   ['תל אביב', 'tel-aviv'],
   ['פתח תקווה', 'petah-tikva'],
@@ -90,6 +163,19 @@ const redirects = new Map([
 
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl
+
+  const presentClickParams = adClickParams.filter((param) => searchParams.has(param))
+  if (presentClickParams.length > 0) {
+    const fromBlockedNetwork = isBlockedIpv6(getClientIp(request))
+    const hasForgedClickId = presentClickParams.some((param) =>
+      isForgedClickId(searchParams.get(param) ?? '')
+    )
+    if (fromBlockedNetwork || hasForgedClickId) {
+      const cleanUrl = new URL(request.url)
+      adClickParams.forEach((param) => cleanUrl.searchParams.delete(param))
+      return NextResponse.redirect(cleanUrl, { status: 307 })
+    }
+  }
 
   if (redirects.has(pathname)) {
     return NextResponse.redirect(new URL(redirects.get(pathname)!, request.url), { status: 308 })
