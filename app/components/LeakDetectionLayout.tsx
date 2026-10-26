@@ -427,6 +427,8 @@ const floatingIconsArray = [
 ];
 
 interface LeakDetectionLayoutProps {
+  // Server layouts own head tags on migrated pages; keep legacy pages unchanged.
+  useServerMetadata?: boolean;
   // SEO Props
   seoData: PageMetadata & {
     title: string;
@@ -503,6 +505,7 @@ interface LeakDetectionLayoutProps {
 
 export default function LeakDetectionLayout({
   seoData,
+  useServerMetadata = false,
   heroData,
   expertData,
   navigationData,
@@ -546,51 +549,53 @@ export default function LeakDetectionLayout({
 
   // SEO Optimization
   useEffect(() => {
-    document.title = seoData.title || 'אשף האינסטלציה';
+    if (!useServerMetadata) {
+      document.title = seoData.title || 'אשף האינסטלציה';
 
-    // cityNameHebrew מוגדר ברמת הקומפוננט
+      // cityNameHebrew מוגדר ברמת הקומפוננט
 
-    const metaTags = [
-      { name: 'description', content: seoData.description },
-      { name: 'keywords', content: Array.isArray(seoData.keywords) ? seoData.keywords.join(', ') : seoData.keywords },
-      { property: 'og:title', content: seoData.openGraph?.title || seoData.title },
-      { property: 'og:description', content: seoData.openGraph?.description || seoData.description },
-      { property: 'og:type', content: seoData.openGraph?.type || 'website' },
-      { property: 'og:locale', content: seoData.openGraph?.locale || 'he_IL' },
-      { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
-      { name: 'author', content: 'אשף האינסטלציה' },
-      { name: 'geo.region', content: 'IL' },
-      { name: 'geo.placename', content: cityNameHebrew },
-      { name: 'format-detection', content: 'telephone=no' },
-      { name: 'theme-color', content: '#1E40AF' },
-      { property: 'og:site_name', content: seoData.openGraph?.site_name || 'אשף האינסטלציה' },
-      { property: 'og:image', content: 'https://ashaf-d.com/images/eliran-danino.jpg' },
-      { property: 'og:image:width', content: '600' },
-      { property: 'og:image:height', content: '600' },
-      { property: 'og:image:alt', content: 'אלירן דנינו - מומחה איתור נזילות ואינסטלציה' },
-      { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: seoData.title },
-      { name: 'twitter:description', content: seoData.description }
-    ];
+      const metaTags = [
+        { name: 'description', content: seoData.description },
+        { name: 'keywords', content: Array.isArray(seoData.keywords) ? seoData.keywords.join(', ') : seoData.keywords },
+        { property: 'og:title', content: seoData.openGraph?.title || seoData.title },
+        { property: 'og:description', content: seoData.openGraph?.description || seoData.description },
+        { property: 'og:type', content: seoData.openGraph?.type || 'website' },
+        { property: 'og:locale', content: seoData.openGraph?.locale || 'he_IL' },
+        { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
+        { name: 'author', content: 'אשף האינסטלציה' },
+        { name: 'geo.region', content: 'IL' },
+        { name: 'geo.placename', content: cityNameHebrew },
+        { name: 'format-detection', content: 'telephone=no' },
+        { name: 'theme-color', content: '#1E40AF' },
+        { property: 'og:site_name', content: seoData.openGraph?.site_name || 'אשף האינסטלציה' },
+        { property: 'og:image', content: 'https://ashaf-d.com/images/eliran-danino.jpg' },
+        { property: 'og:image:width', content: '600' },
+        { property: 'og:image:height', content: '600' },
+        { property: 'og:image:alt', content: 'אלירן דנינו - מומחה איתור נזילות ואינסטלציה' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: seoData.title },
+        { name: 'twitter:description', content: seoData.description }
+      ];
 
-    // ניקוי meta tags קודמים
-    document.head.querySelectorAll('meta').forEach(tag => {
-      if (tag.getAttribute('data-dynamic') === 'true') {
-        tag.remove();
-      }
-    });
-
-    // הוספת meta tags חדשים
-    metaTags.forEach(tag => {
-      const meta = document.createElement('meta');
-      Object.entries(tag).forEach(([key, value]) => {
-        if (value !== undefined && value !== null) {
-          meta.setAttribute(key, value.toString());
+      // ניקוי meta tags קודמים
+      document.head.querySelectorAll('meta').forEach(tag => {
+        if (tag.getAttribute('data-dynamic') === 'true') {
+          tag.remove();
         }
       });
-      meta.setAttribute('data-dynamic', 'true');
-      document.head.appendChild(meta);
-    });
+
+      // הוספת meta tags חדשים
+      metaTags.forEach(tag => {
+        const meta = document.createElement('meta');
+        Object.entries(tag).forEach(([key, value]) => {
+          if (value !== undefined && value !== null) {
+            meta.setAttribute(key, value.toString());
+          }
+        });
+        meta.setAttribute('data-dynamic', 'true');
+        document.head.appendChild(meta);
+      });
+    }
 
     // BreadcrumbList Schema JSON-LD
     document.head.querySelector('script[data-schema="breadcrumb"]')?.remove();
@@ -733,15 +738,18 @@ export default function LeakDetectionLayout({
     howToScript.text = JSON.stringify(howToSchema);
     document.head.appendChild(howToScript);
 
-    // Canonical Tag
-    const canonicalUrl = (seoData as { other?: { canonicalUrl?: string } }).other?.canonicalUrl;
-    const existingCanonical = document.head.querySelector('link[rel="canonical"]');
-    if (existingCanonical) existingCanonical.remove();
-    if (canonicalUrl) {
-      const canonicalLink = document.createElement('link');
-      canonicalLink.rel = 'canonical';
-      canonicalLink.href = canonicalUrl;
-      document.head.appendChild(canonicalLink);
+    if (!useServerMetadata) {
+      // Canonical Tag
+      const canonicalUrl = (seoData as { other?: { canonicalUrl?: string } }).other?.canonicalUrl;
+      const existingCanonical = document.head.querySelector('link[rel="canonical"]');
+      if (existingCanonical) existingCanonical.remove();
+      if (canonicalUrl) {
+        const canonicalLink = document.createElement('link');
+        canonicalLink.rel = 'canonical';
+        canonicalLink.href = canonicalUrl;
+        document.head.appendChild(canonicalLink);
+    }
+
     }
 
     return () => {
@@ -751,9 +759,9 @@ export default function LeakDetectionLayout({
       document.head.querySelector('script[data-schema="reviews"]')?.remove();
       document.head.querySelector('script[data-schema="faq"]')?.remove();
       document.head.querySelector('script[data-schema="howto"]')?.remove();
-      document.head.querySelector('link[rel="canonical"]')?.remove();
+      if (!useServerMetadata) document.head.querySelector('link[rel="canonical"]')?.remove();
     };
-  }, [seoData, heroData.breadcrumbs, reviews]);
+  }, [seoData, heroData.breadcrumbs, reviews, useServerMetadata]);
 
   return (
     <ErrorBoundary>

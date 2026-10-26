@@ -1,18 +1,25 @@
 import type { Metadata } from 'next';
+import { leakDetectionCitySeo } from '@/lib/metadata/leakDetectionCities';
+
+const seo = leakDetectionCitySeo.haifa;
 
 export const metadata: Metadata = {
-  title: 'איתור נזילות בחיפה מ-1,200 ₪ ✔️ 24/7 | אשף האינסטלציה',
-  description: 'איתור נזילות בחיפה מ-1,200 ₪ ✔️ מגיעים תוך 30 דקות עם מצלמה תרמית וסיב אופטי, ללא הרס. שירות 24/7 ואחריות מלאה. חייגו עכשיו.',
-  alternates: {
-    canonical: 'https://ashaf-d.com/leak-detection/service-areas/haifa',
-  },
+  title: seo.title,
+  description: seo.description,
+  alternates: { canonical: seo.url },
   openGraph: {
-    title: 'איתור נזילות בחיפה מ-1,200 ₪ | אשף האינסטלציה',
-    description: 'איתור נזילות בחיפה מ-1,200 ₪ - הגעה מהירה, ציוד מתקדם, מחיר הוגן. שירות 24/7.',
-    url: 'https://ashaf-d.com/leak-detection/service-areas/haifa',
+    title: seo.title,
+    description: seo.description,
+    url: seo.url,
     type: 'website',
     locale: 'he_IL',
     siteName: 'אשף האינסטלציה',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: seo.title,
+    description: seo.description,
+    images: ['https://ashaf-d.com/images/eliran-danino.jpg'],
   },
 };
 

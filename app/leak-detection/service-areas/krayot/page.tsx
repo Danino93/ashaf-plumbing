@@ -3,6 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { leakDetectionCitySeo } from '@/lib/metadata/leakDetectionCities';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
@@ -51,8 +52,8 @@ export default function KrayotLeakDetectionPage() {
   };
 
   const seoData = {
-    title: 'איתור נזילות בקריות | לא מאתרים לא משלמים | מהיר',
-    description: 'חשד לנזילה בקריות? מאתרים בדיוק עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    title: leakDetectionCitySeo.krayot.title,
+    description: leakDetectionCitySeo.krayot.description,
     keywords: [
       'איתור נזילות בקריות',
       'איתור נזילה בקריות',
@@ -65,8 +66,8 @@ export default function KrayotLeakDetectionPage() {
       'בדיקת נזילות בקריות'
     ],
     openGraph: {
-      title: 'איתור נזילות בקריות | לא מאתרים לא משלמים | מהיר',
-      description: 'חשד לנזילה בקריות? מאתרים בדיוק עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      title: leakDetectionCitySeo.krayot.title,
+      description: leakDetectionCitySeo.krayot.description,
       url: 'https://ashaf-d.com/leak-detection/service-areas/krayot',
       images: [
         {
@@ -945,6 +946,7 @@ export default function KrayotLeakDetectionPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
+      useServerMetadata
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}

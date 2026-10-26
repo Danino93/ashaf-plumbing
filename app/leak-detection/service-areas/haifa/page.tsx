@@ -3,6 +3,7 @@
 import React, { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import { leakDetectionCitySeo } from '@/lib/metadata/leakDetectionCities';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
@@ -113,12 +114,12 @@ const cityInfo: CityInfo = {
 
 export default function LeakDetectionHaifaPage() {
   const seoData = {
-    title: 'איתור נזילות בחיפה | לא מאתרים לא משלמים | מצלמה תרמית',
-    description: 'חשד לנזילה נסתרת בחיפה? מאתרים בדיוק עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    title: leakDetectionCitySeo.haifa.title,
+    description: leakDetectionCitySeo.haifa.description,
     keywords: ['איתור נזילות בחיפה', 'איתור נזילה בחיפה', 'איתור נזילות מים בחיפה', 'מאתר נזילות בחיפה', 'בדיקת נזילות בחיפה', 'איתור נזילות בקירות בחיפה', 'איתור נזילות מתחת לריצוף בחיפה', 'חברה לאיתור נזילות בחיפה'],
     openGraph: {
-      title: 'איתור נזילות בחיפה | לא מאתרים לא משלמים | מצלמה תרמית',
-      description: 'חשד לנזילה נסתרת בחיפה? מאתרים בדיוק עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      title: leakDetectionCitySeo.haifa.title,
+      description: leakDetectionCitySeo.haifa.description,
       url: 'https://ashaf-d.com/leak-detection/service-areas/haifa',
       images: [
         {
@@ -232,6 +233,7 @@ export default function LeakDetectionHaifaPage() {
   return (
     <LeakDetectionLayout
       seoData={seoData}
+      useServerMetadata
       heroData={heroData}
       expertData={expertData}
       navigationData={navigationData}
@@ -685,92 +687,6 @@ export default function LeakDetectionHaifaPage() {
           title="חשדו בנזילה בחיפה?"
           subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
           />
-          <section
-id="pricing" className="scroll-mt-32">
-            <div className="bg-white rounded-2xl shadow-lg p-8">
-              <motion.h2 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className={sectionHeaderClasses}
-              >
-                מחירון שקוף לשירותי איתור נזילות בחיפה
-              </motion.h2>
-              <div className="grid md:grid-cols-3 gap-6">
-                {[
-                  {
-                    title: "בדיקה בסיסית",
-                    price: "1,200 ₪",
-                    includes: [
-                      "בדיקה ויזואלית",
-                      "שימוש בגלאי רטיבות",
-                      "דוח ממצאים בסיסי"
-                    ]
-                  },
-                  {
-                    title: "בדיקה מקיפה",
-                    price: "1,800 ₪",
-                    includes: [
-                      "בדיקה עם מצלמה תרמית",
-                      "בדיקת לחץ מים",
-                      "דוח מפורט עם המלצות"
-                    ]
-                  },
-                  {
-                    title: "חבילה מורחבת",
-                    price: "2,400 ₪",
-                    includes: [
-                      "שימוש בכל הטכנולוגיות",
-                      "בדיקת תשתיות מקיפה",
-                      "דוח מקצועי מלא",
-                      "ייעוץ לתיקון"
-                    ]
-                  }
-                ].map((pricePackage, index) => (
-                  <AnimatedCard key={index} index={index}>
-                    <motion.div 
-                      className="bg-gradient-to-br from-blue-50 to-white rounded-xl p-6 shadow-md"
-                      whileHover={{ scale: 1.03 }}
-                      transition={{ type: "spring", stiffness: 300 }}
-                    >
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">{pricePackage.title}</h3>
-                      <motion.p 
-                        className="text-2xl font-bold text-blue-600 mb-4"
-                        whileHover={{ scale: 1.1 }}
-                        transition={{ type: "spring", stiffness: 400 }}
-                      >
-                        {pricePackage.price}
-                      </motion.p>
-                      <ul className="space-y-3">
-                        {pricePackage.includes.map((item, idx) => (
-                          <AnimatedListItem key={idx} index={idx}>
-                            <div className="flex items-center gap-2 text-gray-700">
-                              <motion.svg 
-                                className="w-5 h-5 text-blue-500"
-                                whileHover={{ scale: 1.2, rotate: 360 }}
-                                transition={{ duration: 0.3 }}
-                                fill="none" 
-                                stroke="currentColor" 
-                                viewBox="0 0 24 24"
-                              >
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                              </motion.svg>
-                              {item}
-                            </div>
-                          </AnimatedListItem>
-                        ))}
-                      </ul>
-                    </motion.div>
-                  </AnimatedCard>
-                ))}
-              </div>
-              <div className="mt-8 p-4 bg-gray-50 rounded-xl">
-                <p className="text-gray-600 text-sm">
-                  * המחירים עשויים להשתנות בהתאם למורכבות העבודה ומיקום הנכס בחיפה
-                </p>
-              </div>
-            </div>
-          </section>
         </AnimatedSection>
 
         {/* מדריך לתחזוקה */}

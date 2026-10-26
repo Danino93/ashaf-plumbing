@@ -1,8 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /_next/
 Disallow: /404
-Crawl-delay: 1
 
 Sitemap: https://ashaf-d.com/sitemap.xml

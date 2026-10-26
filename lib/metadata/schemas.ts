@@ -23,7 +23,9 @@ export function createBusinessSchema(additionalData = {}) {
     areaServed: BUSINESS_INFO.areaServed,
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
-      ...BUSINESS_INFO.openingHours
+      dayOfWeek: BUSINESS_INFO.openingHours.days,
+      opens: BUSINESS_INFO.openingHours.opens,
+      closes: BUSINESS_INFO.openingHours.closes,
     },
     priceRange: BUSINESS_INFO.priceRange,
     description: BUSINESS_INFO.description,
@@ -76,33 +78,15 @@ export function createPersonSchema() {
 }
 
 export function createServiceSchema(service: ServiceInfo, city?: CityInfo) {
-  const today = new Date().toISOString().split('T')[0];
   const schema: SchemaOrgService = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: city ? `${service.name} ב${city.name}` : service.name,
-    description: city ? 
-      `שירות ${service.name} מקצועי ב${city.name} והסביבה. ${service.description}` : 
+    description: city ?
+      `שירות ${service.name} מקצועי ב${city.name} והסביבה. ${service.description}` :
       service.description,
-    provider: createBusinessSchema(city ? {
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: city.name,
-        addressRegion: city.region,
-        addressCountry: 'IL'
-      },
-      areaServed: {
-        '@type': 'City',
-        name: city.name,
-        sameAs: `https://he.wikipedia.org/wiki/${city.nameInEnglish}`
-      },
-      geo: city.coordinates && {
-        '@type': 'GeoCoordinates',
-        ...city.coordinates
-      }
-    } : {}),
-    datePublished: '2024-01-01',
-    dateModified: today,
+    // A service area is not a physical branch of the business.
+    provider: createBusinessSchema(),
     author: { '@id': 'https://ashaf-d.com/#expert' },
     areaServed: city ? city.name : 'IL',
     hasOfferCatalog: {
@@ -168,4 +152,4 @@ export function createAggregateRatingSchema(data: {
     bestRating: (data.bestRating || 5).toString(),
     worstRating: (data.worstRating || 1).toString()
   };
-} 
+}

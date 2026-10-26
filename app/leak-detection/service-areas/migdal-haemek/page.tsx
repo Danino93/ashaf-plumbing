@@ -451,8 +451,8 @@ export default function MigdalHaemekLeakDetectionPage() {
               className="relative rounded-xl overflow-hidden h-[500px]"
             >
               <img
-                src="/images/thermal-camera-leak.jpg"
-                alt="מצלמה תרמית לאיתור נזילות במגדל העמק"
+                src="/images/thermal-camera-leak-detection.jpg"
+                alt="מסך מצלמה תרמית המציג הבדלי טמפרטורה באזור פתח ניקוז"
                 className="absolute inset-0 w-full h-full object-cover"
               />
             </motion.div>
