@@ -254,7 +254,7 @@ export default function MigdalHaemekLeakDetectionPage() {
                 </div>
                 <h3 className="text-xl font-bold">מקצועיות</h3>
               </div>
-              <p className="text-gray-600">צוות מקצועי עם ניסיון של למעלה מ-15 שנה בתחום</p>
+              <p className="text-gray-600">צוות מקצועי עם ניסיון עשיר מאז 2018 במגדל העמק והסביבה</p>
             </div>
 
             <div className="bg-green-50 rounded-xl p-6">

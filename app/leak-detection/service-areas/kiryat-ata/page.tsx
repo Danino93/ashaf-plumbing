@@ -458,7 +458,15 @@ export default function KiryatAtaLeakDetectionPage() {
                   <ul className="space-y-2 text-gray-700">
                     <li className="flex items-center gap-2">
                       <span className="text-blue-500">•</span>
+                      <span>מרכז העיר</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-blue-500">•</span>
                       <span>אברמסקי</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-blue-500">•</span>
+                      <span>בן גוריון</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="text-blue-500">•</span>
@@ -470,11 +478,11 @@ export default function KiryatAtaLeakDetectionPage() {
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="text-blue-500">•</span>
-                      <span>בן גוריון</span>
+                      <span>נווה חן</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="text-blue-500">•</span>
-                      <span>מרכז העיר</span>
+                      <span>שיכון סיגעט</span>
                     </li>
                   </ul>
                 </div>
@@ -493,11 +501,27 @@ export default function KiryatAtaLeakDetectionPage() {
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="text-green-500">•</span>
+                      <span>גבעה א׳</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-green-500">•</span>
+                      <span>גבעת תל חי</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-green-500">•</span>
                       <span>קריית בנימין</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="text-green-500">•</span>
                       <span>קריית נחום</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-green-500">•</span>
+                      <span>קריית פרוסטיג</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="text-green-500">•</span>
+                      <span>קריית שטנד</span>
                     </li>
                   </ul>
                 </div>
@@ -508,11 +532,11 @@ export default function KiryatAtaLeakDetectionPage() {
                   <ul className="space-y-2 text-gray-700">
                     <li className="flex items-center gap-2">
                       <span className="text-purple-500">•</span>
-                      <span>גבעת אלונים (צמרת אלונים)</span>
+                      <span>בית וגן</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="text-purple-500">•</span>
-                      <span>בית וגן</span>
+                      <span>גבעת אלונים (צמרת אלונים)</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="text-purple-500">•</span>

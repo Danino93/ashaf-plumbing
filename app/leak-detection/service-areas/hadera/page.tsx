@@ -159,7 +159,7 @@ export default function LeakDetectionHadera() {
                   המומחיות שלנו
                 </h3>
                 <p className="text-gray-700 leading-relaxed">
-                  צוות המומחים שלנו מתמחה באיתור וטיפול בנזילות מים מעל 15 שנה. אנחנו משלבים ניסיון מעשי עם טכנולוגיה מתקדמת כדי לספק את הפתרון המדויק והיעיל ביותר עבור כל סוג של נזילה.
+                  צוות המומחים שלנו מתמחה באיתור וטיפול בנזילות מים, ופעיל מאז 2018. אנחנו משלבים ניסיון מעשי עם טכנולוגיה מתקדמת כדי לספק את הפתרון המדויק והיעיל ביותר עבור כל סוג של נזילה.
                 </p>
               </div>
 
@@ -211,8 +211,8 @@ export default function LeakDetectionHadera() {
                 
                 <div className="bg-white p-6 rounded-xl shadow-lg">
                   <div className="text-4xl mb-4">🏆</div>
-                  <h4 className="text-xl font-bold mb-2">15 שנים</h4>
-                  <p className="text-gray-600">ניסיון בתחום</p>
+                  <h4 className="text-xl font-bold mb-2">פעיל מ-2018</h4>
+                  <p className="text-gray-600">ניסיון עשיר בתחום</p>
                 </div>
               </div>
             </div>
