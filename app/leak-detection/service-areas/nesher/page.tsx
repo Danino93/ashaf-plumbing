@@ -22,7 +22,7 @@ const sectionHeaderClasses = "text-3xl md:text-4xl font-bold bg-clip-text text-t
 const serviceInfo: ServiceInfo = {
   id: 'leak-detection',
   name: 'איתור נזילות',
-  description: 'שירות מקצועי לאיתור נזילות בנשר ובמדרונות הכרמל באמצעות מצלמה תרמית וציוד אקוסטי מתקדם. 15+ שנות ניסיון, הגעה מהירה 24/7.',
+  description: 'שירות מקצועי לאיתור נזילות בנשר ובמדרונות הכרמל באמצעות מצלמה תרמית וציוד אקוסטי מתקדם. ניסיון עשיר מאז 2018, הגעה מהירה 24/7.',
   shortDescription: 'שירות מקצועי לאיתור נזילות בנשר עם מצלמה תרמית וציוד מתקדם',
   features: [
     'מצלמה תרמית FLIR מתקדמת',
@@ -86,7 +86,7 @@ export default function NesherLeakDetectionPage() {
   const heroData = {
     title: 'איתור נזילות בנשר',
     subtitle: 'בדיקה מקצועית ללא הרס מיותר',
-    description: 'שירות איתור נזילות בנשר והסביבה עם מצלמה תרמית וציוד אקוסטי, מותאם לבנייה המדורגת על מורדות הכרמל. 15+ שנות ניסיון, שירות 24/7.',
+    description: 'שירות איתור נזילות בנשר והסביבה עם מצלמה תרמית וציוד אקוסטי, מותאם לבנייה המדורגת על מורדות הכרמל. ניסיון עשיר מאז 2018, שירות 24/7.',
     mainImage: { src: '/images/plumber-nesher-hero.jpg', alt: 'איתור נזילות מקצועי בנשר' },
     breadcrumbs: [
       { label: 'דף הבית', href: '/' },

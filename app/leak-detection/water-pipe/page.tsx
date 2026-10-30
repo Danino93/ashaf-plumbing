@@ -490,7 +490,7 @@ export default function WaterPipeLeakDetectionPage() {
           </h2>
           <div className="grid md:grid-cols-4 gap-6">
             {[
-              { title: 'מקצועיות', icon: '🏆', description: '15+ שנות ניסיון' },
+              { title: 'מקצועיות', icon: '🏆', description: 'ניסיון עשיר מאז 2018' },
               { title: 'זמינות', icon: '⚡', description: 'שירות 24/7' },
               { title: 'טכנולוגיה', icon: '🔬', description: 'ציוד מתקדם' },
               { title: 'אחריות', icon: '✅', description: 'אחריות מלאה' }
