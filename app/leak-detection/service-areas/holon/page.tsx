@@ -617,23 +617,36 @@ id="faq"
               className="bg-gray-50 rounded-xl p-4 transition-all duration-300 hover:bg-gray-100"
               variants={slideIn}
             >
-              <summary className="font-bold text-lg cursor-pointer">איך מזהים נזילה סמויה בקיר?</summary>
+              <summary className="font-bold text-lg cursor-pointer">איך מטפלים בנזילות בשכונות הותיקות בחולון?</summary>
               <div className="mt-4 text-gray-600">
-                <ul className="space-y-2">
-                  <li>• כתמי רטיבות או עובש על הקיר</li>
-                  <li>• ריח של טחב או עובש</li>
-                  <li>• התקלפות צבע או טפט</li>
-                  <li>• עלייה חריגה בחשבון המים</li>
-                </ul>
+                בשכונות הותיקות בחולון (סביב שוק חולון ורח' ויצמן) רבות מהדירות עם צנרת ישנה הדורשת טיפול זהיר. אנו מבצעים איתור ללא הרס באמצעות מצלמה תרמית ותדרי רדיו, ומספקים דוח מפורט לביטוח. המחיר: 1,200-1,800 ₪ (לא כולל מע״מ).
               </div>
             </motion.details>
             <motion.details 
               className="bg-gray-50 rounded-xl p-4 transition-all duration-300 hover:bg-gray-100"
               variants={slideIn}
             >
-              <summary className="font-bold text-lg cursor-pointer">כמה זמן לוקח לאתר נזילה?</summary>
+              <summary className="font-bold text-lg cursor-pointer">יש נזילה בדירה בשכונת נווה רמז/נווה אביבים - מה לעשות?</summary>
               <div className="mt-4 text-gray-600">
-                איתור נזילה מקצועי אורך בין 30 דקות לשעתיים, תלוי במורכבות המקרה. אנו משתמשים בציוד מתקדם שמאפשר איתור מדויק ומהיר.
+                בשכונות החדשות בחולון אנו מאתרים נזילות הנובעות בעיקר מכשלי בנייה ואיטום לקוי. הטיפול כולל איתור מדויק של הבעיה, דוח מפורט למקבלן או לחברת הביטוח, והמלצות לתיקון מניעתי. זמן הגעה: בין חצי שעה לשעה.
+              </div>
+            </motion.details>
+            <motion.details 
+              className="bg-gray-50 rounded-xl p-4 transition-all duration-300 hover:bg-gray-100"
+              variants={slideIn}
+            >
+              <summary className="font-bold text-lg cursor-pointer">כמה זמן לוקח לאתר נזילה בחולון?</summary>
+              <div className="mt-4 text-gray-600">
+                איתור נזילה מקצועי אורך בין שעה לשעתיים, תלוי במורכבות המקרה. אנו משתמשים בציוד מתקדם שמאפשר איתור מדויק ומהיר. אנו מכסים את כל חולון - מהשכונות הותיקות ועד השכונות החדשות בקצה הדרומי.
+              </div>
+            </motion.details>
+            <motion.details 
+              className="bg-gray-50 rounded-xl p-4 transition-all duration-300 hover:bg-gray-100"
+              variants={slideIn}
+            >
+              <summary className="font-bold text-lg cursor-pointer">האם אתם זמינים בשבתות וחגים בחולון?</summary>
+              <div className="mt-4 text-gray-600">
+                כן, אנחנו זמינים 24/7 כולל שבתות וחגים. בשעות אלו ישנה תוספת של 50% עד 200% בהתאם ליום ולשעה. אנו מבינים שנזילה היא מצב דחוף ומגיעים במהירות לכל בקשה בחולון.
               </div>
             </motion.details>
             <motion.details 
@@ -642,7 +655,7 @@ id="faq"
             >
               <summary className="font-bold text-lg cursor-pointer">האם חברת הביטוח מכסה נזקי נזילות?</summary>
               <div className="mt-4 text-gray-600">
-                ברוב המקרים, פוליסות ביטוח דירה מכסות נזקי נזילות. חשוב לתעד את הנזק ולהזמין איש מקצוע מוסמך.
+                ברוב המקרים, פוליסות ביטוח דירה מכסות נזקי נזילות. אנו מספקים דוח מפורט המקובל על כל חברות הביטוח בישראל, כולל תיעוד מצלמה תרמית והמלצות לתיקון. הדוח שלנו מקל על תהליך התביעה.
               </div>
             </motion.details>
           </div>
