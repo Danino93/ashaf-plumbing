@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'שרברב בחיפה ✓ 4.87★ | 780 לקוחות ממליצים • 24/7 הגעה מהירה',
+  title: 'שרברב בחיפה ✓ 4.87★ | 780 ביקורות ממליצים • 24/7 הגעה מהירה',
   description: 'שרברב מקומי בחיפה • 4.87 דירוג ממוצע • הגעה בחצי שעה-שעה • תיקון באותו יום • נזילות, סתימות, צנרת, איטום • ביקור מ-250 ₪ • 052-4516082',
   alternates: {
     canonical: 'https://ashaf-d.com/plumbing/areas/haifa',
   },
   openGraph: {
-    title: 'שרברב בחיפה ✓ 4.87★ | 780 לקוחות ממליצים • 24/7',
+    title: 'שרברב בחיפה ✓ 4.87★ | 780 ביקורות ממליצים • 24/7',
     description: 'שרברב מקומי בחיפה • 4.87 דירוג ממוצע • הגעה בחצי שעה-שעה • תיקון באותו יום',
     url: 'https://ashaf-d.com/plumbing/areas/haifa',
     type: 'website',

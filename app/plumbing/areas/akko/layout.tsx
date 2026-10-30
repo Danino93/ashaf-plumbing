@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'שרברב בעכו ✓ 4.87★ | עיר עתיקה + שכונות • 780 לקוחות ממליצים',
+  title: 'שרברב בעכו ✓ 4.87★ | עיר עתיקה + שכונות • 780 ביקורות ממליצים',
   description: 'שרברב בעכו לעיר העתיקה והשכונות החדשות • 4.87 דירוג ממוצע • הגעה בחצי שעה-שעה • תיקון באותו יום • נזילות, סתימות, צנרת • ביקור מ-250 ₪ • 052-4516082',
   alternates: {
     canonical: 'https://ashaf-d.com/plumbing/areas/akko',
   },
   openGraph: {
-    title: 'שרברב בעכו ✓ 4.87★ | 780 לקוחות ממליצים • 24/7',
+    title: 'שרברב בעכו ✓ 4.87★ | 780 ביקורות ממליצים • 24/7',
     description: 'שרברב בעכו לעיר העתיקה והשכונות החדשות • 4.87 דירוג ממוצע • הגעה מהירה',
     url: 'https://ashaf-d.com/plumbing/areas/akko',
     type: 'website',

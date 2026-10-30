@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'שרברב בקריות ✓ 4.87★ | ביאליק מוצקין ים אתא • 780 לקוחות',
+  title: 'שרברב בקריות ✓ 4.87★ | ביאליק מוצקין ים אתא • 780 ביקורות',
   description: 'שרברב מקומי מקריית אתא לכל הקריות • 4.87 דירוג ממוצע • הגעה בחצי שעה-שעה • תיקון באותו יום • נזילות, סתימות, צנרת • ביקור מ-250 ₪ • 052-4516082',
   alternates: {
     canonical: 'https://ashaf-d.com/plumbing/areas/krayot',
   },
   openGraph: {
-    title: 'שרברב בקריות ✓ 4.87★ | 780 לקוחות ממליצים • 24/7',
+    title: 'שרברב בקריות ✓ 4.87★ | 780 ביקורות ממליצים • 24/7',
     description: 'שרברב מקומי מקריית אתא לכל הקריות • 4.87 דירוג ממוצע • הגעה בחצי שעה-שעה',
     url: 'https://ashaf-d.com/plumbing/areas/krayot',
     type: 'website',
