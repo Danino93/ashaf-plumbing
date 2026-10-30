@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     canonical: 'https://ashaf-d.com/plumbing/areas/krayot',
   },
   openGraph: {
-    title: 'שרברב בקריות ✓ 4.87★ | 780 ביקורות ממליצים • 24/7',
+    title: 'שרברב בקריות ✓ 4.87★ | דירוג 4.87 מ-780 ביקורות • 24/7',
     description: 'שרברב מקומי מקריית אתא לכל הקריות • 4.87 דירוג ממוצע • הגעה בחצי שעה-שעה',
     url: 'https://ashaf-d.com/plumbing/areas/krayot',
     type: 'website',

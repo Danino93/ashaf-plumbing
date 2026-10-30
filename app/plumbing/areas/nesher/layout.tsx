@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'שרברב בנשר ✓ 4.87★ | קרוב לחיפה • 780 ביקורות ממליצים • 24/7',
+  title: 'שרברב בנשר ✓ 4.87★ | קרוב לחיפה • דירוג 4.87 מ-780 ביקורות • 24/7',
   description: 'שרברב מקומי בנשר • 4.87 דירוג ממוצע • הגעה מהירה מחיפה • תיקון באותו יום • נזילות, סתימות, צנרת, איטום • ביקור מ-250 ₪ • 052-4516082',
   alternates: {
     canonical: 'https://ashaf-d.com/plumbing/areas/nesher',
   },
   openGraph: {
-    title: 'שרברב בנשר ✓ 4.87★ | 780 ביקורות ממליצים • 24/7',
+    title: 'שרברב בנשר ✓ 4.87★ | דירוג 4.87 מ-780 ביקורות • 24/7',
     description: 'שרברב מקומי בנשר • 4.87 דירוג ממוצע • הגעה מהירה מחיפה • תיקון באותו יום',
     url: 'https://ashaf-d.com/plumbing/areas/nesher',
     type: 'website',
