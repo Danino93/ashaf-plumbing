@@ -50,8 +50,8 @@ export default function HiddenLeakDetectionPage() {
 
   // SEO Data
   const seoData = {
-    title: 'איתור נזילה סמויה מ-1,200 ₪ ✔️ הגעה תוך 30 דקות | אשף האינסטלציה',
-    description: 'נזילה סמויה בקיר או מתחת לריצוף? מאתרים במדויק עם מצלמה תרמית וציוד מתקדם, ללא הרס. מ-1,200 ₪, הגעה תוך 30 דקות, מחירים הוגנים. חייגו עכשיו.',
+    title: 'איתור נזילה סמויה מ-1,200 ₪ ✔️ הגעה בחצי שעה-שעה | אשף האינסטלציה',
+    description: 'נזילה סמויה בקיר או מתחת לריצוף? מאתרים במדויק עם מצלמה תרמית וציוד מתקדם, ללא הרס. מ-1,200 ₪, הגעה בחצי שעה-שעה, מחירים הוגנים. חייגו עכשיו.',
     keywords: [
       'איתור נזילה סמויה',
       'איתור נזילות מים',
@@ -211,7 +211,7 @@ export default function HiddenLeakDetectionPage() {
                       </div>
                       <h3 className="font-bold text-gray-900">מהירות ודיוק</h3>
                     </div>
-                    <p className="text-gray-600 text-sm">איתור מדויק של נזילות תוך 30 דקות מההגעה</p>
+                    <p className="text-gray-600 text-sm">איתור מדויק של נזילות בחצי שעה-שעה מההגעה</p>
                   </div>
 
                   <div className="bg-green-50 rounded-xl p-4">
@@ -1726,7 +1726,7 @@ export default function HiddenLeakDetectionPage() {
         {/* MidPage CTA */}
         <MidPageCTA
           title="זקוקים לאיתור נזילה מקצועי?"
-          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים אליכם בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
 
 

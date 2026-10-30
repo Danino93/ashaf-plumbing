@@ -38,7 +38,7 @@ const serviceInfo: ServiceInfo = {
     'ציוד מתקדם לאיתור נזילות',
     'צוות מקצועי ומיומן',
     'שירות 24/7',
-    'הגעה מהירה תוך 30 דקות'
+    'הגעה מהירה בחצי שעה-שעה'
   ],
   benefits: [
     'איתור מדויק של נזילות',
@@ -79,7 +79,7 @@ const cityInfo: CityInfo = {
 export default function HolonLeakDetectionPage() {
   const seoData = {
     title: 'איתור נזילות בחולון | מצלמה תרמית | שירות 24/7',
-    description: 'כתמי רטיבות בחולון? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'כתמי רטיבות בחולון? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בחולון',
       'איתור נזילות מים בחולון',
@@ -91,7 +91,7 @@ export default function HolonLeakDetectionPage() {
     ],
     openGraph: {
       title: 'איתור נזילות בחולון | מצלמה תרמית | שירות 24/7',
-      description: 'כתמי רטיבות בחולון? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'כתמי רטיבות בחולון? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/holon',
       images: [
         {
@@ -115,7 +115,7 @@ export default function HolonLeakDetectionPage() {
   const heroData = {
     title: 'איתור נזילות בחולון',
     subtitle: 'שירות מקצועי 24/7',
-    description: 'צוות מומחים מקצועי עם ציוד מתקדם לאיתור נזילות מים בחולון והסביבה. הגעה מהירה תוך 30 דקות, מחירים הוגנים ושירות אמין.',
+    description: 'צוות מומחים מקצועי עם ציוד מתקדם לאיתור נזילות מים בחולון והסביבה. הגעה מהירה בחצי שעה-שעה, מחירים הוגנים ושירות אמין.',
     mainImage: {
       src: '/images/leak-detection-holon.jpg',
       alt: 'איתור נזילות מים בחולון - אשף האינסטלציה'
@@ -579,7 +579,7 @@ export default function HolonLeakDetectionPage() {
             נזילה דחופה בחולון? אנחנו כאן 24/7!
           </h3>
           <p className="mb-6 text-lg">
-            נזילת מים יכולה לגרום לנזק משמעותי לרכוש. הצוות המקצועי שלנו מגיע תוך 30 דקות לכל מקום בחולון.
+            נזילת מים יכולה לגרום לנזק משמעותי לרכוש. הצוות המקצועי שלנו מגיע בחצי שעה-שעה לכל מקום בחולון.
           </p>
           <div className="flex flex-wrap gap-4">
             <a href="tel:+972524516082" className="bg-white text-red-600 px-8 py-3 rounded-xl font-bold hover:bg-red-50 transition-colors inline-flex items-center gap-2">
@@ -598,7 +598,7 @@ export default function HolonLeakDetectionPage() {
         {/* FAQ Section */}
         <MidPageCTA
           title="חשדו בנזילה בחולון?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
         <motion.div 
           

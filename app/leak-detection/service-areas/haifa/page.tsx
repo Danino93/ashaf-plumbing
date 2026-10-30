@@ -74,7 +74,7 @@ const serviceInfo: ServiceInfo = {
     'ציוד מתקדם לאיתור נזילות',
     'צוות מקצועי ומיומן',
     'שירות 24/7',
-    'הגעה מהירה תוך 30 דקות'
+    'הגעה מהירה בחצי שעה-שעה'
   ],
   benefits: [
     'איתור מדויק של נזילות',
@@ -445,7 +445,7 @@ export default function LeakDetectionHaifaPage() {
                     </div>
                     <div>
                       <h3 className="font-bold text-gray-900">זמן הגעה מהיר</h3>
-                      <p className="text-gray-600">הגעה תוך 30 דקות לכל מקום בחיפה והקריות</p>
+                      <p className="text-gray-600">הגעה בחצי שעה-שעה לכל מקום בחיפה והקריות</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -685,7 +685,7 @@ export default function LeakDetectionHaifaPage() {
         <AnimatedSection>
           <MidPageCTA
           title="חשדו בנזילה בחיפה?"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
           />
         </AnimatedSection>
 

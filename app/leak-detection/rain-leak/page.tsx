@@ -536,7 +536,7 @@ export default function RainLeakDetectionPage() {
         {/* MidPage CTA */}
         <MidPageCTA
           title="זקוקים לאיתור נזילה מקצועי?"
-          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים אליכם בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
 
       <article id="faq" className="bg-white rounded-2xl shadow-lg p-8 mb-8">

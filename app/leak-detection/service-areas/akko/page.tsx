@@ -79,11 +79,11 @@ export default function AkkoLeakDetectionPage() {
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בעכו | מצלמה תרמית | ללא שבירת קיר',
-    description: 'ריח עובש בעכו? נזילה סמויה? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'ריח עובש בעכו? נזילה סמויה? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: ['איתור נזילות בעכו', 'איתור נזילה בעכו', 'מצלמה תרמית בעכו', 'איתור נזילות מים בעכו', 'בדיקת נזילות בעכו', 'מאתר נזילות בעכו', 'חברת איתור נזילות בעכו', 'איתור נזילות בקירות בעכו', 'איתור נזילות מתחת לריצוף בעכו'],
     openGraph: {
       title: 'איתור נזילות בעכו | מצלמה תרמית | ללא שבירת קיר',
-      description: 'ריח עובש בעכו? נזילה סמויה? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'ריח עובש בעכו? נזילה סמויה? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/akko',
       type: 'website',
       locale: 'he_IL',
@@ -139,7 +139,7 @@ export default function AkkoLeakDetectionPage() {
       'צוות מקצועי ומיומן'
     ],
     benefits: [
-      'הגעה תוך 30 דקות',
+      'הגעה בחצי שעה-שעה',
       'שירות 24/7',
       'אחריות על העבודה',
       'מחירים הוגנים',
@@ -201,7 +201,7 @@ export default function AkkoLeakDetectionPage() {
             <div className="bg-blue-50 rounded-xl p-6">
               <div className="text-blue-600 text-2xl mb-4">🏃</div>
               <h3 className="font-bold text-gray-900 mb-2">הגעה מהירה</h3>
-              <p className="text-gray-600">הגעה תוך 30 דקות לכל מקום בעכו והסביבה</p>
+              <p className="text-gray-600">הגעה בחצי שעה-שעה לכל מקום בעכו והסביבה</p>
             </div>
             <div className="bg-blue-50 rounded-xl p-6">
               <div className="text-blue-600 text-2xl mb-4">🔍</div>
@@ -367,7 +367,7 @@ export default function AkkoLeakDetectionPage() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-gray-900 mb-2">זמינות מיידית</h3>
-                  <p className="text-gray-600">הגעה תוך 30 דקות לכל מקום בעכו, 24/7</p>
+                  <p className="text-gray-600">הגעה בחצי שעה-שעה לכל מקום בעכו, 24/7</p>
                 </div>
               </div>
             </div>
@@ -514,7 +514,7 @@ export default function AkkoLeakDetectionPage() {
               <div className="aspect-square relative rounded-2xl overflow-hidden shadow-2xl">
                 <MidPageCTA
                   title="חשדו בנזילה בעכו?‬"
-                  subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+                  subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
                 />
                 <Image
                   src="/images/thermal-camera.jpg"

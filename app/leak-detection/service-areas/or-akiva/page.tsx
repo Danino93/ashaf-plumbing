@@ -38,7 +38,7 @@ export default function OrAkivaLeakDetectionPage() {
       'ציוד מתקדם לאיתור נזילות',
       'צוות מקצועי ומיומן',
       'שירות 24/7',
-      'הגעה מהירה תוך 30 דקות'
+      'הגעה מהירה בחצי שעה-שעה'
     ],
     benefits: [
       'איתור נזילות ללא הרס וקידוחים מיותרים',
@@ -72,7 +72,7 @@ export default function OrAkivaLeakDetectionPage() {
   // SEO Data
   const seoData = {
     title: 'איתור נזילות באור עקיבא | מצלמה תרמית | 24/7',
-    description: 'חשד לנזילה באור עקיבא? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'חשד לנזילה באור עקיבא? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות באור עקיבא',
       'איתור נזילה באור עקיבא',
@@ -85,7 +85,7 @@ export default function OrAkivaLeakDetectionPage() {
     ],
     openGraph: {
       title: 'איתור נזילות באור עקיבא | מצלמה תרמית | 24/7',
-      description: 'חשד לנזילה באור עקיבא? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'חשד לנזילה באור עקיבא? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/or-akiva',
       images: [
         {
@@ -130,7 +130,7 @@ export default function OrAkivaLeakDetectionPage() {
       'שימוש במצלמה תרמית FLIR מתקדמת',
       'איתור נזילות בקירות ומתחת לריצוף',
       'שירות מקצועי 24/7',
-      'הגעה מהירה תוך 30 דקות',
+      'הגעה מהירה בחצי שעה-שעה',
       'צוות מומחים עם 15+ שנות ניסיון',
       'מחירים הוגנים וללא הפתעות'
     ],
@@ -160,7 +160,7 @@ export default function OrAkivaLeakDetectionPage() {
   const mainTitleData = {
     title: 'איתור נזילות באור עקיבא',
     subtitle: 'שירות מקצועי לאיתור נזילה באור עקיבא',
-    description: 'מומחים לאיתור נזילות באור עקיבא עם מצלמה תרמית וציוד מתקדם. שירות מהיר ומקצועי בכל שכונות העיר. הגעה תוך 30 דקות 24/7.',
+    description: 'מומחים לאיתור נזילות באור עקיבא עם מצלמה תרמית וציוד מתקדם. שירות מהיר ומקצועי בכל שכונות העיר. הגעה בחצי שעה-שעה 24/7.',
     mainImage: {
       src: '/images/or-akiva-leak-detection.jpg',
       alt: 'איתור נזילות מקצועי באור עקיבא - אשף האינסטלציה'
@@ -292,7 +292,7 @@ export default function OrAkivaLeakDetectionPage() {
           <div className="grid md:grid-cols-4 gap-4">
             <div className="bg-white rounded-lg p-4 text-center">
               <h3 className="font-bold text-lg mb-2">אור עקיבא מרכז</h3>
-              <p className="text-gray-600">שירות מהיר תוך 30 דקות לאיתור נזילה</p>
+              <p className="text-gray-600">שירות מהיר בחצי שעה-שעה לאיתור נזילה</p>
             </div>
             <div className="bg-white rounded-lg p-4 text-center">
               <h3 className="font-bold text-lg mb-2">שכונת היובל</h3>
@@ -579,7 +579,7 @@ export default function OrAkivaLeakDetectionPage() {
 
         <MidPageCTA
           title="חשדו בנזילה באור עקיבא?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
         <div 
 id="faq" className="my-8">

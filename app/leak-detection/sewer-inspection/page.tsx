@@ -478,7 +478,7 @@ export default function SewerInspectionPage() {
                 },
                 {
                   title: "זמינות מיידית",
-                  description: "שירות חירום 24/7 עם הגעה תוך 30 דקות באזור המרכז. צי רכבים מאובזר הפרוס בכל הארץ.",
+                  description: "שירות חירום 24/7 עם הגעה בחצי שעה-שעה באזור המרכז. צי רכבים מאובזר הפרוס בכל הארץ.",
                   icon: "🕒",
                   stats: "30 דקות זמן תגובה"
                 },
@@ -704,7 +704,7 @@ export default function SewerInspectionPage() {
                       </div>
                       <div>
                         <h4 className="font-bold">הגעה מהירה</h4>
-                        <p className="text-gray-600">תוך 30 דקות באזורי השירות</p>
+                        <p className="text-gray-600">בחצי שעה-שעה באזורי השירות</p>
                       </div>
                     </li>
                     <li className="flex items-start gap-3">
@@ -809,7 +809,7 @@ export default function SewerInspectionPage() {
         {/* MidPage CTA */}
         <MidPageCTA
           title="זקוקים לאיתור נזילה מקצועי?"
-          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים אליכם בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
 
         <section id="faq" className="bg-white rounded-2xl p-8 shadow-lg">

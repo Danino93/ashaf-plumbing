@@ -52,7 +52,7 @@ export default function NetanyaLeakDetectionPage() {
       'ציוד מתקדם לאיתור נזילות',
       'צוות מקצועי ומיומן',
       'שירות 24/7',
-      'הגעה מהירה תוך 30 דקות'
+      'הגעה מהירה בחצי שעה-שעה'
     ],
     benefits: [
       'איתור מדויק של נזילות',
@@ -87,7 +87,7 @@ export default function NetanyaLeakDetectionPage() {
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בנתניה | לא מאתרים לא משלמים | מהיר',
-    description: 'כתמי רטיבות בנתניה? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'כתמי רטיבות בנתניה? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בנתניה',
       'איתור נזילה בנתניה',
@@ -100,7 +100,7 @@ export default function NetanyaLeakDetectionPage() {
     ],
     openGraph: {
       title: 'איתור נזילות בנתניה | לא מאתרים לא משלמים | מהיר',
-      description: 'כתמי רטיבות בנתניה? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'כתמי רטיבות בנתניה? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/netanya',
       images: [
         {
@@ -145,7 +145,7 @@ export default function NetanyaLeakDetectionPage() {
       'שימוש במצלמה תרמית FLIR מתקדמת',
       'איתור נזילות בקירות ומתחת לריצוף',
       'שירות מקצועי 24/7',
-      'הגעה מהירה תוך 30 דקות',
+      'הגעה מהירה בחצי שעה-שעה',
       'צוות מומחים עם 15+ שנות ניסיון',
       'מחירים הוגנים וללא הפתעות'
     ],
@@ -176,7 +176,7 @@ export default function NetanyaLeakDetectionPage() {
   const mainTitleData = {
     title: 'איתור נזילות מקצועי בנתניה',
     subtitle: 'המומחים לאיתור נזילה בנתניה',
-    description: 'שירות מקצועי לאיתור נזילות בנתניה עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 15+ שנות ניסיון, הגעה מהירה תוך 30 דקות ומחירים הוגנים.'
+    description: 'שירות מקצועי לאיתור נזילות בנתניה עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם 15+ שנות ניסיון, הגעה מהירה בחצי שעה-שעה ומחירים הוגנים.'
   };
 
   return (
@@ -228,7 +228,7 @@ export default function NetanyaLeakDetectionPage() {
               <div className="text-green-600 text-4xl mb-4">⚡</div>
               <h3 className="font-bold text-xl mb-2">זמינות מיידית</h3>
               <p className="text-gray-600">
-                הגעה מהירה תוך 30 דקות לכל מקום בנתניה והסביבה
+                הגעה מהירה בחצי שעה-שעה לכל מקום בנתניה והסביבה
               </p>
             </div>
             <div className="bg-purple-50 rounded-xl p-6">
@@ -413,7 +413,7 @@ export default function NetanyaLeakDetectionPage() {
         {/* FAQ Section */}
         <MidPageCTA
         title="חשדו בנזילה בנתניה?‬"
-        subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
         <motion.section
 id="faq"

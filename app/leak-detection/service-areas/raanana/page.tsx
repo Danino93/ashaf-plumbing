@@ -16,7 +16,7 @@ const serviceInfo: ServiceInfo = {
     'ציוד מתקדם לאיתור נזילות',
     'צוות מקצועי ומיומן',
     'שירות 24/7',
-    'הגעה מהירה תוך 30 דקות'
+    'הגעה מהירה בחצי שעה-שעה'
   ],
   benefits: [
     'איתור נזילות ללא הרס וקידוחים מיותרים',
@@ -161,7 +161,7 @@ export default function RaananaLeakDetection() {
           <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg">
             <div className="text-4xl mb-4">⚡</div>
             <h3 className="text-xl font-bold mb-3">זמינות מיידית</h3>
-            <p className="text-gray-700">שירות 24/7 עם הגעה מהירה תוך 30 דקות לכל מקום ברעננה</p>
+            <p className="text-gray-700">שירות 24/7 עם הגעה מהירה בחצי שעה-שעה לכל מקום ברעננה</p>
           </div>
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 shadow-lg">
             <div className="text-4xl mb-4">🎯</div>
@@ -388,7 +388,7 @@ export default function RaananaLeakDetection() {
       {/* סקשן: שאלות נפוצות */}
       <MidPageCTA
       title="חשדו בנזילה ברעננה?‬"
-      subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+      subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
       />
       <section
 id="faq" className="mb-16">

@@ -87,7 +87,7 @@ const serviceInfo: ServiceInfo = {
     'ציוד מתקדם לאיתור נזילות',
     'צוות מקצועי ומיומן',
     'שירות 24/7',
-    'הגעה מהירה תוך 30 דקות'
+    'הגעה מהירה בחצי שעה-שעה'
   ],
   benefits: [
     'איתור מדויק של נזילות',
@@ -128,11 +128,11 @@ const cityInfo: CityInfo = {
 export default function HerzliyaLeakDetectionPage() {
   const seoData = {
     title: 'איתור נזילות בהרצליה | מצלמה תרמית | ללא הרס',
-    description: 'ריח עובש? נזילה בהרצליה? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'ריח עובש? נזילה בהרצליה? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: ['איתור נזילות בהרצליה', 'איתור נזילות הרצליה פיתוח', 'מאתר נזילות בהרצליה', 'חברת איתור נזילות בהרצליה', 'בדיקת נזילות בהרצליה', 'איתור נזילות מים בהרצליה'],
     openGraph: {
       title: 'איתור נזילות בהרצליה | מצלמה תרמית | ללא הרס',
-      description: 'ריח עובש? נזילה בהרצליה? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'ריח עובש? נזילה בהרצליה? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/herzliya',
       images: [
         {
@@ -404,7 +404,7 @@ export default function HerzliyaLeakDetectionPage() {
                 </svg>
               </div>
               <h4 className="font-bold text-gray-900 mb-2">זמינות מיידית</h4>
-              <p className="text-gray-600 text-sm">הגעה תוך 30 דקות לכל מקום בהרצליה</p>
+              <p className="text-gray-600 text-sm">הגעה בחצי שעה-שעה לכל מקום בהרצליה</p>
             </div>
             
             <div className="text-center">
@@ -508,7 +508,7 @@ export default function HerzliyaLeakDetectionPage() {
         <ScrollAnimation>
           <MidPageCTA
           title="חשדו בנזילה בהרצליה?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
           />
           <section
 id="faq" className="my-12">

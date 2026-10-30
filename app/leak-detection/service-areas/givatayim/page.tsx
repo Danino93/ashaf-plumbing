@@ -52,7 +52,7 @@ export default function GivatayimLeakDetection() {
 
   const seoData = {
     title: 'איתור נזילות בגבעתיים | מצלמה תרמית | שירות 24/7',
-    description: 'כתמי רטיבות בגבעתיים? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'כתמי רטיבות בגבעתיים? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בגבעתיים',
       'איתור נזילה בגבעתיים',
@@ -67,7 +67,7 @@ export default function GivatayimLeakDetection() {
     ],
     openGraph: {
       title: 'איתור נזילות בגבעתיים | מצלמה תרמית | שירות 24/7',
-      description: 'כתמי רטיבות בגבעתיים? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'כתמי רטיבות בגבעתיים? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/givatayim',
       type: 'website',
       locale: 'he_IL',
@@ -222,7 +222,7 @@ export default function GivatayimLeakDetection() {
     ],
     benefits: [
       'דיוק מרבי באיתור',
-      'הגעה תוך 30 דקות',
+      'הגעה בחצי שעה-שעה',
       'זמינות 24/7',
       'שירות מקצועי',
       'מחירים הוגנים',
@@ -345,7 +345,7 @@ export default function GivatayimLeakDetection() {
       mainTitleData={mainTitleData}
       reviews={[
         { name: 'יואב גולן', rating: 5, text: 'שירות מקצועי ומהיר. איתרו נזילה נסתרת בדירה ישנה ללא שום הרס.', location: 'מרכז גבעתיים' },
-        { name: 'אילנה פישר', rating: 5, text: 'הגיעו תוך 30 דקות ופתרו בעיה שסבלתי ממנה חודשים. מומלץ!', location: 'שכונת בורוכוב, גבעתיים' },
+        { name: 'אילנה פישר', rating: 5, text: 'הגיעו בחצי שעה-שעה ופתרו בעיה שסבלתי ממנה חודשים. מומלץ!', location: 'שכונת בורוכוב, גבעתיים' },
         { name: 'טל מזרחי', rating: 5, text: 'מחיר הוגן, עבודה מדויקת ונקייה. ממליץ לכל שכן בגבעתיים.', location: 'שכונת כצנלסון, גבעתיים' },
       ]}
     >
@@ -401,7 +401,7 @@ export default function GivatayimLeakDetection() {
                 <h3 className="text-lg font-bold text-gray-900">זמינות מיידית</h3>
               </div>
               <p className="text-gray-600">
-                שירות 24/7 עם הגעה מהירה לכל מקום בגבעתיים תוך 30 דקות
+                שירות 24/7 עם הגעה מהירה לכל מקום בגבעתיים בחצי שעה-שעה
               </p>
             </motion.div>
             <motion.div variants={itemVariants} className="bg-blue-50 rounded-xl p-6 hover:scale-105 transition-transform">
@@ -575,7 +575,7 @@ export default function GivatayimLeakDetection() {
                 <span className="text-2xl">⚡</span>
               </div>
               <h3 className="font-bold mb-2">מהירות תגובה</h3>
-              <p className="text-blue-100">הגעה תוך 30 דקות לכל מקום בגבעתיים</p>
+              <p className="text-blue-100">הגעה בחצי שעה-שעה לכל מקום בגבעתיים</p>
             </div>
             <div className="text-center">
               <div className="bg-white/10 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
@@ -604,7 +604,7 @@ export default function GivatayimLeakDetection() {
         {/* FAQ Section */}
         <MidPageCTA
         title="חשדו בנזילה בגבעתיים?‬"
-        subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
         <section
 id="faq" className="bg-white rounded-2xl p-8 shadow-lg">

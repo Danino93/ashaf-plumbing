@@ -74,7 +74,7 @@ export default function YokneamLeakDetectionPage() {
   // SEO Data
   const seoData = {
     title: 'איתור נזילות ביוקנעם | מצלמה תרמית | שירות 24/7',
-    description: 'חשבון מים גבוה ביוקנעם? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'חשבון מים גבוה ביוקנעם? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות ביקנעם',
       'בדיקת נזילות ביקנעם',
@@ -90,7 +90,7 @@ export default function YokneamLeakDetectionPage() {
     ],
     openGraph: {
       title: 'איתור נזילות ביוקנעם | מצלמה תרמית | שירות 24/7',
-      description: 'חשבון מים גבוה ביוקנעם? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'חשבון מים גבוה ביוקנעם? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       images: [
         {
           url: 'https://ashaf-d.com/images/yokneam-leak-detection.jpg',
@@ -199,7 +199,7 @@ export default function YokneamLeakDetectionPage() {
           {[
             {
               title: "מהירות הגעה",
-              description: "הגעה מהירה תוך 30 דקות לכל מקום ביקנעם והסביבה",
+              description: "הגעה מהירה בחצי שעה-שעה לכל מקום ביקנעם והסביבה",
               icon: (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               ),
@@ -449,7 +449,7 @@ export default function YokneamLeakDetectionPage() {
       {/* שאלות נפוצות אינטראקטיביות */}
       <MidPageCTA
       title="חשדו בנזילה ביוקנעם?‬"
-      subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+      subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
       />
       <motion.section
 id="faq"

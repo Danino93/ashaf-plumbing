@@ -89,7 +89,7 @@ export default function TelAvivLeakDetectionPage() {
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בתל אביב | לא מאתרים לא משלמים | מהיר',
-    description: 'חשבון מים גבוה בתל אביב? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'חשבון מים גבוה בתל אביב? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בתל אביב',
       'איתור נזילות מים בתל אביב',
@@ -101,7 +101,7 @@ export default function TelAvivLeakDetectionPage() {
     ],
     openGraph: {
       title: 'איתור נזילות בתל אביב | לא מאתרים לא משלמים | מהיר',
-      description: 'חשבון מים גבוה בתל אביב? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'חשבון מים גבוה בתל אביב? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       images: [
         {
           url: 'https://ashaf-d.com/images/tel-aviv-leak-detection.jpg',
@@ -232,7 +232,7 @@ export default function TelAvivLeakDetectionPage() {
                   </p>
                   <div className="grid grid-cols-2 gap-4">
                     {[
-                      { icon: "⚡", text: "הגעה תוך 30 דקות" },
+                      { icon: "⚡", text: "הגעה בחצי שעה-שעה" },
                       { icon: "🏆", text: "15+ שנות ניסיון" },
                       { icon: "🔍", text: "ציוד מתקדם" },
                       { icon: "✅", text: "אחריות מלאה" }
@@ -286,7 +286,7 @@ export default function TelAvivLeakDetectionPage() {
                 {
                   icon: "🚀",
                   title: "הגעה מהירה",
-                  description: "הגעה תוך 30 דקות לכל מקום בתל אביב"
+                  description: "הגעה בחצי שעה-שעה לכל מקום בתל אביב"
                 },
                 {
                   icon: "👨‍🔧",
@@ -476,12 +476,12 @@ export default function TelAvivLeakDetectionPage() {
                 שירות מהיר במיוחד לתושבי תל אביב
               </h3>
               <p className="text-lg text-gray-600">
-                אנו מבינים את הדחיפות באיתור נזילות, במיוחד בעיר הגדולה והתוססת כמו תל אביב. לכן, אנו מתחייבים להגעה מהירה תוך 30 דקות לכל מקום בתל אביב, 24 שעות ביממה, 7 ימים בשבוע.
+                אנו מבינים את הדחיפות באיתור נזילות, במיוחד בעיר הגדולה והתוססת כמו תל אביב. לכן, אנו מתחייבים להגעה מהירה בחצי שעה-שעה לכל מקום בתל אביב, 24 שעות ביממה, 7 ימים בשבוע.
               </p>
             </div>
             <div className="grid grid-cols-3 gap-6 text-center">
               {[
-                { icon: "⚡", text: "הגעה תוך 30 דקות" },
+                { icon: "⚡", text: "הגעה בחצי שעה-שעה" },
                 { icon: "🕒", text: "זמינות 24/7" },
                 { icon: "🚗", text: "פריסה בכל תל אביב" }
               ].map((item, index) => (
@@ -614,7 +614,7 @@ export default function TelAvivLeakDetectionPage() {
         {/* FAQ Section */}
         <MidPageCTA
           title="חשדו בנזילה בתל אביב?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
         <motion.section
           initial="initial"
