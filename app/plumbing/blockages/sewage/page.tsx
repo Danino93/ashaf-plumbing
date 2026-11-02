@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { metadata } from './metadata';
+import FAQSchema from '@/app/components/FAQSchema';
 
 const serviceInfo: ServiceInfo = {
   id: "sewage-blockage",
@@ -67,6 +68,87 @@ const cityInfo: CityInfo = {
 };
 
 export default function SewageBlockagePage() {
+  // Prepare FAQ items for schema
+  const faqItems = [
+    // זמנים ועלויות
+    {
+      question: 'כמה זמן לוקח לפתוח סתימה?',
+      answer: 'זמן הטיפול משתנה בהתאם לסוג הסתימה ומיקומה. סתימה פשוטה בכיור יכולה להיפתר תוך 30-60 דקות. סתימה מורכבת בצנרת הראשית עשויה לקחת 2-3 שעות. בכל מקרה, אנחנו מגיעים תוך 30 דקות מהקריאה.'
+    },
+    {
+      question: 'מה העלות של פתיחת סתימה?',
+      answer: 'המחיר מתחיל מ-200 ₪ לסתימה פשוטה ועשוי להגיע ל-1000 ₪ במקרים מורכבים הדורשים ביובית. אנחנו מספקים הצעת מחיר מדויקת לאחר בדיקה ראשונית, ללא התחייבות.'
+    },
+    {
+      question: 'האם יש תוספת מחיר בלילה או בסופי שבוע?',
+      answer: 'כן, קיימת תוספת מחיר על קריאות בשעות הלילה ובסופי שבוע וחגים. התוספת משתנה בהתאם לנסיבות. במקרי חירום, נגיע במהירות בכל שעה.'
+    },
+    // שירות ואחריות
+    {
+      question: 'האם יש אחריות על העבודה?',
+      answer: 'כן, אנחנו מספקים אחריות מלאה על כל עבודה למשך 3 חודשים. במקרה של בעיה חוזרת באותו מקום, נגיע לטפל ללא עלות נוספת.'
+    },
+    {
+      question: 'האם אתם עובדים בכל הארץ?',
+      answer: 'אנחנו מתמקדים באזור חיפה, הקריות והצפון כדי להבטיח הגעה מהירה תוך בין חצי שעה לשעה. לאזורים מרוחקים יותר תיתכן תוספת נסיעה.'
+    },
+    {
+      question: 'האם אתם מטפלים גם בסתימות בבניינים משותפים?',
+      answer: 'כן, יש לנו ניסיון רב בטיפול בסתימות בבניינים משותפים. אנחנו מתאמים מול ועד הבית ומטפלים בכל סוגי הסתימות במערכת המשותפת.'
+    },
+    // טכני ומקצועי
+    {
+      question: 'איך אדע אם הסתימה דורשת ביובית?',
+      answer: 'סתימה שחוזרת על עצמה, מערבת מספר נקודות ניקוז, או מלווה בריחות חזקים - בדרך כלל דורשת טיפול עם ביובית. נבצע בדיקה מקצועית ונמליץ על הפתרון המתאים.'
+    },
+    {
+      question: 'האם אתם משתמשים בחומרים כימיים?',
+      answer: 'אנחנו משתדלים להימנע משימוש בחומרים כימיים חזקים ומעדיפים שיטות מכניות וידידותיות לסביבה. במקרים מסוימים נשתמש בחומרים מקצועיים בטוחים לצנרת.'
+    },
+    {
+      question: 'מה קורה אם הצנרת ישנה או פגומה?',
+      answer: 'לפני כל טיפול אנחנו בודקים את מצב הצנרת. אם נזהה בעיות מבניות, נמליץ על הפתרון הבטוח ביותר ונסביר את כל האפשרויות לפני הטיפול.'
+    },
+    // מניעה ותחזוקה
+    {
+      question: 'כמה פעמים בשנה מומלץ לבצע ניקוי יזום?',
+      answer: 'לבתים פרטיים מומלץ ניקוי יזום פעם בשנה. למסעדות ועסקי מזון מומלץ כל 3-4 חודשים. לבניינים משותפים מומלץ פעמיים בשנה.'
+    },
+    {
+      question: 'האם אתם מציעים חוזה תחזוקה שנתי?',
+      answer: 'כן, אנחנו מציעים חוזי תחזוקה שנתיים הכוללים בדיקות תקופתיות, ניקוי מונע והנחה על קריאות חירום. נשמח להתאים חבילה לצרכים שלכם.'
+    },
+    {
+      question: 'איך אפשר למנוע סתימות חוזרות?',
+      answer: 'מלבד תחזוקה שוטפת, אנחנו ממליצים על התקנת מסננים בכיורים, הימנעות מהשלכת שומנים ומוצרי היגיינה לאסלה, ושטיפה קבועה עם מים חמים.'
+    },
+    // בעיות ביוב בזמן גשם
+    {
+      question: 'למה ביוב מגבה דרך המקלחת או ניקוז הרצפה בזמן גשם?',
+      answer: 'זה קורה כאשר מי גשמים עזים חודרים למערכת הביוב העירונית ומעמיסים עליה, או כאשר יש חסימה בקו הראשי. הביוב מחפש את נקודת היציאה הנמוכה ביותר - בדרך כלל ניקוז במרתף או מקלחת בקומת קרקע. אם אין שסתום מניעת זרימה חוזרת (אל-חוזר), הביוב יכול לזרום בחזרה לתוך הבית.'
+    },
+    {
+      question: 'האם זו בעיה של הבית שלי או של הרשות המקומית?',
+      answer: 'אם גם השכנים או בניינים אחרים מתמודדים עם אותה הבעיה, ותא הביקורת של הבית ריק, סביר שהבעיה בקו העירוני. במקרה כזה, צרו קשר עם חברת הביוב או העירייה. אם רק הבית שלכם מושפע ותא הביקורת מלא, כנראה יש חסימה בצנרת הפרטית שדורשת טיפול אינסטלטור.'
+    },
+    {
+      question: 'מה זה שסתום מניעת זרימה חוזרת (אל-חוזר) ולמה אני צריך אותו?',
+      answer: 'שסתום מניעת זרימה חוזרת הוא מכשיר המותקן על קו הביוב היוצא מהבית. הוא מאפשר זרימה של ביוב רק כיוון אחד - החוצה מהבית - ומונע חזרה של ביוב פנימה גם אם מערכת הביוב העירונית מלאה או עמוסה. זוהי ההגנה הטובה ביותר מפני גיבוי ביוב בזמן גשמים עזים. מחיר התקנה מתחיל מ-1,500 ₪.'
+    },
+    {
+      question: 'מה עושים באמצע סופת גשם כשהביוב כבר מגבה לבית?',
+      answer: 'ראשית, הפסיקו מיד כל שימוש במים בבית (אסלות, כיורים, מקלחות). שנית, התרחקו מהמים ושמרו על ילדים וחיות מחמד הרחק. שלישית, אל תפתחו את תא הביקורת במהלך הסערה. רביעית, התקשרו לאינסטלטור מקצועי. אנחנו מגיעים תוך בין חצי שעה לשעה גם במזג אויר קיצוני לאבחון ולטיפול.'
+    },
+    {
+      question: 'איך אני יכול להתכונן לחורף ולמנוע בעיות ביוב בגשם?',
+      answer: 'מומלץ לבצע ניקוי יזום של קווי הביוב בסתיו לפני תחילת עונת הגשמים. שנית, שקלו להתקין שסתום מניעת זרימה חוזרת אם אין לכם. בדקו שמכסי תאי הביקורת בחצר סגורים ואטומים. בימים של גשם עז, צמצמו את השימוש במים ככל הניתן - המתינו עם כביסות ומקלחות ארוכות עד שהגשם יפסק.'
+    },
+    {
+      question: 'האם גיבוי ביוב בזמן גשם הוא מסוכן בריאותית?',
+      answer: 'כן, מאוד. מי ביוב מכילים חיידקים, וירוסים, פתוגנים ופסולת מסוכנת. חשיפה למי ביוב יכולה לגרום לזיהומים, מחלות קיבה, זיהומי עור ובעיות נשימה. חשוב להתרחק מהמים המזוהמים, להרחיק ילדים וחיות מחמד, ולטפל בבעיה במהירות. לאחר פינוי המים יש לבצע חיטוי יסודי של האזור המושפע.'
+    }
+  ];
+
   const pageData = {
     seoData: {
       title: 'פתיחת סתימות ביוב | שירות מקצועי 24/7',
@@ -123,6 +205,7 @@ export default function SewageBlockagePage() {
       { id: 'methods', label: 'שיטות טיפול', href: '#methods' },
       { id: 'comparison', label: 'השוואת שיטות', href: '#comparison' },
       { id: 'emergency', label: 'מדריך חירום', href: '#emergency' },
+      { id: 'rain-sewage-backup', label: 'גיבוי ביוב בגשם', href: '#rain-sewage-backup' },
       { id: 'regulations', label: 'תקנות ותקנים', href: '#regulations' },
       { id: 'advantages', label: 'יתרונות השירות', href: '#advantages' },
       { id: 'process', label: 'תהליך העבודה', href: '#process' },
@@ -552,6 +635,216 @@ export default function SewageBlockagePage() {
           </div>
         </section>
 
+        {/* סקשן חדש: גיבוי ביוב בזמן גשם */}
+        <section id="rain-sewage-backup" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 md:p-8 shadow-lg border-2 border-blue-200">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <span className="text-4xl">🌧️</span>
+            <h2 className="text-2xl md:text-3xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">
+              גיבוי ביוב דרך ניקוזי רצפה ומקלחת בזמן גשם
+            </h2>
+          </div>
+          
+          <div className="bg-blue-100 rounded-xl p-4 mb-6">
+            <p className="text-gray-700 leading-relaxed">
+              תופעה נפוצה במיוחד בחודשי החורף: ביוב שמגבה דרך ניקוזי הרצפה במרתף, במקלחת או באמבטיה במהלך סופת גשם. זוהי בעיה מטרידה שדורשת טיפול מיידי והבנה של הסיבות.
+            </p>
+          </div>
+
+          <div className="space-y-8">
+            {/* למה זה קורה? */}
+            <div className="bg-white rounded-xl p-6 shadow-md">
+              <h3 className="font-bold text-xl text-gray-900 mb-4 flex items-center gap-2">
+                <span className="text-2xl">❓</span>
+                למה ביוב מגבה דרך הניקוזים בזמן גשם?
+              </h3>
+              <div className="space-y-4">
+                <div className="border-r-4 border-blue-500 pr-4">
+                  <h4 className="font-bold text-gray-900 mb-2">1. חדירת מי גשמים למערכת הביוב העירונית</h4>
+                  <p className="text-gray-700 text-sm">
+                    במהלך גשמים עזים, כמויות גדולות של מי גשם חודרות למערכת הביוב העירונית דרך תאי ביקורת פתוחים, סדקים בצנרת, וחיבורים לא תקינים. מערכת הביוב העירונית לא מתוכננת להכיל את כל כמות המים הזו, והיא מתמלאה עד לגדותיה.
+                  </p>
+                </div>
+                <div className="border-r-4 border-blue-500 pr-4">
+                  <h4 className="font-bold text-gray-900 mb-2">2. חסימה או עומס בקו הביוב הראשי</h4>
+                  <p className="text-gray-700 text-sm">
+                    כאשר הקו הראשי ברחוב חסום או עמוס (בגלל שומנים, שורשים או פסולת), מי הביוב לא יכולים לזרום בחופשיות. במצב רגיל זה עלול לגרום לניקוז איטי, אבל בזמן גשם כבד, הלחץ הנוסף גורם למים לחפש נקודת יציאה - והנקודה הנמוכה ביותר בבית (כמו ניקוז רצפה במרתף או מקלחת) הופכת לנקודת הגיבוי.
+                  </p>
+                </div>
+                <div className="border-r-4 border-blue-500 pr-4">
+                  <h4 className="font-bold text-gray-900 mb-2">3. העדר שסתום מניעת זרימה חוזרת (אל-חוזר)</h4>
+                  <p className="text-gray-700 text-sm">
+                    שסתום מניעת זרימה חוזרת מתקין בצנרת הביוב היוצאת מהבית מונע חזרה של ביוב פנימה. בבתים ללא שסתום כזה, כשמערכת הביוב העירונית מתמלאה, אין שום דבר שמונע את הביוב לזרום בחזרה לתוך הבית דרך הנקודות הנמוכות.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* מה עושים ברגע שזה קורה */}
+            <div className="bg-red-50 rounded-xl p-6 shadow-md border-r-4 border-red-500">
+              <h3 className="font-bold text-xl text-red-900 mb-4 flex items-center gap-2">
+                <span className="text-2xl">⚡</span>
+                מה עושים ברגע שהביוב מגבה לבית?
+              </h3>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-3">
+                  <div className="bg-white rounded-lg p-4">
+                    <h4 className="font-bold text-red-800 mb-2 flex items-center gap-2">
+                      <span>1️⃣</span>
+                      הפסיקו מיד להשתמש במים
+                    </h4>
+                    <p className="text-gray-700 text-sm">
+                      אל תשטפו אסלות, אל תפעילו כיורים או מקלחות. כל שימוש במים רק יוסיף ללחץ ויחמיר את הבעיה.
+                    </p>
+                  </div>
+                  <div className="bg-white rounded-lg p-4">
+                    <h4 className="font-bold text-red-800 mb-2 flex items-center gap-2">
+                      <span>2️⃣</span>
+                      התרחקו מהמים
+                    </h4>
+                    <p className="text-gray-700 text-sm">
+                      מי ביוב מכילים חיידקים ופתוגנים מסוכנים. הרחיקו ילדים, חיות מחמד, והימנעו ממגע ישיר עם המים.
+                    </p>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <div className="bg-white rounded-lg p-4">
+                    <h4 className="font-bold text-red-800 mb-2 flex items-center gap-2">
+                      <span>3️⃣</span>
+                      אל תפתחו את תא הביקורת בסערה
+                    </h4>
+                    <p className="text-gray-700 text-sm">
+                      אם תא הביקורת מלא, פתיחתו במהלך סופת גשם יכולה לגרום להצפה נוספת. המתינו עד שהגשם יפסק או שהמצב יתייצב.
+                    </p>
+                  </div>
+                  <div className="bg-white rounded-lg p-4">
+                    <h4 className="font-bold text-red-800 mb-2 flex items-center gap-2">
+                      <span>4️⃣</span>
+                      התקשרו לאינסטלטור מקצועי
+                    </h4>
+                    <p className="text-gray-700 text-sm">
+                      צרו קשר עם אינסטלטור מנוסה שיכול להגיע במהירות. בשירות 24/7 שלנו אנחנו מגיעים תוך בין חצי שעה לשעה גם במזג אויר קיצוני.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* איך מזהים אם הבעיה בבית או בקו העירוני */}
+            <div className="bg-white rounded-xl p-6 shadow-md">
+              <h3 className="font-bold text-xl text-gray-900 mb-4 flex items-center gap-2">
+                <span className="text-2xl">🔍</span>
+                איך מזהים אם התקלה בצנרת הבית או בקו העירוני?
+              </h3>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-green-50 rounded-lg p-4 border-2 border-green-400">
+                  <h4 className="font-bold text-green-800 mb-3">סימנים שהבעיה בקו העירוני:</h4>
+                  <ul className="space-y-2">
+                    <li className="flex items-start gap-2 text-gray-700 text-sm">
+                      <span className="text-green-600 mt-1">•</span>
+                      <span>גם השכנים או בניינים סמוכים חווים את אותה הבעיה במקביל</span>
+                    </li>
+                    <li className="flex items-start gap-2 text-gray-700 text-sm">
+                      <span className="text-green-600 mt-1">•</span>
+                      <span>הבעיה מתרחשת רק בזמן גשמים עזים</span>
+                    </li>
+                    <li className="flex items-start gap-2 text-gray-700 text-sm">
+                      <span className="text-green-600 mt-1">•</span>
+                      <span>תא הביקורת של הבית ריק או אינו מלא (כלומר, הביוב זורם החוצה מהבית, אבל חוזר מהרחוב)</span>
+                    </li>
+                    <li className="flex items-start gap-2 text-gray-700 text-sm">
+                      <span className="text-green-600 mt-1">•</span>
+                      <span>כל הבניין סובל מאותה הבעיה</span>
+                    </li>
+                  </ul>
+                  <div className="mt-4 p-3 bg-white rounded">
+                    <p className="text-sm text-gray-700 font-medium">
+                      במקרה זה, צרו קשר עם העירייה או חברת הביוב המקומית. לעתים תצטרכו גם אינסטלטור כדי לאמת את מצב תא הביקורת הפנימי.
+                    </p>
+                  </div>
+                </div>
+                <div className="bg-red-50 rounded-lg p-4 border-2 border-red-400">
+                  <h4 className="font-bold text-red-800 mb-3">סימנים שהבעיה בבית:</h4>
+                  <ul className="space-y-2">
+                    <li className="flex items-start gap-2 text-gray-700 text-sm">
+                      <span className="text-red-600 mt-1">•</span>
+                      <span>רק ניקוז אחד או מספר ניקוזים בבית שלכם מושפעים, השכנים בסדר</span>
+                    </li>
+                    <li className="flex items-start gap-2 text-gray-700 text-sm">
+                      <span className="text-red-600 mt-1">•</span>
+                      <span>תא הביקורת של הבית מלא ולא מתרוקן</span>
+                    </li>
+                    <li className="flex items-start gap-2 text-gray-700 text-sm">
+                      <span className="text-red-600 mt-1">•</span>
+                      <span>הבעיה מתרחשת גם בזמנים לא גשומים</span>
+                    </li>
+                    <li className="flex items-start gap-2 text-gray-700 text-sm">
+                      <span className="text-red-600 mt-1">•</span>
+                      <span>יש ריחות ביוב קבועים בבית</span>
+                    </li>
+                  </ul>
+                  <div className="mt-4 p-3 bg-white rounded">
+                    <p className="text-sm text-gray-700 font-medium">
+                      במקרה זה, סביר שיש חסימה בצנרת הפרטית שלכם. נדרש טיפול מקצועי של אינסטלטור עם ציוד מתאים (ביובית, קפיץ או לחץ מים).
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* מניעה והכנה לחורף */}
+            <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl p-6 shadow-md text-white">
+              <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
+                <span className="text-2xl">🛡️</span>
+                איך להתכונן ולמנוע בעיות לפני החורף?
+              </h3>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div className="bg-white/10 backdrop-blur rounded-lg p-4">
+                    <h4 className="font-bold mb-2">ניקוי קווים לפני החורף</h4>
+                    <p className="text-blue-100 text-sm">
+                      ביצעו ניקוי יזום של קווי הביוב בסתיו, לפני תחילת עונת הגשמים. זה מפחית סיכון לחסימות בזמן הגשמים הראשונים. <a href="/leak-detection" className="underline hover:text-white">שירות איתור וניקוי קווים</a> יכול לזהות בעיות לפני שהן מתפרצות.
+                    </p>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur rounded-lg p-4">
+                    <h4 className="font-bold mb-2">התקנת שסתום מניעת זרימה חוזרת</h4>
+                    <p className="text-blue-100 text-sm">
+                      זוהי ההשקעה הטובה ביותר למניעת גיבוי ביוב. השסתום מותקן על קו הביוב היוצא מהבית, ומאפשר זרימה החוצה בלבד. מונע לחלוטין חזרה של ביוב לבית גם אם הקו העירוני מלא. מחיר התקנה: החל מ-1,500 ₪.
+                    </p>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <div className="bg-white/10 backdrop-blur rounded-lg p-4">
+                    <h4 className="font-bold mb-2">בדיקת תאי ביקורת</h4>
+                    <p className="text-blue-100 text-sm">
+                      וודאו שמכסי תאי הביקורת בחצר סגורים היטב ואטומים. תאי ביקורת פתוחים מאפשרים למי גשם להיכנס ישירות למערכת הביוב הפרטית שלכם ולהכביד עליה.
+                    </p>
+                  </div>
+                  <div className="bg-white/10 backdrop-blur rounded-lg p-4">
+                    <h4 className="font-bold mb-2">הימנעו משטיפות מיותרות בימי גשם</h4>
+                    <p className="text-blue-100 text-sm">
+                      בימים של גשם עז, צמצמו את השימוש במים ככל הניתן. המתינו עם כביסות, מקלחות ארוכות ושטיפת כלים עד שהגשם יפסק. זה מפחית את הלחץ על המערכת בשעות הקריטיות.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* קישורים למידע נוסף */}
+            <div className="bg-blue-50 rounded-xl p-4 text-center">
+              <p className="text-gray-700">
+                לקריאה נוספת: {' '}
+                <a href="/leak-detection/rain-leak" className="text-blue-600 font-bold hover:text-blue-700 underline">
+                  איתור חדירת מי גשמים
+                </a>
+                {' '}|{' '}
+                <a href="/leak-detection" className="text-blue-600 font-bold hover:text-blue-700 underline">
+                  שירותי איתור נזילות
+                </a>
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* סקשן חדש: מדריך רגולציה */}
         <section id="regulations" className="bg-white rounded-2xl p-6 md:p-8 shadow-lg">
           <h2 className="text-2xl md:text-3xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-8">
@@ -922,6 +1215,36 @@ export default function SewageBlockagePage() {
                     a: 'מלבד תחזוקה שוטפת, אנחנו ממליצים על התקנת מסננים בכיורים, הימנעות מהשלכת שומנים ומוצרי היגיינה לאסלה, ושטיפה קבועה עם מים חמים.',
                   }
                 ]
+              },
+              {
+                category: 'בעיות ביוב בזמן גשם',
+                icon: '🌧️',
+                questions: [
+                  {
+                    q: 'למה ביוב מגבה דרך המקלחת או ניקוז הרצפה בזמן גשם?',
+                    a: 'זה קורה כאשר מי גשמים עזים חודרים למערכת הביוב העירונית ומעמיסים עליה, או כאשר יש חסימה בקו הראשי. הביוב מחפש את נקודת היציאה הנמוכה ביותר - בדרך כלל ניקוז במרתף או מקלחת בקומת קרקע. אם אין שסתום מניעת זרימה חוזרת (אל-חוזר), הביוב יכול לזרום בחזרה לתוך הבית.',
+                  },
+                  {
+                    q: 'האם זו בעיה של הבית שלי או של הרשות המקומית?',
+                    a: 'אם גם השכנים או בניינים אחרים מתמודדים עם אותה הבעיה, ותא הביקורת של הבית ריק, סביר שהבעיה בקו העירוני. במקרה כזה, צרו קשר עם חברת הביוב או העירייה. אם רק הבית שלכם מושפע ותא הביקורת מלא, כנראה יש חסימה בצנרת הפרטית שדורשת טיפול אינסטלטור.',
+                  },
+                  {
+                    q: 'מה זה שסתום מניעת זרימה חוזרת (אל-חוזר) ולמה אני צריך אותו?',
+                    a: 'שסתום מניעת זרימה חוזרת הוא מכשיר המותקן על קו הביוב היוצא מהבית. הוא מאפשר זרימה של ביוב רק כיוון אחד - החוצה מהבית - ומונע חזרה של ביוב פנימה גם אם מערכת הביוב העירונית מלאה או עמוסה. זוהי ההגנה הטובה ביותר מפני גיבוי ביוב בזמן גשמים עזים. מחיר התקנה מתחיל מ-1,500 ₪.',
+                  },
+                  {
+                    q: 'מה עושים באמצע סופת גשם כשהביוב כבר מגבה לבית?',
+                    a: 'ראשית, הפסיקו מיד כל שימוש במים בבית (אסלות, כיורים, מקלחות). שנית, התרחקו מהמים ושמרו על ילדים וחיות מחמד הרחק. שלישית, אל תפתחו את תא הביקורת במהלך הסערה. רביעית, התקשרו לאינסטלטור מקצועי. אנחנו מגיעים תוך בין חצי שעה לשעה גם במזג אויר קיצוני לאבחון ולטיפול.',
+                  },
+                  {
+                    q: 'איך אני יכול להתכונן לחורף ולמנוע בעיות ביוב בגשם?',
+                    a: 'מומלץ לבצע ניקוי יזום של קווי הביוב בסתיו לפני תחילת עונת הגשמים. שנית, שקלו להתקין שסתום מניעת זרימה חוזרת אם אין לכם. בדקו שמכסי תאי הביקורת בחצר סגורים ואטומים. בימים של גשם עז, צמצמו את השימוש במים ככל הניתן - המתינו עם כביסות ומקלחות ארוכות עד שהגשם יפסק.',
+                  },
+                  {
+                    q: 'האם גיבוי ביוב בזמן גשם הוא מסוכן בריאותית?',
+                    a: 'כן, מאוד. מי ביוב מכילים חיידקים, וירוסים, פתוגנים ופסולת מסוכנת. חשיפה למי ביוב יכולה לגרום לזיהומים, מחלות קיבה, זיהומי עור ובעיות נשימה. חשוב להתרחק מהמים המזוהמים, להרחיק ילדים וחיות מחמד, ולטפל בבעיה במהירות. לאחר פינוי המים יש לבצע חיטוי יסודי של האזור המושפע.',
+                  }
+                ]
               }
             ].map((category, idx) => (
               <div key={idx} className="space-y-4">
@@ -1224,6 +1547,9 @@ export default function SewageBlockagePage() {
           </div>
         </section>
       </div>
+      
+      {/* FAQ Schema for SEO */}
+      <FAQSchema items={faqItems} />
     </PlumberLayout>
   );
 }
