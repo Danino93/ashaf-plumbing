@@ -312,7 +312,7 @@ const LEAK_SERVICES = [
   { name: 'נזילת גשם', slug: 'rain-leak', icon: '🌧️' },
   { name: 'נזילת גז', slug: 'gas-leak', icon: '⚠️' },
   { name: 'מצלמה תרמית', slug: 'thermographic', icon: '🌡️' },
-  { name: 'נזילה נסתרת', slug: 'Hidden-leak', icon: '🔍' },
+  { name: 'נזילה נסתרת', slug: 'hidden-leak', icon: '🔍' },
   { name: 'איתור ללא הרס', slug: 'non-destructive', icon: '✅' },
   { name: 'בדיקת ביוב', slug: 'sewer-inspection', icon: '🔧' },
   { name: 'לפני רכישה', slug: 'pre-purchase', icon: '🏠' },

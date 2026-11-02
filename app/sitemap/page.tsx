@@ -190,7 +190,7 @@ export default function SitemapPage() {
                 <li><Link href="/plumbing/blockages/toilet" className="hover:text-blue-400 transition-colors">פתיחת סתימה בשירותים</Link></li>
                 <li><Link href="/plumbing/blockages/sink" className="hover:text-blue-400 transition-colors">פתיחת סתימה בכיור</Link></li>
                 <li><Link href="/plumbing/blockages/sewage" className="hover:text-blue-400 transition-colors">פתיחת סתימה בביוב</Link></li>
-                <li><Link href="/plumbing/blockages/blockage-Roots" className="hover:text-blue-400 transition-colors">פתיחת סתימת שורשים</Link></li>
+                <li><Link href="/plumbing/blockages/blockage-roots" className="hover:text-blue-400 transition-colors">פתיחת סתימת שורשים</Link></li>
                 <li><Link href="/plumbing/blockages" className="hover:text-blue-400 transition-colors">פתיחת סתימות </Link></li>
                 <li><Link href="/plumbing/blockages/shower" className="hover:text-blue-400 transition-colors">פתיחת סתימת במקלחת</Link></li>
                 <li><Link href="/plumbing/areas" className="hover:text-blue-400 transition-colors">אזורי שירות</Link></li>
@@ -257,8 +257,8 @@ export default function SitemapPage() {
                 <li><Link href="/leak-detection/sealing-leak" className="hover:text-blue-400 transition-colors">איתור נזילות באיטום</Link></li>
                 <li><Link href="/leak-detection/sewer-inspection" className="hover:text-blue-400 transition-colors">צילום וידאו לביוב</Link></li>
                 <li><Link href="/leak-detection/wall-leaks" className="hover:text-blue-400 transition-colors">איתור נזילות בקירות</Link></li>
-                <li><Link href="/leak-detection/Liquidity-certified" className="hover:text-blue-400 transition-colors">מאתר נזילות מוסמך</Link></li>
-                <li><Link href="/leak-detection/Hidden-leak" className="hover:text-blue-400 transition-colors">איתור נזילה סמויה</Link></li>
+                <li><Link href="/leak-detection/liquidity-certified" className="hover:text-blue-400 transition-colors">מאתר נזילות מוסמך</Link></li>
+                <li><Link href="/leak-detection/hidden-leak" className="hover:text-blue-400 transition-colors">איתור נזילה סמויה</Link></li>
                 <li><Link href="/leak-detection/floor-leak" className="hover:text-blue-400 transition-colors">איתור נזילות מתחת לריצוף</Link></li>
               </ul>
             </motion.div>
@@ -312,7 +312,7 @@ export default function SitemapPage() {
                 <li><Link href="/about/expert" className="hover:text-blue-400 transition-colors">אינסטלטור מומחה</Link></li>
                 <li><Link href="/about/professionals" className="hover:text-blue-400 transition-colors">אינסטלטור המקצוענים</Link></li>
                 <li><Link href="/about/certified" className="hover:text-blue-400 transition-colors">אינסטלטור מוסמך</Link></li>
-                <li><Link href="/about/Plumbing-consultant" className="hover:text-blue-400 transition-colors">יועץ אינסטלציה</Link></li>
+                <li><Link href="/about/plumbing-consultant" className="hover:text-blue-400 transition-colors">יועץ אינסטלציה</Link></li>
                 <li><Link href="/about/trusted" className="hover:text-blue-400 transition-colors">אינסטלטור יצאת צדיק</Link></li>
               </ul>
             </motion.div>

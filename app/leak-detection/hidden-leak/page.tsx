@@ -65,7 +65,7 @@ export default function HiddenLeakDetectionPage() {
     openGraph: {
       title: 'איתור נזילה סמויה - שירות מקצועי עם מצלמה תרמית | אשף האינסטלציה',
       description: 'שירות מקצועי לאיתור נזילה סמויה עם מצלמה תרמית וציוד מתקדם. מומחים באיתור נזילות מים נסתרות בקירות ומתחת לריצוף. הגעה מהירה ומחירים הוגנים.',
-      url: 'https://ashaf-d.com/leak-detection/Hidden-leak',
+      url: 'https://ashaf-d.com/leak-detection/hidden-leak',
       type: 'website',
       locale: 'he_IL',
       site_name: 'אשף האינסטלציה',
@@ -76,7 +76,7 @@ export default function HiddenLeakDetectionPage() {
         alt: 'איתור נזילה סמויה עם מצלמה תרמית'
       }
     },
-    canonicalUrl: 'https://ashaf-d.com/leak-detection/Hidden-leak',
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/hidden-leak',
     schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
@@ -119,7 +119,7 @@ export default function HiddenLeakDetectionPage() {
     breadcrumbs: [
       { label: 'דף הבית', href: '/' },
       { label: 'איתור נזילות', href: '/leak-detection' },
-      { label: 'איתור נזילה סמויה', href: '/leak-detection/Hidden-leak' }
+      { label: 'איתור נזילה סמויה', href: '/leak-detection/hidden-leak' }
     ]
   };
 
