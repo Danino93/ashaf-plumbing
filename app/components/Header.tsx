@@ -69,8 +69,8 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
     { href: "/leak-detection/pre-purchase", text: "בדיקת צנרת לפני קנייה" },
     { href: "/leak-detection/wall-leak", text: "מומחה איתור רטיבות בקיר" },
     { href: "/leak-detection/sewer-inspection", text: "צילום קווי ביוב" },
-    { href: "/leak-detection/Liquidity-certified", text: "מאתר נזילות מוסמך" },
-    { href: "/leak-detection/Hidden-leak", text: "איתור נזילה סמויה" },
+    { href: "/leak-detection/liquidity-certified", text: "מאתר נזילות מוסמך" },
+    { href: "/leak-detection/hidden-leak", text: "איתור נזילה סמויה" },
     { href: "/leak-detection/floor-leak", text: "איתור נזילות מתחת לריצוף" },
     { 
       href: "/service-areas", 
@@ -103,7 +103,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
     { href: "/plumbing/blockages/toilet", text: "פתיחת סתימה בשירותים" },
     { href: "/plumbing/blockages/sink", text: "פתיחת סתימה בכיור" },
     { href: "/plumbing/blockages/sewage", text: "פתיחת סתימה בביוב" },
-    { href: "/plumbing/blockages/blockage-Roots", text: "פתיחת סתימת שורשים" },
+    { href: "/plumbing/blockages/blockage-roots", text: "פתיחת סתימת שורשים" },
     { href: "/plumbing/blockages/shower", text: "פתיחת סתימה במקלחת" },
   ];
 
@@ -128,7 +128,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
     { href: "/plumbing/faucets", text: "החלפת ברזים" },
     { href: "/plumbing/faucets-sp", text: "החלפת צנרת SP" },
     { href: "/plumbing/toilet", text: "התקנת אסלה" },
-    { href: "/plumbing/Water-filter", text: "התקנת סנן מים" },
+    { href: "/plumbing/water-filter", text: "התקנת סנן מים" },
     { href: "/plumbing/water-manifold", text: "חנוכיית מים" },
     { href: "/plumbing/concealed-tank", text: "תיקון ניאגרה סמויה" },
     { href: "/plumbing/roof-sealing", text: "איטום גגות/מרפסות" },
@@ -186,7 +186,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
     { href: "/about/expert", text: "אינסטלטור מומחה" },
     { href: "/about/professionals", text: "אינסטלטור המקצוענים" },
     { href: "/about/certified", text: "אינסטלטור מוסמך" },
-    { href: "/about/Plumbing-consultant", text: "יועץ אינסטלציה" },
+    { href: "/about/plumbing-consultant", text: "יועץ אינסטלציה" },
     { href: "/about/trusted", text: "אינסטלטור יצאת צדיק" }
   ];
 

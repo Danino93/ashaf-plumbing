@@ -62,7 +62,7 @@ export default function LiquidityCertifiedPage() {
     openGraph: {
       title: 'מאתר נזילות מוסמך - מומחה מקצועי לאיתור נזילות | אשף האינסטלציה',
       description: 'שירות מקצועי לאיתור נזילות על ידי מאתר נזילות מוסמך. שימוש בטכנולוגיה מתקדמת, מצלמה תרמית וציוד מקצועי. הגעה מהירה לכל אזור בצפון והמרכז.',
-      url: 'https://ashaf-d.com/leak-detection/Liquidity-certified',
+      url: 'https://ashaf-d.com/leak-detection/liquidity-certified',
       type: 'website',
       locale: 'he_IL',
       site_name: 'אשף האינסטלציה',
@@ -73,7 +73,7 @@ export default function LiquidityCertifiedPage() {
         alt: 'מאתר נזילות מוסמך בעבודה'
       }
     },
-    canonicalUrl: 'https://ashaf-d.com/leak-detection/Liquidity-certified',
+    canonicalUrl: 'https://ashaf-d.com/leak-detection/liquidity-certified',
     schema: createServiceSchema(serviceInfo, cityInfo)
   };
 
@@ -117,7 +117,7 @@ export default function LiquidityCertifiedPage() {
     breadcrumbs: [
       { label: 'דף הבית', href: '/' },
       { label: 'איתור נזילות', href: '/leak-detection' },
-      { label: 'מאתר נזילות מוסמך', href: '/leak-detection/Liquidity-certified' }
+      { label: 'מאתר נזילות מוסמך', href: '/leak-detection/liquidity-certified' }
     ]
   };
 
