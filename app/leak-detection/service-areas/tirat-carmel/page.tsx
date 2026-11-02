@@ -27,14 +27,14 @@ const AnimatedCard = ({ children, index = 0 }: { children: ReactNode; index?: nu
 const serviceInfo: ServiceInfo = {
   id: 'leak-detection',
   name: 'איתור נזילות',
-  description: 'שירות מקצועי לאיתור נזילות בטירת הכרמל באמצעות מצלמה תרמית וציוד אקוסטי מתקדם. 15+ שנות ניסיון, הגעה מהירה 24/7.',
+  description: 'שירות מקצועי לאיתור נזילות בטירת הכרמל באמצעות מצלמה תרמית וציוד אקוסטי מתקדם. ניסיון עשיר מאז 2018, הגעה מהירה 24/7.',
   shortDescription: 'שירות מקצועי לאיתור נזילות בטירת הכרמל עם מצלמה תרמית וציוד מתקדם',
   features: [
     'מצלמה תרמית מתקדמת',
     'ציוד אקוסטי לגילוי נזילות',
     'צוות מקצועי ומיומן',
     'שירות 24/7',
-    'הגעה מהירה תוך 30 דקות',
+    'הגעה מהירה בחצי שעה-שעה',
   ],
   benefits: [
     'איתור מדויק ללא הרס',
@@ -60,7 +60,7 @@ const cityInfo: CityInfo = {
 export default function TiratCarmelLeakDetectionPage() {
   const seoData = {
     title: 'איתור נזילות בטירת הכרמל | מצלמה תרמית | 24/7',
-    description: 'חשד לנזילה בטירת הכרמל? מאתרים בדיוק עם מצלמה תרמית וציוד אקוסטי, ללא הרס מיותר. ✓ הגעה תוך 30 דקות ✓ שירות 24/7 ✓ דוח ברור. 052-4516082',
+    description: 'חשד לנזילה בטירת הכרמל? מאתרים בדיוק עם מצלמה תרמית וציוד אקוסטי, ללא הרס מיותר. ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7 ✓ דוח ברור. 052-4516082',
     keywords: [
       'איתור נזילות בטירת הכרמל',
       'איתור נזילה בטירת הכרמל',
@@ -90,7 +90,7 @@ export default function TiratCarmelLeakDetectionPage() {
   const heroData = {
     title: 'איתור נזילות בטירת הכרמל',
     subtitle: 'בדיקה מקצועית ללא הרס מיותר',
-    description: 'שירות איתור נזילות בטירת הכרמל והסביבה עם מצלמה תרמית וציוד אקוסטי, מותאם לשילוב הייחודי של קרבה לים ולמורדות הכרמל. 15+ שנות ניסיון, שירות 24/7.',
+    description: 'שירות איתור נזילות בטירת הכרמל והסביבה עם מצלמה תרמית וציוד אקוסטי, מותאם לשילוב הייחודי של קרבה לים ולמורדות הכרמל. ניסיון עשיר מאז 2018, שירות 24/7.',
     mainImage: { src: '/images/plumber-tirat-carmel-hero.jpg', alt: 'איתור נזילות מקצועי בטירת הכרמל' },
     breadcrumbs: [
       { label: 'דף הבית', href: '/' },
@@ -231,7 +231,7 @@ export default function TiratCarmelLeakDetectionPage() {
 
         <MidPageCTA
           title="חשדתם בנזילה בטירת הכרמל?"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי ואקוסטי · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי ואקוסטי · מחיר סופי לפני תחילת עבודה"
         />
 
         <section id="apartments" className="scroll-mt-32">
@@ -384,7 +384,7 @@ export default function TiratCarmelLeakDetectionPage() {
                     </div>
                     <div>
                       <h3 className="font-bold text-gray-900">זמן הגעה מהיר</h3>
-                      <p className="text-gray-600">הגעה תוך 30 דקות לכל מקום בטירת הכרמל</p>
+                      <p className="text-gray-600">הגעה בחצי שעה-שעה לכל מקום בטירת הכרמל</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -495,7 +495,7 @@ export default function TiratCarmelLeakDetectionPage() {
               <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
                 <h3 className="text-xl font-semibold mb-4">חשד לנזילה עכשיו?</h3>
                 <p className="text-blue-100 mb-4">
-                  במרכז העיר, בגלי כרמל או בכל שכונה אחרת — התקשרו עכשיו ונגיע תוך 30 דקות עם ציוד תרמי ואקוסטי.
+                  במרכז העיר, בגלי כרמל או בכל שכונה אחרת — התקשרו עכשיו ונגיע בחצי שעה-שעה עם ציוד תרמי ואקוסטי.
                 </p>
                 <a href="tel:+972524516082" className="inline-block bg-white text-blue-800 px-6 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors">
                   התקשרו עכשיו

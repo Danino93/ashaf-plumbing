@@ -3,12 +3,11 @@ import { MetadataRoute } from 'next';
 const BASE_URL = 'https://ashaf-d.com';
 
 const leakDetectionCities = [
-  'afula', 'akko', 'bat-yam', 'binyamina', 'bnei-brak', 'caesarea',
+  'afula', 'akko', 'atlit', 'bat-yam', 'binyamina', 'bnei-brak', 'caesarea',
   'givatayim', 'hadera', 'haifa', 'herzliya', 'hod-hasharon', 'holon',
-  'karmiel', 'kfar-saba', 'kfar-vradim', 'krayot', 'maalot', 'migdal-haemek',
-  'nahariya', 'netanya', 'nof-hagalil', 'or-akiva', 'raanana', 'ramat-gan',
-  'ramat-yishai', 'shlomi', 'tel-aviv', 'tiberias', 'tivon', 'yokneam',
-  'nesher', 'tirat-carmel', 'atlit', 'petah-tikva',
+  'karmiel', 'kfar-saba', 'kfar-vradim', 'kiryat-ata', 'krayot', 'maalot', 'migdal-haemek',
+  'nahariya', 'nesher', 'netanya', 'nof-hagalil', 'or-akiva', 'petah-tikva', 'raanana', 'ramat-gan',
+  'ramat-yishai', 'shlomi', 'tel-aviv', 'tiberias', 'tirat-carmel', 'tivon', 'yokneam',
 ];
 
 const plumbingCities = [
@@ -43,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/about/certified`,               changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/about/professionals`,           changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/about/recommended`,             changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE_URL}/about/Plumbing-consultant`,     changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE_URL}/about/plumbing-consultant`,     changeFrequency: 'monthly', priority: 0.5 },
   ];
 
   // ==========================================
@@ -54,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const leakDetectionPages: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/leak-detection/service-areas`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/leak-detection`,                    changeFrequency: 'weekly',  priority: 1.0 },
-    { url: `${BASE_URL}/leak-detection/Hidden-leak`,        changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/leak-detection/hidden-leak`,        changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/leak-detection/wall-leak`,          changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/leak-detection/floor-leak`,         changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/leak-detection/water-pipe`,         changeFrequency: 'monthly', priority: 0.9 },
@@ -66,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/leak-detection/pre-purchase`,       changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/leak-detection/court-report`,       changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/leak-detection/pricing`,            changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/leak-detection/Liquidity-certified`,changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/leak-detection/liquidity-certified`,changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/leak-detection/sewer-inspection`,   changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/leak-detection/fiber-optic`,        changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/leak-detection/gas-leak`,           changeFrequency: 'monthly', priority: 0.8 },
@@ -101,10 +100,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/plumbing/faucets`,                                changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/plumbing/concealed-tank`,                         changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/plumbing/water-manifold`,                         changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE_URL}/plumbing/Water-filter`,                           changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE_URL}/plumbing/water-filter`,                           changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/plumbing/faucets-sp`,                             changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/plumbing/blockages/bath`,                         changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/plumbing/blockages/blockage-Roots`,               changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/plumbing/blockages/blockage-roots`,               changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/plumbing/blockages/sewage`,                       changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/plumbing/blockages/shower`,                       changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/plumbing/blockages/sink`,                         changeFrequency: 'monthly', priority: 0.7 },

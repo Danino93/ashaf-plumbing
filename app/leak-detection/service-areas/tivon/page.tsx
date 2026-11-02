@@ -94,7 +94,7 @@ export default function TivonLeakDetectionPage() {
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בטבעון | ללא הרס | לא מאתרים לא משלמים',
-    description: 'ריח עובש? נזילה בטבעון? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'ריח עובש? נזילה בטבעון? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בטבעון',
       'איתור נזילות בקרית טבעון',
@@ -107,7 +107,7 @@ export default function TivonLeakDetectionPage() {
     ],
     openGraph: {
       title: 'איתור נזילות בטבעון | ללא הרס | לא מאתרים לא משלמים',
-      description: 'ריח עובש? נזילה בטבעון? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'ריח עובש? נזילה בטבעון? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       images: [
         {
           url: 'https://ashaf-d.com/images/tivon-leak-detection.jpg',
@@ -223,7 +223,7 @@ export default function TivonLeakDetectionPage() {
                   <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span>הגעה מהירה תוך 30 דקות לכל מקום בטבעון</span>
+                  <span>הגעה מהירה בחצי שעה-שעה לכל מקום בטבעון</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -338,7 +338,7 @@ export default function TivonLeakDetectionPage() {
           {/* סקשן FAQ */}
           <MidPageCTA
             title="חשדו בנזילה בטבעון?"
-            subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+            subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
           />
           <div className="bg-white rounded-xl shadow-lg p-8 mb-8" id="faq">
             <h3 className="text-2xl md:text-3xl xl:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
@@ -351,7 +351,7 @@ export default function TivonLeakDetectionPage() {
               </div>
               <div>
                 <h4 className="font-bold text-lg mb-2">כמה זמן לוקח לאתר נזילה בטבעון?</h4>
-                <p className="text-gray-700">ברוב המקרים, איתור הנזילה אורך בין שעה לשעתיים. אנו מגיעים תוך 30 דקות לכל מקום בקרית טבעון.</p>
+                <p className="text-gray-700">ברוב המקרים, איתור הנזילה אורך בין שעה לשעתיים. אנו מגיעים בחצי שעה-שעה לכל מקום בקרית טבעון.</p>
               </div>
               <div>
                 <h4 className="font-bold text-lg mb-2">האם אתם עובדים עם חברות ביטוח בטבעון?</h4>

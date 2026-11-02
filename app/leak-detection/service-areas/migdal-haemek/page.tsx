@@ -39,7 +39,7 @@ export default function MigdalHaemekLeakDetectionPage() {
       'ציוד מתקדם לאיתור נזילות',
       'צוות מקצועי ומיומן',
       'שירות 24/7',
-      'הגעה מהירה תוך 30 דקות'
+      'הגעה מהירה בחצי שעה-שעה'
     ],
     benefits: [
       'איתור מדויק של נזילות',
@@ -74,7 +74,7 @@ export default function MigdalHaemekLeakDetectionPage() {
   // SEO Data
   const seoData = {
     title: 'איתור נזילות במגדל העמק | מצלמה תרמית | 24/7',
-    description: 'חשבון מים גבוה במגדל העמק? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'חשבון מים גבוה במגדל העמק? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות במגדל העמק',
       'איתור נזילה במגדל העמק',
@@ -87,7 +87,7 @@ export default function MigdalHaemekLeakDetectionPage() {
     ],
     openGraph: {
       title: 'איתור נזילות במגדל העמק | מצלמה תרמית | 24/7',
-      description: 'חשבון מים גבוה במגדל העמק? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'חשבון מים גבוה במגדל העמק? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/migdal-haemek',
       images: [
         {
@@ -146,8 +146,8 @@ export default function MigdalHaemekLeakDetectionPage() {
       'שימוש במצלמה תרמית מתקדמת',
       'איתור נזילות בקירות ומתחת לריצוף',
       'שירות מקצועי 24/7',
-      'הגעה מהירה תוך 30 דקות',
-      'צוות מומחים עם 15+ שנות ניסיון',
+      'הגעה מהירה בחצי שעה-שעה',
+      'צוות מומחים עם ניסיון עשיר מאז 2018',
       'מחירים הוגנים וללא הפתעות'
     ],
     benefits: [
@@ -254,7 +254,7 @@ export default function MigdalHaemekLeakDetectionPage() {
                 </div>
                 <h3 className="text-xl font-bold">מקצועיות</h3>
               </div>
-              <p className="text-gray-600">צוות מקצועי עם ניסיון של למעלה מ-15 שנה בתחום</p>
+              <p className="text-gray-600">צוות מקצועי עם ניסיון עשיר מאז 2018 במגדל העמק והסביבה</p>
             </div>
 
             <div className="bg-green-50 rounded-xl p-6">
@@ -266,7 +266,7 @@ export default function MigdalHaemekLeakDetectionPage() {
                 </div>
                 <h3 className="text-xl font-bold">זמינות</h3>
               </div>
-              <p className="text-gray-600">שירות זמין 24/7 עם הגעה מהירה תוך 30 דקות</p>
+              <p className="text-gray-600">שירות זמין 24/7 עם הגעה מהירה בחצי שעה-שעה</p>
             </div>
 
             <div className="bg-purple-50 rounded-xl p-6">
@@ -511,7 +511,7 @@ export default function MigdalHaemekLeakDetectionPage() {
         {/* סקשן שאלות נפוצות */}
         <MidPageCTA
           title="חשדו בנזילה במגדל העמק?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
         <motion.section
           initial="initial"
@@ -535,7 +535,7 @@ id="faq"
             <motion.details variants={slideIn} className="bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">
               <summary className="text-xl font-bold text-gray-900 cursor-pointer">כמה זמן לוקח לאתר נזילה?</summary>
               <p className="mt-4 text-gray-700">
-                ברוב המקרים, איתור הנזילה אורך בין שעה לשעתיים. אנו מגיעים תוך 30 דקות לכל מקום במגדל העמק.
+                ברוב המקרים, איתור הנזילה אורך בין שעה לשעתיים. אנו מגיעים בחצי שעה-שעה לכל מקום במגדל העמק.
               </p>
             </motion.details>
             <motion.details variants={slideIn} className="bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">
@@ -714,7 +714,7 @@ id="faq"
                   <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span>שירות תוך 30 דקות</span>
+                  <span>שירות בחצי שעה-שעה</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <svg className="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

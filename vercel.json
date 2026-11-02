@@ -40,7 +40,13 @@
     { "source": "/תיקוןהתקנת-דודים", "destination": "/water-heaters", "permanent": true },
     { "source": "/תיקון-ניאגרות-סמויות-כל-מה-שחשוב-לדעת", "destination": "/plumbing/concealed-tank", "permanent": true },
     { "source": "/תיקון-ברזים-וניאגרות", "destination": "/plumbing/faucets", "permanent": true },
-    { "source": "/אינסטלטור-בחיפה-והקריות-כך-תמנעו-מהפת", "destination": "/plumbing/areas/haifa", "permanent": true }
+    { "source": "/אינסטלטור-בחיפה-והקריות-כך-תמנעו-מהפת", "destination": "/plumbing/areas/haifa", "permanent": true },
+    { "source": "/plumbing/Water-filter", "destination": "/plumbing/water-filter", "permanent": true },
+    { "source": "/leak-detection/Hidden-leak", "destination": "/leak-detection/hidden-leak", "permanent": true },
+    { "source": "/leak-detection/Liquidity-certified", "destination": "/leak-detection/liquidity-certified", "permanent": true },
+    { "source": "/about/Plumbing-consultant", "destination": "/about/plumbing-consultant", "permanent": true },
+    { "source": "/plumbing/blockages/blockage-Roots", "destination": "/plumbing/blockages/blockage-roots", "permanent": true },
+    { "source": "/leak-detection/Leakage-price", "destination": "/leak-detection/pricing", "permanent": true }
   ],
   "headers": [
     {

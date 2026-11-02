@@ -19,7 +19,7 @@ export default function KfarVradimLeakDetection() {
       'ציוד מתקדם לאיתור נזילות',
       'צוות מקצועי ומיומן',
       'שירות 24/7',
-      'הגעה מהירה תוך 30 דקות'
+      'הגעה מהירה בחצי שעה-שעה'
     ],
     benefits: [
       'איתור מדויק של נזילות',
@@ -53,7 +53,7 @@ export default function KfarVradimLeakDetection() {
 
   const seoData = {
     title: 'איתור נזילות בכפר ורדים | לא מאתרים לא משלמים',
-    description: 'ריח עובש? נזילה בכפר ורדים? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'ריח עובש? נזילה בכפר ורדים? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בכפר ורדים',
       'מאתר נזילות בכפר ורדים',
@@ -64,7 +64,7 @@ export default function KfarVradimLeakDetection() {
     ],
     openGraph: {
       title: 'איתור נזילות בכפר ורדים | לא מאתרים לא משלמים',
-      description: 'ריח עובש? נזילה בכפר ורדים? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'ריח עובש? נזילה בכפר ורדים? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/kfar-vradim',
       images: [
         {
@@ -266,7 +266,7 @@ export default function KfarVradimLeakDetection() {
           {/* Local Technology Section */}
           <MidPageCTA
             title="חשדו בנזילה בכפר ורדים?‬"
-            subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+            subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
           />
           <div 
 id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg mb-8">

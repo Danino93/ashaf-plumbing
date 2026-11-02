@@ -189,7 +189,7 @@ export default function RainLeakDetectionPage() {
                   <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span>15+ שנות ניסיון בתחום</span>
+                  <span>ניסיון עשיר מאז 2018 בתחום</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -536,7 +536,7 @@ export default function RainLeakDetectionPage() {
         {/* MidPage CTA */}
         <MidPageCTA
           title="זקוקים לאיתור נזילה מקצועי?"
-          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים אליכם בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
 
       <article id="faq" className="bg-white rounded-2xl shadow-lg p-8 mb-8">

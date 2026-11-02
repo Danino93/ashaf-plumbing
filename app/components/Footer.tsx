@@ -574,7 +574,7 @@ export default function Footer() {
                     <span className="text-blue-400">•</span> איתור רטיבות
                   </motion.li>
                 </Link>
-                <Link href="/leak-detection/Leakage-price">
+                <Link href="/leak-detection/pricing">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
                     <span className="text-blue-400">•</span> מחירון איתור נזילות
                   </motion.li>
@@ -755,7 +755,7 @@ export default function Footer() {
                     <span className="text-blue-400">•</span> התקנת אסלה
                   </motion.li>
                 </Link>
-                <Link href="/plumbing/Water-filter">
+                <Link href="/plumbing/water-filter">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
                     <span className="text-blue-400">•</span> התקנת סנן מים
                   </motion.li>
@@ -983,11 +983,18 @@ export default function Footer() {
             </div>
 
             <motion.p
-              className="text-gray-400"
+              className="text-gray-400 mb-3"
               whileHover={{ color: "#60A5FA" }}
               transition={{ duration: 0.3 }}
             >
               © 2026 אשף האינסטלציה. כל הזכויות שמורות.
+            </motion.p>
+            <motion.p
+              className="text-gray-400 text-sm"
+              whileHover={{ color: "#60A5FA" }}
+              transition={{ duration: 0.3 }}
+            >
+              כל המחירים באתר אינם כוללים מע״מ
             </motion.p>
           </motion.div>
         </div>

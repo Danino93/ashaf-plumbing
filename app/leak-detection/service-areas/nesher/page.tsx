@@ -22,14 +22,14 @@ const sectionHeaderClasses = "text-3xl md:text-4xl font-bold bg-clip-text text-t
 const serviceInfo: ServiceInfo = {
   id: 'leak-detection',
   name: 'איתור נזילות',
-  description: 'שירות מקצועי לאיתור נזילות בנשר ובמדרונות הכרמל באמצעות מצלמה תרמית וציוד אקוסטי מתקדם. 15+ שנות ניסיון, הגעה מהירה 24/7.',
+  description: 'שירות מקצועי לאיתור נזילות בנשר ובמדרונות הכרמל באמצעות מצלמה תרמית וציוד אקוסטי מתקדם. ניסיון עשיר מאז 2018, הגעה מהירה 24/7.',
   shortDescription: 'שירות מקצועי לאיתור נזילות בנשר עם מצלמה תרמית וציוד מתקדם',
   features: [
     'מצלמה תרמית FLIR מתקדמת',
     'ציוד אקוסטי לגילוי נזילות',
     'צוות מקצועי ומיומן',
     'שירות 24/7',
-    'הגעה מהירה תוך 30 דקות',
+    'הגעה מהירה בחצי שעה-שעה',
   ],
   benefits: [
     'איתור מדויק ללא הרס',
@@ -56,7 +56,7 @@ const cityInfo: CityInfo = {
 export default function NesherLeakDetectionPage() {
   const seoData = {
     title: 'איתור נזילות בנשר | מצלמה תרמית | ללא הרס',
-    description: 'נזילה בנשר או ברכס הכרמל? מאתרים בדיוק עם מצלמה תרמית וציוד אקוסטי, כולל התמחות בבנייה מדורגת על מדרון. ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'נזילה בנשר או ברכס הכרמל? מאתרים בדיוק עם מצלמה תרמית וציוד אקוסטי, כולל התמחות בבנייה מדורגת על מדרון. ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בנשר',
       'איתור נזילה בנשר',
@@ -86,7 +86,7 @@ export default function NesherLeakDetectionPage() {
   const heroData = {
     title: 'איתור נזילות בנשר',
     subtitle: 'בדיקה מקצועית ללא הרס מיותר',
-    description: 'שירות איתור נזילות בנשר והסביבה עם מצלמה תרמית וציוד אקוסטי, מותאם לבנייה המדורגת על מורדות הכרמל. 15+ שנות ניסיון, שירות 24/7.',
+    description: 'שירות איתור נזילות בנשר והסביבה עם מצלמה תרמית וציוד אקוסטי, מותאם לבנייה המדורגת על מורדות הכרמל. ניסיון עשיר מאז 2018, שירות 24/7.',
     mainImage: { src: '/images/plumber-nesher-hero.jpg', alt: 'איתור נזילות מקצועי בנשר' },
     breadcrumbs: [
       { label: 'דף הבית', href: '/' },
@@ -259,7 +259,7 @@ export default function NesherLeakDetectionPage() {
 
         <MidPageCTA
           title="חשדתם בנזילה בנשר?"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי ואקוסטי · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי ואקוסטי · מחיר סופי לפני תחילת עבודה"
         />
 
         <section id="business" className="scroll-mt-32">
@@ -353,7 +353,7 @@ export default function NesherLeakDetectionPage() {
                     </div>
                     <div>
                       <h3 className="font-bold text-gray-900">זמן הגעה מהיר</h3>
-                      <p className="text-gray-600">הגעה תוך 30 דקות לכל שכונה בנשר</p>
+                      <p className="text-gray-600">הגעה בחצי שעה-שעה לכל שכונה בנשר</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -464,7 +464,7 @@ export default function NesherLeakDetectionPage() {
               <div className="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
                 <h3 className="text-xl font-semibold mb-4">חשד לנזילה עכשיו?</h3>
                 <p className="text-blue-100 mb-4">
-                  בדירת גן, בבניין ותיק או בשכונה חדשה — התקשרו עכשיו ונגיע תוך 30 דקות עם ציוד תרמי ואקוסטי.
+                  בדירת גן, בבניין ותיק או בשכונה חדשה — התקשרו עכשיו ונגיע בחצי שעה-שעה עם ציוד תרמי ואקוסטי.
                 </p>
                 <a href="tel:+972524516082" className="inline-block bg-white text-blue-800 px-6 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors">
                   התקשרו עכשיו

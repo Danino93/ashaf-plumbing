@@ -38,7 +38,7 @@ const serviceInfo: ServiceInfo = {
     'ציוד מתקדם לאיתור נזילות',
     'צוות מקצועי ומיומן',
     'שירות 24/7',
-    'הגעה מהירה תוך 30 דקות'
+    'הגעה מהירה בחצי שעה-שעה'
   ],
   benefits: [
     'איתור מדויק של נזילות',
@@ -79,7 +79,7 @@ const cityInfo: CityInfo = {
 export default function HolonLeakDetectionPage() {
   const seoData = {
     title: 'איתור נזילות בחולון | מצלמה תרמית | שירות 24/7',
-    description: 'כתמי רטיבות בחולון? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'כתמי רטיבות בחולון? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בחולון',
       'איתור נזילות מים בחולון',
@@ -91,7 +91,7 @@ export default function HolonLeakDetectionPage() {
     ],
     openGraph: {
       title: 'איתור נזילות בחולון | מצלמה תרמית | שירות 24/7',
-      description: 'כתמי רטיבות בחולון? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'כתמי רטיבות בחולון? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/holon',
       images: [
         {
@@ -115,7 +115,7 @@ export default function HolonLeakDetectionPage() {
   const heroData = {
     title: 'איתור נזילות בחולון',
     subtitle: 'שירות מקצועי 24/7',
-    description: 'צוות מומחים מקצועי עם ציוד מתקדם לאיתור נזילות מים בחולון והסביבה. הגעה מהירה תוך 30 דקות, מחירים הוגנים ושירות אמין.',
+    description: 'צוות מומחים מקצועי עם ציוד מתקדם לאיתור נזילות מים בחולון והסביבה. הגעה מהירה בחצי שעה-שעה, מחירים הוגנים ושירות אמין.',
     mainImage: {
       src: '/images/leak-detection-holon.jpg',
       alt: 'איתור נזילות מים בחולון - אשף האינסטלציה'
@@ -579,7 +579,7 @@ export default function HolonLeakDetectionPage() {
             נזילה דחופה בחולון? אנחנו כאן 24/7!
           </h3>
           <p className="mb-6 text-lg">
-            נזילת מים יכולה לגרום לנזק משמעותי לרכוש. הצוות המקצועי שלנו מגיע תוך 30 דקות לכל מקום בחולון.
+            נזילת מים יכולה לגרום לנזק משמעותי לרכוש. הצוות המקצועי שלנו מגיע בחצי שעה-שעה לכל מקום בחולון.
           </p>
           <div className="flex flex-wrap gap-4">
             <a href="tel:+972524516082" className="bg-white text-red-600 px-8 py-3 rounded-xl font-bold hover:bg-red-50 transition-colors inline-flex items-center gap-2">
@@ -598,7 +598,7 @@ export default function HolonLeakDetectionPage() {
         {/* FAQ Section */}
         <MidPageCTA
           title="חשדו בנזילה בחולון?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
         <motion.div 
           
@@ -617,23 +617,36 @@ id="faq"
               className="bg-gray-50 rounded-xl p-4 transition-all duration-300 hover:bg-gray-100"
               variants={slideIn}
             >
-              <summary className="font-bold text-lg cursor-pointer">איך מזהים נזילה סמויה בקיר?</summary>
+              <summary className="font-bold text-lg cursor-pointer">איך מטפלים בנזילות בשכונות הותיקות בחולון?</summary>
               <div className="mt-4 text-gray-600">
-                <ul className="space-y-2">
-                  <li>• כתמי רטיבות או עובש על הקיר</li>
-                  <li>• ריח של טחב או עובש</li>
-                  <li>• התקלפות צבע או טפט</li>
-                  <li>• עלייה חריגה בחשבון המים</li>
-                </ul>
+                בשכונות הותיקות בחולון (סביב שוק חולון ורח' ויצמן) רבות מהדירות עם צנרת ישנה הדורשת טיפול זהיר. אנו מבצעים איתור ללא הרס באמצעות מצלמה תרמית ותדרי רדיו, ומספקים דוח מפורט לביטוח. המחיר: 1,200-1,800 ₪ (לא כולל מע״מ).
               </div>
             </motion.details>
             <motion.details 
               className="bg-gray-50 rounded-xl p-4 transition-all duration-300 hover:bg-gray-100"
               variants={slideIn}
             >
-              <summary className="font-bold text-lg cursor-pointer">כמה זמן לוקח לאתר נזילה?</summary>
+              <summary className="font-bold text-lg cursor-pointer">יש נזילה בדירה בשכונת נווה רמז/נווה אביבים - מה לעשות?</summary>
               <div className="mt-4 text-gray-600">
-                איתור נזילה מקצועי אורך בין 30 דקות לשעתיים, תלוי במורכבות המקרה. אנו משתמשים בציוד מתקדם שמאפשר איתור מדויק ומהיר.
+                בשכונות החדשות בחולון אנו מאתרים נזילות הנובעות בעיקר מכשלי בנייה ואיטום לקוי. הטיפול כולל איתור מדויק של הבעיה, דוח מפורט למקבלן או לחברת הביטוח, והמלצות לתיקון מניעתי. זמן הגעה: בין חצי שעה לשעה.
+              </div>
+            </motion.details>
+            <motion.details 
+              className="bg-gray-50 rounded-xl p-4 transition-all duration-300 hover:bg-gray-100"
+              variants={slideIn}
+            >
+              <summary className="font-bold text-lg cursor-pointer">כמה זמן לוקח לאתר נזילה בחולון?</summary>
+              <div className="mt-4 text-gray-600">
+                איתור נזילה מקצועי אורך בין שעה לשעתיים, תלוי במורכבות המקרה. אנו משתמשים בציוד מתקדם שמאפשר איתור מדויק ומהיר. אנו מכסים את כל חולון - מהשכונות הותיקות ועד השכונות החדשות בקצה הדרומי.
+              </div>
+            </motion.details>
+            <motion.details 
+              className="bg-gray-50 rounded-xl p-4 transition-all duration-300 hover:bg-gray-100"
+              variants={slideIn}
+            >
+              <summary className="font-bold text-lg cursor-pointer">האם אתם זמינים בשבתות וחגים בחולון?</summary>
+              <div className="mt-4 text-gray-600">
+                כן, אנחנו זמינים 24/7 כולל שבתות וחגים. בשעות אלו ישנה תוספת של 50% עד 200% בהתאם ליום ולשעה. אנו מבינים שנזילה היא מצב דחוף ומגיעים במהירות לכל בקשה בחולון.
               </div>
             </motion.details>
             <motion.details 
@@ -642,7 +655,7 @@ id="faq"
             >
               <summary className="font-bold text-lg cursor-pointer">האם חברת הביטוח מכסה נזקי נזילות?</summary>
               <div className="mt-4 text-gray-600">
-                ברוב המקרים, פוליסות ביטוח דירה מכסות נזקי נזילות. חשוב לתעד את הנזק ולהזמין איש מקצוע מוסמך.
+                ברוב המקרים, פוליסות ביטוח דירה מכסות נזקי נזילות. אנו מספקים דוח מפורט המקובל על כל חברות הביטוח בישראל, כולל תיעוד מצלמה תרמית והמלצות לתיקון. הדוח שלנו מקל על תהליך התביעה.
               </div>
             </motion.details>
           </div>

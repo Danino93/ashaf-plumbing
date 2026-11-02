@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'איתור נזילות בחדרה מ-1,200 ₪ ✔️ 24/7 | אשף האינסטלציה',
-  description: 'איתור נזילות בחדרה מ-1,200 ₪ ✔️ מגיעים תוך 30 דקות עם מצלמה תרמית וסיב אופטי, ללא הרס. שירות 24/7 ואחריות מלאה. חייגו עכשיו.',
+  description: 'איתור נזילות בחדרה מ-1,200 ₪ ✔️ מגיעים בחצי שעה-שעה עם מצלמה תרמית וסיב אופטי, ללא הרס. שירות 24/7 ואחריות מלאה. חייגו עכשיו.',
   alternates: {
     canonical: 'https://ashaf-d.com/leak-detection/service-areas/hadera',
   },

@@ -9,15 +9,15 @@ import PhoneCallLink from '@/app/components/PhoneCallLink';
 import PhoneNumberText from '@/app/components/PhoneNumberText';
 
 export const metadata: Metadata = {
-  title: 'איתור נזילות מים מקצועי מ-1,200 ₪ ✔️ 24/7 | אשף האינסטלציה',
-  description: 'מאתרים נזילות מים בקירות, ברצפה ובצנרת עם מצלמה תרמית וסיב אופטי, ללא הרס. מ-1,200 ₪, שירות 24/7 בכל הארץ. חייגו עכשיו לאבחון מהיר ומדויק.',
-  keywords: 'איתור נזילות מים, בדיקת נזילות, גילוי נזילות, נזילות מים בקירות, איתור נזילות בצנרת, מצלמה טרמית לאיתור נזילות',
+  title: 'איתור נזילות ✓ מצלמה תרמית אקוסטיקה סיב אופטי | 24/7 מ-1,200 ₪',
+  description: 'רטיבות בקיר? חשבון מים קפץ? מאתרים בדיוק: מצלמה תרמית, ציוד אקוסטי וסיב אופטי, בלי לשבור. דוח מלא לביטוח, תיקון באתר. חיפה והצפון מהיר, מרכז הארץ גם כן. 1,200-1,800 ₪. 052-4516082',
+  keywords: 'איתור נזילות, מצלמה תרמית, איתור נזילות בקירות, איתור נזילות ברצפה, סיב אופטי, דוח לביטוח, נזילה סמויה, רטיבות בתקרה',
   alternates: {
     canonical: 'https://ashaf-d.com/leak-detection',
   },
   openGraph: {
-    title: 'איתור נזילות מים מקצועי מ-1,200 ₪ ✔️ 24/7 | אשף האינסטלציה',
-    description: 'מאתרים נזילות מים בקירות, ברצפה ובצנרת עם מצלמה תרמית וסיב אופטי, ללא הרס. מ-1,200 ₪, שירות 24/7.',
+    title: 'איתור נזילות ✓ מצלמה תרמית אקוסטיקה סיב אופטי | 24/7 מ-1,200 ₪',
+    description: 'רטיבות בקיר? חשבון מים קפץ? מאתרים בדיוק: מצלמה תרמית, ציוד אקוסטי וסיב אופטי, בלי לשבור. דוח מלא לביטוח. 1,200-1,800 ₪ (לא כולל מע״מ)',
     url: 'https://ashaf-d.com/leak-detection',
     type: 'website',
     locale: 'he_IL',
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'איתור נזילות מים מ-1,200 ₪ | אשף האינסטלציה',
-    description: 'מומחים באיתור נזילות עם מצלמה תרמית וסיב אופטי. מ-1,200 ₪, שירות 24/7.',
+    title: 'איתור נזילות | מצלמה תרמית | 1,200-1,800 ₪',
+    description: 'מאתרים נזילות בדיוק עם מצלמה תרמית, אקוסטיקה וסיב אופטי. דוח לביטוח. 24/7',
   },
 };
 
@@ -116,9 +116,9 @@ export default function LeakDetectionPage() {
   };
 
   const mainTitleData = {
-    title: 'איתור נזילות מים מקצועי',
-    subtitle: 'שירות 24/7 בכל הארץ',
-    description: 'יש רטיבות בקיר, בתקרה או ברצפה ולא יודעים מאיפה היא מגיעה? מאתרים את מקור הנזילה במדויק — מצלמה תרמית, ציוד אקוסטי ודוח מקצועי, בלי לשבור סתם.',
+    title: 'איתור נזילות – כל השיטות, במקום אחד',
+    subtitle: 'מצלמה תרמית · אקוסטיקה · סיב אופטי · דוח לביטוח',
+    description: 'רטיבות בקיר, בתקרה או ברצפה? חשבון מים קפץ פתאום? מאתרים את מקור הנזילה במדויק — מצלמה תרמית, ציוד אקוסטי וסיב אופטי, בלי לשבור. דוח מקצועי לביטוח ולוועד הבית. 1,200–1,800 ₪ (לא כולל מע״מ). חיפה והצפון מהיר, מרכז הארץ גם כן.',
     mainImage: {
       src: '/images/leak-detection-hero.jpg',
       alt: 'איתור נזילות מים מקצועי'
@@ -412,7 +412,7 @@ export default function LeakDetectionPage() {
 
         <MidPageCTA
           title="חשדו בנזילה? אל תחכו — כל יום שעובר מגדיל את הנזק"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
 
         {/* סקשן חדש: נזקי נזילות מים - מניעה וטיפול */}
@@ -791,7 +791,118 @@ export default function LeakDetectionPage() {
           </div>
         </section>
 
-        {/* סקשן 6: קריאה לפעולה */}
+        {/* סקשן 6: קישורים לעמודי ערים ושירותים */}
+        <section id="services-cities" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg">
+          <h2 className="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">שירותי איתור נזילות באזורי שירות</h2>
+          
+          <div className="grid md:grid-cols-2 gap-8 mb-8">
+            <div>
+              <h3 className="text-xl font-bold mb-4 text-blue-800">איתור נזילות בצפון</h3>
+              <div className="grid grid-cols-2 gap-2">
+                <a href="/leak-detection/service-areas/haifa" className="text-blue-600 hover:text-blue-800 hover:underline">חיפה</a>
+                <a href="/leak-detection/service-areas/krayot" className="text-blue-600 hover:text-blue-800 hover:underline">הקריות</a>
+                <a href="/leak-detection/service-areas/kiryat-ata" className="text-blue-600 hover:text-blue-800 hover:underline">קריית אתא</a>
+                <a href="/leak-detection/service-areas/nahariya" className="text-blue-600 hover:text-blue-800 hover:underline">נהריה</a>
+                <a href="/leak-detection/service-areas/akko" className="text-blue-600 hover:text-blue-800 hover:underline">עכו</a>
+                <a href="/leak-detection/service-areas/karmiel" className="text-blue-600 hover:text-blue-800 hover:underline">כרמיאל</a>
+                <a href="/leak-detection/service-areas/nesher" className="text-blue-600 hover:text-blue-800 hover:underline">נשר</a>
+                <a href="/leak-detection/service-areas/hadera" className="text-blue-600 hover:text-blue-800 hover:underline">חדרה</a>
+              </div>
+            </div>
+            
+            <div>
+              <h3 className="text-xl font-bold mb-4 text-blue-800">איתור נזילות במרכז</h3>
+              <div className="grid grid-cols-2 gap-2">
+                <a href="/leak-detection/service-areas/tel-aviv" className="text-blue-600 hover:text-blue-800 hover:underline">תל אביב</a>
+                <a href="/leak-detection/service-areas/ramat-gan" className="text-blue-600 hover:text-blue-800 hover:underline">רמת גן</a>
+                <a href="/leak-detection/service-areas/netanya" className="text-blue-600 hover:text-blue-800 hover:underline">נתניה</a>
+                <a href="/leak-detection/service-areas/herzliya" className="text-blue-600 hover:text-blue-800 hover:underline">הרצליה</a>
+                <a href="/leak-detection/service-areas/holon" className="text-blue-600 hover:text-blue-800 hover:underline">חולון</a>
+                <a href="/leak-detection/service-areas/bat-yam" className="text-blue-600 hover:text-blue-800 hover:underline">בת ים</a>
+                <a href="/leak-detection/service-areas/givatayim" className="text-blue-600 hover:text-blue-800 hover:underline">גבעתיים</a>
+                <a href="/leak-detection/service-areas/bnei-brak" className="text-blue-600 hover:text-blue-800 hover:underline">בני ברק</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded-xl">
+            <h3 className="text-xl font-bold mb-4 text-gray-900">שיטות וטכנולוגיות איתור</h3>
+            <div className="grid md:grid-cols-3 gap-3">
+              <a href="/leak-detection/thermal-camera" className="block p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                <span className="text-lg">🔍</span>
+                <span className="mr-2 text-blue-700 font-semibold">מצלמה תרמית</span>
+              </a>
+              <a href="/leak-detection/fiber-optic" className="block p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                <span className="text-lg">📹</span>
+                <span className="mr-2 text-blue-700 font-semibold">סיב אופטי</span>
+              </a>
+              <a href="/leak-detection/non-destructive" className="block p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                <span className="text-lg">✓</span>
+                <span className="mr-2 text-blue-700 font-semibold">ללא הרס</span>
+              </a>
+              <a href="/leak-detection/hidden-leak" className="block p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                <span className="text-lg">🔎</span>
+                <span className="mr-2 text-blue-700 font-semibold">נזילה סמויה</span>
+              </a>
+              <a href="/leak-detection/court-report" className="block p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                <span className="text-lg">📄</span>
+                <span className="mr-2 text-blue-700 font-semibold">דוח לביטוח</span>
+              </a>
+              <a href="/leak-detection/pricing" className="block p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                <span className="text-lg">💰</span>
+                <span className="mr-2 text-blue-700 font-semibold">מחירון</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* סקשן 7: שאלות נפוצות */}
+        <section id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
+          <h2 className="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">שאלות נפוצות על איתור נזילות</h2>
+          <div className="space-y-6 max-w-4xl mx-auto">
+            {[
+              {
+                q: 'כמה עולה איתור נזילות?',
+                a: 'המחיר תלוי בסוג הנזילה, בגודל הנכס ובשיטות שצריך. איתור נזילה עולה החל מ-1,200 ועד 1,800 ₪ (לא כולל מע״מ). המחיר הסופי נמסר לפני שמתחילים לעבוד, בלי הפתעות. לקריאות לילה, שבת וחג יש תוספת של 50% עד 200%. התיקון עצמו מתומחר בנפרד או בחבילה.'
+              },
+              {
+                q: 'תוך כמה זמן מגיעים?',
+                a: 'זמן ההגעה תלוי במיקום. בחיפה והסביבה הקרובה אנחנו מגיעים בדרך כלל בין חצי שעה לשעה. במרכז הארץ זה יכול לקחת קצת יותר. אנחנו זמינים 24/7, כולל שבתות וחגים, לקריאות חירום כמו פיצוץ צנרת או הצפה.'
+              },
+              {
+                q: 'האם צריך לשבור קירות או ריצוף כדי למצוא נזילה?',
+                a: 'ברוב המקרים לא. מצלמה תרמית מזהה הפרשי טמפרטורה סביב מים, ציוד אקוסטי שומע את רחש הדליפה בצנרת בלחץ, וסיב אופטי מצלם מבפנים את קווי הביוב. רק אחרי שמאתרים נקודה מדויקת פותחים פתח קטן לתיקון, במקום לשבור קיר שלם או שורת אריחים.'
+              },
+              {
+                q: 'כמה זמן לוקחת בדיקה?',
+                a: 'ברוב הדירות האיתור לוקח בין חצי שעה לשעה וחצי, תלוי במספר החשודים ובגיל הצנרת. בבתים פרטיים, בחצרות או בבניין משותף זה יכול לקחת יותר. מקצרים את הבדיקה כשמפעילים את הדוד שעתיים לפני כן, כי ככה המצלמה התרמית רואה טוב יותר את צנרת המים החמים.'
+              },
+              {
+                q: 'האם הדוח מתאים לחברת הביטוח?',
+                a: 'כן. בסוף הבדיקה מקבלים דוח שיש בו תמונות תרמיות, מיקום מדויק של מקור הנזילה, הסבר מה הגורם והמלצה איך לתקן. חברות ביטוח, שמאים וועדי בית משתמשים בדוח כזה. מומלץ לבדוק מראש בפוליסה אם יש לכם הרחבה לנזק מים.'
+              },
+              {
+                q: 'איך יודעים אם יש נזילה?',
+                a: 'סימנים מרכזיים: כתמי רטיבות בקירות או תקרות, עובש או ריח טחב, חשבון מים שקפץ פתאום, רעשי טפטוף כשאין שימוש במים, או שמד המים ממשיך לזוז גם כשכל הברזים סגורים. אם אתם רואים אחד מהסימנים האלה, כדאי לבדוק מיד.'
+              },
+              {
+                q: 'אתם גם מתקנים, או רק מאתרים?',
+                a: 'גם וגם. אחרי שהנזילה אותרה אפשר לתקן אותה באותו ביקור, כולל החלפת קטע צנרת, איטום וסגירה נקודתית, כך שלא צריך להזמין בעל מקצוע נוסף. כשיש צורך, אנחנו מבצעים גם ייבוש תת-רצפתי. אחרי התיקון בודקים שוב שהנזילה באמת נפסקה, ונותנים אחריות לפי סוג העבודה.'
+              },
+              {
+                q: 'מה ההבדל בין מצלמה תרמית לסיב אופטי?',
+                a: 'מצלמה תרמית מצלמת מבחוץ ורואה הפרשי טמפרטורה בקירות, תקרות ורצפות - מצוין לנזילות סמויות. סיב אופטי נכנס לתוך הצינור ומצלם אותו מבפנים - מושלם לבדיקת קווי ביוב, סדקים וסתימות. אנחנו בוחרים את השיטה (או שילוב של שיטות) לפי סוג הנזילה והמיקום שלה.'
+              }
+            ].map((faq, index) => (
+              <div key={index} className="bg-gray-50 rounded-xl p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-3">{faq.q}</h3>
+                <p className="text-gray-700 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* סקשן 8: קריאה לפעולה */}
         <section id="contact" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg text-center">
           <h2 className="text-3xl font-bold mb-4 text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">זקוקים לעזרה באיתור נזילה?</h2>
           <p className="text-xl text-gray-600 mb-8">צוות המומחים שלנו זמין 24/7 לכל קריאה</p>
@@ -804,6 +915,83 @@ export default function LeakDetectionPage() {
             </a>
           </div>
         </section>
+
+        {/* FAQPage Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'כמה עולה איתור נזילות?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'המחיר תלוי בסוג הנזילה, בגודל הנכס ובשיטות שצריך. איתור נזילה עולה החל מ-1,200 ועד 1,800 ₪ (לא כולל מע״מ). המחיר הסופי נמסר לפני שמתחילים לעבוד, בלי הפתעות. לקריאות לילה, שבת וחג יש תוספת של 50% עד 200%.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'תוך כמה זמן מגיעים?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'זמן ההגעה תלוי במיקום. בחיפה והסביבה הקרובה אנחנו מגיעים בדרך כלל בין חצי שעה לשעה. במרכז הארץ זה יכול לקחת קצת יותר. אנחנו זמינים 24/7, כולל שבתות וחגים.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'האם צריך לשבור קירות או ריצוף כדי למצוא נזילה?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'ברוב המקרים לא. מצלמה תרמית מזהה הפרשי טמפרטורה סביב מים, ציוד אקוסטי שומע את רחש הדליפה בצנרת בלחץ, וסיב אופטי מצלם מבפנים את קווי הביוב. רק אחרי שמאתרים נקודה מדויקת פותחים פתח קטן לתיקון.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'כמה זמן לוקחת בדיקה?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'ברוב הדירות האיתור לוקח בין חצי שעה לשעה וחצי, תלוי במספר החשודים ובגיל הצנרת. בבתים פרטיים, בחצרות או בבניין משותף זה יכול לקחת יותר.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'האם הדוח מתאים לחברת הביטוח?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'כן. בסוף הבדיקה מקבלים דוח שיש בו תמונות תרמיות, מיקום מדויק של מקור הנזילה, הסבר מה הגורם והמלצה איך לתקן. חברות ביטוח, שמאים וועדי בית משתמשים בדוח כזה.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'איך יודעים אם יש נזילה?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'סימנים מרכזיים: כתמי רטיבות בקירות או תקרות, עובש או ריח טחב, חשבון מים שקפץ פתאום, רעשי טפטוף כשאין שימוש במים, או שמד המים ממשיך לזוז גם כשכל הברזים סגורים.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'אתם גם מתקנים, או רק מאתרים?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'גם וגם. אחרי שהנזילה אותרה אפשר לתקן אותה באותו ביקור, כולל החלפת קטע צנרת, איטום וסגירה נקודתית, כך שלא צריך להזמין בעל מקצוע נוסף. אחרי התיקון בודקים שוב שהנזילה באמת נפסקה.'
+                  }
+                },
+                {
+                  '@type': 'Question',
+                  name: 'מה ההבדל בין מצלמה תרמית לסיב אופטי?',
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: 'מצלמה תרמית מצלמת מבחוץ ורואה הפרשי טמפרטורה בקירות, תקרות ורצפות - מצוין לנזילות סמויות. סיב אופטי נכנס לתוך הצינור ומצלם אותו מבפנים - מושלם לבדיקת קווי ביוב, סדקים וסתימות.'
+                  }
+                }
+              ]
+            })
+          }}
+        />
       </article>
     </LeakDetectionLayout>
   );

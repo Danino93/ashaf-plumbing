@@ -926,7 +926,7 @@ export default function NonDestructiveLeakDetectionPage() {
         {/* MidPage CTA */}
         <MidPageCTA
           title="זקוקים לאיתור נזילה מקצועי?"
-          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים אליכם בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
 
 

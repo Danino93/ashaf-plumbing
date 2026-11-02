@@ -17,7 +17,7 @@ export default function PipeRoutePage() {
     canonicalUrl: 'https://ashaf-d.com/leak-detection/pipe-route',
     openGraph: {
       title: 'איתור תוואי צנרת מים ✔️ מיפוי מדויק ✔️ מהיר | אשף האינסטלציה',
-      description: 'מיפוי מדויק של תוואי צנרת מים וביוב. שימוש בטכנולוגיה מתקדמת, מומחים עם 15+ שנות ניסיון.',
+      description: 'מיפוי מדויק של תוואי צנרת מים וביוב. שימוש בטכנולוגיה מתקדמת, מומחים עם ניסיון עשיר מאז 2018.',
       url: 'https://ashaf-d.com/leak-detection/pipe-route',
       type: 'website',
       image: 'https://ashaf-d.com/images/pipe-route-detection.jpg'
@@ -55,7 +55,7 @@ export default function PipeRoutePage() {
   const heroData = {
     title: 'איתור תוואי צנרת מים',
     subtitle: 'מיפוי מדויק של צנרת מים וביוב',
-    description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים בבית ובחצר. צוות מומחים עם 15+ שנות ניסיון, ציוד מתקדם ודיוק מרבי.',
+    description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים בבית ובחצר. צוות מומחים עם ניסיון עשיר מאז 2018, ציוד מתקדם ודיוק מרבי.',
     mainImage: {
       src: '/images/pipe-route-detection.jpg',
       alt: 'איתור תוואי צנרת מים מקצועי'
@@ -323,7 +323,7 @@ export default function PipeRoutePage() {
         {/* MidPage CTA */}
         <MidPageCTA
           title="זקוקים לאיתור נזילה מקצועי?"
-          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים אליכם בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
 
 
@@ -767,7 +767,7 @@ export default function PipeRoutePage() {
   const mainTitleData = {
     title: 'איתור תוואי צנרת מים',
     subtitle: 'מיפוי מדויק של צנרת מים וביוב',
-    description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים בבית ובחצר. צוות מומחים עם 15+ שנות ניסיון, ציוד מתקדם ודיוק מרבי.',
+    description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים בבית ובחצר. צוות מומחים עם ניסיון עשיר מאז 2018, ציוד מתקדם ודיוק מרבי.',
     mainImage: {
       src: '/images/pipe-route-detection.jpg',
       alt: 'איתור תוואי צנרת מים מקצועי'

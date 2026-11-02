@@ -68,7 +68,7 @@ export default function LeakDetectionShlomiPage() {
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בשלומי | מצלמה תרמית | שירות מהיר',
-    description: 'חשד לנזילה בשלומי? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'חשד לנזילה בשלומי? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בשלומי',
       'איתור נזילות מים בשלומי',
@@ -80,7 +80,7 @@ export default function LeakDetectionShlomiPage() {
     ],
     openGraph: {
       title: 'איתור נזילות בשלומי | מצלמה תרמית | שירות מהיר',
-      description: 'חשד לנזילה בשלומי? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'חשד לנזילה בשלומי? מאתרים עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       images: [{ url: '/images/shlomi-leak-detection.jpg' }],
       url: 'https://ashaf-d.com/leak-detection/service-areas/shlomi',
       type: 'website',
@@ -663,7 +663,7 @@ export default function LeakDetectionShlomiPage() {
         {/* FAQ Forum */}
         <MidPageCTA
           title="חשדו בנזילה בשלומי?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
         <motion.section
           initial="initial"

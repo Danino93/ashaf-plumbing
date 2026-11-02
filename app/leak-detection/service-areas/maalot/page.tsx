@@ -45,7 +45,7 @@ export default function MaalotLeakDetectionPage() {
       'ציוד מתקדם לאיתור נזילות',
       'צוות מקצועי ומיומן',
       'שירות 24/7',
-      'הגעה מהירה תוך 30 דקות'
+      'הגעה מהירה בחצי שעה-שעה'
     ],
     benefits: [
       'איתור מדויק של נזילות',
@@ -79,7 +79,7 @@ export default function MaalotLeakDetectionPage() {
 
   const seoData = {
     title: 'איתור נזילות במעלות תרשיחא | מצלמה תרמית | 24/7',
-    description: 'מד מים מסתובב במעלות? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'מד מים מסתובב במעלות? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות במעלות',
       'איתור נזילות במעלות תרשיחא',
@@ -93,7 +93,7 @@ export default function MaalotLeakDetectionPage() {
     ],
     openGraph: {
       title: 'איתור נזילות במעלות תרשיחא | מצלמה תרמית | 24/7',
-      description: 'מד מים מסתובב במעלות? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'מד מים מסתובב במעלות? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/maalot',
       images: [
         {
@@ -330,7 +330,7 @@ export default function MaalotLeakDetectionPage() {
               },
               {
                 title: "שירות מהיר",
-                description: "הגעה תוך 30 דקות לכל מקום במעלות תרשיחא",
+                description: "הגעה בחצי שעה-שעה לכל מקום במעלות תרשיחא",
                 icon: "⚡"
               },
               {
@@ -522,7 +522,7 @@ export default function MaalotLeakDetectionPage() {
         {/* FAQ Section */}
         <MidPageCTA
         title="חשדו בנזילה במעלות?‬"
-        subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+        subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
         <section
 id="faq" className="bg-white rounded-2xl p-8 shadow-lg">

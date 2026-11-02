@@ -19,7 +19,7 @@ export default function KrayotLeakDetectionPage() {
       'ציוד מתקדם לאיתור נזילות',
       'צוות מקצועי ומיומן',
       'שירות 24/7',
-      'הגעה מהירה תוך 30 דקות'
+      'הגעה מהירה בחצי שעה-שעה'
     ],
     benefits: [
       'איתור מדויק של נזילות',
@@ -114,7 +114,7 @@ export default function KrayotLeakDetectionPage() {
   const heroData = {
     title: 'איתור נזילות בקריות',
     subtitle: 'שירות מקצועי בכל הקריות 24/7',
-    description: 'שירות מקצועי לאיתור נזילות בקריות עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם ניסיון רב באיתור נזילות בקרית ביאליק, מוצקין, ים ואתא. הגעה מהירה תוך 30 דקות, מחירים הוגנים ושירות 24/7.',
+    description: 'שירות מקצועי לאיתור נזילות בקריות עם מצלמה תרמית וציוד מתקדם. צוות מומחים עם ניסיון רב באיתור נזילות בקרית ביאליק, מוצקין, ים ואתא. הגעה מהירה בחצי שעה-שעה, מחירים הוגנים ושירות 24/7.',
     mainImage: {
       src: '/images/krayot-leak-detection.jpg',
       alt: 'איתור נזילות בקריות - שירות מקצועי עם מצלמה תרמית',
@@ -265,7 +265,7 @@ export default function KrayotLeakDetectionPage() {
                     <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>הגעה מהירה תוך 30 דקות לכל מקום בקריות</span>
+                    <span>הגעה מהירה בחצי שעה-שעה לכל מקום בקריות</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -761,7 +761,7 @@ export default function KrayotLeakDetectionPage() {
                   </div>
                   <div>
                     <div className="font-semibold">קרית ים ואתא</div>
-                    <div className="text-gray-600">הגעה תוך 30 דקות</div>
+                    <div className="text-gray-600">הגעה בחצי שעה-שעה</div>
                   </div>
                 </div>
               </div>
@@ -917,7 +917,7 @@ export default function KrayotLeakDetectionPage() {
             {[
               {
                 q: "כמה זמן לוקח להגיע לקריות במקרה של נזילה?",
-                a: "אנחנו מתחייבים להגעה תוך 30 דקות לכל מקום בקריות - קרית ביאליק, מוצקין, ים ואתא. הצוות שלנו זמין 24/7 לקריאות חירום."
+                a: "אנחנו מתחייבים להגעה בחצי שעה-שעה לכל מקום בקריות - קרית ביאליק, מוצקין, ים ואתא. הצוות שלנו זמין 24/7 לקריאות חירום."
               },
               {
                 q: "האם אתם מכסים את כל השכונות בקריות?",

@@ -10,12 +10,12 @@ export default function WaterPipeLeakDetectionPage() {
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בצנרת מים ✔️ ללא הרס ✔️ 24/7 | אשף האינסטלציה',
-    description: 'נזילה בצנרת מים ביתית או מסחרית? מאתרים במדויק עם ציוד מתקדם וללא הרס מיותר. הגעה תוך 30 דקות, מחירים הוגנים, שירות 24/7. חייגו עכשיו לבדיקה.',
+    description: 'נזילה בצנרת מים ביתית או מסחרית? מאתרים במדויק עם ציוד מתקדם וללא הרס מיותר. הגעה בחצי שעה-שעה, מחירים הוגנים, שירות 24/7. חייגו עכשיו לבדיקה.',
     keywords: 'איתור נזילות בצנרת מים, איתור נזילות בצנרת, נזילות בצנרת, תיקון נזילות בצנרת, בדיקת נזילות בצנרת, איתור נזילות מים, שירות איתור נזילות',
     canonicalUrl: 'https://ashaf-d.com/leak-detection/water-pipe',
     openGraph: {
       title: 'איתור נזילות בצנרת מים ✔️ ללא הרס ✔️ 24/7 | אשף האינסטלציה',
-      description: 'נזילה בצנרת מים ביתית או מסחרית? מאתרים במדויק עם ציוד מתקדם וללא הרס מיותר. הגעה תוך 30 דקות, שירות 24/7.',
+      description: 'נזילה בצנרת מים ביתית או מסחרית? מאתרים במדויק עם ציוד מתקדם וללא הרס מיותר. הגעה בחצי שעה-שעה, שירות 24/7.',
       image: '/images/water-pipe-leak.jpg',
       url: 'https://ashaf-d.com/leak-detection/water-pipe'
     }
@@ -258,7 +258,7 @@ export default function WaterPipeLeakDetectionPage() {
                   <div className="text-center">
                     <div className="text-3xl mb-2">⚡</div>
                     <h4 className="font-bold mb-2">זמינות מיידית</h4>
-                    <p className="text-sm text-gray-600">הגעה תוך 30 דקות לכל מקום בארץ</p>
+                    <p className="text-sm text-gray-600">הגעה בחצי שעה-שעה לכל מקום בארץ</p>
                   </div>
                   <div className="text-center">
                     <div className="text-3xl mb-2">💪</div>
@@ -490,7 +490,7 @@ export default function WaterPipeLeakDetectionPage() {
           </h2>
           <div className="grid md:grid-cols-4 gap-6">
             {[
-              { title: 'מקצועיות', icon: '🏆', description: '15+ שנות ניסיון' },
+              { title: 'מקצועיות', icon: '🏆', description: 'ניסיון עשיר מאז 2018' },
               { title: 'זמינות', icon: '⚡', description: 'שירות 24/7' },
               { title: 'טכנולוגיה', icon: '🔬', description: 'ציוד מתקדם' },
               { title: 'אחריות', icon: '✅', description: 'אחריות מלאה' }
@@ -564,7 +564,7 @@ export default function WaterPipeLeakDetectionPage() {
                   <div className="md:w-5/12 order-2">
                     <div className="bg-blue-50 p-4 rounded-lg">
                       <p className="text-sm text-blue-800">
-                        זמן הגעה: תוך 30 דקות במקרים דחופים
+                        זמן הגעה: בחצי שעה-שעה במקרים דחופים
                       </p>
                     </div>
                   </div>
@@ -968,7 +968,7 @@ export default function WaterPipeLeakDetectionPage() {
         {/* MidPage CTA */}
         <MidPageCTA
           title="זקוקים לאיתור נזילה מקצועי?"
-          subtitle="מגיעים אליכם תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים אליכם בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
 
         <section id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
@@ -993,7 +993,7 @@ export default function WaterPipeLeakDetectionPage() {
                   <div className="bg-gray-50 rounded-xl p-6">
                     <h4 className="font-bold text-gray-900 mb-3">כמה זמן לוקח לאתר נזילה בצנרת?</h4>
                     <p className="text-gray-600">
-                      בממוצע, איתור נזילה אורך בין שעה לשעתיים, תלוי במורכבות המקרה ובגודל השטח. במקרים פשוטים יותר, האיתור יכול להסתיים תוך 30 דקות, ובמקרים מורכבים יותר עשוי להימשך עד 3 שעות.
+                      בממוצע, איתור נזילה אורך בין שעה לשעתיים, תלוי במורכבות המקרה ובגודל השטח. במקרים פשוטים יותר, האיתור יכול להסתיים בחצי שעה-שעה, ובמקרים מורכבים יותר עשוי להימשך עד 3 שעות.
                     </p>
                   </div>
                   <div className="bg-gray-50 rounded-xl p-6">
@@ -1075,7 +1075,7 @@ export default function WaterPipeLeakDetectionPage() {
                   <div className="bg-gray-50 rounded-xl p-6">
                     <h4 className="font-bold text-gray-900 mb-3">כמה זמן לוקח להגיע לאחר הקריאה?</h4>
                     <p className="text-gray-600">
-                      במקרים דחופים אנו מגיעים תוך 30 דקות. בכל מקרה אחר, נתאם את המועד המתאים ביום או למחרת.
+                      במקרים דחופים אנו מגיעים בחצי שעה-שעה. בכל מקרה אחר, נתאם את המועד המתאים ביום או למחרת.
                     </p>
                   </div>
                 </div>

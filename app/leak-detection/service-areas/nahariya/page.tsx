@@ -59,7 +59,7 @@ export default function LeakDetectionNahariyaPage() {
       'ציוד מתקדם לאיתור נזילות',
       'צוות מקצועי ומיומן',
       'שירות 24/7',
-      'הגעה מהירה תוך 30 דקות'
+      'הגעה מהירה בחצי שעה-שעה'
     ],
     benefits: [
       'איתור מדויק של נזילות',
@@ -94,7 +94,7 @@ export default function LeakDetectionNahariyaPage() {
   // SEO Data
   const seoData = {
     title: 'איתור נזילות בנהריה | לא מאתרים לא משלמים | 24/7',
-    description: 'כתמי רטיבות בנהריה? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+    description: 'כתמי רטיבות בנהריה? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
     keywords: [
       'איתור נזילות בנהריה',
       'איתור נזילה בנהריה',
@@ -107,7 +107,7 @@ export default function LeakDetectionNahariyaPage() {
     ],
     openGraph: {
       title: 'איתור נזילות בנהריה | לא מאתרים לא משלמים | 24/7',
-      description: 'כתמי רטיבות בנהריה? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה תוך 30 דקות ✓ שירות 24/7. 052-4516082',
+      description: 'כתמי רטיבות בנהריה? מאתרים נזילות עם מצלמה תרמית ללא הרס. ✓ לא מאתרים לא משלמים ✓ הגעה בחצי שעה-שעה ✓ שירות 24/7. 052-4516082',
       url: 'https://ashaf-d.com/leak-detection/service-areas/nahariya',
       images: [
         {
@@ -132,7 +132,7 @@ export default function LeakDetectionNahariyaPage() {
   const heroData = {
     title: 'איתור נזילות בנהריה',
     subtitle: 'שירות מקצועי 24/7 לתושבי נהריה',
-    description: 'צוות מומחים מקצועי עם ציוד מתקדם לאיתור נזילות מים בנהריה. הגעה מהירה תוך 30 דקות לכל שכונה בנהריה, מחירים הוגנים ושירות אמין.',
+    description: 'צוות מומחים מקצועי עם ציוד מתקדם לאיתור נזילות מים בנהריה. הגעה מהירה בחצי שעה-שעה לכל שכונה בנהריה, מחירים הוגנים ושירות אמין.',
     mainImage: {
       src: '/images/nahariya-leak-detection.jpg',
       alt: 'איתור נזילות בנהריה - שירות מקצועי לתושבי נהריה',
@@ -158,8 +158,8 @@ export default function LeakDetectionNahariyaPage() {
       'שימוש במצלמה תרמית מתקדמת',
       'איתור נזילות בקירות ומתחת לריצוף',
       'שירות מקצועי 24/7',
-      'הגעה מהירה תוך 30 דקות',
-      'צוות מומחים עם 15+ שנות ניסיון',
+      'הגעה מהירה בחצי שעה-שעה',
+      'צוות מומחים עם ניסיון עשיר מאז 2018',
       'מחירים הוגנים וללא הפתעות'
     ],
     benefits: [
@@ -212,7 +212,7 @@ export default function LeakDetectionNahariyaPage() {
               </p>
               <p>
                 השירות שלנו מכסה את כל אזור נהריה, כולל שכונות כמו גבעת טרומפלדור, קריית נורדאו, עין שרה ועוד. 
-                אנו מתמחים באיתור נזילות בבתים פרטיים, בנייני מגורים ועסקים, עם יכולת להגיע תוך 30 דקות לכל קריאת חירום.
+                אנו מתמחים באיתור נזילות בבתים פרטיים, בנייני מגורים ועסקים, עם יכולת להגיע בחצי שעה-שעה לכל קריאת חירום.
               </p>
             </div>
 
@@ -224,7 +224,7 @@ export default function LeakDetectionNahariyaPage() {
                     <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>הגעה מהירה תוך 30 דקות</span>
+                    <span>הגעה מהירה בחצי שעה-שעה</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -704,7 +704,7 @@ export default function LeakDetectionNahariyaPage() {
         {/* שאלות נפוצות */}
         <MidPageCTA
           title="חשדו בנזילה בנהריה?‬"
-          subtitle="מגיעים תוך 30 דקות · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
+          subtitle="מגיעים בחצי שעה-שעה · ציוד תרמי מתקדם · מחיר סופי לפני תחילת עבודה"
         />
         <motion.section
           initial="hidden"
