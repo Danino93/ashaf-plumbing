@@ -150,7 +150,7 @@ export default function SinkBlockagePage() {
       <div className="space-y-12">
         {/* סימנים לסתימה בכיור */}
         <motion.section
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 1, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -158,7 +158,7 @@ export default function SinkBlockagePage() {
           className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
         >
           <motion.h2
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -191,7 +191,7 @@ export default function SinkBlockagePage() {
             ].map((symptom, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="flex items-start gap-4 p-4 bg-blue-50 rounded-xl"
@@ -208,7 +208,7 @@ export default function SinkBlockagePage() {
 
         {/* סוגי סתימות נפוצות בכיור */}
         <motion.section
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 1, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
@@ -216,7 +216,7 @@ export default function SinkBlockagePage() {
           className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
         >
           <motion.h2
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
@@ -265,7 +265,7 @@ export default function SinkBlockagePage() {
             ].map((type, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="bg-blue-50 rounded-xl p-6 hover:bg-blue-100 transition-colors"
@@ -287,7 +287,7 @@ export default function SinkBlockagePage() {
 
         {/* השוואת שיטות טיפול */}
         <motion.section
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 1, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -295,7 +295,7 @@ export default function SinkBlockagePage() {
           className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
         >
           <motion.h2
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -347,7 +347,7 @@ export default function SinkBlockagePage() {
                 ].map((method, index) => (
                   <motion.tr
                     key={index}
-                    initial={{ opacity: 0 }}
+                    initial={{ opacity: 1 }}
                     whileInView={{ opacity: 1 }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     className="border hover:bg-gray-50"
@@ -378,7 +378,7 @@ export default function SinkBlockagePage() {
 
         {/* מדריך צעד אחר צעד */}
         <motion.section
-          initial={{ opacity: 0, x: 50 }}
+          initial={{ opacity: 1, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -386,7 +386,7 @@ export default function SinkBlockagePage() {
           className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
         >
           <motion.h2
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -441,7 +441,7 @@ export default function SinkBlockagePage() {
             ].map((step, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 1, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="flex gap-6 items-start bg-blue-50 rounded-xl p-6"
@@ -473,7 +473,7 @@ export default function SinkBlockagePage() {
 
         {/* פתרונות מקצועיים */}
         <motion.section
-          initial={{ opacity: 0, rotateX: 45 }}
+          initial={{ opacity: 1, rotateX: 45 }}
           whileInView={{ opacity: 1, rotateX: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -481,7 +481,7 @@ export default function SinkBlockagePage() {
           className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
         >
           <motion.h2
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -510,7 +510,7 @@ export default function SinkBlockagePage() {
               ].map((solution, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 1, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="flex items-start gap-4"
@@ -537,7 +537,7 @@ export default function SinkBlockagePage() {
 
         {/* מניעת סתימות */}
         <motion.section
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 1, scale: 0.8 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -545,7 +545,7 @@ export default function SinkBlockagePage() {
           className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
         >
           <motion.h2
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -573,7 +573,7 @@ export default function SinkBlockagePage() {
             ].map((tip, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="text-center p-6 bg-blue-50 rounded-xl"
@@ -588,7 +588,7 @@ export default function SinkBlockagePage() {
 
         {/* מחירון דינמי */}
         <motion.section
-          initial={{ opacity: 0, y: 50, rotateY: 45 }}
+          initial={{ opacity: 1, y: 50, rotateY: 45 }}
           whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -596,7 +596,7 @@ export default function SinkBlockagePage() {
           className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
         >
           <motion.h2
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -639,7 +639,7 @@ export default function SinkBlockagePage() {
                   ].map((item, index) => (
                     <motion.tr
                       key={index}
-                      initial={{ opacity: 0 }}
+                      initial={{ opacity: 1 }}
                       whileInView={{ opacity: 1 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="border hover:bg-gray-50"
@@ -684,7 +684,7 @@ export default function SinkBlockagePage() {
               ].map((servicePackage, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 hover:shadow-lg transition-shadow"
@@ -712,7 +712,7 @@ export default function SinkBlockagePage() {
 
         {/* שירותים משלימים */}
         <motion.section
-          initial={{ opacity: 0, scale: 0.9, rotateZ: 2 }}
+          initial={{ opacity: 1, scale: 0.9, rotateZ: 2 }}
           whileInView={{ opacity: 1, scale: 1, rotateZ: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -720,7 +720,7 @@ export default function SinkBlockagePage() {
           className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
         >
           <motion.h2
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -775,7 +775,7 @@ export default function SinkBlockagePage() {
             ].map((service, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-shadow"
@@ -805,7 +805,7 @@ export default function SinkBlockagePage() {
 
         {/* מדריך חירום */}
         <motion.section
-          initial={{ opacity: 0, x: -50, rotateY: -45 }}
+          initial={{ opacity: 1, x: -50, rotateY: -45 }}
           whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -813,7 +813,7 @@ export default function SinkBlockagePage() {
           className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
         >
           <motion.h2
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -853,7 +853,7 @@ export default function SinkBlockagePage() {
                   ].map((action, index) => (
                     <motion.li
                       key={index}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 1, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="flex items-start gap-3"
@@ -882,7 +882,7 @@ export default function SinkBlockagePage() {
                   ].map((dont, index) => (
                     <motion.li
                       key={index}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 1, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="flex items-center gap-2 text-red-600"
@@ -937,7 +937,7 @@ export default function SinkBlockagePage() {
                   ].map((tip, index) => (
                     <motion.li
                       key={index}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 1, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="flex items-center gap-2 text-blue-600"
@@ -956,7 +956,7 @@ export default function SinkBlockagePage() {
 
         {/* מדריך בטיחות */}
         <motion.section
-          initial={{ opacity: 0, y: 50, rotateX: -45 }}
+          initial={{ opacity: 1, y: 50, rotateX: -45 }}
           whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -964,7 +964,7 @@ export default function SinkBlockagePage() {
           className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
         >
           <motion.h2
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -1043,7 +1043,7 @@ export default function SinkBlockagePage() {
             ].map((category, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-6"
@@ -1072,7 +1072,7 @@ export default function SinkBlockagePage() {
 
         {/* שאלות נפוצות */}
         <motion.section
-          initial={{ opacity: 0, y: 50, scale: 0.95 }}
+          initial={{ opacity: 1, y: 50, scale: 0.95 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -1080,7 +1080,7 @@ export default function SinkBlockagePage() {
           className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
         >
           <motion.h2
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -1105,7 +1105,7 @@ export default function SinkBlockagePage() {
             ].map((faq, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="p-4 bg-gray-50 rounded-xl"

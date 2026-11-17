@@ -197,7 +197,7 @@ export default function LowWaterPressurePage() {
 
   // Animation Variants
   const fadeInUp = {
-    initial: { opacity: 0, y: 20 },
+    initial: { opacity: 1, y: 20 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.5 }
   };
@@ -211,7 +211,7 @@ export default function LowWaterPressurePage() {
   };
 
   const scaleIn = {
-    initial: { opacity: 0, scale: 0.8 },
+    initial: { opacity: 1, scale: 0.8 },
     animate: { opacity: 1, scale: 1 },
     transition: { duration: 0.5 }
   };

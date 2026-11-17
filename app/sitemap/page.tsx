@@ -45,14 +45,14 @@ export default function SitemapPage() {
 
       <div className="container mx-auto px-4 py-16">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="max-w-4xl mx-auto bg-gradient-to-br from-gray-900/80 via-blue-900/80 to-gray-900/80 backdrop-blur-lg rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/10 p-8"
         >
           <div className="text-center mb-12">
             <motion.h1
-              initial={{ opacity: 0, y: -20 }}
+              initial={{ opacity: 1, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-4xl font-bold text-blue-400 mb-4"
@@ -60,7 +60,7 @@ export default function SitemapPage() {
               מפת האתר
             </motion.h1>
             <motion.p
-              initial={{ opacity: 0 }}
+              initial={{ opacity: 1 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
               className="text-gray-400"
@@ -70,7 +70,7 @@ export default function SitemapPage() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="mb-12 p-6 bg-blue-900/20 rounded-xl border border-white/5"
@@ -101,7 +101,7 @@ export default function SitemapPage() {
           <div className="grid md:grid-cols-2 gap-8 text-gray-300">
             <motion.div
               id="north"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
               className="scroll-mt-24"
@@ -132,7 +132,7 @@ export default function SitemapPage() {
 
             <motion.div
               id="center"
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 1, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
               className="scroll-mt-24"
@@ -163,7 +163,7 @@ export default function SitemapPage() {
 
             <motion.div
               id="plumbing"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
               className="scroll-mt-24"
@@ -199,7 +199,7 @@ export default function SitemapPage() {
 
             <motion.div
               id="heaters"
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 1, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
               className="scroll-mt-24"
@@ -229,7 +229,7 @@ export default function SitemapPage() {
 
             <motion.div
               id="detection"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
               className="scroll-mt-24"
@@ -265,7 +265,7 @@ export default function SitemapPage() {
 
             <motion.div
               id="areas"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
               className="scroll-mt-24"
@@ -295,7 +295,7 @@ export default function SitemapPage() {
 
             <motion.div
               id="professional"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
               className="scroll-mt-24"
@@ -319,7 +319,7 @@ export default function SitemapPage() {
 
             <motion.div
               id="problems"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
               className="scroll-mt-24"
@@ -344,7 +344,7 @@ export default function SitemapPage() {
 
             <motion.div
               id="articles"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
               className="scroll-mt-24"
@@ -381,7 +381,7 @@ export default function SitemapPage() {
 
             <motion.div
               id="info"
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 1, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.9 }}
               className="scroll-mt-24"

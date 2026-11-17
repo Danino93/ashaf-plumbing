@@ -167,7 +167,7 @@ export default function BathBlockagePage() {
         {/* סקשן 1: סימנים לסתימה באמבטיה */}
         <section id="symptoms" className="bg-white rounded-2xl p-6 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -298,7 +298,7 @@ export default function BathBlockagePage() {
         {/* סקשן 2: הסיבות הנפוצות לסתימות */}
         <section id="causes" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -434,7 +434,7 @@ export default function BathBlockagePage() {
         {/* סקשן 3: פתרונות מקצועיים */}
         <section id="solutions" className="bg-white rounded-2xl p-6 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -572,7 +572,7 @@ export default function BathBlockagePage() {
         {/* סקשן חדש: השוואת מחירים */}
         <section id="pricing" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -636,7 +636,7 @@ export default function BathBlockagePage() {
         {/* סקשן חדש: מדריך DIY */}
         <section id="diy" className="bg-white rounded-2xl p-6 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -744,7 +744,7 @@ export default function BathBlockagePage() {
         {/* סקשן חדש: מדריך חומרים */}
         <section id="materials" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -864,7 +864,7 @@ export default function BathBlockagePage() {
         {/* סקשן חדש: השוואת שיטות */}
         <section id="methods" className="bg-white rounded-2xl p-6 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -1011,7 +1011,7 @@ export default function BathBlockagePage() {
         {/* סקשן 4: מניעת סתימות */}
         <section id="prevention" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -1053,7 +1053,7 @@ export default function BathBlockagePage() {
         {/* סקשן 5: יתרונות השירות */}
         <section id="advantages" className="bg-white rounded-2xl p-6 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -1107,7 +1107,7 @@ export default function BathBlockagePage() {
         {/* סקשן 6: שאלות נפוצות */}
         <section id="faq" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -1146,7 +1146,7 @@ export default function BathBlockagePage() {
         {/* סקשן 7: המלצות לקוחות */}
         <section id="testimonials" className="bg-white rounded-2xl p-6 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -1195,7 +1195,7 @@ export default function BathBlockagePage() {
         {/* סקשן 8: קריאה לפעולה */}
         <section id="contact" className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-8 shadow-lg text-white">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}

@@ -11,17 +11,17 @@ interface AnimatedSectionProps {
 }
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 1, y: 20 },
   visible: { opacity: 1, y: 0 }
 };
 
 const staggerChildren = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
 };
 
 const fadeInScale = {
-  hidden: { opacity: 0, scale: 0.9 },
+  hidden: { opacity: 1, scale: 0.9 },
   visible: { opacity: 1, scale: 1 }
 };
 
@@ -54,7 +54,7 @@ export default function EmergencyPlumberPage() {
       {/* Hero Section */}
       <AnimatedSection className="text-center py-16 px-4">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
@@ -77,7 +77,7 @@ export default function EmergencyPlumberPage() {
               <motion.div
                 key={index}
                 className="bg-gradient-to-br from-blue-900/40 to-purple-900/40 p-6 rounded-xl border border-blue-500/20 backdrop-blur-sm"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.2 }}
                 whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(59, 130, 246, 0.3)" }}
@@ -91,7 +91,7 @@ export default function EmergencyPlumberPage() {
           
           <motion.div
             className="inline-flex gap-6"
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8 }}
           >

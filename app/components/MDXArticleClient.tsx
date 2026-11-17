@@ -103,7 +103,7 @@ const Steps = ({ children }: { children: React.ReactNode }) => (
   <div className="my-8 space-y-4">
     {React.Children.map(children, (child, index) => (
       <motion.div
-        initial={{ opacity: 0, x: -20 }}
+        initial={{ opacity: 1, x: -20 }}
         whileInView={{ opacity: 1, x: 0 }}
         transition={{ delay: index * 0.1 }}
         className="flex items-start gap-4 p-4 bg-gray-900/30 rounded-xl border border-blue-500/20"
@@ -245,7 +245,7 @@ const DictionaryButton = () => {
   return (
     <>
       <motion.button
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 1, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className={`fixed bottom-8 left-8 bg-blue-500 text-white px-6 py-3 rounded-xl shadow-lg hover:bg-blue-600 transition-all flex items-center gap-2 ${
           isScrolled ? 'translate-y-0' : 'translate-y-20'

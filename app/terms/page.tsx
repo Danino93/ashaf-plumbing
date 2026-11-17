@@ -40,14 +40,14 @@ export default function TermsPage() {
 
       <div className="container mx-auto px-4 py-16">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="max-w-4xl mx-auto bg-gradient-to-br from-gray-900/80 via-blue-900/80 to-gray-900/80 backdrop-blur-lg rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/10 p-8"
         >
           <div className="text-center mb-12">
             <motion.h1
-              initial={{ opacity: 0, y: -20 }}
+              initial={{ opacity: 1, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-4xl font-bold text-blue-400 mb-4"
@@ -55,7 +55,7 @@ export default function TermsPage() {
               תנאי שימוש
             </motion.h1>
             <motion.p
-              initial={{ opacity: 0 }}
+              initial={{ opacity: 1 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.3 }}
               className="text-gray-400"
@@ -65,7 +65,7 @@ export default function TermsPage() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="mb-12 p-6 bg-blue-900/20 rounded-xl border border-white/5"
@@ -88,7 +88,7 @@ export default function TermsPage() {
           <div className="space-y-8 text-gray-300 leading-relaxed">
             <motion.section
               id="general"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
               className="scroll-mt-24"
@@ -112,7 +112,7 @@ export default function TermsPage() {
 
             <motion.section
               id="services"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
               className="scroll-mt-24"
@@ -145,7 +145,7 @@ export default function TermsPage() {
 
             <motion.section
               id="ordering"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
               className="scroll-mt-24"
@@ -175,7 +175,7 @@ export default function TermsPage() {
 
             <motion.section
               id="warranty"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
               className="scroll-mt-24"
@@ -205,7 +205,7 @@ export default function TermsPage() {
 
             <motion.section
               id="payment"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.7 }}
               className="scroll-mt-24"
@@ -238,7 +238,7 @@ export default function TermsPage() {
 
             <motion.section
               id="privacy"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
               className="scroll-mt-24"
@@ -271,7 +271,7 @@ export default function TermsPage() {
 
             <motion.section
               id="copyright"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.85 }}
               className="scroll-mt-24"
@@ -302,7 +302,7 @@ export default function TermsPage() {
 
             <motion.section
               id="contact"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.9 }}
               className="scroll-mt-24"

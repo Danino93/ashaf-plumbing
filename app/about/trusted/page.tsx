@@ -7,7 +7,7 @@ import { useRef, ReactNode } from "react";
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
+  initial: { opacity: 1, y: 60 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6, ease: "easeOut" }
 };
@@ -21,7 +21,7 @@ const staggerChildren = {
 };
 
 const fadeInScale = {
-  initial: { opacity: 0, scale: 0.8 },
+  initial: { opacity: 1, scale: 0.8 },
   animate: { opacity: 1, scale: 1 },
   transition: { duration: 0.5 }
 };
@@ -40,8 +40,8 @@ function AnimatedSection({ children, className = "" }: AnimatedSectionProps) {
     <motion.section
       ref={ref}
       className={`mb-16 ${className}`}
-      initial={{ opacity: 0, y: 50 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+      initial={{ opacity: 1, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 50 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
       {children}
@@ -61,7 +61,7 @@ export default function TrustedPlumberPage() {
         <AnimatedSection>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -100 }}
+              initial={{ opacity: 1, x: -100 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
@@ -94,7 +94,7 @@ export default function TrustedPlumberPage() {
                     key={index}
                     className="flex flex-col"
                     variants={{
-                      initial: { opacity: 0, x: -20 },
+                      initial: { opacity: 1, x: -20 },
                       animate: { opacity: 1, x: 0 }
                     }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -110,7 +110,7 @@ export default function TrustedPlumberPage() {
               
               <motion.div 
                 className="mt-8 p-4 bg-blue-900/30 rounded-lg border border-blue-500/20"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 }}
               >
@@ -123,7 +123,7 @@ export default function TrustedPlumberPage() {
 
             <motion.div
               className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 1, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             >
@@ -158,7 +158,7 @@ export default function TrustedPlumberPage() {
                   <motion.div
                     key={index}
                     className="p-4 bg-blue-800/20 rounded-lg"
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 + 0.3 }}
                     whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
@@ -175,7 +175,7 @@ export default function TrustedPlumberPage() {
 
               <motion.div 
                 className="mt-6 p-4 bg-green-900/20 rounded-lg border border-green-500/20"
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.8 }}
               >
@@ -186,7 +186,7 @@ export default function TrustedPlumberPage() {
                   </div>
                   <motion.div
                     className="flex items-center"
-                    initial={{ scale: 0 }}
+                    initial={{ scale: 1 }}
                     animate={{ scale: 1 }}
                     transition={{ duration: 0.3, delay: 1 }}
                   >
@@ -238,7 +238,7 @@ export default function TrustedPlumberPage() {
                 key={index}
                 className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
                 variants={{
-                  initial: { opacity: 0, y: 20 },
+                  initial: { opacity: 1, y: 20 },
                   animate: { opacity: 1, y: 0 }
                 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -250,7 +250,7 @@ export default function TrustedPlumberPage() {
                     <motion.li
                       key={itemIndex}
                       className="flex items-center"
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 1, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: index * 0.1 + itemIndex * 0.1 }}
                     >
@@ -408,7 +408,7 @@ export default function TrustedPlumberPage() {
                 key={index}
                 className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
                 variants={{
-                  initial: { opacity: 0, scale: 0.9 },
+                  initial: { opacity: 1, scale: 0.9 },
                   animate: { opacity: 1, scale: 1 }
                 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -424,7 +424,7 @@ export default function TrustedPlumberPage() {
                       key={itemIndex}
                       className="flex items-center"
                       variants={{
-                        initial: { opacity: 0, x: -20 },
+                        initial: { opacity: 1, x: -20 },
                         animate: { opacity: 1, x: 0 }
                       }}
                       transition={{ duration: 0.3, delay: itemIndex * 0.1 }}
@@ -470,7 +470,7 @@ export default function TrustedPlumberPage() {
                 key={index}
                 className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
                 variants={{
-                  initial: { opacity: 0, y: 20, scale: 0.9 },
+                  initial: { opacity: 1, y: 20, scale: 0.9 },
                   animate: { opacity: 1, y: 0, scale: 1 }
                 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -513,7 +513,7 @@ export default function TrustedPlumberPage() {
                 key={index}
                 className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
                 variants={{
-                  initial: { opacity: 0, scale: 0.8, y: 20 },
+                  initial: { opacity: 1, scale: 0.8, y: 20 },
                   animate: { opacity: 1, scale: 1, y: 0 }
                 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -521,7 +521,7 @@ export default function TrustedPlumberPage() {
               >
                 <motion.div 
                   className="flex items-center mb-4"
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.3, delay: index * 0.2 + 0.3 }}
                 >
@@ -530,7 +530,7 @@ export default function TrustedPlumberPage() {
                 </motion.div>
                 <motion.p 
                   className="text-gray-300 mb-4"
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 1, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.2 + 0.4 }}
                 >
@@ -538,7 +538,7 @@ export default function TrustedPlumberPage() {
                 </motion.p>
                 <motion.p 
                   className="text-blue-200 font-semibold"
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 1, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.2 + 0.5 }}
                 >
@@ -554,7 +554,7 @@ export default function TrustedPlumberPage() {
           <h2 className="text-3xl font-bold text-blue-100 mb-8 text-center">אזורי שירות</h2>
           <motion.div 
             className="bg-blue-900/30 p-8 rounded-xl border border-blue-500/20"
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 1, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
             whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
@@ -586,7 +586,7 @@ export default function TrustedPlumberPage() {
                 <motion.div
                   key={index}
                   variants={{
-                    initial: { opacity: 0, y: 20 },
+                    initial: { opacity: 1, y: 20 },
                     animate: { opacity: 1, y: 0 }
                   }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -600,7 +600,7 @@ export default function TrustedPlumberPage() {
                       <motion.li
                         key={cityIndex}
                         variants={{
-                          initial: { opacity: 0, x: -10 },
+                          initial: { opacity: 1, x: -10 },
                           animate: { opacity: 1, x: 0 }
                         }}
                         transition={{ duration: 0.3, delay: cityIndex * 0.1 }}
@@ -646,7 +646,7 @@ export default function TrustedPlumberPage() {
                 key={index}
                 className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
                 variants={{
-                  initial: { opacity: 0, x: index % 2 === 0 ? -50 : 50 },
+                  initial: { opacity: 1, x: index % 2 === 0 ? -50 : 50 },
                   animate: { opacity: 1, x: 0 }
                 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -662,7 +662,7 @@ export default function TrustedPlumberPage() {
                       key={itemIndex}
                       className="flex items-center"
                       variants={{
-                        initial: { opacity: 0, x: -20 },
+                        initial: { opacity: 1, x: -20 },
                         animate: { opacity: 1, x: 0 }
                       }}
                       transition={{ duration: 0.3, delay: itemIndex * 0.1 }}
@@ -683,7 +683,7 @@ export default function TrustedPlumberPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <motion.div
               className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
@@ -694,7 +694,7 @@ export default function TrustedPlumberPage() {
             </motion.div>
             <motion.div
               className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
@@ -705,7 +705,7 @@ export default function TrustedPlumberPage() {
             </motion.div>
             <motion.div
               className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
@@ -723,7 +723,7 @@ export default function TrustedPlumberPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <motion.div
               className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
@@ -749,7 +749,7 @@ export default function TrustedPlumberPage() {
             </motion.div>
             <motion.div
               className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
@@ -775,7 +775,7 @@ export default function TrustedPlumberPage() {
             </motion.div>
             <motion.div
               className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
@@ -1131,7 +1131,7 @@ export default function TrustedPlumberPage() {
                 key={index}
                 className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
                 variants={{
-                  initial: { opacity: 0, y: 20 },
+                  initial: { opacity: 1, y: 20 },
                   animate: { opacity: 1, y: 0 }
                 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -1139,7 +1139,7 @@ export default function TrustedPlumberPage() {
               >
                 <motion.h3 
                   className="text-xl font-bold text-blue-200 mb-4 flex items-center"
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.3, delay: index * 0.2 + 0.2 }}
                 >
@@ -1148,7 +1148,7 @@ export default function TrustedPlumberPage() {
                 </motion.h3>
                 <motion.p 
                   className="text-gray-300 mr-6"
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.3, delay: index * 0.2 + 0.4 }}
                 >

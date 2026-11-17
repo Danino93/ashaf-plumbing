@@ -9,28 +9,28 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות
 const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 1, y: 20 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
   transition: { duration: 0.5 }
 };
 
 const fadeIn = {
-  initial: { opacity: 0 },
+  initial: { opacity: 1 },
   whileInView: { opacity: 1 },
   viewport: { once: true },
   transition: { duration: 0.5 }
 };
 
 const scaleIn = {
-  initial: { opacity: 0, scale: 0.8 },
+  initial: { opacity: 1, scale: 0.8 },
   whileInView: { opacity: 1, scale: 1 },
   viewport: { once: true },
   transition: { duration: 0.5 }
 };
 
 const container = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   show: {
     opacity: 1,
     transition: {
@@ -40,7 +40,7 @@ const container = {
 };
 
 const item = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 1, y: 20 },
   show: { opacity: 1, y: 0 }
 };
 
@@ -171,7 +171,7 @@ export default function SiphonLeakPage() {
       <div className="space-y-12">
         {/* סקשן 1: סימנים לנזילה בסיפון */}
         <motion.section
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -180,7 +180,7 @@ export default function SiphonLeakPage() {
         >
           <div className="max-w-3xl mx-auto">
             <motion.h2
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 1, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -305,7 +305,7 @@ export default function SiphonLeakPage() {
 
         {/* סקשן חדש: סוגי סיפונים */}
         <motion.section
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -314,7 +314,7 @@ export default function SiphonLeakPage() {
         >
           <div className="max-w-3xl mx-auto">
             <motion.h2
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 1, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -351,7 +351,7 @@ export default function SiphonLeakPage() {
                   </div>
                 </div>
                 <motion.div
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   whileInView={{ opacity: 1 }}
                   transition={{ delay: 0.2 }}
                   className="space-y-3"
@@ -403,7 +403,7 @@ export default function SiphonLeakPage() {
                   </div>
                 </div>
                 <motion.div
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   whileInView={{ opacity: 1 }}
                   transition={{ delay: 0.2 }}
                   className="space-y-3"
@@ -455,7 +455,7 @@ export default function SiphonLeakPage() {
                   </div>
                 </div>
                 <motion.div
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   whileInView={{ opacity: 1 }}
                   transition={{ delay: 0.2 }}
                   className="space-y-3"
@@ -507,7 +507,7 @@ export default function SiphonLeakPage() {
                   </div>
                 </div>
                 <motion.div
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   whileInView={{ opacity: 1 }}
                   transition={{ delay: 0.2 }}
                   className="space-y-3"
@@ -561,7 +561,7 @@ export default function SiphonLeakPage() {
 
         {/* סקשן חדש: מדריך צעד אחר צעד */}
         <motion.section
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -570,7 +570,7 @@ export default function SiphonLeakPage() {
         >
           <div className="max-w-3xl mx-auto">
             <motion.h2
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 1, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -600,7 +600,7 @@ export default function SiphonLeakPage() {
                 <div>
                   <h3 className="text-xl font-semibold mb-3">בדיקה ויזואלית ראשונית</h3>
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 1, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
@@ -645,7 +645,7 @@ export default function SiphonLeakPage() {
                 <div>
                   <h3 className="text-xl font-semibold mb-3">בדיקת חיבורים</h3>
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 1, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
@@ -690,7 +690,7 @@ export default function SiphonLeakPage() {
                 <div>
                   <h3 className="text-xl font-semibold mb-3">בדיקת ניקוז</h3>
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 1, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
@@ -735,7 +735,7 @@ export default function SiphonLeakPage() {
                 <div>
                   <h3 className="text-xl font-semibold mb-3">בדיקת לחץ</h3>
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 1, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
@@ -767,7 +767,7 @@ export default function SiphonLeakPage() {
 
               {/* תיבת מידע חשוב */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
@@ -807,7 +807,7 @@ export default function SiphonLeakPage() {
         >
           <div className="max-w-3xl mx-auto text-center">
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
@@ -816,7 +816,7 @@ export default function SiphonLeakPage() {
               זקוקים לעזרה עם נזילה בסיפון?
             </motion.h2>
             <motion.p
-              initial={{ opacity: 0 }}
+              initial={{ opacity: 1 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}

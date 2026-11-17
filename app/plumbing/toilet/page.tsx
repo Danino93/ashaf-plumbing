@@ -9,21 +9,21 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות
 const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 1, y: 20 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
   transition: { duration: 0.5 }
 };
 
 const staggerChildren = {
-  initial: { opacity: 0 },
+  initial: { opacity: 1 },
   whileInView: { opacity: 1 },
   viewport: { once: true },
   transition: { staggerChildren: 0.2 }
 };
 
 const scaleIn = {
-  initial: { scale: 0.8, opacity: 0 },
+  initial: { scale: 0.8, opacity: 1 },
   whileInView: { scale: 1, opacity: 1 },
   viewport: { once: true },
   transition: { duration: 0.5 }
@@ -185,7 +185,7 @@ export default function ToiletInstallationPage() {
                 key={index}
                 className="bg-blue-50 rounded-xl p-6 hover:shadow-lg transition-shadow duration-300"
                 variants={{
-                  initial: { opacity: 0, y: 20 },
+                  initial: { opacity: 1, y: 20 },
                   whileInView: { opacity: 1, y: 0 }
                 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -232,7 +232,7 @@ export default function ToiletInstallationPage() {
                 key={index}
                 className="bg-black/20 rounded-xl p-6"
                 variants={{
-                  initial: { opacity: 0, scale: 0.8 },
+                  initial: { opacity: 1, scale: 0.8 },
                   whileInView: { opacity: 1, scale: 1 }
                 }}
                 transition={{ duration: 0.5, delay: index * 0.3 }}

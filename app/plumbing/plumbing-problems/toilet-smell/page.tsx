@@ -9,7 +9,7 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות
 const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
+  initial: { opacity: 1, y: 60 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6 }
 };
@@ -23,7 +23,7 @@ const staggerContainer = {
 };
 
 const fadeInScale = {
-  initial: { opacity: 0, scale: 0.8 },
+  initial: { opacity: 1, scale: 0.8 },
   animate: { opacity: 1, scale: 1 },
   transition: { duration: 0.5 }
 };

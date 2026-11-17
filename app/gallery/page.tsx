@@ -306,7 +306,7 @@ export default function Gallery() {
           <section className="py-20">
             <div className="container mx-auto px-4">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="text-center max-w-3xl mx-auto mb-16"
@@ -323,7 +323,7 @@ export default function Gallery() {
                 {featuredProjects.map((project, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
@@ -383,7 +383,7 @@ export default function Gallery() {
             <div className="container mx-auto px-4 relative">
               {/* כותרת הסקשן */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="text-center mb-20"
@@ -425,7 +425,7 @@ export default function Gallery() {
                 {filteredItems.map((item, index) => (
                   <motion.div
                     key={item.id}
-                    initial={{ opacity: 0, scale: 0.8 }}
+                    initial={{ opacity: 1, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.2 }}
@@ -491,7 +491,7 @@ export default function Gallery() {
                     {/* תגית פופולרי */}
                     {item.isPopular && (
                       <motion.div
-                        initial={{ scale: 0 }}
+                        initial={{ scale: 1 }}
                         animate={{ scale: 1 }}
                         className="absolute -top-2 -right-2 bg-gradient-to-r from-blue-500/80 to-cyan-500/80 text-white px-4 py-1 rounded-full text-sm font-medium shadow-lg z-10 backdrop-blur-sm border border-blue-400/50"
                       >
@@ -505,7 +505,7 @@ export default function Gallery() {
               {/* הודעה כשאין תמונות בקטגוריה */}
               {filteredItems.length === 0 && (
                 <motion.div
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   animate={{ opacity: 1 }}
                   className="text-center text-white py-20"
                 >
@@ -515,7 +515,7 @@ export default function Gallery() {
 
               {/* כפתור "צפה בעוד" */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="text-center mt-16"
@@ -538,7 +538,7 @@ export default function Gallery() {
           <section className="py-20">
             <div className="container mx-auto px-4">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="text-center max-w-3xl mx-auto mb-16"
@@ -555,7 +555,7 @@ export default function Gallery() {
                 {services.map((service, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
@@ -586,7 +586,7 @@ export default function Gallery() {
           <section className="py-20">
             <div className="container mx-auto px-4">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="text-center max-w-3xl mx-auto mb-16"
@@ -603,7 +603,7 @@ export default function Gallery() {
                 {faqs.map((faq, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
@@ -625,7 +625,7 @@ export default function Gallery() {
                       <AnimatePresence>
                         {selectedFaq === index && (
                           <motion.div
-                            initial={{ height: 0, opacity: 0 }}
+                            initial={{ height: 0, opacity: 1 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
                             className="mt-4 text-gray-300"
@@ -670,7 +670,7 @@ export default function Gallery() {
 
             <div className="container mx-auto px-4 relative">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="text-center max-w-3xl mx-auto"

@@ -90,7 +90,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
       {/* Marketing Banner - Left Side */}
       <motion.div 
         className="fixed left-8 top-32 flex flex-col space-y-6 z-50 max-w-xs hidden md:flex"
-        initial={{ opacity: 0, x: -50 }}
+        initial={{ opacity: 1, x: -50 }}
         animate={{ opacity: 1, x: 0 }}
         style={{ opacity }}
         transition={{ delay: 0.7 }}
@@ -173,7 +173,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
               <motion.li
                 key={index}
                 className="flex items-center text-blue-200"
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 1, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.8 + index * 0.1 }}
               >
@@ -271,7 +271,7 @@ export default function HomeLayout({ children }: HomeLayoutProps) {
       {/* Certifications Section - Right Side */}
       <motion.div 
         className="fixed right-8 top-32 flex flex-col space-y-4 z-50 hidden md:flex"
-        initial={{ opacity: 0, x: 50 }}
+        initial={{ opacity: 1, x: 50 }}
         animate={{ opacity: 1, x: 0 }}
         style={{ opacity }}
         transition={{ delay: 0.7 }}

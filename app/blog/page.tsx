@@ -196,7 +196,7 @@ export default function Blog() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-blue-500/10 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -217,7 +217,7 @@ export default function Blog() {
                 .map((post) => (
                   <motion.div
                     key={post.id}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     whileHover={{ y: -5 }}
@@ -307,7 +307,7 @@ export default function Blog() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-blue-500/10 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -330,7 +330,7 @@ export default function Blog() {
               ].map((topic, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -359,14 +359,14 @@ export default function Blog() {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="bg-gray-900/30 backdrop-blur-sm rounded-2xl border border-blue-500/20 p-8 md:p-12"
               >
                 <div className="text-center mb-8">
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.5 }}
+                    initial={{ opacity: 1, scale: 0.5 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     className="inline-block bg-blue-500/10 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -402,7 +402,7 @@ export default function Blog() {
                   ].map((benefit, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 1, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: index * 0.1 }}
@@ -421,7 +421,7 @@ export default function Blog() {
 
                 {/* Subscription Form */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   className="max-w-xl mx-auto"
@@ -478,7 +478,7 @@ export default function Blog() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-purple-500/10 text-purple-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -518,7 +518,7 @@ export default function Blog() {
               ].map((faq, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -565,7 +565,7 @@ export default function Blog() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-green-500/10 text-green-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -627,7 +627,7 @@ export default function Blog() {
               ].map((category, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}

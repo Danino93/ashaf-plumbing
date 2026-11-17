@@ -138,13 +138,13 @@ export default function HighWaterBillPage() {
       <section id="symptoms" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 1, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="bg-white rounded-2xl shadow-xl p-6 md:p-8"
           >
             <motion.h2 
-              initial={{ opacity: 0, scale: 0.5 }}
+              initial={{ opacity: 1, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.3 }}
               className="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
@@ -176,14 +176,14 @@ export default function HighWaterBillPage() {
               ].map((item, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50, y: 50 }}
+                  initial={{ opacity: 1, x: index % 2 === 0 ? -50 : 50, y: 50 }}
                   animate={{ opacity: 1, x: 0, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 * index }}
                   whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
                   className="flex items-start gap-4 bg-blue-50 rounded-xl p-4 hover:shadow-lg transition-shadow"
                 >
                   <motion.span 
-                    initial={{ rotate: -180, opacity: 0 }}
+                    initial={{ rotate: -180, opacity: 1 }}
                     animate={{ rotate: 0, opacity: 1 }}
                     transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
                     className="text-2xl"
@@ -205,14 +205,14 @@ export default function HighWaterBillPage() {
       <section id="bill-guide" className="py-12 md:py-16 bg-gradient-to-b from-white to-blue-50">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 1, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             className="text-center mb-12"
           >
             <motion.div
-              initial={{ scale: 0.5, opacity: 0 }}
+              initial={{ scale: 0.5, opacity: 1 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
@@ -221,7 +221,7 @@ export default function HighWaterBillPage() {
               מדריך מקיף
             </motion.div>
             <motion.h2 
-              initial={{ y: 20, opacity: 0 }}
+              initial={{ y: 20, opacity: 1 }}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
@@ -233,7 +233,7 @@ export default function HighWaterBillPage() {
 
           <div className="grid md:grid-cols-2 gap-8">
             <motion.div
-              initial={{ x: -100, opacity: 0 }}
+              initial={{ x: -100, opacity: 1 }}
               whileInView={{ x: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.4 }}
@@ -265,7 +265,7 @@ export default function HighWaterBillPage() {
                 ].map((item, index) => (
                   <motion.li 
                     key={index}
-                    initial={{ x: -20, opacity: 0 }}
+                    initial={{ x: -20, opacity: 1 }}
                     whileInView={{ x: 0, opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.1 * index }}
@@ -282,7 +282,7 @@ export default function HighWaterBillPage() {
             </motion.div>
 
             <motion.div
-              initial={{ x: 100, opacity: 0 }}
+              initial={{ x: 100, opacity: 1 }}
               whileInView={{ x: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.4 }}
@@ -307,7 +307,7 @@ export default function HighWaterBillPage() {
                     ].map((row, index) => (
                       <motion.tr 
                         key={index}
-                        initial={{ opacity: 0, y: 10 }}
+                        initial={{ opacity: 1, y: 10 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 * index }}
@@ -326,7 +326,7 @@ export default function HighWaterBillPage() {
           </div>
 
           <motion.div
-            initial={{ y: 50, opacity: 0 }}
+            initial={{ y: 50, opacity: 1 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.6 }}
@@ -358,7 +358,7 @@ export default function HighWaterBillPage() {
               ].map((tip, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 1, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.1 * index }}
@@ -380,7 +380,7 @@ export default function HighWaterBillPage() {
       <section id="emergency" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -419,7 +419,7 @@ export default function HighWaterBillPage() {
             ].map((step, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 1, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
@@ -449,7 +449,7 @@ export default function HighWaterBillPage() {
 
           {/* קריאה לפעולה בחירום */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mt-8 bg-gradient-to-r from-red-600 to-red-700 rounded-2xl p-8 text-white text-center"
@@ -475,7 +475,7 @@ export default function HighWaterBillPage() {
       <section id="rights" className="py-12 md:py-16 bg-gradient-to-b from-white to-blue-50">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -487,7 +487,7 @@ export default function HighWaterBillPage() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* זכויות הצרכן */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className="bg-white rounded-2xl shadow-lg p-6"
@@ -534,7 +534,7 @@ export default function HighWaterBillPage() {
 
             {/* חובות הצרכן */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 1, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className="bg-white rounded-2xl shadow-lg p-6"
@@ -582,7 +582,7 @@ export default function HighWaterBillPage() {
 
           {/* מידע נוסף */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mt-8 bg-blue-50 rounded-2xl p-6"
@@ -626,7 +626,7 @@ export default function HighWaterBillPage() {
       <section id="myths" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -665,7 +665,7 @@ export default function HighWaterBillPage() {
             ].map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
+                initial={{ opacity: 1, x: index % 2 === 0 ? -20 : 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
@@ -704,7 +704,7 @@ export default function HighWaterBillPage() {
 
           {/* טיפ מקצועי */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mt-8 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-8 text-white"
@@ -728,13 +728,13 @@ export default function HighWaterBillPage() {
       <section id="solutions" className="py-12 md:py-16 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
           >
             <motion.div
-              initial={{ scale: 0.5, opacity: 0 }}
+              initial={{ scale: 0.5, opacity: 1 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
@@ -820,7 +820,7 @@ export default function HighWaterBillPage() {
             ].map((solution, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.2 }}
@@ -835,7 +835,7 @@ export default function HighWaterBillPage() {
                       {solution.features.map((feature, i) => (
                         <motion.div
                           key={i}
-                          initial={{ opacity: 0, x: -20 }}
+                          initial={{ opacity: 1, x: -20 }}
                           whileInView={{ opacity: 1, x: 0 }}
                           viewport={{ once: true }}
                           transition={{ delay: 0.1 * i }}
@@ -888,7 +888,7 @@ export default function HighWaterBillPage() {
 
           {/* קריאה לפעולה */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mt-12 text-center"
@@ -915,7 +915,7 @@ export default function HighWaterBillPage() {
       <section id="process" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -952,7 +952,7 @@ export default function HighWaterBillPage() {
             ].map((step, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                initial={{ opacity: 1, x: index % 2 === 0 ? -50 : 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.2 }}
@@ -979,7 +979,7 @@ export default function HighWaterBillPage() {
       <section id="advantages" className="py-12 md:py-16 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -1023,7 +1023,7 @@ export default function HighWaterBillPage() {
             ].map((advantage, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
@@ -1042,7 +1042,7 @@ export default function HighWaterBillPage() {
       <section id="tips" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -1076,7 +1076,7 @@ export default function HighWaterBillPage() {
             ].map((tip, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
+                initial={{ opacity: 1, x: index % 2 === 0 ? -20 : 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
@@ -1104,7 +1104,7 @@ export default function HighWaterBillPage() {
       <section id="faq" className="py-12 md:py-16 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -1134,7 +1134,7 @@ export default function HighWaterBillPage() {
             ].map((faq, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
@@ -1152,7 +1152,7 @@ export default function HighWaterBillPage() {
       <section id="testimonials" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -1190,7 +1190,7 @@ export default function HighWaterBillPage() {
             ].map((review, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
@@ -1218,7 +1218,7 @@ export default function HighWaterBillPage() {
       <section id="diy-guide" className="py-12 md:py-16 bg-gradient-to-b from-white to-blue-50">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -1230,7 +1230,7 @@ export default function HighWaterBillPage() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* בדיקות בסיסיות */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className="bg-white rounded-2xl shadow-lg p-6"
@@ -1272,7 +1272,7 @@ export default function HighWaterBillPage() {
 
             {/* סימנים לנזילה */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 1, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className="bg-white rounded-2xl shadow-lg p-6"
@@ -1315,7 +1315,7 @@ export default function HighWaterBillPage() {
 
           {/* אזהרה חשובה */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mt-8 bg-yellow-50 border border-yellow-200 rounded-2xl p-6"
@@ -1339,7 +1339,7 @@ export default function HighWaterBillPage() {
       <section id="insurance" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -1351,7 +1351,7 @@ export default function HighWaterBillPage() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* סוגי כיסוי */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className="bg-white rounded-2xl shadow-lg p-6"
@@ -1393,7 +1393,7 @@ export default function HighWaterBillPage() {
 
             {/* תהליך התביעה */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 1, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className="bg-white rounded-2xl shadow-lg p-6"
@@ -1436,7 +1436,7 @@ export default function HighWaterBillPage() {
 
           {/* טיפים חשובים */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mt-8 bg-blue-50 rounded-2xl p-6"

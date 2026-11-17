@@ -35,7 +35,7 @@ const scrolledHeaderStyles = {
 
 // אנימציות
 const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
+  initial: { opacity: 1, y: 60 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6 }
 };
@@ -129,7 +129,7 @@ export default function HomeContent() {
           {/* Social Proof Section */}
         <motion.div 
             className="grid grid-cols-3 gap-8 w-full"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
@@ -160,7 +160,7 @@ export default function HomeContent() {
       {/* Immediate Value Promise */}
           <motion.div
         className="bg-blue-900/30 backdrop-blur-sm rounded-xl p-8 mb-16 max-w-5xl mx-auto"
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 1, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
       >
@@ -204,7 +204,7 @@ export default function HomeContent() {
         ].map((feature, index) => (
         <motion.div
             key={index}
-            initial={{ opacity: 0, y: 30, scale: 0.9 }}
+            initial={{ opacity: 1, y: 30, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ 
               delay: index * 0.2,
@@ -276,7 +276,7 @@ export default function HomeContent() {
       {/* Enhanced CTA Button */}
               <motion.div
         className="mt-16 mb-20"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.9 }}
               >
@@ -345,7 +345,7 @@ export default function HomeContent() {
       {/* Service Cards Section */}
               <motion.div
         className="relative"
-        initial={{ opacity: 0, y: 100 }}
+        initial={{ opacity: 1, y: 100 }}
             whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ 
@@ -362,7 +362,7 @@ export default function HomeContent() {
             {/* Title with floating effect */}
               <motion.div
               className="text-center mb-16 relative"
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               >
@@ -452,7 +452,7 @@ export default function HomeContent() {
             ].map((service, index) => (
               <motion.div
                 key={index}
-                  initial={{ opacity: 0, y: 50 }}
+                  initial={{ opacity: 1, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                   transition={{ delay: index * 0.2 }}
@@ -500,7 +500,7 @@ export default function HomeContent() {
                         <motion.li
                           key={i}
                           className="flex items-center text-blue-100/90"
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.5 + (i * 0.1) }}
                         >
@@ -546,7 +546,7 @@ export default function HomeContent() {
               {/* Service Guarantee Section */}
               <motion.div
         className="max-w-7xl mx-auto px-4 mb-20"
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
       >
@@ -573,7 +573,7 @@ export default function HomeContent() {
               <div>
                 <motion.h3
                   className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-100 to-cyan-100 mb-6"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 >
@@ -581,7 +581,7 @@ export default function HomeContent() {
                 </motion.h3>
                 <motion.p
                   className="text-blue-200/90 mb-8 text-lg"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
                   transition={{ delay: 0.1 }}
@@ -598,7 +598,7 @@ export default function HomeContent() {
                   <motion.div
                     key={index}
                       className="flex items-center space-x-2 space-x-reverse"
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 1, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                       transition={{ delay: 0.2 + index * 0.1 }}
@@ -655,7 +655,7 @@ export default function HomeContent() {
       {/* Pricing Section */}
           <motion.div
         className="max-w-7xl mx-auto px-4 mb-20"
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
@@ -663,7 +663,7 @@ export default function HomeContent() {
           <div className="relative inline-block">
             <motion.div
               className="inline-block bg-blue-900/50 text-blue-100 px-6 py-2 rounded-full text-sm font-bold"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
@@ -693,7 +693,7 @@ export default function HomeContent() {
 
           <motion.h2
             className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-100 to-cyan-100 mb-4 mt-6"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
           >
@@ -702,7 +702,7 @@ export default function HomeContent() {
 
           <motion.p
             className="text-xl text-blue-200/80 mt-8"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
           >
@@ -751,7 +751,7 @@ export default function HomeContent() {
           ].map((category, index) => (
               <motion.div
                 key={index}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 1, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               transition={{ delay: index * 0.2 }}
@@ -766,7 +766,7 @@ export default function HomeContent() {
                   {category.items.map((item, idx) => (
                   <motion.li 
                       key={idx}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
                       transition={{ delay: 0.3 + idx * 0.1 }}
@@ -785,7 +785,7 @@ export default function HomeContent() {
         <div className="mt-12 grid md:grid-cols-2 gap-8">
           {/* Notes */}
             <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             className="text-sm text-blue-200/70 space-y-2"
@@ -801,7 +801,7 @@ export default function HomeContent() {
 
           {/* Price Range Box */}
             <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="relative group"
@@ -866,7 +866,7 @@ export default function HomeContent() {
       {/* Final CTA Section */}
       <motion.section
         className="relative min-h-[80vh] flex items-center py-24 overflow-hidden"
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
               >
@@ -918,7 +918,7 @@ export default function HomeContent() {
             {/* Main Content */}
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="inline-block"
@@ -930,7 +930,7 @@ export default function HomeContent() {
 
               <motion.h2
                 className="text-5xl md:text-6xl font-bold mt-8 mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-white"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
@@ -948,7 +948,7 @@ export default function HomeContent() {
               {/* Phone Card */}
               <motion.div
                 className="group relative"
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 1, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                 whileHover={{ scale: 1.02 }}
@@ -991,7 +991,7 @@ export default function HomeContent() {
               {/* WhatsApp Card */}
                     <motion.div
                 className="group relative"
-                initial={{ opacity: 0, x: 50 }}
+                initial={{ opacity: 1, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
                 whileHover={{ scale: 1.02 }}
@@ -1058,7 +1058,7 @@ export default function HomeContent() {
 
         <div className="container mx-auto px-4 relative">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -1073,7 +1073,7 @@ export default function HomeContent() {
               </h2>
               {/* Wrench Animation */}
               <motion.div
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: false }}
                 className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none"
@@ -1140,7 +1140,7 @@ export default function HomeContent() {
               ].map((benefit, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -1172,7 +1172,7 @@ export default function HomeContent() {
 
             {/* Video Section */}
             <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 1, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -1222,7 +1222,7 @@ export default function HomeContent() {
 
         <div className="container mx-auto px-4 relative">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -1237,7 +1237,7 @@ export default function HomeContent() {
               </h2>
               {/* Wrench Animation */}
               <motion.div
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: false }}
                 className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none"
@@ -1302,7 +1302,7 @@ export default function HomeContent() {
             ].map((review, index) => (
                   <motion.div
                     key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
                 transition={{ delay: index * 0.2 }}
@@ -1435,7 +1435,7 @@ export default function HomeContent() {
 
         <div className="container mx-auto px-4 relative">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -1450,7 +1450,7 @@ export default function HomeContent() {
               </h2>
               {/* Tool Animation */}
               <motion.div
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: false }}
                 className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none"
@@ -1482,7 +1482,7 @@ export default function HomeContent() {
           <div className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
             {/* FAQ Section */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 1, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className="space-y-6"
@@ -1532,7 +1532,7 @@ export default function HomeContent() {
                 ].map((faq, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                   transition={{ delay: index * 0.2 }}
@@ -1550,7 +1550,7 @@ export default function HomeContent() {
 
             {/* Tips Section */}
           <motion.div
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 1, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
               className="space-y-6"
@@ -1615,7 +1615,7 @@ export default function HomeContent() {
                 ].map((tipGroup, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                   transition={{ delay: index * 0.2 }}
@@ -1644,7 +1644,7 @@ export default function HomeContent() {
                       {tipGroup.tips.map((tip, tipIndex) => (
                   <motion.li
                           key={tipIndex}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
                           transition={{ delay: 0.3 + tipIndex * 0.1 }}
@@ -1662,7 +1662,7 @@ export default function HomeContent() {
 
           {/* Call to Action Button */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mt-12"
@@ -1697,7 +1697,7 @@ export default function HomeContent() {
         <div className="container mx-auto px-4">
           {/* Header with 3D Effect */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -1731,7 +1731,7 @@ export default function HomeContent() {
           <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
             {/* Map Visualization */}
               <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 1, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               className="relative aspect-square"
@@ -1823,7 +1823,7 @@ export default function HomeContent() {
               ].map((region, index) => (
               <motion.div
                 key={index}
-                  initial={{ opacity: 0, x: 50 }}
+                  initial={{ opacity: 1, x: 50 }}
                   whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                   transition={{ delay: index * 0.2 }}
@@ -1855,7 +1855,7 @@ export default function HomeContent() {
                         region.areas.map((area, areaIndex) => (
                           <motion.div
                             key={areaIndex}
-                            initial={{ opacity: 0 }}
+                            initial={{ opacity: 1 }}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.3 + areaIndex * 0.1 }}
@@ -1881,7 +1881,7 @@ export default function HomeContent() {
 
           {/* Bottom CTA */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mt-16"
@@ -1906,7 +1906,7 @@ export default function HomeContent() {
         <div className="container mx-auto px-4">
           {/* Header */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -1921,7 +1921,7 @@ export default function HomeContent() {
               </h2>
               {/* Wrench Animation */}
               <motion.div
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: false }}
                 className="absolute top-0 left-0 right-0 bottom-0"
@@ -1983,7 +1983,7 @@ export default function HomeContent() {
             ].map((cert, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -2019,7 +2019,7 @@ export default function HomeContent() {
           {/* Trust Indicators */}
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -2033,7 +2033,7 @@ export default function HomeContent() {
               </div>
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
@@ -2047,7 +2047,7 @@ export default function HomeContent() {
               </div>
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}

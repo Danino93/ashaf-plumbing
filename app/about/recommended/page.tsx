@@ -17,7 +17,7 @@ export default function RecommendedPlumber() {
       <section className="py-16 px-4">
         <div className="container mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="grid md:grid-cols-3 gap-8"
@@ -57,7 +57,7 @@ export default function RecommendedPlumber() {
       <section className="py-16 bg-gradient-to-br from-blue-900/50 via-transparent to-blue-900/50">
         <div className="container mx-auto px-4">
           <motion.h2
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             whileInView={{ opacity: 1 }}
             className="text-3xl font-bold text-center mb-12 text-blue-100"
           >
@@ -108,7 +108,7 @@ export default function RecommendedPlumber() {
             ].map((service, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 1, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.1 }}
                 className="bg-blue-800/20 p-6 rounded-lg border border-blue-400/20 hover:border-blue-400/40 transition-all"
@@ -126,7 +126,7 @@ export default function RecommendedPlumber() {
       <section className="py-16 px-4">
         <div className="container mx-auto">
           <motion.h2
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             whileInView={{ opacity: 1 }}
             className="text-3xl font-bold text-center mb-12 text-blue-100"
           >
@@ -158,7 +158,7 @@ export default function RecommendedPlumber() {
             ].map((review, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.2 }}
                 className="bg-gradient-to-br from-blue-900/30 to-blue-800/30 p-6 rounded-xl border border-blue-500/20"
@@ -182,7 +182,7 @@ export default function RecommendedPlumber() {
       <section className="py-16 bg-gradient-to-br from-blue-900/50 via-transparent to-blue-900/50">
         <div className="container mx-auto px-4">
           <motion.h2
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             whileInView={{ opacity: 1 }}
             className="text-3xl font-bold text-center mb-12 text-blue-100"
           >
@@ -196,7 +196,7 @@ export default function RecommendedPlumber() {
             ].map((city, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ delay: index * 0.1 }}
                 className="text-center p-3 bg-blue-800/20 rounded-lg hover:bg-blue-700/30 transition-all"
@@ -212,7 +212,7 @@ export default function RecommendedPlumber() {
       <section className="py-16 px-4">
         <div className="container mx-auto">
           <motion.h2
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             whileInView={{ opacity: 1 }}
             className="text-3xl font-bold text-center mb-12 text-blue-100"
           >
@@ -239,7 +239,7 @@ export default function RecommendedPlumber() {
             ].map((section, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: index === 0 ? -20 : 20 }}
+                initial={{ opacity: 1, x: index === 0 ? -20 : 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 className="bg-blue-900/20 p-6 rounded-xl border border-blue-500/20"
               >
@@ -262,7 +262,7 @@ export default function RecommendedPlumber() {
       <section className="py-16 bg-gradient-to-br from-blue-900/50 via-transparent to-blue-900/50">
         <div className="container mx-auto px-4">
           <motion.h2
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             whileInView={{ opacity: 1 }}
             className="text-3xl font-bold text-center mb-12 text-blue-100"
           >
@@ -293,7 +293,7 @@ export default function RecommendedPlumber() {
             ].map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.2 }}
                 className="relative"
@@ -320,7 +320,7 @@ export default function RecommendedPlumber() {
       <section className="py-16 px-4">
         <div className="container mx-auto">
           <motion.h2
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             whileInView={{ opacity: 1 }}
             className="text-3xl font-bold text-center mb-12 text-blue-100"
           >
@@ -355,7 +355,7 @@ export default function RecommendedPlumber() {
             ].map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 className="bg-blue-900/20 p-6 rounded-xl border border-blue-500/20 hover:bg-blue-900/30 transition-all"
@@ -378,7 +378,7 @@ export default function RecommendedPlumber() {
       <section className="py-16 px-4">
         <div className="container mx-auto">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 1, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             className="bg-gradient-to-r from-blue-600/20 to-blue-400/20 p-8 rounded-2xl border border-blue-500/30 text-center"
           >

@@ -581,8 +581,8 @@ id="faq"
                   <span className="text-2xl">📧</span>
                   <div>
                     <h4 className="font-bold">אימייל</h4>
-                    <a href="mailto:info@instaplumber.co.il" className="text-blue-600 hover:underline">
-                      info@instaplumber.co.il
+                    <a href="mailto:danino93@gmail.com" className="text-blue-600 hover:underline">
+                      danino93@gmail.com
                     </a>
                   </div>
                 </li>

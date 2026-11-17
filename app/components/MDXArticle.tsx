@@ -104,7 +104,7 @@ const Steps = ({ children }: { children: React.ReactNode }) => (
   <div className="my-8 space-y-4">
     {React.Children.map(children, (child, index) => (
       <motion.div
-        initial={{ opacity: 0, x: -20 }}
+        initial={{ opacity: 1, x: -20 }}
         whileInView={{ opacity: 1, x: 0 }}
         transition={{ delay: index * 0.1 }}
         className="flex items-start gap-4 p-4 bg-gray-900/30 rounded-xl border border-blue-500/20"

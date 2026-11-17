@@ -114,7 +114,7 @@ export default function About() {
           <div className="container mx-auto px-4">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 1, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
@@ -135,7 +135,7 @@ export default function About() {
               </motion.div>
               
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
+                initial={{ opacity: 1, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
@@ -165,7 +165,7 @@ export default function About() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-blue-500/20 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-blue-500/20"
@@ -215,7 +215,7 @@ export default function About() {
               ].map((value, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -235,7 +235,7 @@ export default function About() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-green-500/20 text-green-300 px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-green-500/20"
@@ -316,7 +316,7 @@ export default function About() {
               ].map((member, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -359,7 +359,7 @@ export default function About() {
           <div className="container mx-auto px-4 relative">
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-white/10 text-white px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-white/10"
@@ -397,7 +397,7 @@ export default function About() {
               ].map((testimonial, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -429,7 +429,7 @@ export default function About() {
         <section className="py-20 relative overflow-hidden">
           <div className="container mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="max-w-4xl mx-auto text-center"
@@ -465,7 +465,7 @@ export default function About() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-blue-500/20 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-blue-500/20"
@@ -519,7 +519,7 @@ export default function About() {
               ].map((item, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.2 }}
@@ -559,7 +559,7 @@ export default function About() {
           <div className="container mx-auto px-4 relative">
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-white/10 text-white px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-white/10"
@@ -607,7 +607,7 @@ export default function About() {
               ].map((stat, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -636,7 +636,7 @@ export default function About() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-blue-500/20 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-blue-500/20"
@@ -671,7 +671,7 @@ export default function About() {
               ].map((area, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -704,7 +704,7 @@ export default function About() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-blue-500/20 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-blue-500/20"
@@ -744,7 +744,7 @@ export default function About() {
               ].map((cert, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -770,7 +770,7 @@ export default function About() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-blue-500/20 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4 backdrop-blur-xl border border-blue-500/20"
@@ -784,7 +784,7 @@ export default function About() {
 
             <div className="grid md:grid-cols-3 gap-8">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="bg-gray-900/50 backdrop-blur-xl p-8 rounded-2xl border border-white/10 hover:border-blue-500/50 transition-all group"
@@ -795,7 +795,7 @@ export default function About() {
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="bg-gray-900/50 backdrop-blur-xl p-8 rounded-2xl border border-white/10 hover:border-blue-500/50 transition-all group"
@@ -806,7 +806,7 @@ export default function About() {
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="bg-gray-900/50 backdrop-blur-xl p-8 rounded-2xl border border-white/10 hover:border-blue-500/50 transition-all group"

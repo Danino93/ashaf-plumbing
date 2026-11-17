@@ -195,7 +195,7 @@ export default function BlockageRootsPage() {
       {/* סקשן 1: אודות השירות */}
       <section id="about" className="py-12 md:py-16">
         <motion.div 
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 1, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -206,7 +206,7 @@ export default function BlockageRootsPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-8">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 1, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -226,14 +226,14 @@ export default function BlockageRootsPage() {
                     ].map((item, index) => (
                       <motion.li
                         key={index}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 1, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
                         className="flex items-start gap-3"
                       >
                         <motion.span
-                          initial={{ scale: 0 }}
+                          initial={{ scale: 1 }}
                           whileInView={{ scale: 1 }}
                           viewport={{ once: true }}
                           transition={{ type: "spring", stiffness: 200, delay: 0.4 + index * 0.1 }}
@@ -257,14 +257,14 @@ export default function BlockageRootsPage() {
                     ].map((item, index) => (
                       <motion.li
                         key={index}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 1, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
                         className="flex items-start gap-3"
                       >
                         <motion.span
-                          initial={{ scale: 0 }}
+                          initial={{ scale: 1 }}
                           whileInView={{ scale: 1 }}
                           viewport={{ once: true }}
                           transition={{ type: "spring", stiffness: 200, delay: 0.6 + index * 0.1 }}
@@ -281,14 +281,14 @@ export default function BlockageRootsPage() {
             </motion.div>
             <div className="space-y-6">
               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 1, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.4 }}
                 className="relative rounded-xl overflow-hidden shadow-lg"
               >
                 <motion.div
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   whileInView={{ opacity: [0, 0.5, 1] }}
                   viewport={{ once: true }}
                   transition={{ duration: 1.5, delay: 0.6 }}
@@ -313,7 +313,7 @@ export default function BlockageRootsPage() {
                   ].map((item, index) => (
                     <motion.li
                       key={index}
-                      initial={{ opacity: 0 }}
+                      initial={{ opacity: 1 }}
                       whileInView={{ opacity: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: 0.7 + index * 0.1 }}
@@ -333,7 +333,7 @@ export default function BlockageRootsPage() {
       {/* סקשן 2: סימנים לסתימה */}
       <section id="symptoms" className="py-12">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 1, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -372,7 +372,7 @@ export default function BlockageRootsPage() {
                 ].map((item, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -418,7 +418,7 @@ export default function BlockageRootsPage() {
                 ].map((item, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -464,7 +464,7 @@ export default function BlockageRootsPage() {
                 ].map((item, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -487,7 +487,7 @@ export default function BlockageRootsPage() {
       {/* סקשן 3: תהליך הטיפול */}
       <section id="process" className="py-12">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 1, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -541,7 +541,7 @@ export default function BlockageRootsPage() {
             ].map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 1, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
@@ -549,7 +549,7 @@ export default function BlockageRootsPage() {
               >
                 <div className="flex items-start gap-6">
                   <motion.div
-                    initial={{ scale: 0, rotate: -180 }}
+                    initial={{ scale: 1, rotate: -180 }}
                     whileInView={{ scale: 1, rotate: 0 }}
                     viewport={{ once: true }}
                     transition={{ type: "spring", stiffness: 150, delay: 0.3 + index * 0.2 }}
@@ -625,7 +625,7 @@ export default function BlockageRootsPage() {
       {/* סקשן חדש: השוואת שיטות טיפול */}
       <section id="treatment-comparison" className="py-12">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 1, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -635,7 +635,7 @@ export default function BlockageRootsPage() {
             השוואת שיטות טיפול בשורשים
           </h2>
           <motion.div 
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 1, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -645,7 +645,7 @@ export default function BlockageRootsPage() {
               <thead>
                 <tr className="bg-blue-600 text-white">
                   <motion.th 
-                    initial={{ opacity: 0, y: -20 }}
+                    initial={{ opacity: 1, y: -20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5 }}
@@ -692,7 +692,7 @@ export default function BlockageRootsPage() {
                 ].map((item, index) => (
                   <motion.tr
                     key={index}
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 1, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -758,7 +758,7 @@ export default function BlockageRootsPage() {
                   ].map((item, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 1, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="bg-blue-50 rounded-xl p-4 flex items-start gap-4"
@@ -787,7 +787,7 @@ export default function BlockageRootsPage() {
                   ].map((question, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, x: 20 }}
+                      initial={{ opacity: 1, x: 20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="bg-gray-50 p-4 rounded-xl flex items-center gap-3"
@@ -852,7 +852,7 @@ export default function BlockageRootsPage() {
                   ].map((item, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 1, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="bg-white p-4 rounded-lg shadow-sm"
@@ -968,7 +968,7 @@ export default function BlockageRootsPage() {
                   ].map((item, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 1, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow"
@@ -1029,7 +1029,7 @@ export default function BlockageRootsPage() {
                   ].map((item, index) => (
                     <motion.li
                       key={index}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 1, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="flex items-center gap-3 bg-white p-4 rounded-lg shadow-sm"
@@ -1092,7 +1092,7 @@ export default function BlockageRootsPage() {
                   ].map((item, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 1, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="bg-green-50 rounded-xl p-4 flex items-start gap-4"
@@ -1139,7 +1139,7 @@ export default function BlockageRootsPage() {
                   ].map((plant, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 1, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="bg-green-50 p-4 rounded-xl"
@@ -1201,7 +1201,7 @@ export default function BlockageRootsPage() {
                   ].map((item, index) => (
                     <motion.li
                       key={index}
-                      initial={{ opacity: 0 }}
+                      initial={{ opacity: 1 }}
                       whileInView={{ opacity: 1 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="flex items-center gap-2 text-gray-700"
@@ -1230,7 +1230,7 @@ export default function BlockageRootsPage() {
                   ].map((item, index) => (
                     <motion.li
                       key={index}
-                      initial={{ opacity: 0 }}
+                      initial={{ opacity: 1 }}
                       whileInView={{ opacity: 1 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="flex items-center gap-2 text-red-600"
@@ -1271,7 +1271,7 @@ export default function BlockageRootsPage() {
                   ].map((item, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0 }}
+                      initial={{ opacity: 1 }}
                       whileInView={{ opacity: 1 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="bg-blue-50 p-4 rounded-lg"
@@ -1309,7 +1309,7 @@ export default function BlockageRootsPage() {
               ].map((item, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="bg-gray-50 p-4 rounded-xl flex items-center gap-3"
@@ -1326,7 +1326,7 @@ export default function BlockageRootsPage() {
       {/* סקשן 5: טכנולוגיה */}
       <section id="technology" className="py-12">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 1, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -1355,7 +1355,7 @@ export default function BlockageRootsPage() {
             ].map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                initial={{ opacity: 1, scale: 0.8, y: 20 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -1363,14 +1363,14 @@ export default function BlockageRootsPage() {
                 className="bg-gradient-to-br from-blue-50 to-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all relative overflow-hidden group"
               >
                 <motion.div
-                  initial={{ opacity: 0, scale: 0 }}
+                  initial={{ opacity: 1, scale: 1 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ type: "spring", stiffness: 200, delay: 0.3 + index * 0.2 }}
                   className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/10 to-transparent rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"
                 />
                 <motion.div
-                  initial={{ scale: 0 }}
+                  initial={{ scale: 1 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ type: "spring", stiffness: 200, delay: 0.4 + index * 0.2 }}
@@ -1379,7 +1379,7 @@ export default function BlockageRootsPage() {
                   {item.icon}
                 </motion.div>
                 <motion.h3
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 1, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.5 + index * 0.2 }}
@@ -1388,7 +1388,7 @@ export default function BlockageRootsPage() {
                   {item.title}
                 </motion.h3>
                 <motion.p
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.6 + index * 0.2 }}
@@ -1405,7 +1405,7 @@ export default function BlockageRootsPage() {
       {/* סקשן 6: יתרונות */}
       <section id="benefits" className="py-12">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 1, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -1439,7 +1439,7 @@ export default function BlockageRootsPage() {
             ].map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 30, scale: 0.9 }}
+                initial={{ opacity: 1, y: 30, scale: 0.9 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -1451,7 +1451,7 @@ export default function BlockageRootsPage() {
                 className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all text-center relative overflow-hidden group"
               >
                 <motion.div
-                  initial={{ scale: 0 }}
+                  initial={{ scale: 1 }}
                   whileInView={{ scale: 1, rotate: [0, 15, 0] }}
                   viewport={{ once: true }}
                   transition={{ type: "spring", stiffness: 200, delay: 0.3 + index * 0.1 }}
@@ -1460,7 +1460,7 @@ export default function BlockageRootsPage() {
                   {item.icon}
                 </motion.div>
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
@@ -1477,7 +1477,7 @@ export default function BlockageRootsPage() {
       {/* סקשן 7: שאלות נפוצות */}
       <section id="faq" className="py-12">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 1, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -1507,7 +1507,7 @@ export default function BlockageRootsPage() {
             ].map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: -30 }}
+                initial={{ opacity: 1, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -1515,7 +1515,7 @@ export default function BlockageRootsPage() {
                 className="bg-gray-50 rounded-xl p-6 cursor-pointer transform transition-all hover:shadow-md"
               >
                 <motion.h3
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
@@ -1524,7 +1524,7 @@ export default function BlockageRootsPage() {
                   {item.question}
                 </motion.h3>
                 <motion.p
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: 1 }}
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
@@ -1541,14 +1541,14 @@ export default function BlockageRootsPage() {
       {/* סקשן 8: צור קשר */}
       <section id="contact" className="py-12">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 1, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
           className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl shadow-lg p-6 md:p-8 text-white relative overflow-hidden"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0 }}
+            initial={{ opacity: 1, scale: 1 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.2 }}
@@ -1556,7 +1556,7 @@ export default function BlockageRootsPage() {
           />
           <div className="text-center max-w-2xl mx-auto relative z-10">
             <motion.h2
-              initial={{ opacity: 0, y: -20 }}
+              initial={{ opacity: 1, y: -20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -1565,7 +1565,7 @@ export default function BlockageRootsPage() {
               צריכים עזרה עם סתימת שורשים?
             </motion.h2>
             <motion.p
-              initial={{ opacity: 0 }}
+              initial={{ opacity: 1 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
@@ -1575,7 +1575,7 @@ export default function BlockageRootsPage() {
             </motion.p>
             <motion.a
               href="tel:+972524516082"
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 1, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.4 }}

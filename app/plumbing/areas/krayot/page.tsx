@@ -11,7 +11,7 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 
 // הוספת variants לאנימציות
 const containerVariants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
@@ -22,7 +22,7 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 1, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
@@ -34,7 +34,7 @@ const itemVariants = {
 };
 
 const slideVariants = {
-  hidden: { opacity: 0, x: -50 },
+  hidden: { opacity: 1, x: -50 },
   visible: {
     opacity: 1,
     x: 0,
@@ -46,7 +46,7 @@ const slideVariants = {
 };
 
 const fadeInVariants = {
-  hidden: { opacity: 0, scale: 0.9 },
+  hidden: { opacity: 1, scale: 0.9 },
   visible: {
     opacity: 1,
     scale: 1,
@@ -260,7 +260,7 @@ export default function KrayotPlumberPage() {
       <section id="about" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="bg-white rounded-2xl shadow-xl p-6 md:p-8"
@@ -378,7 +378,7 @@ export default function KrayotPlumberPage() {
                     ].map((item, index) => (
                       <motion.li
                         key={index}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 1, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 }}
@@ -427,7 +427,7 @@ export default function KrayotPlumberPage() {
                     ].map((benefit, index) => (
                       <motion.div
                         key={index}
-                        initial={{ opacity: 0, x: 20 }}
+                        initial={{ opacity: 1, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 }}
@@ -487,7 +487,7 @@ export default function KrayotPlumberPage() {
           >
             <div className="space-y-6">
               <motion.div
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 1, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="bg-white rounded-2xl shadow-lg p-6"
@@ -514,7 +514,7 @@ export default function KrayotPlumberPage() {
                   ].map((tech, index) => (
                     <motion.li
                       key={index}
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 1, y: 10 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: index * 0.1 }}
@@ -537,7 +537,7 @@ export default function KrayotPlumberPage() {
 
             <div className="space-y-6">
               <motion.div
-                initial={{ opacity: 0, x: 20 }}
+                initial={{ opacity: 1, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="bg-white rounded-2xl shadow-lg p-6"
@@ -568,7 +568,7 @@ export default function KrayotPlumberPage() {
                   ].map((advantage, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 1, y: 10 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: index * 0.1 }}
@@ -649,7 +649,7 @@ export default function KrayotPlumberPage() {
             ].map((service, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
@@ -670,7 +670,7 @@ export default function KrayotPlumberPage() {
       <section id="service-areas" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="bg-white rounded-2xl shadow-xl p-6 md:p-8"
@@ -706,7 +706,7 @@ export default function KrayotPlumberPage() {
                     ].map((city, index) => (
                       <motion.li
                         key={index}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 1, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 }}
@@ -733,7 +733,7 @@ export default function KrayotPlumberPage() {
       <section id="testimonials" className="py-12 md:py-16 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -775,7 +775,7 @@ export default function KrayotPlumberPage() {
             ].map((testimonial, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
@@ -818,7 +818,7 @@ export default function KrayotPlumberPage() {
       <section id="faq" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="bg-white rounded-2xl shadow-xl p-6 md:p-8"
@@ -850,7 +850,7 @@ export default function KrayotPlumberPage() {
               ].map((faq, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 1, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -869,7 +869,7 @@ export default function KrayotPlumberPage() {
       <section id="tips" className="py-12 md:py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -903,7 +903,7 @@ export default function KrayotPlumberPage() {
             ].map((tip, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
@@ -924,7 +924,7 @@ export default function KrayotPlumberPage() {
       <section id="cta" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl shadow-xl p-8 md:p-12 text-center text-white"
@@ -963,7 +963,7 @@ export default function KrayotPlumberPage() {
       <section id="map" className="py-12 md:py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="bg-white rounded-2xl shadow-xl overflow-hidden"
@@ -1004,7 +1004,7 @@ export default function KrayotPlumberPage() {
       <section id="plumber-guide" className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="bg-white rounded-2xl shadow-xl p-6 md:p-8"
@@ -1043,7 +1043,7 @@ export default function KrayotPlumberPage() {
                     ].map((item, index) => (
                       <motion.li
                         key={index}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 1, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 }}
@@ -1068,7 +1068,7 @@ export default function KrayotPlumberPage() {
                     ].map((warning, index) => (
                       <motion.li
                         key={index}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 1, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 }}
@@ -1112,7 +1112,7 @@ export default function KrayotPlumberPage() {
                     ].map((item, index) => (
                       <motion.li
                         key={index}
-                        initial={{ opacity: 0, x: 20 }}
+                        initial={{ opacity: 1, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 }}
@@ -1144,7 +1144,7 @@ export default function KrayotPlumberPage() {
                     ].map((tip, index) => (
                       <motion.li
                         key={index}
-                        initial={{ opacity: 0, x: 20 }}
+                        initial={{ opacity: 1, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 }}
@@ -1168,7 +1168,7 @@ export default function KrayotPlumberPage() {
       <section id="warranty" className="py-12 md:py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="bg-white rounded-2xl shadow-xl p-6 md:p-8"
@@ -1203,7 +1203,7 @@ export default function KrayotPlumberPage() {
                     ].map((cert, index) => (
                       <motion.li
                         key={index}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 1, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 }}
@@ -1235,7 +1235,7 @@ export default function KrayotPlumberPage() {
                     ].map((warranty, index) => (
                       <motion.li
                         key={index}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 1, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 }}
@@ -1279,7 +1279,7 @@ export default function KrayotPlumberPage() {
                     ].map((service, index) => (
                       <motion.div
                         key={index}
-                        initial={{ opacity: 0, x: 20 }}
+                        initial={{ opacity: 1, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 }}
@@ -1324,7 +1324,7 @@ export default function KrayotPlumberPage() {
                     ].map((process, index) => (
                       <motion.li
                         key={index}
-                        initial={{ opacity: 0, x: 20 }}
+                        initial={{ opacity: 1, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1 }}

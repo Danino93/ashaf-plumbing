@@ -15,7 +15,7 @@ export function DarkGradientLayout({ children, title, subtitle, description }: D
     <div className="min-h-screen bg-gradient-to-b from-gray-900 via-blue-900/20 to-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="text-center mb-16"

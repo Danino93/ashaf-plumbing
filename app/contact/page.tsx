@@ -11,6 +11,7 @@ import CountUp from 'react-countup';
 import { fireLeadConversion } from '../components/ConversionTracking';
 import { getStoredGclid } from '../components/AnalyticsEnhancements';
 import { JsonLd, faqPageSchema } from '../components/JsonLd';
+import { useDynamicPhone } from '../lib/useDynamicPhone';
 
 const CONTACT_FAQS = [
   { question: "כמה זמן לוקח עד שמגיעים?", answer: "בקריאות חירום אנחנו מגיעים תוך שעה. בקריאות רגילות, זמן ההגעה הוא עד 4 שעות." },
@@ -64,6 +65,7 @@ const contactSchema = {
 };
 
 export default function Contact() {
+  const phone = useDynamicPhone();
   const [isScrolled, setIsScrolled] = useState(false);
   const [selectedService, setSelectedService] = useState("");
   const [formData, setFormData] = useState({
@@ -261,13 +263,13 @@ export default function Contact() {
           <div className="container mx-auto px-4 relative">
             
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               className="text-center max-w-4xl mx-auto"
             >
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
                 className="inline-block bg-blue-500/10 text-blue-600 px-8 py-3 rounded-full text-lg font-medium mb-6"
@@ -275,7 +277,7 @@ export default function Contact() {
                 שירות מקצועי ואמין 24/7
               </motion.div>
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
                 className="text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600"
@@ -283,7 +285,7 @@ export default function Contact() {
                 צרו איתנו קשר
               </motion.h1>
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
                 className="text-xl text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto"
@@ -292,28 +294,30 @@ export default function Contact() {
                 אנחנו מתחייבים למענה מהיר ומקצועי תוך פחות משעה.
               </motion.p>
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.5 }}
                 className="flex flex-wrap gap-4 justify-center items-center"
               >
-                <motion.button
+                <motion.a
+                  href={`tel:${phone.tel}`}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-lg hover:shadow-lg transition-all"
                 >
-                  חייגו עכשיו: 050-1234567
-                </motion.button>
-                <motion.button
+                  חייגו עכשיו: {phone.display}
+                </motion.a>
+                <motion.a
+                  href="#contact-form"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="px-8 py-4 rounded-xl bg-white text-blue-600 font-bold text-lg border-2 border-blue-100 hover:border-blue-200 hover:bg-blue-50 transition-all"
                 >
                   השאירו פרטים
-                </motion.button>
+                </motion.a>
               </motion.div>
               <motion.div
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.6 }}
                 className="mt-12 flex items-center justify-center gap-8 text-gray-500"
@@ -340,7 +344,7 @@ export default function Contact() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-blue-500/10 text-blue-600 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -354,7 +358,7 @@ export default function Contact() {
             <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
               {/* Contact Form */}
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 1, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="bg-white rounded-2xl shadow-xl p-8 relative overflow-hidden group"
@@ -375,7 +379,7 @@ export default function Contact() {
 
                   {status === "success" ? (
                     <motion.div
-                      initial={{ opacity: 0, scale: 0.9 }}
+                      initial={{ opacity: 1, scale: 0.9 }}
                       animate={{ opacity: 1, scale: 1 }}
                       className="text-center py-12"
                     >
@@ -423,10 +427,10 @@ export default function Contact() {
                       </div>
                     </motion.div>
                   ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                  <form id="contact-form" onSubmit={handleSubmit} className="space-y-6 scroll-mt-28">
                     <div className="grid md:grid-cols-2 gap-6">
                       <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 1, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 }}
@@ -451,7 +455,7 @@ export default function Contact() {
                       </motion.div>
 
                       <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 1, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.2 }}
@@ -479,7 +483,7 @@ export default function Contact() {
                     </div>
 
                     <motion.div
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 1, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.3 }}
@@ -503,7 +507,7 @@ export default function Contact() {
                     </motion.div>
 
                     <motion.div
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 1, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.4 }}
@@ -528,7 +532,7 @@ export default function Contact() {
                     </motion.div>
 
                     <motion.div
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 1, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.5 }}
@@ -559,7 +563,7 @@ export default function Contact() {
                     </motion.div>
 
                     <motion.div
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 1, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.6 }}
@@ -584,7 +588,7 @@ export default function Contact() {
                     </motion.div>
 
                     <motion.div
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 1, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.7 }}
@@ -627,7 +631,7 @@ export default function Contact() {
 
               {/* Contact Info */}
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
+                initial={{ opacity: 1, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="space-y-8"
@@ -638,34 +642,34 @@ export default function Contact() {
                     {
                       title: "שיחת טלפון",
                       description: "זמינים 24/7 לכל שאלה או בעיה",
-                      value: "050-1234567",
+                      value: phone.display,
                       icon: "📞",
                       color: "blue",
                       action: "חייגו עכשיו",
-                      link: "tel:0501234567"
+                      link: `tel:${phone.tel}`
                     },
                     {
                       title: "WhatsApp",
                       description: "שלחו הודעה ונחזור אליכם תוך דקות",
-                      value: "050-1234567",
+                      value: "052-4516082",
                       icon: "💬",
                       color: "green",
                       action: "פתחו צ'אט",
-                      link: "https://wa.me/972501234567"
+                      link: "https://wa.me/972524516082"
                     },
                     {
                       title: "אימייל",
                       description: "נחזור אליכם תוך 24 שעות",
-                      value: "info@ashaf-inst.co.il",
+                      value: "danino93@gmail.com",
                       icon: "✉️",
                       color: "purple",
                       action: "שלחו מייל",
-                      link: "mailto:info@ashaf-inst.co.il"
+                      link: "mailto:danino93@gmail.com"
                     }
                   ].map((contact, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 1, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: index * 0.1 }}
@@ -693,7 +697,7 @@ export default function Contact() {
 
                 {/* Business Hours */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   className="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl p-8 text-white relative overflow-hidden group"
@@ -738,7 +742,7 @@ export default function Contact() {
 
                 {/* Map */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   className="bg-white rounded-xl shadow-lg p-6 overflow-hidden group"
@@ -797,7 +801,7 @@ export default function Contact() {
           <div className="container mx-auto px-4 relative">
             <div className="text-center mb-12">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-white/10 text-white px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -841,7 +845,7 @@ export default function Contact() {
               ].map((stat, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -866,7 +870,7 @@ export default function Contact() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-blue-500/10 text-blue-600 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -918,7 +922,7 @@ export default function Contact() {
               ].map((faq, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -949,7 +953,7 @@ export default function Contact() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-green-500/10 text-green-600 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -1010,7 +1014,7 @@ export default function Contact() {
               ].map((area, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -1069,7 +1073,7 @@ export default function Contact() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-yellow-500/10 text-yellow-600 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -1109,7 +1113,7 @@ export default function Contact() {
               ].map((review, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -1145,7 +1149,7 @@ export default function Contact() {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center text-white">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="text-5xl mb-6"
@@ -1154,13 +1158,14 @@ export default function Contact() {
               </motion.div>
               <h2 className="text-4xl font-bold mb-6">קריאת חירום?</h2>
               <p className="text-xl mb-8">אנחנו זמינים 24/7 לכל קריאת חירום</p>
-              <motion.div
+              <motion.a
+                href={`tel:${phone.tel}`}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="inline-block bg-white text-red-600 px-8 py-4 rounded-xl font-bold text-xl hover:shadow-lg transition-all"
               >
-                חייגו עכשיו: 050-1234567
-              </motion.div>
+                חייגו עכשיו: {phone.display}
+              </motion.a>
             </div>
           </div>
         </section>
@@ -1170,7 +1175,7 @@ export default function Contact() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-yellow-500/10 text-yellow-600 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -1210,7 +1215,7 @@ export default function Contact() {
               ].map((offer, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -1270,7 +1275,7 @@ export default function Contact() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-blue-500/10 text-blue-600 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -1330,7 +1335,7 @@ export default function Contact() {
               ].map((member, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -1411,7 +1416,7 @@ export default function Contact() {
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <motion.div
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={{ opacity: 1, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 className="inline-block bg-purple-500/10 text-purple-600 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -1451,7 +1456,7 @@ export default function Contact() {
               ].map((cert, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}

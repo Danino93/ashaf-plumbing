@@ -801,7 +801,7 @@ export default function PlumberServicesSection({ services = defaultServices, ser
 
         {filteredServices.length === 0 ? (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-center py-16"
           >
@@ -833,7 +833,7 @@ export default function PlumberServicesSection({ services = defaultServices, ser
               <motion.div
                 key={index}
                 variants={{
-                  hidden: { opacity: 0, y: 20 },
+                  hidden: { opacity: 1, y: 20 },
                   show: { 
                     opacity: 1, 
                     y: 0,
@@ -853,7 +853,7 @@ export default function PlumberServicesSection({ services = defaultServices, ser
                 <div className="relative bg-white rounded-[16px] p-4 shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-gray-100/80 overflow-hidden">
                   {service.isPopular && (
                     <motion.div 
-                      initial={{ opacity: 0, scale: 0, rotate: -45 }}
+                      initial={{ opacity: 1, scale: 1, rotate: -45 }}
                       whileInView={{ 
                         opacity: 1, 
                         scale: 1, 

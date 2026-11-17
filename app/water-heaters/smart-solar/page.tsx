@@ -123,7 +123,7 @@ const SmartSolarHeaterPage = () => {
         <section id="benefits" className="py-12 md:py-20">
           <div className="max-w-7xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
@@ -170,7 +170,7 @@ const SmartSolarHeaterPage = () => {
               ].map((benefit, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.2 }}
@@ -232,7 +232,7 @@ const SmartSolarHeaterPage = () => {
         <section id="technology" className="py-12 md:py-20 bg-gradient-to-b from-blue-50 to-white">
           <div className="max-w-7xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
@@ -247,7 +247,7 @@ const SmartSolarHeaterPage = () => {
 
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 1, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="space-y-6"
@@ -290,7 +290,7 @@ const SmartSolarHeaterPage = () => {
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
+                initial={{ opacity: 1, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="relative"
@@ -311,7 +311,7 @@ const SmartSolarHeaterPage = () => {
         <section id="buyers-guide" className="py-12 md:py-20 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
@@ -327,7 +327,7 @@ const SmartSolarHeaterPage = () => {
             <div className="grid md:grid-cols-2 gap-8">
               {/* טבלת השוואה */}
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 1, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="bg-white rounded-xl p-6 shadow-lg"
@@ -366,7 +366,7 @@ const SmartSolarHeaterPage = () => {
 
               {/* טיפים לבחירה */}
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
+                initial={{ opacity: 1, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="space-y-6"
@@ -415,7 +415,7 @@ const SmartSolarHeaterPage = () => {
         <section id="installation-guide" className="py-12 md:py-20">
           <div className="max-w-7xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
@@ -431,7 +431,7 @@ const SmartSolarHeaterPage = () => {
             <div className="grid md:grid-cols-2 gap-12 items-center">
               {/* שלבי התקנה */}
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 1, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
               >
@@ -470,7 +470,7 @@ const SmartSolarHeaterPage = () => {
                   ].map((step, index) => (
                     <motion.div
                       key={index}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 1, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: index * 0.2 }}
@@ -490,7 +490,7 @@ const SmartSolarHeaterPage = () => {
 
               {/* תמונת התקנה */}
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
+                initial={{ opacity: 1, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="relative"
@@ -511,7 +511,7 @@ const SmartSolarHeaterPage = () => {
         <section id="maintenance-tips" className="py-12 md:py-20 bg-blue-50">
           <div className="max-w-7xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
@@ -527,7 +527,7 @@ const SmartSolarHeaterPage = () => {
             <div className="grid md:grid-cols-3 gap-8">
               {/* טיפים יומיומיים */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="bg-white rounded-xl p-6 shadow-lg"
@@ -555,7 +555,7 @@ const SmartSolarHeaterPage = () => {
 
               {/* תחזוקה תקופתית */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
@@ -584,7 +584,7 @@ const SmartSolarHeaterPage = () => {
 
               {/* פתרון תקלות נפוצות */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
@@ -618,7 +618,7 @@ const SmartSolarHeaterPage = () => {
         <section id="services" className="py-12 md:py-20">
           <div className="max-w-7xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
@@ -651,7 +651,7 @@ const SmartSolarHeaterPage = () => {
               ].map((service, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.2 }}
@@ -670,7 +670,7 @@ const SmartSolarHeaterPage = () => {
         <section id="faq" className="py-12 md:py-20 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
@@ -700,7 +700,7 @@ const SmartSolarHeaterPage = () => {
               ].map((faq, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.2 }}
@@ -718,7 +718,7 @@ const SmartSolarHeaterPage = () => {
         <section className="py-12 md:py-20 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
           <div className="max-w-7xl mx-auto px-4 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="max-w-3xl mx-auto"
@@ -745,7 +745,7 @@ const SmartSolarHeaterPage = () => {
         <section id="smart-app" className="py-12 md:py-20 bg-gradient-to-b from-gray-50 to-white">
           <div className="max-w-7xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
@@ -761,7 +761,7 @@ const SmartSolarHeaterPage = () => {
             <div className="grid md:grid-cols-2 gap-12 items-center">
               {/* תכונות האפליקציה */}
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 1, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="space-y-6"
@@ -790,7 +790,7 @@ const SmartSolarHeaterPage = () => {
                 ].map((feature, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.2 }}
@@ -807,7 +807,7 @@ const SmartSolarHeaterPage = () => {
 
               {/* תצוגת אפליקציה */}
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
+                initial={{ opacity: 1, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="relative"
@@ -843,7 +843,7 @@ const SmartSolarHeaterPage = () => {
         <section id="pricing-comparison" className="py-12 md:py-20 bg-blue-50">
           <div className="max-w-7xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
@@ -900,7 +900,7 @@ const SmartSolarHeaterPage = () => {
               ].map((plan, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.2 }}
@@ -945,7 +945,7 @@ const SmartSolarHeaterPage = () => {
 
             {/* טבלת השוואת עלויות */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="mt-12 bg-white rounded-xl p-6 shadow-lg"
@@ -1005,7 +1005,7 @@ const SmartSolarHeaterPage = () => {
         <section id="selection-guide" className="py-12 md:py-20">
           <div className="max-w-7xl mx-auto px-4">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-center mb-12"
@@ -1021,7 +1021,7 @@ const SmartSolarHeaterPage = () => {
             <div className="grid md:grid-cols-2 gap-12">
               {/* צ'קליסט בחירה */}
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 1, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="space-y-6"
@@ -1065,7 +1065,7 @@ const SmartSolarHeaterPage = () => {
                             <div className="w-5 h-5 border-2 border-blue-500 rounded flex items-center justify-center">
                               <motion.svg
                                 className="w-3 h-3 text-blue-500"
-                                initial={{ opacity: 0, scale: 0 }}
+                                initial={{ opacity: 1, scale: 1 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: (index * 4 + i) * 0.1 }}
@@ -1086,7 +1086,7 @@ const SmartSolarHeaterPage = () => {
 
               {/* טיפים והמלצות */}
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
+                initial={{ opacity: 1, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="space-y-6"
@@ -1115,7 +1115,7 @@ const SmartSolarHeaterPage = () => {
                 ].map((tip, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.2 }}

@@ -9,42 +9,42 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות
 const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 1, y: 20 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
   transition: { duration: 0.5 }
 };
 
 const fadeIn = {
-  initial: { opacity: 0 },
+  initial: { opacity: 1 },
   whileInView: { opacity: 1 },
   viewport: { once: true },
   transition: { duration: 0.5 }
 };
 
 const scaleIn = {
-  initial: { opacity: 0, scale: 0.8 },
+  initial: { opacity: 1, scale: 0.8 },
   whileInView: { opacity: 1, scale: 1 },
   viewport: { once: true },
   transition: { duration: 0.5 }
 };
 
 const staggerChildren = {
-  initial: { opacity: 0 },
+  initial: { opacity: 1 },
   whileInView: { opacity: 1 },
   viewport: { once: true },
   transition: { staggerChildren: 0.2 }
 };
 
 const slideFromRight = {
-  initial: { opacity: 0, x: 50 },
+  initial: { opacity: 1, x: 50 },
   whileInView: { opacity: 1, x: 0 },
   viewport: { once: true },
   transition: { duration: 0.5 }
 };
 
 const slideFromLeft = {
-  initial: { opacity: 0, x: -50 },
+  initial: { opacity: 1, x: -50 },
   whileInView: { opacity: 1, x: 0 },
   viewport: { once: true },
   transition: { duration: 0.5 }

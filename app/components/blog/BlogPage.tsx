@@ -217,7 +217,7 @@ const BlogPage: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             className="inline-block bg-blue-500/10 text-blue-300 px-6 py-2 rounded-full text-sm font-medium mb-4"
@@ -297,7 +297,7 @@ const BlogPage: React.FC = () => {
 
         {/* רשימת המאמרים */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"

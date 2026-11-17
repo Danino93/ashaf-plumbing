@@ -182,7 +182,7 @@ export default function QuickHeaterPage() {
       <section id="about" className="py-12 md:py-16">
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="max-w-3xl mx-auto"
@@ -226,7 +226,7 @@ export default function QuickHeaterPage() {
       <section id="technical-guide" className="py-12">
         <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl shadow-lg p-6 md:p-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -399,7 +399,7 @@ export default function QuickHeaterPage() {
       <section id="safety" className="py-12">
         <div className="bg-gradient-to-br from-red-50 to-white rounded-2xl shadow-lg p-6 md:p-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -488,7 +488,7 @@ export default function QuickHeaterPage() {
       <section id="maintenance" className="py-12">
         <div className="bg-gradient-to-br from-green-50 to-white rounded-2xl shadow-lg p-6 md:p-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -625,7 +625,7 @@ export default function QuickHeaterPage() {
       <section id="costs" className="py-12">
         <div className="bg-gradient-to-br from-purple-50 to-white rounded-2xl shadow-lg p-6 md:p-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -781,7 +781,7 @@ export default function QuickHeaterPage() {
       <section id="diy" className="py-12">
         <div className="bg-gradient-to-br from-yellow-50 to-white rounded-2xl shadow-lg p-6 md:p-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -921,7 +921,7 @@ export default function QuickHeaterPage() {
       <section id="faq" className="py-12">
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -965,7 +965,7 @@ export default function QuickHeaterPage() {
               ].map((faq, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 1, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -984,7 +984,7 @@ export default function QuickHeaterPage() {
       <section id="testimonials" className="py-12">
         <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl shadow-lg p-6 md:p-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -1014,7 +1014,7 @@ export default function QuickHeaterPage() {
               ].map((testimonial, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.2 }}
@@ -1046,7 +1046,7 @@ export default function QuickHeaterPage() {
       <section id="service-areas" className="py-12">
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -1073,7 +1073,7 @@ export default function QuickHeaterPage() {
               ].map((region, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.2 }}
@@ -1097,7 +1097,7 @@ export default function QuickHeaterPage() {
       <section id="contact" className="py-12">
         <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-lg p-6 md:p-8 text-white">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center"

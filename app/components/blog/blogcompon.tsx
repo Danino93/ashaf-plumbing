@@ -214,7 +214,7 @@ export default function BlogComponent() {
       <motion.div style={{ opacity }} className="relative max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 1, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="inline-block"
@@ -224,7 +224,7 @@ export default function BlogComponent() {
             </span>
           </motion.div>
           <motion.h2
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 1, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             className="text-4xl font-bold text-blue-100 mb-6"
@@ -232,7 +232,7 @@ export default function BlogComponent() {
             המאמרים שלנו
           </motion.h2>
           <motion.p
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
             className="text-blue-200 max-w-2xl mx-auto text-lg"
@@ -253,7 +253,7 @@ export default function BlogComponent() {
             {visiblePosts.map((post, index) => (
               <motion.div
                 key={post.id}
-                initial={{ opacity: 0, x: -100 }}
+                initial={{ opacity: 1, x: -100 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.1 }}
                 className="w-full md:w-1/3 px-4 flex-shrink-0"
@@ -449,7 +449,7 @@ export default function BlogComponent() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
           className="text-center mt-16"

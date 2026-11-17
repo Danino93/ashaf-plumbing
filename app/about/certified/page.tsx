@@ -7,7 +7,7 @@ import { useRef, ReactNode } from "react";
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
+  initial: { opacity: 1, y: 60 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6, ease: "easeOut" }
 };
@@ -21,7 +21,7 @@ const staggerChildren = {
 };
 
 const fadeInScale = {
-  initial: { opacity: 0, scale: 0.8 },
+  initial: { opacity: 1, scale: 0.8 },
   animate: { opacity: 1, scale: 1 },
   transition: { duration: 0.5 }
 };
@@ -40,8 +40,8 @@ function AnimatedSection({ children, className = "" }: AnimatedSectionProps) {
     <motion.section
       ref={ref}
       className={`mb-16 ${className}`}
-      initial={{ opacity: 0, y: 50 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+      initial={{ opacity: 1, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 50 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
       {children}
@@ -61,7 +61,7 @@ export default function CertifiedPlumberPage() {
         <AnimatedSection>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -100 }}
+              initial={{ opacity: 1, x: -100 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
@@ -94,7 +94,7 @@ export default function CertifiedPlumberPage() {
                     key={index}
                     className="flex flex-col"
                     variants={{
-                      initial: { opacity: 0, x: -20 },
+                      initial: { opacity: 1, x: -20 },
                       animate: { opacity: 1, x: 0 }
                     }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -111,7 +111,7 @@ export default function CertifiedPlumberPage() {
 
             <motion.div
               className="bg-blue-900/30 p-6 rounded-xl border border-blue-500/20"
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 1, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             >
@@ -154,7 +154,7 @@ export default function CertifiedPlumberPage() {
                   <motion.div
                     key={index}
                     className="p-6 bg-blue-800/20 rounded-lg"
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 + 0.3 }}
                     whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}

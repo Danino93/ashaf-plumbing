@@ -7,7 +7,7 @@ import { useRef, ReactNode } from "react";
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
+  initial: { opacity: 1, y: 60 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6, ease: "easeOut" }
 };
@@ -21,7 +21,7 @@ const staggerChildren = {
 };
 
 const fadeInScale = {
-  initial: { opacity: 0, scale: 0.8 },
+  initial: { opacity: 1, scale: 0.8 },
   animate: { opacity: 1, scale: 1 },
   transition: { duration: 0.5 }
 };
@@ -40,8 +40,8 @@ function AnimatedSection({ children, className = "" }: AnimatedSectionProps) {
     <motion.section
       ref={ref}
       className={`mb-16 ${className}`}
-      initial={{ opacity: 0, y: 50 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+      initial={{ opacity: 1, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 50 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
       {children}
@@ -61,7 +61,7 @@ export default function ProfessionalsPage() {
         <AnimatedSection>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -100 }}
+              initial={{ opacity: 1, x: -100 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
@@ -94,7 +94,7 @@ export default function ProfessionalsPage() {
                     key={index}
                     className="flex flex-col"
                     variants={{
-                      initial: { opacity: 0, x: -20 },
+                      initial: { opacity: 1, x: -20 },
                       animate: { opacity: 1, x: 0 }
                     }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -111,7 +111,7 @@ export default function ProfessionalsPage() {
 
             <motion.div
               className="bg-gradient-to-br from-blue-900/40 to-blue-800/20 p-8 rounded-2xl border border-blue-500/30 shadow-xl backdrop-blur-sm"
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 1, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             >
@@ -182,7 +182,7 @@ export default function ProfessionalsPage() {
                   <motion.div
                     key={index}
                     className={`p-6 rounded-xl border border-blue-400/10 bg-gradient-to-br ${tech.gradient} backdrop-blur-sm hover:shadow-2xl transition-all duration-300`}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 1, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 + 0.3 }}
                     whileHover={{ 
@@ -227,7 +227,7 @@ export default function ProfessionalsPage() {
               
               <motion.div 
                 className="mt-8 bg-blue-900/30 p-6 rounded-xl border border-blue-500/20 text-center"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8 }}
               >
@@ -591,7 +591,7 @@ export default function ProfessionalsPage() {
               <motion.div
                 key={index}
                 className="space-y-6"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
               >
@@ -658,7 +658,7 @@ export default function ProfessionalsPage() {
           
           <motion.div 
             className="mt-8 bg-blue-900/30 p-6 rounded-xl border border-blue-500/20 text-center"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
           >
@@ -769,7 +769,7 @@ export default function ProfessionalsPage() {
               <motion.div
                 key={index}
                 className="space-y-6"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
               >
@@ -829,7 +829,7 @@ export default function ProfessionalsPage() {
           
           <motion.div 
             className="mt-12 bg-gradient-to-r from-blue-900/30 via-purple-900/30 to-blue-900/30 p-8 rounded-xl border border-blue-500/20 text-center"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
           >

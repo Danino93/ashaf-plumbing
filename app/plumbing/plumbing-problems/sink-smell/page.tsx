@@ -9,7 +9,7 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 
 // Animation variants
 const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 1, y: 20 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.5 }
 };
@@ -23,7 +23,7 @@ const staggerChildren = {
 };
 
 const containerVariants = {
-  initial: { opacity: 0 },
+  initial: { opacity: 1 },
   animate: { 
     opacity: 1,
     transition: {
@@ -33,7 +33,7 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 1, y: 20 },
   animate: { 
     opacity: 1, 
     y: 0,
@@ -593,7 +593,7 @@ export default function SinkSmellPage() {
               <thead>
                 <motion.tr 
                   className="bg-blue-600 text-white"
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 1, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                 >
@@ -605,7 +605,7 @@ export default function SinkSmellPage() {
               <tbody>
                 <motion.tr 
                   className="bg-white"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                 >
@@ -615,7 +615,7 @@ export default function SinkSmellPage() {
                 </motion.tr>
                 <motion.tr 
                   className="bg-gray-50"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                 >
@@ -625,7 +625,7 @@ export default function SinkSmellPage() {
                 </motion.tr>
                 <motion.tr 
                   className="bg-white"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                 >
@@ -635,7 +635,7 @@ export default function SinkSmellPage() {
                 </motion.tr>
                 <motion.tr 
                   className="bg-gray-50"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                 >
@@ -645,7 +645,7 @@ export default function SinkSmellPage() {
                 </motion.tr>
                 <motion.tr 
                   className="bg-white"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                 >

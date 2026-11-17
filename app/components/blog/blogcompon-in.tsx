@@ -224,7 +224,7 @@ export default function BlogComponent({
       <div className="container mx-auto px-4">
         {/* כותרת ראשית */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -281,7 +281,7 @@ export default function BlogComponent({
         {/* קרוסלת מאמרים */}
         <motion.div 
           className="relative px-4"
-          initial={{ opacity: 0 }}
+          initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
@@ -310,7 +310,7 @@ export default function BlogComponent({
             {filteredPosts.map((post, index) => (
               <SwiperSlide key={index}>
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1, duration: 0.3 }}
                   className="bg-white rounded-2xl shadow-lg overflow-hidden group h-full"

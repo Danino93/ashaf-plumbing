@@ -211,7 +211,7 @@ export default function DarkGradientLayout({
         <motion.div 
           className="absolute left-8 top-32 flex flex-col space-y-6 z-50 max-w-xs hidden md:block"
           style={{ opacity: heroOpacity }}
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 1, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.7 }}
         >

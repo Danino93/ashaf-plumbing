@@ -148,7 +148,7 @@ export default function PlumberAreas() {
   };
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
@@ -158,7 +158,7 @@ export default function PlumberAreas() {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 1, y: 20 },
     visible: { 
       opacity: 1, 
       y: 0,
@@ -177,7 +177,7 @@ export default function PlumberAreas() {
       <section className="py-24 relative overflow-hidden" aria-label="אזורי שירות אינסטלציה בצפון">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-50 via-white to-blue-50/30">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 1, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.5, repeat: Infinity, repeatType: "reverse" }}
             className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-[0.02]"
@@ -194,14 +194,14 @@ export default function PlumberAreas() {
 
         <div className="container mx-auto px-4 max-w-7xl relative">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             className="text-center max-w-3xl mx-auto mb-16"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
+              initial={{ opacity: 1, scale: 0.5 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
@@ -215,14 +215,14 @@ export default function PlumberAreas() {
 
             <div className="relative">
               <motion.h2
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-4"
               >
                 שירותי אינסטלציה בצפון הארץ
               </motion.h2>
               <motion.div
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: false }}
                 className="absolute top-0 left-0 right-0 bottom-0"
@@ -320,7 +320,7 @@ export default function PlumberAreas() {
                             <div className="group/city relative p-4 rounded-xl border border-blue-100/20 hover:border-blue-300/50 transition-all duration-300 bg-gradient-to-br from-white/80 to-blue-50/30 hover:from-blue-50/80 hover:to-white/80 backdrop-blur-xl hover:shadow-[0_10px_30px_rgba(59,130,246,0.15)]">
                               {city.isPopular && (
                                 <motion.div
-                                  initial={{ opacity: 0, scale: 0.5, y: -20 }}
+                                  initial={{ opacity: 1, scale: 0.5, y: -20 }}
                                   animate={{ opacity: 1, scale: 1, y: 0 }}
                                   className="absolute -top-2 -right-2 z-10"
                                 >
@@ -334,7 +334,7 @@ export default function PlumberAreas() {
                               )}
                               
                               <motion.div
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={{ opacity: 1, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: cityIndex * 0.1 }}
                                 className="relative"
@@ -353,7 +353,7 @@ export default function PlumberAreas() {
                                   </p>
                                 )}
                                 <motion.div
-                                  initial={{ opacity: 0 }}
+                                  initial={{ opacity: 1 }}
                                   whileHover={{ opacity: 1 }}
                                   className="mt-2 flex items-center gap-1 text-blue-600"
                                 >
@@ -386,7 +386,7 @@ export default function PlumberAreas() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="mt-16 prose prose-lg max-w-none"

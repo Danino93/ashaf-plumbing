@@ -1855,7 +1855,7 @@ export default function Pricing() {
       <motion.div 
         className="absolute left-8 top-32 flex flex-col space-y-6 z-50 max-w-xs"
         style={{ opacity: heroOpacity }}
-        initial={{ opacity: 0, x: -50 }}
+        initial={{ opacity: 1, x: -50 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.7 }}
       >
@@ -1999,7 +1999,7 @@ export default function Pricing() {
         <div className="relative z-10 container mx-auto px-4">
           {/* Title with Glow Effect */}
           <motion.h2
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 1, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold text-center mb-8"
           >
@@ -2054,13 +2054,13 @@ export default function Pricing() {
         </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="text-center max-w-4xl mx-auto"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
+              initial={{ opacity: 1, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="inline-block bg-gradient-to-r from-blue-500 to-blue-400 text-white px-6 py-2 rounded-full text-sm font-medium mb-6 border border-white/10 backdrop-blur-sm"
@@ -2068,7 +2068,7 @@ export default function Pricing() {
               המחירים הטובים ביותר באזור
             </motion.div>
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
               className="text-6xl font-bold mb-6 text-blue-400"
@@ -2162,7 +2162,7 @@ export default function Pricing() {
             </div>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
               className="text-xl text-gray-300 mb-12"
@@ -2170,7 +2170,7 @@ export default function Pricing() {
               המחירים כוללים מע"מ
             </motion.p>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.5 }}
               className="text-lg text-gray-400 mb-12"
@@ -2183,7 +2183,7 @@ export default function Pricing() {
               {benefits.map((benefit, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 + index * 0.1 }}
                   className="bg-gradient-to-br from-gray-900/80 via-blue-900/80 to-gray-900/80 backdrop-blur-lg rounded-xl p-6 shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/10"
@@ -2202,13 +2202,13 @@ export default function Pricing() {
       <section className="py-20 relative">
         <div className="container mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center max-w-3xl mx-auto mb-16"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
+              initial={{ opacity: 1, scale: 0.5 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               className="inline-block bg-blue-500/10 backdrop-blur-sm px-6 py-2 rounded-full text-blue-400 text-sm font-medium mb-6 border border-white/10"
@@ -2227,7 +2227,7 @@ export default function Pricing() {
             {pricingPlans.map((plan, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -2242,7 +2242,7 @@ export default function Pricing() {
                 {plan.recommended && (
                   <div className="absolute top-4 right-4">
                     <motion.span
-                      initial={{ scale: 0 }}
+                      initial={{ scale: 1 }}
                       animate={{ scale: 1 }}
                       className="bg-gradient-to-r from-blue-500 to-blue-400 text-white px-4 py-1 rounded-full text-sm font-medium shadow-lg border border-white/10"
                     >
@@ -2262,7 +2262,7 @@ export default function Pricing() {
                     {plan.features.map((feature, idx) => (
                       <motion.li
                         key={idx}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 1, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: idx * 0.1 }}
@@ -2404,7 +2404,7 @@ export default function Pricing() {
           {/* Price List with Enhanced Design */}
           <motion.div 
             className="bg-gradient-to-br from-gray-900/90 via-blue-900/90 to-gray-900/90 backdrop-blur-xl rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-white/10 overflow-hidden"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
@@ -2422,7 +2422,7 @@ export default function Pricing() {
                   {filteredItems.map((item, index) => (
                       <motion.tr
                         key={item.id}
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 1, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                       transition={{ delay: index * 0.05 }}

@@ -9,35 +9,35 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
+  initial: { opacity: 1, y: 60 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
   transition: { duration: 0.8, ease: "easeOut" }
 };
 
 const fadeIn = {
-  initial: { opacity: 0 },
+  initial: { opacity: 1 },
   whileInView: { opacity: 1 },
   viewport: { once: true },
   transition: { duration: 0.8 }
 };
 
 const staggerChildren = {
-  initial: { opacity: 0 },
+  initial: { opacity: 1 },
   whileInView: { opacity: 1 },
   viewport: { once: true },
   transition: { staggerChildren: 0.2 }
 };
 
 const slideInFromRight = {
-  initial: { opacity: 0, x: 100 },
+  initial: { opacity: 1, x: 100 },
   whileInView: { opacity: 1, x: 0 },
   viewport: { once: true },
   transition: { duration: 0.8, ease: "easeOut" }
 };
 
 const scaleIn = {
-  initial: { opacity: 0, scale: 0.8 },
+  initial: { opacity: 1, scale: 0.8 },
   whileInView: { opacity: 1, scale: 1 },
   viewport: { once: true },
   transition: { duration: 0.8 }
@@ -351,7 +351,7 @@ export default function SPPipePage() {
               <motion.div
                 key={index}
                 variants={{
-                  initial: { opacity: 0, y: 20 },
+                  initial: { opacity: 1, y: 20 },
                   whileInView: { opacity: 1, y: 0 }
                 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -417,7 +417,7 @@ export default function SPPipePage() {
               <motion.div
                 key={index}
                 variants={{
-                  initial: { opacity: 0, scale: 0.8 },
+                  initial: { opacity: 1, scale: 0.8 },
                   whileInView: { opacity: 1, scale: 1 }
                 }}
                 whileHover={{ scale: 1.05, backgroundColor: '#EBF5FF' }}
@@ -809,7 +809,7 @@ export default function SPPipePage() {
               <motion.div
                 key={index}
                 variants={{
-                  initial: { opacity: 0, x: -50 },
+                  initial: { opacity: 1, x: -50 },
                   whileInView: { opacity: 1, x: 0 }
                 }}
                 whileHover={{ scale: 1.02 }}
@@ -914,7 +914,7 @@ export default function SPPipePage() {
               <motion.div
                 key={index}
                 variants={{
-                  initial: { opacity: 0, scale: 0.8 },
+                  initial: { opacity: 1, scale: 0.8 },
                   whileInView: { opacity: 1, scale: 1 }
                 }}
                 whileHover={{ scale: 1.05 }}
@@ -966,7 +966,7 @@ export default function SPPipePage() {
               <motion.div
                 key={index}
                 variants={{
-                  initial: { opacity: 0, scale: 0.8 },
+                  initial: { opacity: 1, scale: 0.8 },
                   whileInView: { opacity: 1, scale: 1 }
                 }}
                 whileHover={{ scale: 1.05, backgroundColor: '#EBF5FF' }}
@@ -1022,7 +1022,7 @@ export default function SPPipePage() {
               <motion.div
                 key={index}
                 variants={{
-                  initial: { opacity: 0, scale: 0.8 },
+                  initial: { opacity: 1, scale: 0.8 },
                   whileInView: { opacity: 1, scale: 1 }
                 }}
                 whileHover={{ scale: 1.05 }}
@@ -1106,7 +1106,7 @@ export default function SPPipePage() {
                   <motion.div
                     key={index}
                     variants={{
-                      initial: { opacity: 0, scale: 0.8 },
+                      initial: { opacity: 1, scale: 0.8 },
                       whileInView: { opacity: 1, scale: 1 }
                     }}
                     whileHover={{ scale: 1.05 }}
@@ -1209,7 +1209,7 @@ export default function SPPipePage() {
                   <motion.div
                     key={index}
                     variants={{
-                      initial: { opacity: 0, scale: 0.8 },
+                      initial: { opacity: 1, scale: 0.8 },
                       whileInView: { opacity: 1, scale: 1 }
                     }}
                     whileHover={{ scale: 1.05 }}
@@ -1336,7 +1336,7 @@ export default function SPPipePage() {
                 <motion.div
                   key={index}
                   variants={{
-                    initial: { opacity: 0, scale: 0.8 },
+                    initial: { opacity: 1, scale: 0.8 },
                     whileInView: { opacity: 1, scale: 1 }
                   }}
                   whileHover={{ scale: 1.05 }}
