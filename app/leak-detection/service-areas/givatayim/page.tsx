@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -1247,6 +1248,38 @@ id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
           </div>
         </section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="givatayim-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בגבעתיים: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            גבעתיים היא עיר צפופה, ורוב הבניינים בה נבנו בעשורים הראשונים של המדינה ואף לפני כן, החל משכונת בורוכוב הוותיקה. בשנים האחרונות רבים מהם עוברים התחדשות עירונית. זה משנה את סוג הנזילות:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">צנרת בת עשרות שנים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניין בן חמישים או שישים שנה, צנרת המים המקורית שעוברת בקירות כבר מתאכלת מבפנים. הנזילה מתחילה קטנה ומתגלה בדרך כלל דרך קפיצה בחשבון המים או כתם שמתרחב לאט. כאן מצלמה תרמית מוצאת את{' '}<Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">הנזילה הסמויה</Link> בלי לפתוח קיר שלם.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בניין בהתחדשות</h3>
+              <p className="text-gray-700 leading-relaxed">
+                כשבניין עובר חיזוק והרחבה, הדירות מקבלות צנרת חדשה, אבל הקווים הראשיים והחיבורים לדירות הישנות נשארים לפעמים כמו שהם. אחרי עבודות כאלה כדאי לבדוק במיוחד את החיבורים{' '}<Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link> ואת האיטום של המרפסות שנוספו.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">צפיפות ושכנים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים צפופים, מים מנזילה בדירה אחת מגיעים מהר לקיר או לתקרה של הדירה הסמוכה. כשצריך להכריע מאיפה הנזילה ומי אחראי, מתעדים את הממצא{' '}<Link href="/leak-detection/court-report" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בדוח מקצועי</Link>.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/ramat-gan" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">רמת גן</Link> ו<Link href="/leak-detection/service-areas/tel-aviv" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">תל אביב</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

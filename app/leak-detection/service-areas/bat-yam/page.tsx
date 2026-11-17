@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
@@ -1401,6 +1402,38 @@ id="faq"
       ]}
     >
       {mainContent}
+      {/* תוכן מקומי */}
+      <section id="bat-yam-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בבת ים: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            בת ים היא עיר חוף צפופה. לאורך הטיילת ובשכונות הוותיקות עומדים בנייני מגורים ותיקים, וחלק גדול מהם נמצא בתהליכי התחדשות עירונית. אלה הדברים שמשפיעים כאן על הנזילות:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">הים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים שקרובים לחוף, האוויר הלח והמלוח מאכל צנרת חשופה, חיבורים שעל הגג ומעקות. בחורף הרוח מהים דוחפת גשם אל החזיתות, ולכן חלק מהקריאות כאן הן בעצם{' '}<Link href="/leak-detection/rain-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדירת מי גשמים</Link> דרך סדקים ואיטום שהתיישן.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בניינים ותיקים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים הוותיקים נפוצה צנרת מתכת ישנה בתוך הקירות ומתחת לריצוף. נזילה בה מתגלה בדרך כלל ככתם בתקרה של השכן או כחשבון מים גבוה, הרבה לפני שרואים מים. כאן מחפשים{' '}<Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נזילה סמויה</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">לפני התחדשות או אחריה</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניין שמחכה להתחדשות, דיירים מעדיפים לפעמים תיקון נקודתי ולא החלפת צנרת. איתור מדויק{' '}<Link href="/leak-detection/non-destructive" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">ללא הרס</Link> מאפשר לתקן רק את המקום שדולף.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/holon" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חולון</Link> ו<Link href="/leak-detection/service-areas/tel-aviv" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">תל אביב</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

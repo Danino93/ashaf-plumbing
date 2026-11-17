@@ -1,6 +1,7 @@
 "use client";
 
 import React, { ReactNode } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -935,6 +936,38 @@ id="faq" className="my-12">
           </section>
         </ScrollAnimation>
       </div>
+      {/* תוכן מקומי */}
+      <section id="herzliya-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בהרצליה: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            בהרצליה יש שני סוגי מגורים שונים מאוד: הרצליה פיתוח, עם בתים פרטיים וגינות ליד הים, ומרכז העיר והשכונות שסביבו, עם בנייני מגורים ותיקים וחדשים. האיתור בכל אחד מהם מתחיל במקום אחר:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בתים פרטיים בהרצליה פיתוח</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבית פרטי עם גינה, קו המים הראשי עובר מתחת לאדמה מהמונה אל הבית, ולצידו לעיתים גם קווי השקיה. נזילה בקו כזה יכולה להימשך חודשים בלי סימן גלוי. כשהחשבון קופץ, מתחילים ב<Link href="/leak-detection/yard-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">איתור נזילה בחצר</Link> וב<Link href="/leak-detection/pipe-route" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מיפוי תוואי הצנרת</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">קרבה לים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                ליד החוף, האוויר הלח והמלוח מאיץ חלודה בצנרת חשופה, ובחורף הרוח מהים דוחפת גשם אל החזיתות. חלק מהרטיבות בבתים האלה היא{' '}<Link href="/leak-detection/rain-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדירת מי גשמים</Link> או{' '}<Link href="/leak-detection/sealing-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כשל באיטום</Link>, ולא נזילה מהצנרת.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בנייני מגורים במרכז העיר</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים הוותיקים במרכז העיר נפוצה צנרת מתכת ישנה בתוך הקירות. בבניינים החדשים הנזילה נמצאת לרוב ב<Link href="/plumbing/water-manifold" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מחלק המים (החנוכייה)</Link> ובחיבורים שמתחת לריצוף.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/raanana" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">רעננה</Link>,{' '}<Link href="/leak-detection/service-areas/kfar-saba" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כפר סבא</Link> ו<Link href="/leak-detection/service-areas/tel-aviv" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">תל אביב</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

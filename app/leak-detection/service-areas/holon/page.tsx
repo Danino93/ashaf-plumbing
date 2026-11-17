@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -954,6 +955,38 @@ id="faq"
         </motion.div>
 
       </article>
+      {/* תוכן מקומי */}
+      <section id="holon-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בחולון: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            חולון נבנתה על חולות, ורוב השכונות שלה הן שיכונים ובנייני מגורים מהעשורים הראשונים של המדינה, לצד שכונות חדשות בשוליים. שלושה דברים משפיעים כאן על האיתור:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">אדמה חולית</h3>
+              <p className="text-gray-700 leading-relaxed">
+                באדמה חולית, מים מנזילה תת-קרקעית מחלחלים מהר למטה ולא עולים אל פני השטח. לכן נזילה בקו המים שמחוץ לבניין או מתחתיו יכולה להישאר בלי שום סימן גלוי, חוץ מחשבון מים גבוה. במקרה כזה צריך איתור בשיטות אקוסטיות ו<Link href="/leak-detection/pipe-route" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מיפוי של תוואי הצנרת</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שיכונים ותיקים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בשיכונים הוותיקים הצנרת ישנה, וחלק ממנה משותף לכל הבניין. נזילה מחדר הרחצה או מהמטבח מגיעה לא פעם לתקרה של השכן מלמטה. צריך לקבוע אם המקור בדירה, בצנרת המשותפת או באיטום, ולפעמים לתעד את הממצא{' '}<Link href="/leak-detection/court-report" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בדוח מקצועי</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שכונות חדשות</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבנייה החדשה הצנרת עצמה בדרך כלל תקינה, והבעיות מתרכזות בחיבורים{' '}<Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link> ובאיטום חדרי הרחצה והמרפסות.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/bat-yam" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בת ים</Link> ו<Link href="/leak-detection/service-areas/tel-aviv" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">תל אביב</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>
