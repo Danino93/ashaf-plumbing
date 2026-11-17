@@ -1081,7 +1081,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                   animate={{ opacity: [0.7, 1, 0.7] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
-                  זמין 24/7 לקריאות חום
+                  זמין 24/7 לקריאות חירום
                 </motion.span>
                 <motion.a
                   href={`tel:${phone.tel}`}

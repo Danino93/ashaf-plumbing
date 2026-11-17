@@ -305,13 +305,13 @@ export default function BatYamLeakDetection() {
 
   // Animation variants
   const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
+    initial: { opacity: 1, y: 60 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.6, ease: "easeOut" }
   };
 
   const fadeIn = {
-    initial: { opacity: 0 },
+    initial: { opacity: 1 },
     animate: { opacity: 1 },
     transition: { duration: 0.8 }
   };
@@ -325,13 +325,13 @@ export default function BatYamLeakDetection() {
   };
 
   const slideIn = {
-    initial: { x: -60, opacity: 0 },
+    initial: { x: -60, opacity: 1 },
     animate: { x: 0, opacity: 1 },
     transition: { duration: 0.6 }
   };
 
   const scaleIn = {
-    initial: { scale: 0.8, opacity: 0 },
+    initial: { scale: 0.8, opacity: 1 },
     animate: { scale: 1, opacity: 1 },
     transition: { duration: 0.6 }
   };

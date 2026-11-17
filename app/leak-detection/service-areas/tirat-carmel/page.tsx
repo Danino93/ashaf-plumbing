@@ -15,8 +15,8 @@ const AnimatedCard = ({ children, index = 0 }: { children: ReactNode; index?: nu
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, scale: 0.92 }}
-      animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
+      initial={{ opacity: 1, scale: 0.92 }}
+      animate={inView ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 0.92 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
     >
       {children}

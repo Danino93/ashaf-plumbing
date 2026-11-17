@@ -8,7 +8,7 @@ import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 1, y: 20 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.5 }
 };
@@ -22,7 +22,7 @@ const staggerChildren = {
 };
 
 const slideIn = {
-  initial: { opacity: 0, x: -20 },
+  initial: { opacity: 1, x: -20 },
   animate: { opacity: 1, x: 0 },
   transition: { duration: 0.5 }
 };

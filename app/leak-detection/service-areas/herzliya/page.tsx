@@ -16,7 +16,7 @@ interface ScrollAnimationProps {
 const ScrollAnimation: React.FC<ScrollAnimationProps> = ({ children, delay = 0 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 1, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{
@@ -39,7 +39,7 @@ interface FadeInAnimationProps {
 const FadeInAnimation: React.FC<FadeInAnimationProps> = ({ children, delay = 0 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={{ opacity: 1 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       transition={{
@@ -62,7 +62,7 @@ interface CardAnimationProps {
 const CardAnimation: React.FC<CardAnimationProps> = ({ children, index = 0 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
+      initial={{ opacity: 1, scale: 0.9 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
       transition={{
@@ -540,7 +540,7 @@ id="faq" className="my-12">
               ].map((item, index) => (
                 <motion.details
                   key={index}
-                  initial={{ opacity: 0, x: -50 }}
+                  initial={{ opacity: 1, x: -50 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
@@ -560,7 +560,7 @@ id="faq" className="my-12">
         <ScrollAnimation>
           <section id="emergency" className="my-12 bg-red-50 rounded-xl p-8">
             <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
+              initial={{ scale: 0.95, opacity: 1 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -691,7 +691,7 @@ id="faq" className="my-12">
             </h2>
             <motion.div
               className="overflow-x-auto"
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 1, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -738,7 +738,7 @@ id="faq" className="my-12">
         <ScrollAnimation>
           <section id="insurance" className="my-12 bg-blue-50 rounded-xl p-8">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 1, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
@@ -878,7 +878,7 @@ id="faq" className="my-12">
         <ScrollAnimation>
           <section id="green-guide" className="my-12 bg-green-50 rounded-xl p-8">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 1, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}

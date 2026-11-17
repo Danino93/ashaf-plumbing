@@ -208,7 +208,7 @@ export default function ThermalCameraLeakDetection() {
             ].map((step, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
                 className="bg-white p-6 rounded-xl shadow-lg"
@@ -253,7 +253,7 @@ export default function ThermalCameraLeakDetection() {
             ].map((benefit, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 1, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
                 className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl"
@@ -357,7 +357,7 @@ export default function ThermalCameraLeakDetection() {
             ].map((tech, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
                 className={`bg-white p-6 rounded-xl shadow-lg ${
@@ -422,7 +422,7 @@ export default function ThermalCameraLeakDetection() {
             ].map((expert, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 1, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
                 className="bg-white p-6 rounded-xl shadow-lg"
@@ -568,7 +568,7 @@ export default function ThermalCameraLeakDetection() {
             ].map((faq, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 className="bg-white p-6 rounded-xl shadow-lg"
@@ -625,7 +625,7 @@ export default function ThermalCameraLeakDetection() {
             ].map((guide, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
                 className="bg-white p-6 rounded-xl shadow-lg"
@@ -682,7 +682,7 @@ export default function ThermalCameraLeakDetection() {
                   ].map((step, index) => (
                     <motion.li
                       key={index}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 1, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="flex items-start gap-3"
@@ -850,7 +850,7 @@ export default function ThermalCameraLeakDetection() {
                 ].map((step, index) => (
                   <motion.li
                     key={index}
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 1, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     className="flex items-start gap-3"

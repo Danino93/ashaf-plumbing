@@ -9,7 +9,7 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 1, y: 20 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.5 }
 };
@@ -23,7 +23,7 @@ const staggerChildren = {
 };
 
 const slideIn = {
-  initial: { opacity: 0, x: -20 },
+  initial: { opacity: 1, x: -20 },
   animate: { opacity: 1, x: 0 },
   transition: { duration: 0.5 }
 };
@@ -231,7 +231,7 @@ export default function HolonLeakDetectionPage() {
       <article className="prose max-w-none">
         <motion.h2 
           className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 1, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >

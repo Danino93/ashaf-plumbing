@@ -11,12 +11,12 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 export default function LeakDetectionNahariyaPage() {
   // אנימציות בסיסיות
   const fadeInUp = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 1, y: 20 },
     visible: { opacity: 1, y: 0 }
   };
 
   const staggerChildren = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
@@ -27,7 +27,7 @@ export default function LeakDetectionNahariyaPage() {
 
   // הגדרת אנימציית טבלה
   const tableAnimation = {
-    hidden: { opacity: 0, x: -20 },
+    hidden: { opacity: 1, x: -20 },
     visible: {
       opacity: 1,
       x: 0,
@@ -39,7 +39,7 @@ export default function LeakDetectionNahariyaPage() {
 
   // הגדרת אנימציית כרטיסיות
   const cardAnimation = {
-    hidden: { opacity: 0, scale: 0.9 },
+    hidden: { opacity: 1, scale: 0.9 },
     visible: {
       opacity: 1,
       scale: 1,

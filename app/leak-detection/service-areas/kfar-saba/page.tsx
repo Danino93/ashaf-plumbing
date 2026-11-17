@@ -293,12 +293,12 @@ export default function KfarSabaLeakDetection() {
   ];
 
   const fadeInUpVariant = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 1, y: 20 },
     visible: { opacity: 1, y: 0 }
   };
 
   const staggerChildren = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
@@ -308,7 +308,7 @@ export default function KfarSabaLeakDetection() {
   };
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
@@ -319,7 +319,7 @@ export default function KfarSabaLeakDetection() {
   };
 
   const cardVariants = {
-    hidden: { y: 20, opacity: 0 },
+    hidden: { y: 20, opacity: 1 },
     visible: {
       y: 0,
       opacity: 1,
@@ -331,7 +331,7 @@ export default function KfarSabaLeakDetection() {
   };
 
   const listItemVariants = {
-    hidden: { x: -10, opacity: 0 },
+    hidden: { x: -10, opacity: 1 },
     visible: {
       x: 0,
       opacity: 1,

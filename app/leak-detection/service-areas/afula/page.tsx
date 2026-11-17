@@ -9,7 +9,7 @@ import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 
 // נוסיף את האנימציות הבסיסיות שנשתמש בהן
 const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
+  initial: { opacity: 1, y: 60 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6 }
 };
@@ -23,13 +23,13 @@ const staggerChildren = {
 };
 
 const slideIn = {
-  initial: { x: -60, opacity: 0 },
+  initial: { x: -60, opacity: 1 },
   animate: { x: 0, opacity: 1 },
   transition: { duration: 0.6 }
 };
 
 const scaleIn = {
-  initial: { scale: 0.8, opacity: 0 },
+  initial: { scale: 0.8, opacity: 1 },
   animate: { scale: 1, opacity: 1 },
   transition: { duration: 0.6 }
 };
@@ -364,7 +364,7 @@ export default function AfulaLeakDetectionPage() {
               ].map((service, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow"
@@ -465,7 +465,7 @@ export default function AfulaLeakDetectionPage() {
               ].map((story, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="bg-gray-50 rounded-xl overflow-hidden"

@@ -111,7 +111,7 @@ export default function SewerInspectionPage() {
         <section id="about" className="bg-white rounded-2xl p-8 shadow-lg">
           <div className="max-w-4xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
@@ -147,7 +147,7 @@ export default function SewerInspectionPage() {
         {/* סקשן 2: תהליך העבודה */}
         <section id="process" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -184,7 +184,7 @@ export default function SewerInspectionPage() {
         {/* סקשן 3: טכנולוגיה */}
         <section id="technology" className="bg-white rounded-2xl p-8 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -234,7 +234,7 @@ export default function SewerInspectionPage() {
         {/* סקשן: השוואת שיטות טיפול */}
         <section id="treatment-comparison" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -391,7 +391,7 @@ export default function SewerInspectionPage() {
         {/* סקשן 4: השוואת טכנולוגיות */}
         <section id="tech-comparison" className="bg-white rounded-2xl p-8 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -462,7 +462,7 @@ export default function SewerInspectionPage() {
         {/* סקשן 5: יתרונות */}
         <section id="benefits" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -497,7 +497,7 @@ export default function SewerInspectionPage() {
               ].map((benefit, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -518,7 +518,7 @@ export default function SewerInspectionPage() {
         {/* סקשן 6: תעודות והסמכות */}
         <section id="certifications" className="bg-white rounded-2xl p-8 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -620,7 +620,7 @@ export default function SewerInspectionPage() {
         {/* סקשן 7: מדריך חירום */}
         <section id="emergency" className="bg-gradient-to-r from-red-50 to-white rounded-2xl p-8 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -743,7 +743,7 @@ export default function SewerInspectionPage() {
         {/* סקשן 8: חדשות ועדכונים */}
         <section id="updates" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -782,7 +782,7 @@ export default function SewerInspectionPage() {
               ].map((update, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 1, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -814,7 +814,7 @@ export default function SewerInspectionPage() {
 
         <section id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -865,7 +865,7 @@ export default function SewerInspectionPage() {
               ].map((faq, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 1, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -887,7 +887,7 @@ export default function SewerInspectionPage() {
         {/* סקשן 10: קריאה לפעולה */}
         <section className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-8 shadow-lg text-white">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}

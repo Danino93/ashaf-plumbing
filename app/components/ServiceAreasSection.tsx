@@ -268,14 +268,14 @@ export default function ServiceAreasSection() {
       <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-[0.02]"></div>
       <div className="container mx-auto px-4 max-w-7xl relative">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.5 }}
+            initial={{ opacity: 1, scale: 0.5 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -288,7 +288,7 @@ export default function ServiceAreasSection() {
               אזורי שירות
             </h2>
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={{ opacity: 1 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: false }}
               className="absolute top-0 left-0 right-0 bottom-0"
@@ -324,7 +324,7 @@ export default function ServiceAreasSection() {
           {serviceAreas.map((area, areaIndex) => (
             <motion.div
               key={area.name}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: areaIndex * 0.2 }}
               className="relative group"
@@ -358,7 +358,7 @@ export default function ServiceAreasSection() {
                     {area.cities.map((city, cityIndex) => (
                       <motion.div
                         key={city.name}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 1, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: (areaIndex * 0.2) + (cityIndex * 0.1) }}
                       >
@@ -366,7 +366,7 @@ export default function ServiceAreasSection() {
                           <div className="group/city relative p-4 rounded-xl border border-gray-100 hover:border-blue-200 transition-all duration-300 bg-gradient-to-br from-gray-50 to-blue-50/30 hover:from-blue-50 hover:to-indigo-50/30">
                             {city.isPopular && (
                               <motion.div
-                                initial={{ opacity: 0, scale: 0.5, y: -20 }}
+                                initial={{ opacity: 1, scale: 0.5, y: -20 }}
                                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{
@@ -385,7 +385,7 @@ export default function ServiceAreasSection() {
                                   <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full blur opacity-30"></div>
                                   <div className="relative px-3 py-1 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-xs font-medium rounded-full shadow-lg shadow-blue-500/20 border border-white/20">
                                     <motion.span
-                                      initial={{ opacity: 0, x: -10 }}
+                                      initial={{ opacity: 1, x: -10 }}
                                       whileInView={{ opacity: 1, x: 0 }}
                                       viewport={{ once: true }}
                                       transition={{ delay: (areaIndex * 0.2) + (cityIndex * 0.1) + 0.2 }}

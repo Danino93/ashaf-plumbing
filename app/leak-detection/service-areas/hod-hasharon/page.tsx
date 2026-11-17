@@ -274,28 +274,28 @@ export default function HodHasharonLeakDetection() {
   ];
 
   const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
+    initial: { opacity: 1, y: 60 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true },
     transition: { duration: 0.8, ease: "easeOut" }
   };
 
   const staggerChildren = {
-    initial: { opacity: 0 },
+    initial: { opacity: 1 },
     whileInView: { opacity: 1 },
     viewport: { once: true },
     transition: { staggerChildren: 0.2 }
   };
 
   const slideIn = {
-    initial: { opacity: 0, x: -60 },
+    initial: { opacity: 1, x: -60 },
     whileInView: { opacity: 1, x: 0 },
     viewport: { once: true },
     transition: { duration: 0.6 }
   };
 
   const scaleIn = {
-    initial: { opacity: 0, scale: 0.8 },
+    initial: { opacity: 1, scale: 0.8 },
     whileInView: { opacity: 1, scale: 1 },
     viewport: { once: true },
     transition: { duration: 0.6 }

@@ -9,7 +9,7 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות
 const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
+  initial: { opacity: 1, y: 60 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6 }
 };
@@ -23,19 +23,19 @@ const staggerChildren = {
 };
 
 const fadeIn = {
-  initial: { opacity: 0 },
+  initial: { opacity: 1 },
   animate: { opacity: 1 },
   transition: { duration: 0.6 }
 };
 
 const slideFromRight = {
-  initial: { opacity: 0, x: 100 },
+  initial: { opacity: 1, x: 100 },
   animate: { opacity: 1, x: 0 },
   transition: { duration: 0.6 }
 };
 
 const slideFromLeft = {
-  initial: { opacity: 0, x: -100 },
+  initial: { opacity: 1, x: -100 },
   animate: { opacity: 1, x: 0 },
   transition: { duration: 0.6 }
 };
@@ -314,7 +314,7 @@ export default function TiberiasLeakDetectionPage() {
             <motion.div
               key={index}
               variants={{
-                initial: { opacity: 0, y: 50 },
+                initial: { opacity: 1, y: 50 },
                 animate: { opacity: 1, y: 0 }
               }}
               transition={{ delay: index * 0.1 }}
@@ -362,7 +362,7 @@ export default function TiberiasLeakDetectionPage() {
             <motion.div
               key={index}
               variants={{
-                initial: { opacity: 0, scale: 0.8 },
+                initial: { opacity: 1, scale: 0.8 },
                 animate: { opacity: 1, scale: 1 }
               }}
               transition={{ delay: index * 0.1 }}
@@ -527,7 +527,7 @@ id="faq"
             <motion.div
               key={index}
               variants={{
-                initial: { opacity: 0, x: -50 },
+                initial: { opacity: 1, x: -50 },
                 animate: { opacity: 1, x: 0 }
               }}
               transition={{ delay: index * 0.1 }}
@@ -598,7 +598,7 @@ id="faq"
             <motion.div
               key={index}
               variants={{
-                initial: { opacity: 0, y: 50 },
+                initial: { opacity: 1, y: 50 },
                 animate: { opacity: 1, y: 0 }
               }}
               transition={{ delay: index * 0.1 }}
@@ -668,7 +668,7 @@ id="faq"
             <motion.div
               key={index}
               variants={{
-                initial: { opacity: 0, scale: 0.8 },
+                initial: { opacity: 1, scale: 0.8 },
                 animate: { opacity: 1, scale: 1 }
               }}
               transition={{ delay: index * 0.1 }}
@@ -817,7 +817,7 @@ id="faq"
             <motion.div
               key={index}
               variants={{
-                initial: { opacity: 0, y: 30 },
+                initial: { opacity: 1, y: 30 },
                 animate: { opacity: 1, y: 0 }
               }}
               transition={{ delay: index * 0.1 }}

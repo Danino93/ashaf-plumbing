@@ -14,7 +14,7 @@ export default function Footer() {
         {/* Contact Card */}
         <motion.div
           id="contact-card"
-          initial={{ y: 100, opacity: 0 }}
+          initial={{ y: 100, opacity: 1 }}
           animate={{ 
             y: 0,
             opacity: 1,
@@ -345,7 +345,7 @@ export default function Footer() {
         {/* Animated Background Elements */}
         <div className="absolute inset-0">
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             animate={{ opacity: 0.1 }}
             transition={{ duration: 1 }}
             className="absolute inset-0"
@@ -357,7 +357,7 @@ export default function Footer() {
 
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -365,7 +365,7 @@ export default function Footer() {
           >
             {/* איתור נזילות בצפון */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
@@ -448,7 +448,7 @@ export default function Footer() {
 
             {/* איתור נזילות במרכז */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
@@ -536,7 +536,7 @@ export default function Footer() {
 
             {/* איתור נזילות */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
@@ -624,7 +624,7 @@ export default function Footer() {
 
             {/* אינסטלטור */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.6 }}
@@ -707,7 +707,7 @@ export default function Footer() {
 
             {/* שירותי אינסטלציה */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.6 }}
@@ -780,7 +780,7 @@ export default function Footer() {
 
             {/* דודי שמש וחשמל */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 1, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.6 }}
@@ -864,7 +864,7 @@ export default function Footer() {
 
           {/* Footer Bottom - Links */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.5 }}

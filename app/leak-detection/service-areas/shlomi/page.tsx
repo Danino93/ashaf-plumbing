@@ -9,7 +9,7 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 
 // אנימציות בסיסיות
 const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
+  initial: { opacity: 1, y: 60 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6 }
 };
@@ -354,7 +354,7 @@ export default function LeakDetectionShlomiPage() {
               <motion.div
                 key={index}
                 variants={{
-                  initial: { opacity: 0, scale: 0.8 },
+                  initial: { opacity: 1, scale: 0.8 },
                   animate: { opacity: 1, scale: 1 }
                 }}
                 className="bg-gray-50 rounded-xl p-6 hover:bg-blue-50 transition-colors duration-300"
@@ -432,7 +432,7 @@ export default function LeakDetectionShlomiPage() {
               <motion.div
                 key={index}
                 variants={{
-                  initial: { opacity: 0, x: -50 },
+                  initial: { opacity: 1, x: -50 },
                   animate: { opacity: 1, x: 0 }
                 }}
                 className="bg-gray-50 rounded-xl p-6 hover:bg-blue-50 transition-all duration-300 transform-gpu hover:scale-105"
@@ -473,7 +473,7 @@ export default function LeakDetectionShlomiPage() {
               <motion.div
                 key={index}
                 variants={{
-                  initial: { opacity: 0, scale: 0.8 },
+                  initial: { opacity: 1, scale: 0.8 },
                   animate: { opacity: 1, scale: 1 }
                 }}
                 className="bg-gray-50 rounded-xl p-6 hover:bg-yellow-50 transition-all duration-300 transform-gpu hover:scale-105"

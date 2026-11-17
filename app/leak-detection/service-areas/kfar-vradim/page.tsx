@@ -361,7 +361,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
           {/* Seasonal Prevention Guide Section */}
           <motion.section 
             id="seasonal-guide"
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -369,7 +369,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
           >
             <div className="container mx-auto px-4">
               <motion.div 
-                initial={{ y: 50, opacity: 0 }}
+                initial={{ y: 50, opacity: 1 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
@@ -432,7 +432,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                 ].map((season, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, scale: 0.8, y: 50 }}
+                    initial={{ opacity: 1, scale: 0.8, y: 50 }}
                     whileInView={{ opacity: 1, scale: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -440,7 +440,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                     className={`${season.bgColor} rounded-2xl p-6 shadow-lg cursor-pointer`}
                   >
                     <motion.div 
-                      initial={{ scale: 0 }}
+                      initial={{ scale: 1 }}
                       whileInView={{ scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.3, delay: index * 0.2 + 0.3 }}
@@ -454,7 +454,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                       {season.tips.map((tip, tipIndex) => (
                         <motion.li 
                           key={tipIndex}
-                          initial={{ opacity: 0, x: -20 }}
+                          initial={{ opacity: 1, x: -20 }}
                           whileInView={{ opacity: 1, x: 0 }}
                           viewport={{ once: true }}
                           transition={{ duration: 0.3, delay: index * 0.1 + tipIndex * 0.1 }}
@@ -476,7 +476,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
           {/* Technology Comparison Section */}
           <motion.section 
             id="tech-comparison"
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -484,7 +484,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
           >
             <div className="container mx-auto px-4">
               <motion.div 
-                initial={{ y: 50, opacity: 0 }}
+                initial={{ y: 50, opacity: 1 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
@@ -535,7 +535,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                 ].map((tech, index) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 50 }}
+                    initial={{ opacity: 1, y: 50 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -547,7 +547,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                     } cursor-pointer`}
                   >
                     <motion.div 
-                      initial={{ scale: 0, rotate: -180 }}
+                      initial={{ scale: 1, rotate: -180 }}
                       whileInView={{ scale: 1, rotate: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -561,7 +561,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                       {tech.features.map((feature, featureIndex) => (
                         <motion.li 
                           key={featureIndex}
-                          initial={{ opacity: 0, x: -20 }}
+                          initial={{ opacity: 1, x: -20 }}
                           whileInView={{ opacity: 1, x: 0 }}
                           viewport={{ once: true }}
                           transition={{ duration: 0.3, delay: index * 0.1 + featureIndex * 0.1 }}
@@ -588,7 +588,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                     </ul>
                     {tech.recommended && (
                       <motion.div 
-                        initial={{ opacity: 0, scale: 0 }}
+                        initial={{ opacity: 1, scale: 1 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.3, delay: index * 0.2 + 0.5 }}
@@ -608,7 +608,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
           {/* Water Quality Index Section */}
           <motion.section 
             id="water-quality"
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -616,7 +616,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
           >
             <div className="container mx-auto px-4">
               <motion.div 
-                initial={{ y: 50, opacity: 0 }}
+                initial={{ y: 50, opacity: 1 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
@@ -628,7 +628,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
 
               <div className="grid md:grid-cols-2 gap-8 mb-12">
                 <motion.div 
-                  initial={{ x: -50, opacity: 0 }}
+                  initial={{ x: -50, opacity: 1 }}
                   whileInView={{ x: 0, opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6 }}
@@ -655,7 +655,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                     ].map((issue, index) => (
                       <motion.div 
                         key={index}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 1, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.3, delay: index * 0.2 }}
@@ -663,7 +663,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                         className="flex items-start gap-4 cursor-pointer"
                       >
                         <motion.div 
-                          initial={{ scale: 0 }}
+                          initial={{ scale: 1 }}
                           whileInView={{ scale: 1 }}
                           viewport={{ once: true }}
                           transition={{ duration: 0.3, delay: index * 0.2 }}
@@ -681,7 +681,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                 </motion.div>
 
                 <motion.div 
-                  initial={{ x: 50, opacity: 0 }}
+                  initial={{ x: 50, opacity: 1 }}
                   whileInView={{ x: 0, opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6 }}
@@ -713,7 +713,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                     ].map((tip, index) => (
                       <motion.div 
                         key={index}
-                        initial={{ opacity: 0, x: 20 }}
+                        initial={{ opacity: 1, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.3, delay: index * 0.2 }}
@@ -721,7 +721,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                         className="flex items-start gap-4 cursor-pointer"
                       >
                         <motion.div 
-                          initial={{ scale: 0, rotate: -180 }}
+                          initial={{ scale: 1, rotate: -180 }}
                           whileInView={{ scale: 1, rotate: 0 }}
                           viewport={{ once: true }}
                           transition={{ duration: 0.3, delay: index * 0.2 }}
@@ -740,7 +740,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
               </div>
 
               <motion.div 
-                initial={{ y: 50, opacity: 0 }}
+                initial={{ y: 50, opacity: 1 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
@@ -757,7 +757,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                     דאגה לאיכות המים שלכם
                   </motion.h3>
                   <motion.p 
-                    initial={{ opacity: 0 }}
+                    initial={{ opacity: 1 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: 0.2 }}
@@ -766,7 +766,7 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
                     אנחנו כאן כדי להבטיח את איכות המים בביתכם
                   </motion.p>
                   <motion.a
-                    initial={{ scale: 0.8, opacity: 0 }}
+                    initial={{ scale: 0.8, opacity: 1 }}
                     whileInView={{ scale: 1, opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: 0.4 }}

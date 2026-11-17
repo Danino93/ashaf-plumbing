@@ -10,7 +10,7 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 export default function OrAkivaLeakDetectionPage() {
   // Animation variants
   const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
+    initial: { opacity: 1, y: 60 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.6 }
   };
@@ -387,7 +387,7 @@ export default function OrAkivaLeakDetectionPage() {
                   {season.tips.map((tip, tipIndex) => (
                     <motion.li
                       key={tipIndex}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 1, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.3 + (index * 0.1) + (tipIndex * 0.1) }}
                       className="flex items-start gap-2"
@@ -472,7 +472,7 @@ export default function OrAkivaLeakDetectionPage() {
                   ].map((step, index) => (
                     <motion.li
                       key={index}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 1, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.3 + (index * 0.1) }}
                       className="flex items-start gap-3"
@@ -497,7 +497,7 @@ export default function OrAkivaLeakDetectionPage() {
                   ].map((action, index) => (
                     <motion.li
                       key={index}
-                      initial={{ opacity: 0, x: 20 }}
+                      initial={{ opacity: 1, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.3 + (index * 0.1) }}
                       className="flex items-start gap-3"
@@ -551,7 +551,7 @@ export default function OrAkivaLeakDetectionPage() {
                 <h3 className="text-xl font-bold text-green-600 mb-4">{product.title}</h3>
                 <div className="space-y-4">
                   <motion.img
-                    initial={{ opacity: 0, scale: 0.8 }}
+                    initial={{ opacity: 1, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.2 + (index * 0.1) }}
                     src={product.image}

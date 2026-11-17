@@ -19,8 +19,8 @@ const AnimatedSection = ({ children, className = "", delay = 0 }: { children: Re
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 50 }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+      initial={{ opacity: 1, y: 50 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 1, y: 50 }}
       transition={{ duration: 0.6, delay }}
       className={className}
     >
@@ -39,8 +39,8 @@ const AnimatedCard = ({ children, index = 0 }: { children: ReactNode; index?: nu
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+      initial={{ opacity: 1, scale: 0.9 }}
+      animate={inView ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 0.9 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
     >
       {children}
@@ -52,7 +52,7 @@ const AnimatedCard = ({ children, index = 0 }: { children: ReactNode; index?: nu
 const AnimatedListItem = ({ children, index = 0 }: { children: ReactNode; index?: number }) => {
   return (
     <motion.li
-      initial={{ opacity: 0, x: -20 }}
+      initial={{ opacity: 1, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.3, delay: index * 0.1 }}
     >
@@ -502,7 +502,7 @@ export default function LeakDetectionHaifaPage() {
           <section id="guide" className="scroll-mt-32">
             <div className="bg-white rounded-2xl shadow-lg p-8">
               <motion.h2 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 className={sectionHeaderClasses}
@@ -525,7 +525,7 @@ export default function LeakDetectionHaifaPage() {
                           <div className="flex items-center gap-2 text-gray-700">
                             <motion.svg 
                               className="w-5 h-5 text-blue-500"
-                              initial={{ scale: 0 }}
+                              initial={{ scale: 1 }}
                               animate={{ scale: 1 }}
                               transition={{ delay: index * 0.1 }}
                               fill="none" 
@@ -602,7 +602,7 @@ export default function LeakDetectionHaifaPage() {
           <section id="technology-comparison" className="scroll-mt-32">
             <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl shadow-lg p-8">
               <motion.h2 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 className={sectionHeaderClasses}
@@ -789,7 +789,7 @@ export default function LeakDetectionHaifaPage() {
           <section id="business" className="scroll-mt-32">
             <div className="bg-gradient-to-br from-purple-50 to-white rounded-2xl shadow-lg p-8">
               <motion.h2 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 className={sectionHeaderClasses}
@@ -826,7 +826,7 @@ export default function LeakDetectionHaifaPage() {
                         ].map((section, index) => (
                           <motion.div 
                             key={index}
-                            initial={{ opacity: 0, x: -20 }}
+                            initial={{ opacity: 1, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.2 }}
                           >
@@ -876,7 +876,7 @@ export default function LeakDetectionHaifaPage() {
                       ].map((tip, index) => (
                         <motion.div 
                           key={index}
-                          initial={{ opacity: 0, y: 20 }}
+                          initial={{ opacity: 1, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: index * 0.2 }}
                           whileHover={{ scale: 1.03 }}
@@ -904,7 +904,7 @@ export default function LeakDetectionHaifaPage() {
           <section id="business-services" className="scroll-mt-32">
             <div className="bg-gradient-to-br from-yellow-50 to-white rounded-2xl shadow-lg p-8">
               <motion.h2 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 className={sectionHeaderClasses}
@@ -987,7 +987,7 @@ export default function LeakDetectionHaifaPage() {
           <section id="green-guide" className="scroll-mt-32">
             <div className="bg-gradient-to-br from-green-50 to-white rounded-2xl shadow-lg p-8">
               <motion.h2 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 className={sectionHeaderClasses}
@@ -1020,7 +1020,7 @@ export default function LeakDetectionHaifaPage() {
                         ].map((tip, index) => (
                           <motion.div 
                             key={index}
-                            initial={{ opacity: 0, x: -20 }}
+                            initial={{ opacity: 1, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.2 }}
                             className="flex items-start gap-4"
@@ -1069,7 +1069,7 @@ export default function LeakDetectionHaifaPage() {
                       ].map((impact, index) => (
                         <motion.div 
                           key={index}
-                          initial={{ opacity: 0, y: 20 }}
+                          initial={{ opacity: 1, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: index * 0.2 }}
                           whileHover={{ scale: 1.03 }}

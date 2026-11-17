@@ -90,21 +90,21 @@ export default function KrayotLeakDetectionPage() {
 
   // הוספת הגדרות אנימציה
   const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
+    initial: { opacity: 1, y: 60 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true },
     transition: { duration: 0.8, ease: "easeOut" }
   };
 
   const staggerChildren = {
-    initial: { opacity: 0 },
+    initial: { opacity: 1 },
     whileInView: { opacity: 1 },
     viewport: { once: true },
     transition: { staggerChildren: 0.2 }
   };
 
   const itemFadeIn = {
-    initial: { opacity: 0, x: -20 },
+    initial: { opacity: 1, x: -20 },
     whileInView: { opacity: 1, x: 0 },
     viewport: { once: true },
     transition: { duration: 0.5 }
@@ -476,7 +476,7 @@ export default function KrayotLeakDetectionPage() {
         <div className="bg-white rounded-2xl shadow-lg p-8">
           <motion.h2 
             className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
@@ -541,7 +541,7 @@ export default function KrayotLeakDetectionPage() {
         <div className="bg-white rounded-2xl shadow-lg p-8">
           <motion.h2 
             className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
@@ -622,7 +622,7 @@ export default function KrayotLeakDetectionPage() {
         <div className="bg-white rounded-2xl shadow-lg p-8">
           <motion.h2 
             className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
@@ -721,7 +721,7 @@ export default function KrayotLeakDetectionPage() {
         <div className="bg-white rounded-2xl shadow-lg p-8">
           <motion.h2 
             className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
@@ -806,7 +806,7 @@ export default function KrayotLeakDetectionPage() {
         <div className="bg-white rounded-2xl shadow-lg p-8">
           <motion.h2 
             className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
@@ -905,7 +905,7 @@ export default function KrayotLeakDetectionPage() {
         <div className="bg-white rounded-2xl shadow-lg p-8">
           <motion.h2 
             className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}

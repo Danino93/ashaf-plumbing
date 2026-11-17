@@ -8,7 +8,7 @@ import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
 
 const fadeInUp = {
-  initial: { opacity: 0, y: 40 },
+  initial: { opacity: 1, y: 40 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.5, ease: 'easeOut' },
 };
@@ -18,7 +18,7 @@ const staggerChildren = {
 };
 
 const fadeInScale = {
-  initial: { opacity: 0, scale: 0.92 },
+  initial: { opacity: 1, scale: 0.92 },
   animate: { opacity: 1, scale: 1 },
   transition: { duration: 0.5, ease: 'easeOut' },
 };

@@ -173,7 +173,7 @@ export default function HiddenLeakDetectionPage() {
         <section id="about" className="scroll-mt-32">
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
@@ -260,7 +260,7 @@ export default function HiddenLeakDetectionPage() {
 
               <div className="relative">
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 1, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5 }}
                   className="relative rounded-2xl overflow-hidden shadow-2xl"
@@ -284,7 +284,7 @@ export default function HiddenLeakDetectionPage() {
 
                 {/* Floating Info Cards */}
                 <motion.div
-                  initial={{ opacity: 0, x: 20 }}
+                  initial={{ opacity: 1, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.3 }}
                   className="absolute -right-8 top-1/4 bg-white rounded-xl p-4 shadow-lg max-w-xs"
@@ -310,7 +310,7 @@ export default function HiddenLeakDetectionPage() {
         <section id="symptoms" className="scroll-mt-32">
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
@@ -502,7 +502,7 @@ export default function HiddenLeakDetectionPage() {
         <section id="process" className="scroll-mt-32">
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
@@ -743,7 +743,7 @@ export default function HiddenLeakDetectionPage() {
         <section id="technology-comparison" className="scroll-mt-32">
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
@@ -1010,7 +1010,7 @@ export default function HiddenLeakDetectionPage() {
         <section id="savings-calculator" className="scroll-mt-32">
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
@@ -1195,7 +1195,7 @@ export default function HiddenLeakDetectionPage() {
         <section id="insurance-guide" className="scroll-mt-32">
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
@@ -1414,7 +1414,7 @@ export default function HiddenLeakDetectionPage() {
         <section id="preventive-maintenance" className="scroll-mt-32">
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
@@ -1734,7 +1734,7 @@ export default function HiddenLeakDetectionPage() {
         <section id="faq" className="scroll-mt-32">
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}

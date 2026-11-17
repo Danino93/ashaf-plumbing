@@ -11,7 +11,7 @@ import MidPageCTA from '@/app/components/MidPageCTA';
 export default function AkkoLeakDetectionPage() {
   // Animation variants
   const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
+    initial: { opacity: 1, y: 60 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.6, ease: "easeOut" }
   };
@@ -25,12 +25,12 @@ export default function AkkoLeakDetectionPage() {
   };
 
   const listItem = {
-    initial: { opacity: 0, x: -20 },
+    initial: { opacity: 1, x: -20 },
     animate: { opacity: 1, x: 0 }
   };
 
   const tableRowVariant = {
-    initial: { opacity: 0, x: -20 },
+    initial: { opacity: 1, x: -20 },
     animate: { opacity: 1, x: 0 }
   };
 

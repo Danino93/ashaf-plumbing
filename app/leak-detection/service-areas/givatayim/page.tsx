@@ -309,7 +309,7 @@ export default function GivatayimLeakDetection() {
   ];
 
   const fadeInUpVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 1, y: 20 },
     visible: { 
       opacity: 1, 
       y: 0,
@@ -318,7 +318,7 @@ export default function GivatayimLeakDetection() {
   };
 
   const staggerChildrenVariants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
@@ -328,7 +328,7 @@ export default function GivatayimLeakDetection() {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, x: -20 },
+    hidden: { opacity: 1, x: -20 },
     visible: {
       opacity: 1,
       x: 0,

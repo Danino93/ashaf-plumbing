@@ -56,7 +56,7 @@ export default function Sidebar() {
         {/* WhatsApp Contact - מחליף את טופס יצירת הקשר */}
         <div id="contact" className="bg-gradient-to-br from-white to-blue-50 rounded-xl shadow-xl overflow-hidden scroll-mt-32 border border-blue-100">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
@@ -70,7 +70,7 @@ export default function Sidebar() {
                 צור קשר
               </h2>
               <motion.div
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: false }}
                 className="absolute top-0 left-0 right-0 bottom-0"
@@ -132,7 +132,7 @@ export default function Sidebar() {
 
         {/* Emergency Contact - משופר */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           className="relative overflow-hidden rounded-xl"
@@ -195,7 +195,7 @@ export default function Sidebar() {
 
         {/* Why Choose Us - משופר */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
           className="bg-gradient-to-br from-white to-blue-50 rounded-xl shadow-xl p-6 border border-blue-100"
@@ -233,7 +233,7 @@ export default function Sidebar() {
             ].map((item, index) => (
               <motion.li
                 key={index}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 1, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 * index }}
                 className="flex gap-3 bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-all"
@@ -252,7 +252,7 @@ export default function Sidebar() {
 
         {/* Customer Reviews - מסגנון אתר המקצוענים */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
           className="bg-white rounded-xl shadow-xl overflow-hidden"
@@ -371,7 +371,7 @@ export default function Sidebar() {
               ].map((review, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * index }}
                   className="bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-all border border-gray-100"

@@ -397,7 +397,7 @@ export default function UnderfloorDryingPage() {
                     ].map((layer, index) => (
                       <motion.div
                         key={index}
-                        initial={{ x: -100, opacity: 0 }}
+                        initial={{ x: -100, opacity: 1 }}
                         whileInView={{ x: 0, opacity: 1 }}
                         transition={{ delay: index * 0.2 }}
                         className={`absolute left-0 right-0 ${layer.color} h-1/5`}
