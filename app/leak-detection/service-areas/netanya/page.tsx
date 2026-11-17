@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -845,6 +846,38 @@ id="faq"
           </motion.div>
         </motion.section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="netanya-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בנתניה: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            נתניה היא עיר חוף. במרכז העיר יש בניינים ותיקים, ולאורך המצוק ובשכונות החדשות, כמו עיר ימים, עומדים מגדלי מגורים. הקרבה לים משפיעה על הכול:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">אוויר ים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                האוויר הלח והמלוח מאיץ חלודה בצנרת חשופה, במעקות ובחיבורים שעל הגג. בחורף, הרוח מהים דוחפת גשם אל החזיתות, ולכן חלק מהרטיבות כאן היא{' '}<Link href="/leak-detection/rain-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדירת מי גשמים</Link> או{' '}<Link href="/leak-detection/sealing-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כשל באיטום</Link>, ולא נזילה מהצנרת.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">מגדלים לאורך החוף</h3>
+              <p className="text-gray-700 leading-relaxed">
+                במגדלים הנזילה נמצאת בדרך כלל בחיבורים{' '}<Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link>, ב<Link href="/plumbing/water-manifold" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מחלק המים (החנוכייה)</Link> ובאיטום המרפסות, שחשופות לים.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">מרכז העיר הוותיק</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים הוותיקים נפוצה צנרת מתכת ישנה בתוך הקירות, שיוצרת{' '}<Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נזילות סמויות</Link>. הסימן הראשון הוא בדרך כלל קפיצה בחשבון המים או כתם שמתפשט.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/hadera" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדרה</Link>,{' '}<Link href="/leak-detection/service-areas/kfar-saba" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כפר סבא</Link> ו<Link href="/leak-detection/service-areas/raanana" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">רעננה</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

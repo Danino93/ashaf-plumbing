@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -1425,6 +1426,38 @@ id="faq"
           </motion.div>
         </motion.section>
       </motion.div>
+      {/* תוכן מקומי */}
+      <section id="ramat-gan-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות ברמת גן: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            ברמת גן יש הרבה בנייני מגורים מהעשורים הראשונים של המדינה, לצד מגדלים חדשים באזור הבורסה ובשכונות שנבנו מחדש. רבים מהבניינים הוותיקים עברו תמ"א 38 או שיפוץ. זה מה שכדאי לדעת:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בניינים ותיקים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים הוותיקים נפוצה צנרת מתכת ישנה בתוך הקירות ומתחת לריצוף. נזילה בה יוצרת כתם שמתפשט או חשבון מים שקופץ, הרבה לפני שרואים מים. במקרה כזה מחפשים{' '}<Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נזילה סמויה</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בניינים אחרי תמ"א 38 או שיפוץ</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניין שעבר תמ"א 38 או שיפוץ גדול, מחברים לא פעם צנרת חדשה לצנרת הישנה שנשארה בקירות ובדירות. הנזילה נמצאת הרבה פעמים דווקא בנקודת המעבר בין השתיים, או באיטום של הקומות והמרפסות שנוספו.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">מגדלים חדשים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                במגדלים הנזילה נמצאת בדרך כלל בחיבורים{' '}<Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link>, ב<Link href="/plumbing/water-manifold" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מחלק המים (החנוכייה)</Link> ובאיטום חדרי הרחצה. נזילה בקומה גבוהה יכולה להופיע כמה קומות למטה.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/tel-aviv" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">תל אביב</Link>,{' '}<Link href="/leak-detection/service-areas/givatayim" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">גבעתיים</Link> ו<Link href="/leak-detection/service-areas/bnei-brak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בני ברק</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

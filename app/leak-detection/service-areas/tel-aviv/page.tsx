@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -1006,6 +1007,38 @@ id="faq"
           </motion.div>
         </motion.section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="tel-aviv-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בתל אביב: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            בתל אביב חיים יחד כמה דורות של בנייה: בנייני "העיר הלבנה" משנות השלושים, בתי אבן ביפו, בנייני מגורים מכל העשורים ומגדלים חדשים. לכל אחד מהם יש נקודות תורפה משלו:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בניינים ותיקים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים הוותיקים במרכז העיר ובדרום, הצנרת המקורית היא לרוב צנרת מתכת שעוברת בתוך הקירות. היא מתאכלת מבפנים ויוצרת{' '}<Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נזילות סמויות</Link>. מצלמה תרמית מאתרת את הנקודה בלי לשבור קיר שלם.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בניינים אחרי תמ"א 38 או שיפוץ</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניין שעבר תמ"א 38 או שיפוץ גדול, מחברים לא פעם צנרת חדשה לצנרת הישנה שנשארה בקירות ובדירות. הנזילה נמצאת הרבה פעמים דווקא בנקודת המעבר בין השתיים, או באיטום של הקומות והמרפסות שנוספו.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">דירה מעל דירה</h3>
+              <p className="text-gray-700 leading-relaxed">
+                ברוב הבניינים בעיר, נזילה בדירה אחת מגיעה לתקרה של השכן מלמטה. כדי לקבוע אם המקור בדירה, בצנרת המשותפת או באיטום, ולפעמים גם מי אחראי לתיקון, מתעדים את הממצא{' '}<Link href="/leak-detection/court-report" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בדוח מקצועי</Link>.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/ramat-gan" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">רמת גן</Link>,{' '}<Link href="/leak-detection/service-areas/givatayim" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">גבעתיים</Link>,{' '}<Link href="/leak-detection/service-areas/holon" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חולון</Link> ו<Link href="/leak-detection/service-areas/bat-yam" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בת ים</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -1109,6 +1110,38 @@ id="faq"
         </motion.div>
 
       </div>
+      {/* תוכן מקומי */}
+      <section id="hod-hasharon-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בהוד השרון: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            הוד השרון קמה מאיחוד של מושבות ותיקות, ביניהן מגדיאל ורמתיים. עד היום רוב הבתים בה צמודי קרקע או בניינים נמוכים עם חצר, לצד שכונות חדשות. בבית עם חצר הנזילה יכולה להיות במקומות שבדירה לא קיימים:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">קו המים בחצר</h3>
+              <p className="text-gray-700 leading-relaxed">
+                קו המים הראשי עובר מהמונה אל הבית מתחת לגינה. נזילה בו נבלעת באדמה ויכולה להימשך חודשים. הסימנים הם חשבון מים שקופץ, כתם רטוב קבוע בגינה, או מונה שממשיך להסתובב כשכל הברזים סגורים. אז צריך{' '}<Link href="/leak-detection/yard-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">איתור נזילה בחצר</Link>, ולפעמים קודם{' '}<Link href="/leak-detection/pipe-route" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מיפוי של תוואי הצנרת</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">השקיה או בית?</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבתים עם גינה, חלק מהחשבון הגבוה מגיע ממערכת ההשקיה. בדיקה פשוטה היא לסגור את ברז ההשקיה ולבדוק אם המונה עדיין זז. אם כן, הנזילה בקו של הבית.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בתים ותיקים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבתים הוותיקים הצנרת עוברת לעיתים קרובות מתחת לרצפה. נזילה שם מורגשת כרצפה חמימה או כאריחים שמתרוממים, ואחרי התיקון לפעמים צריך גם{' '}<Link href="/leak-detection/underfloor-drying" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">ייבוש תת-רצפתי</Link>.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/kfar-saba" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כפר סבא</Link>,{' '}<Link href="/leak-detection/service-areas/raanana" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">רעננה</Link> ו<Link href="/leak-detection/service-areas/petah-tikva" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">פתח תקווה</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>
