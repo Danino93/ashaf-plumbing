@@ -228,6 +228,15 @@ const NEARBY_CITIES_MAP: Record<string, { name: string; slug: string }[]> = {
   ],
 };
 
+// עמודי ערים שיש להם FAQ משלהם בתוך התוכן — שם לא מציגים את ה-FAQ התבניתי של ה-layout
+// (הוא חזר כמעט מילה במילה ב-35 עמודים עם החלפת שם העיר בלבד).
+const CITIES_WITH_OWN_FAQ = new Set([
+  'atlit', 'bat-yam', 'bnei-brak', 'caesarea', 'givatayim', 'hadera', 'herzliya',
+  'hod-hasharon', 'kfar-saba', 'kiryat-ata', 'krayot', 'migdal-haemek', 'nahariya',
+  'nesher', 'nof-hagalil', 'petah-tikva', 'raanana', 'ramat-gan', 'ramat-yishai',
+  'tirat-carmel', 'tivon', 'yokneam',
+]);
+
 // כל ערי האיתור נזילות — לשימוש בעמודי תתי-שירות
 const ALL_LEAK_DETECTION_CITIES = [
   { name: 'חיפה', slug: 'haifa' },
@@ -528,9 +537,14 @@ export default function LeakDetectionLayout({
   // חילוץ שם העיר מה-title (פורמט: "איתור נזילות ב{עיר} | ...")
   const cityNameHebrew = (() => {
     const firstPart = seoData.title.split(' | ')[0] || '';
-    const match = firstPart.match(/איתור נזילות ב(.+)/);
+    const match = firstPart.match(/איתור נזילות ב([֐-׿][֐-׿\s'"\-]*)/);
     return match ? match[1].trim() : '';
   })();
+
+  const lastCrumbHref = heroData.breadcrumbs[heroData.breadcrumbs.length - 1]?.href || '';
+  const isCityPage = lastCrumbHref.includes('/service-areas/');
+  const pageSlug = lastCrumbHref.split('/').pop() || '';
+  const showGenericFaq = !(isCityPage && CITIES_WITH_OWN_FAQ.has(pageSlug));
 
   useEffect(() => {
     // Set a small delay to ensure smooth animation
@@ -721,7 +735,7 @@ export default function LeakDetectionLayout({
     faqScript.type = 'application/ld+json';
     faqScript.setAttribute('data-schema', 'faq');
     faqScript.text = JSON.stringify(faqSchema);
-    document.head.appendChild(faqScript);
+    if (showGenericFaq) document.head.appendChild(faqScript);
 
     // HowTo Schema
     document.head.querySelector('script[data-schema="howto"]')?.remove();
@@ -1340,7 +1354,7 @@ export default function LeakDetectionLayout({
 
                 {/* Service Areas Section */}
                 <article id="service-areas" className="w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-4 md:px-0">
-                  <ServiceAreasSection />
+                  <ServiceAreasSection compact={isCityPage} />
                 </article>
 
                 {/* Services Section */}
@@ -1377,6 +1391,7 @@ export default function LeakDetectionLayout({
         </section>
 
         {/* FAQ Section */}
+        {showGenericFaq && (
         <section id="faq" className="py-16 bg-white" dir="rtl">
           <div className="container mx-auto px-4 max-w-4xl">
             <div className="text-center mb-10">
@@ -1426,6 +1441,7 @@ export default function LeakDetectionLayout({
             </div>
           </div>
         </section>
+        )}
 
         {/* Customer Reviews Section */}
         {reviews && reviews.length > 0 && (

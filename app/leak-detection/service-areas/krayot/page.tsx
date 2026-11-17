@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { leakDetectionCitySeo } from '@/lib/metadata/leakDetectionCities';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
@@ -350,6 +351,66 @@ export default function KrayotLeakDetectionPage() {
                 </ul>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* איתור נזילות בכל אחת מהקריות — תוכן מקומי */}
+      <section id="krayot-by-city" className="mb-16">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            איתור נזילות בכל אחת מהקריות
+          </h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            הקריות הן לא עיר אחת, וגם הנזילות בהן לא נראות אותו דבר. גיל הבניין, הקרבה לים וסוג הצנרת
+            קובעים איפה כדאי לחפש קודם. העסק שלנו נמצא בקריית אתא, כך שכל הקריות נמצאות במרחק נסיעה קצר מאיתנו.
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">איתור נזילות בקריית ביאליק</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בקריית ביאליק יש לצד הבנייה הוותיקה גם שכונות חדשות יותר, כמו אפק וגבעת הרקפות. בבניינים
+                הוותיקים נפוצה צנרת מים ממתכת מגולוונת, שמתאכלת מבפנים ויוצרת{' '}
+                <Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נזילות סמויות בתוך הקירות</Link>. בדירות
+                החדשות יותר הנזילה נמצאת לרוב בחיבורים{' '}
+                <Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link> או ב
+                <Link href="/plumbing/water-manifold" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מחלק המים (החנוכייה)</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">איתור נזילות בקריית מוצקין</h3>
+              <p className="text-gray-700 leading-relaxed">
+                רוב הדירות בקריית מוצקין נמצאות בבנייני מגורים, ולכן הרבה מהקריאות מתחילות בכתם רטיבות בתקרה
+                של השכן מלמטה. במקרה כזה צריך לברר אם המקור בדירה שמעל, בצנרת המשותפת של הבניין או באיטום,
+                ולפעמים גם לתעד את הממצא{' '}
+                <Link href="/leak-detection/court-report" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בדוח מקצועי לחברת הביטוח</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">איתור נזילות בקריית ים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בקריית ים, האוויר הלח והמלוח מהים מאיץ חלודה בצנרת חשופה, וסערות החורף מכות ישירות בקירות
+                החיצוניים. לכן לצד נזילות בצנרת, חלק גדול מהבעיות כאן הן{' '}
+                <Link href="/leak-detection/rain-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדירת מי גשמים</Link> ו
+                <Link href="/leak-detection/sealing-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כשלי איטום</Link> בקירות ובגגות.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">איתור נזילות בקריית חיים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                קריית חיים היא מהשכונות הוותיקות באזור, עם בתים פרטיים ובניינים נמוכים לצד בנייה חדשה. בבתים
+                ישנים צנרת המים עוברת לעיתים קרובות מתחת לרצפה או{' '}
+                <Link href="/leak-detection/yard-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בחצר</Link>, ונזילה בקו הראשי יכולה להימשך חודשים
+                עד שמשהו נראה לעין. הסימן הראשון הוא בדרך כלל קפיצה בחשבון המים.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">איתור נזילות בקריית אתא</h3>
+              <p className="text-gray-700 leading-relaxed">
+                העסק שלנו נמצא בקריית אתא, ברחוב זבולון 8. לפרטים על השירות בעיר:{' '}
+                <Link href="/leak-detection/service-areas/kiryat-ata" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">איתור נזילות בקריית אתא</Link>.
+              </p>
+            </div>
           </div>
         </div>
       </section>

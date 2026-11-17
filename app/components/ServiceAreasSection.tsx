@@ -266,7 +266,38 @@ const serviceAreas: ServiceArea[] = [
   }
 ];
 
-export default function ServiceAreasSection() {
+export default function ServiceAreasSection({ compact = false }: { compact?: boolean }) {
+  // בעמודי ערים: רשימת קישורים קצרה בלבד. הגריד המלא (אוכלוסייה + תיאור לכל עיר)
+  // חזר זהה ב-35 עמודי הערים והיה כ-470 מילים של תוכן משוכפל בכל אחד מהם.
+  if (compact) {
+    return (
+      <section className="py-12" dir="rtl">
+        <div className="container mx-auto px-4 max-w-7xl">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 text-center">אזורי שירות נוספים</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {serviceAreas.map((area) => (
+              <div key={area.name} className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+                <h3 className="text-lg font-bold text-gray-800 mb-3">{area.name}</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {area.cities.map((city) => (
+                    <li key={city.href}>
+                      <Link
+                        href={city.href}
+                        className="inline-block px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-sm hover:bg-blue-600 hover:text-white transition-colors"
+                      >
+                        {city.name.replace(/^איתור נזילה ב/, '')}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-24 relative">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-50 via-white to-blue-50/30"></div>
