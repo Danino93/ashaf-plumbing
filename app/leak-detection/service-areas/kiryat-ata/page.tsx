@@ -851,7 +851,7 @@ export default function KiryatAtaLeakDetectionPage() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {[
                   { name: 'קריית ביאליק', href: '/leak-detection/service-areas/krayot' },
-                  { name: 'קריית מוצקין', href: '/leak-detection/service-areas/kiryat-motzkin' },
+                  { name: 'קריית מוצקין', href: '/leak-detection/service-areas/krayot' },
                   { name: 'קריית ים', href: '/leak-detection/service-areas/krayot' },
                   { name: 'חיפה', href: '/leak-detection/service-areas/haifa' },
                   { name: 'נשר', href: '/leak-detection/service-areas/nesher' },

@@ -383,6 +383,11 @@ export default function Footer() {
                     <span className="text-blue-400">•</span> איתור נזילות בקריות
                   </motion.li>
                 </Link>
+                <Link href="/leak-detection/service-areas/kiryat-ata">
+                  <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
+                    <span className="text-blue-400">•</span> איתור נזילות בקריית אתא
+                  </motion.li>
+                </Link>
                 <Link href="/leak-detection/service-areas/nahariya">
                   <motion.li whileHover={{ x: 10, color: "#60A5FA" }} className="cursor-pointer">
                     <span className="text-blue-400">•</span> איתור נזילות בנהריה

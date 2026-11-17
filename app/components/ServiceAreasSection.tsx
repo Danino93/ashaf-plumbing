@@ -45,6 +45,11 @@ const serviceAreas: ServiceArea[] = [
         isPopular: true
       },
       {
+        name: 'איתור נזילה בקריית אתא',
+        href: '/leak-detection/service-areas/kiryat-ata',
+        description: 'העסק שלנו ממוקם בקריית אתא'
+      },
+      {
         name: 'איתור נזילה בנהריה',
         href: '/leak-detection/service-areas/nahariya',
         population: '60,000',

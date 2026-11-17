@@ -23,13 +23,17 @@ import { PageMetadata, SchemaOrgService } from '@/lib/metadata/types';
 const NEARBY_CITIES_MAP: Record<string, { name: string; slug: string }[]> = {
   haifa: [
     { name: 'קריות', slug: 'krayot' },
+    { name: 'קריית אתא', slug: 'kiryat-ata' },
+    { name: 'נשר', slug: 'nesher' },
+    { name: 'טירת הכרמל', slug: 'tirat-carmel' },
+    { name: 'טבעון', slug: 'tivon' },
     { name: 'עכו', slug: 'akko' },
     { name: 'נהריה', slug: 'nahariya' },
-    { name: 'טבעון', slug: 'tivon' },
     { name: 'יוקנעם', slug: 'yokneam' },
   ],
   krayot: [
     { name: 'חיפה', slug: 'haifa' },
+    { name: 'קריית אתא', slug: 'kiryat-ata' },
     { name: 'עכו', slug: 'akko' },
     { name: 'נשר', slug: 'nesher' },
     { name: 'טבעון', slug: 'tivon' },
@@ -202,6 +206,7 @@ const NEARBY_CITIES_MAP: Record<string, { name: string; slug: string }[]> = {
   nesher: [
     { name: 'חיפה', slug: 'haifa' },
     { name: 'קריות', slug: 'krayot' },
+    { name: 'קריית אתא', slug: 'kiryat-ata' },
     { name: 'טבעון', slug: 'tivon' },
     { name: 'טירת הכרמל', slug: 'tirat-carmel' },
   ],
@@ -227,6 +232,7 @@ const NEARBY_CITIES_MAP: Record<string, { name: string; slug: string }[]> = {
 const ALL_LEAK_DETECTION_CITIES = [
   { name: 'חיפה', slug: 'haifa' },
   { name: 'קריות', slug: 'krayot' },
+  { name: 'קריית אתא', slug: 'kiryat-ata' },
   { name: 'עכו', slug: 'akko' },
   { name: 'נהריה', slug: 'nahariya' },
   { name: 'כרמיאל', slug: 'karmiel' },

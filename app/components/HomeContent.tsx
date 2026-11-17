@@ -1766,6 +1766,10 @@ export default function HomeContent() {
                   areas: [
                     { href: "/leak-detection/service-areas/haifa", text: "איתור נזילות בחיפה" },
                     { href: "/leak-detection/service-areas/krayot", text: "איתור נזילות בקריות" },
+                    { href: "/leak-detection/service-areas/kiryat-ata", text: "איתור נזילות בקריית אתא" },
+                    { href: "/leak-detection/service-areas/nesher", text: "איתור נזילות בנשר" },
+                    { href: "/leak-detection/service-areas/tirat-carmel", text: "איתור נזילות בטירת הכרמל" },
+                    { href: "/leak-detection/service-areas/tivon", text: "איתור נזילות בטבעון" },
                     { href: "/leak-detection/service-areas/nahariya", text: "איתור נזילות בנהריה" },
                     { href: "/leak-detection/service-areas/akko", text: "איתור נזילות בעכו" },
                     { href: "/leak-detection/service-areas/yokneam", text: "איתור נזילות ביוקנעם" },
