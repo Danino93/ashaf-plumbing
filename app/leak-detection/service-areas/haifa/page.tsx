@@ -8,6 +8,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import Link from 'next/link';
 
 // קומפוננטת עטיפה לאנימציות
 const AnimatedSection = ({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) => {
@@ -327,6 +328,70 @@ export default function LeakDetectionHaifaPage() {
                   </ul>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* איתור נזילות לפי אזורי חיפה — תוכן מקומי */}
+        <section id="haifa-by-area" className="scroll-mt-32">
+          <div className="bg-white rounded-2xl shadow-lg p-8">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              איתור נזילות לפי אזורי חיפה
+            </h2>
+            <p className="text-gray-700 text-lg leading-relaxed mb-8">
+              חיפה בנויה על הר, מהעיר התחתית ועד רכס הכרמל, ובכל אזור הבנייה שונה: בתי אבן ותיקים, שיכונים
+              מהעשורים הראשונים של המדינה, מגדלים חדשים ובתים על מדרון. לכן גם הנזילות שונות, וכדאי לדעת
+              איפה מתחילים לחפש.
+            </p>
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">איתור נזילות בהדר ובעיר התחתית</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  בהדר הכרמל ובעיר התחתית רבים מהבניינים ותיקים מאוד, עם קירות אבן עבים וצנרת מתכת ישנה
+                  שעוברת בתוך הקירות. צנרת כזו מתאכלת מבפנים, והנזילה יכולה להתפשט בקיר עבה הרחק מהמקום שבו
+                  רואים את הכתם. שם מצלמה תרמית חוסכת שבירות מיותרות. בבניינים האלה גם קווי הביוב ותיקים, ולפעמים
+                  צריך{' '}
+                  <Link href="/leak-detection/sewer-inspection" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">צילום קווי ביוב</Link> כדי למצוא את המקור.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">איתור נזילות בכרמל</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  במרכז הכרמל, באחוזה, בדניה ובכרמל הצרפתי יש לצד בנייני מגורים ומגדלים גם בתים צמודי קרקע
+                  שבנויים על מדרון. בבית על מדרון, מי הגשם זורמים אל הקיר שצמוד להר, ולכן נפוצה כאן{' '}
+                  <Link href="/leak-detection/rain-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדירת מי גשמים</Link> לקומות התחתונות ו
+                  <Link href="/leak-detection/sealing-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כשלי איטום</Link>. בבתים עם חצר, הנזילה
+                  יכולה להיות גם{' '}
+                  <Link href="/leak-detection/yard-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בקו המים שעובר בחצר</Link>.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">איתור נזילות בנווה שאנן וברמות רמז</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  בנווה שאנן ובשכונות המזרחיות של העיר יש הרבה בנייני מגורים ותיקים. נזילה מחדר הרחצה או
+                  מהצנרת{' '}
+                  <Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link> מגיעה לא פעם לתקרה של השכן
+                  מלמטה, וצריך לקבוע אם המקור בדירה, בצנרת המשותפת או באיטום. כשיש מחלוקת בין שכנים או מול
+                  חברת הביטוח, מתעדים את הממצא{' '}
+                  <Link href="/leak-detection/court-report" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בדוח מקצועי</Link>.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">איתור נזילות בבת גלים ובקריית אליעזר</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  בשכונות שצמודות לים, האוויר הלח והמלוח מאיץ חלודה בצנרת חשופה ובמעקות, וסערות החורף מכות
+                  ישירות בחזיתות. לכן לצד נזילות בצנרת, חלק גדול מהבעיות כאן הן רטיבות בקירות החיצוניים
+                  ובגגות.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">איתור נזילות בקריית חיים ובקריות</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  קריית חיים שייכת לחיפה, אבל מבחינת הבנייה היא דומה לקריות הסמוכות. העסק שלנו נמצא בקריית
+                  אתא, כך שכל האזור קרוב אלינו. פירוט לפי כל קריה:{' '}
+                  <Link href="/leak-detection/service-areas/krayot" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">איתור נזילות בקריות</Link>.
+                </p>
+              </div>
             </div>
           </div>
         </section>
