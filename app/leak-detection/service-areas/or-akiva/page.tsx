@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
@@ -619,12 +620,39 @@ id="faq" className="my-8">
           </div>
         </div>
 
-        <div className="mt-12 text-gray-600 text-sm">
-          <p>
-            שירותי איתור נזילות נוספים באור עקיבא: איתור נזילות גז, איתור נזילות ביוב, איתור נזילות בצנרת, בדיקת נזילות מים, איתור נזילות בגג, שירות איתור נזילות 24/7, חברה לאיתור נזילות, מומחה לאיתור נזילות
+      </div>
+      {/* תוכן מקומי */}
+      <section id="or-akiva-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות באור עקיבא: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            אור עקיבא קמה בתחילת שנות החמישים, ולכן חלק גדול מהבניינים בה הם שיכונים ותיקים, לצד שכונות חדשות שנבנו בשנים האחרונות. כל סוג בנייה מביא איתו נזילות אחרות:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שיכונים ותיקים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים הוותיקים הצנרת ישנה, וחלק ממנה משותף לכל הבניין. נזילה בדירה אחת מגיעה לא פעם לתקרה של השכן מלמטה, וצריך לקבוע אם המקור בדירה, בצנרת המשותפת או באיטום. כשיש מחלוקת, מתעדים את הממצא{' '}<Link href="/leak-detection/court-report" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בדוח מקצועי</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שכונות חדשות</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבנייה חדשה הצנרת עצמה בדרך כלל תקינה, והבעיות מתרכזות בחיבורים{' '}<Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link> ובאיטום של חדרי הרחצה והמרפסות.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">רטיבות או נזילה?</h3>
+              <p className="text-gray-700 leading-relaxed">
+                הלחות במישור החוף גבוהה, ולא כל כתם על הקיר הוא נזילה. לפעמים מדובר בעיבוי או ברטיבות מבחוץ. לפני שפותחים קיר, כדאי{' '}<Link href="/leak-detection/moisture" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">לאתר את מקור הרטיבות</Link>.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/caesarea" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">קיסריה</Link>,{' '}<Link href="/leak-detection/service-areas/binyamina" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בנימינה</Link> ו<Link href="/leak-detection/service-areas/hadera" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדרה</Link>.
           </p>
         </div>
-      </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

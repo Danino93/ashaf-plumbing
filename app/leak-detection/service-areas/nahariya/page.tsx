@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { useInView } from 'react-intersection-observer';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -756,6 +757,38 @@ id="faq"
           </motion.div>
         </motion.section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="nahariya-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בנהריה: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            נהריה היא עיר חוף. בחלקים הוותיקים שלה עומדים עדיין בתים ובניינים מהעשורים הראשונים של העיר, לצד שכונות ומגדלים חדשים. שלושה דברים משפיעים כאן על הנזילות:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">הקרבה לים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                האוויר הלח והמלוח מאיץ חלודה בצנרת חשופה, ובמיוחד בצנרת ובחיבורים של{' '}<Link href="/water-heaters" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">דוד השמש על הגג</Link>. נזילה מחיבור כזה מופיעה בדרך כלל ככתם בתקרה של הקומה העליונה.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">גשמי החורף</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בחורף, גשם חזק ורוח מהים מכים בחזיתות ובגגות, ומים חודרים דרך סדקים ואיטום שהתיישן. לכן חלק מהקריאות בעיר הן בעצם{' '}<Link href="/leak-detection/rain-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדירת מי גשמים</Link> או{' '}<Link href="/leak-detection/sealing-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כשל באיטום</Link>, ולא נזילה מהצנרת.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בניינים ותיקים מול בנייה חדשה</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים ותיקים נפוצה צנרת מתכת ישנה בתוך הקירות, שיוצרת{' '}<Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נזילות סמויות</Link>. בבנייה חדשה הנזילה נמצאת לרוב בחיבורים{' '}<Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link> או ב<Link href="/plumbing/water-manifold" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מחלק המים (החנוכייה)</Link>.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו מגיעים לנהריה מקריית אתא, דרך{' '}<Link href="/leak-detection/service-areas/akko" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">עכו</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

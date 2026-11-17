@@ -534,16 +534,19 @@ export default function LeakDetectionLayout({
   const [selectedTab, setSelectedTab] = useState(navigationData[0]?.id || '');
   const [isClient, setIsClient] = useState(false);
 
-  // חילוץ שם העיר מה-title (פורמט: "איתור נזילות ב{עיר} | ...")
-  const cityNameHebrew = (() => {
-    const firstPart = seoData.title.split(' | ')[0] || '';
-    const match = firstPart.match(/איתור נזילות ב([֐-׿][֐-׿\s'"\-]*)/);
-    return match ? match[1].trim() : '';
-  })();
-
   const lastCrumbHref = heroData.breadcrumbs[heroData.breadcrumbs.length - 1]?.href || '';
   const isCityPage = lastCrumbHref.includes('/service-areas/');
   const pageSlug = lastCrumbHref.split('/').pop() || '';
+
+  // שם העיר: קודם מרשימת הערים לפי ה-slug. רק אם אין התאמה — חילוץ מה-title
+  // (titles כמו "איתור נזילות בקריות ✓ 4.87★" או "איתור נזילות ברעננה מ-1,200 ₪" שברו את החילוץ).
+  const cityNameHebrew = (() => {
+    const known = ALL_LEAK_DETECTION_CITIES.find((c) => c.slug === pageSlug);
+    if (isCityPage && known) return known.name;
+    const firstPart = seoData.title.split(' | ')[0] || '';
+    const match = firstPart.match(/איתור נזילות ב([֐-׿][֐-׿\s'"]*)/);
+    return match ? match[1].trim() : '';
+  })();
   const showGenericFaq = !(isCityPage && CITIES_WITH_OWN_FAQ.has(pageSlug));
 
   useEffect(() => {
