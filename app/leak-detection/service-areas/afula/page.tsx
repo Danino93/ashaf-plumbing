@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
@@ -1036,6 +1037,38 @@ export default function AfulaLeakDetectionPage() {
       ]}
     >
       <CustomContent />
+      {/* תוכן מקומי */}
+      <section id="afula-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בעפולה: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            עפולה יושבת בלב עמק יזרעאל, עם שכונות ותיקות במרכז העיר ושכונות חדשות שנבנו סביבן, כמו גבעת המורה. התנאים בעמק משפיעים על הנזילות:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">אדמת העמק</h3>
+              <p className="text-gray-700 leading-relaxed">
+                אדמת החרסית הכבדה של העמק מתנפחת בחורף ומתכווצת בקיץ. התזוזה הזו מעמיסה על צנרת שעוברת באדמה, ולכן נזילות בקו המים{' '}<Link href="/leak-detection/yard-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שבחצר</Link> או מתחת לבית נפוצות יותר בבתים צמודי קרקע.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">קיץ חם</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בקיץ החם של העמק, המים בדוד ובצנרת על הגג מתחממים מאוד, וחיבורים ישנים נשחקים מהר יותר. נזילה{' '}<Link href="/water-heaters" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מדוד השמש</Link> או מהצנרת שעל הגג מופיעה בדרך כלל ככתם בתקרה של הקומה העליונה.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">ותיק מול חדש</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים הוותיקים במרכז העיר נפוצה צנרת מתכת ישנה בתוך הקירות, שיוצרת{' '}<Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נזילות סמויות</Link>. בשכונות החדשות הנזילה נמצאת לרוב בחיבורים שמתחת לריצוף ובאיטום.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ביישובים הסמוכים:{' '}<Link href="/leak-detection/service-areas/migdal-haemek" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מגדל העמק</Link>,{' '}<Link href="/leak-detection/service-areas/nof-hagalil" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נוף הגליל</Link> ו<Link href="/leak-detection/service-areas/ramat-yishai" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">רמת ישי</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

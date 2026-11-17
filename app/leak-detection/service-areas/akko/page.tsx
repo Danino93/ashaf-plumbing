@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
@@ -823,6 +824,38 @@ id="faq"
           </motion.div>
         </motion.section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="akko-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בעכו: עיר עתיקה ושכונות חדשות</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            בעכו יש שני עולמות בנייה שונים לגמרי: העיר העתיקה, עם בתי אבן בני מאות שנים שמוקפים בים, והשכונות החדשות במזרח ובצפון העיר. האיתור בכל אחד מהם נראה אחרת:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בתי אבן בעיר העתיקה</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בקירות אבן עבים, מים יכולים לנדוד מרחק רב לפני שהם מופיעים ככתם, ולא כל רטיבות בקיר כזה היא נזילה מהצנרת. חלק מהרטיבות מגיעה מהאדמה או מהים. לכן קודם{' '}<Link href="/leak-detection/moisture" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מאתרים את מקור הרטיבות</Link>, ורק אז מחליטים אם ואיפה לפתוח. מצלמה תרמית ו<Link href="/leak-detection/non-destructive" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שיטות ללא הרס</Link> חשובות כאן במיוחד, כי שבירה בקיר היסטורי יקרה ומסובכת.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">צנרת וביוב ותיקים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים הוותיקים של עכו, צנרת המים והביוב הוחלפה לא פעם בשלבים, וחלקים ישנים נשארו בתוך הקירות והרצפות. כשיש ריח או רטיבות סביב קו ביוב, לפעמים צריך{' '}<Link href="/leak-detection/sewer-inspection" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">צילום קווי ביוב</Link> כדי למצוא את המקור.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שכונות חדשות</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבנייה החדשה הצנרת עצמה בדרך כלל תקינה, והבעיות מתרכזות בחיבורים{' '}<Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link>, ב<Link href="/plumbing/water-manifold" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מחלק המים (החנוכייה)</Link> ובאיטום חדרי הרחצה.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            עכו נמצאת בין קריית אתא לנהריה, ואנחנו נותנים שירות גם ב<Link href="/leak-detection/service-areas/krayot" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">קריות</Link> וב<Link href="/leak-detection/service-areas/nahariya" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נהריה</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>
