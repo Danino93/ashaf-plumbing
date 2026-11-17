@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -874,6 +875,38 @@ id="faq"
       ]}
     >
       {customContent}
+      {/* תוכן מקומי */}
+      <section id="tiberias-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בטבריה: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            טבריה יורדת מהמדרונות אל הכנרת, מתחת לגובה פני הים. בעיר התחתית יש בתי אבן בזלת ותיקים, ובחלקים העליונים של העיר שכונות מגורים מכל התקופות. האקלים והבנייה משפיעים כאן על הנזילות:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">קיץ חם מאוד</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בקיץ הארוך והחם של טבריה, המים בצנרת שעל הגג ובדוד מתחממים מאוד, והחיבורים נשחקים מהר. נזילה{' '}<Link href="/water-heaters" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מדוד השמש</Link> או מהצנרת שעל הגג מופיעה בדרך כלל ככתם בתקרה של הקומה העליונה.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בתי בזלת בעיר התחתית</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בקירות בזלת עבים, מים יכולים לנדוד רחוק לפני שהם נראים, ולא כל כתם הוא נזילה מהצנרת. שם עובדים{' '}<Link href="/leak-detection/non-destructive" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בשיטות ללא הרס</Link>, כדי לא לפגוע בקיר שקשה לשקם.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בנייה על מדרון</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בשכונות שעל המדרונות, מי הגשם זורמים אל הקירות שצמודים להר. חלק מהרטיבות בחורף היא{' '}<Link href="/leak-detection/rain-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדירת מי גשמים</Link>, ולא נזילה פנימית.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ביישובים הסמוכים:{' '}<Link href="/leak-detection/service-areas/nof-hagalil" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נוף הגליל</Link> ו<Link href="/leak-detection/service-areas/afula" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">עפולה</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

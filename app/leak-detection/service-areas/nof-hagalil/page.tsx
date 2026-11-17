@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -807,6 +808,32 @@ id="faq"
           </div>
         </motion.section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="nof-hagalil-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בנוף הגליל: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            נוף הגליל (לשעבר נצרת עילית) בנויה על הרים מעל עמק יזרעאל. יש בה שיכונים ותיקים מהעשורים הראשונים של העיר, ולצידם שכונות חדשות כמו הר יונה. שני דברים משפיעים כאן על הנזילות:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">גובה וחורף</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בעיר הררית החורף קר יותר, וצנרת חשופה על הגגות סובלת מהבדלי טמפרטורה גדולים בין יום ללילה. החיבורים של{' '}<Link href="/water-heaters" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">דוד השמש</Link> והצנרת שעל הגג נשחקים מהר יותר, ונזילה שם מופיעה ככתם בתקרה של הקומה העליונה.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שיכונים מול שכונות חדשות</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בשיכונים הוותיקים הצנרת עוברת בקירות ומשותפת לכל הבניין, ונזילה בדירה אחת מגיעה לשכנים. כשצריך לקבוע מקור ואחריות, מתעדים את הממצא{' '}<Link href="/leak-detection/court-report" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בדוח מקצועי</Link>. בשכונות החדשות הבעיות מתרכזות ב<Link href="/plumbing/water-manifold" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מחלק המים (החנוכייה)</Link> ובאיטום.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ביישובים הסמוכים:{' '}<Link href="/leak-detection/service-areas/afula" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">עפולה</Link>,{' '}<Link href="/leak-detection/service-areas/migdal-haemek" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מגדל העמק</Link> ו<Link href="/leak-detection/service-areas/ramat-yishai" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">רמת ישי</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

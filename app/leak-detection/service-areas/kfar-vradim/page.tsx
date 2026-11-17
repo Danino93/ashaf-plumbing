@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
@@ -783,6 +784,38 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
               </motion.div>
             </div>
           </motion.section>
+        </div>
+      </section>
+      {/* תוכן מקומי */}
+      <section id="kfar-vradim-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בכפר ורדים: מה מיוחד ביישוב</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            כפר ורדים הוא יישוב של בתים פרטיים על גבעות הגליל המערבי, ורוב הבתים בו נבנו משנות השמונים ואילך. בבית פרטי על גבעה יש כמה מקומות שבהם נזילה נפוצה במיוחד:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בית על מדרון</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבית שבנוי על שיפוע, הקיר והרצפה שצמודים לאדמה סופגים את מי הגשם שזורמים במורד. רטיבות בקומה התחתונה היא לעיתים קרובות{' '}<Link href="/leak-detection/sealing-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כשל באיטום</Link> של הקיר התומך או של המרתף, ולא נזילה מהצנרת.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">צנרת ארוכה בחצר</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בחלקות גדולות, קו המים מהמונה לבית ארוך, ולצידו יש קווי השקיה רבים. כדי לדעת אם הנזילה בקו הבית או בהשקיה, סוגרים את ההשקיה ובודקים את המונה. אם הוא עדיין זז, ממשיכים ל<Link href="/leak-detection/yard-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">איתור נזילה בחצר</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">חורף קר</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בגובה של הגליל, לילות החורף קרים. צנרת חשופה שאינה מבודדת, בעיקר זו של{' '}<Link href="/water-heaters" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">דוד השמש</Link>, עלולה להיסדק מקור.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ביישובים הסמוכים:{' '}<Link href="/leak-detection/service-areas/maalot" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מעלות</Link> ו<Link href="/leak-detection/service-areas/karmiel" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כרמיאל</Link>.
+          </p>
         </div>
       </section>
       {/* מאמרים מקצועיים */}

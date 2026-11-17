@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -816,6 +817,38 @@ id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
           </motion.div>
         </motion.section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="maalot-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות במעלות-תרשיחא: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            מעלות-תרשיחא יושבת גבוה בהרי הגליל המערבי. בתרשיחא יש בתי אבן ותיקים, ובמעלות שיכונים מהשנים הראשונות של העיר לצד שכונות חדשות. הגובה והחורף ההררי משפיעים על הנזילות:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">חורף קר בהרים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בלילות הקרים של החורף, צנרת חשופה על הגג או על קיר חיצוני עלולה לקפוא ולהיסדק. הנזילה מתגלה רק כשהמים מפשירים, ככתם בתקרה או כטפטוף מהגג. הנקודות הרגישות הן החיבורים של{' '}<Link href="/water-heaters" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">דוד השמש</Link> וצנרת שאינה מבודדת.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בתי אבן בתרשיחא</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בקירות אבן עבים, מים נודדים רחוק מהמקור לפני שהם מופיעים, ולא כל רטיבות בקיר היא נזילה מהצנרת. קודם{' '}<Link href="/leak-detection/moisture" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מאתרים את מקור הרטיבות</Link>, ורק אז מחליטים אם ואיפה לפתוח.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שיכונים ושכונות חדשות</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בשיכונים הוותיקים במעלות הצנרת ישנה, ונזילה מחדר הרחצה מגיעה לא פעם לשכן מלמטה. בשכונות החדשות הבעיות מתרכזות בחיבורים{' '}<Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link> ובאיטום.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ביישובים הסמוכים:{' '}<Link href="/leak-detection/service-areas/kfar-vradim" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כפר ורדים</Link>,{' '}<Link href="/leak-detection/service-areas/shlomi" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שלומי</Link> ו<Link href="/leak-detection/service-areas/nahariya" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נהריה</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

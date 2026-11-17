@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -416,6 +417,32 @@ export default function KarmielLeakDetectionPage() {
       ]}
     >
       {customContent}
+      {/* תוכן מקומי */}
+      <section id="karmiel-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בכרמיאל: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            כרמיאל היא עיר מתוכננת שנבנתה משנות השישים על גבעות בבקעת בית הכרם. השכונות הוותיקות נבנו בשלבים הראשונים של העיר, והשכונות החדשות, כמו רמת רבין, נבנו על המדרונות שמסביב. זה מה שמשפיע כאן:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בתים על מדרון</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בשכונות שעל המדרונות, מי הגשם זורמים אל הקירות שצמודים להר ואל הקומות התחתונות. לא כל רטיבות כזו היא נזילה. לפעמים מדובר ב<Link href="/leak-detection/rain-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדירת מי גשמים</Link> או ב<Link href="/leak-detection/sealing-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כשל באיטום</Link>, וכדאי לבדוק את זה לפני שמחפשים בצנרת.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בניינים מהשנים הראשונות</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים שנבנו בשנות השישים והשבעים, הצנרת המקורית כבר בת עשרות שנים. היא מתאכלת מבפנים, והנזילה מתגלה לרוב כחשבון מים שעולה או ככתם שמתרחב. כאן מאתרים{' '}<Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נזילה סמויה</Link> במצלמה תרמית.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ביישובים הסמוכים:{' '}<Link href="/leak-detection/service-areas/kfar-vradim" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כפר ורדים</Link>,{' '}<Link href="/leak-detection/service-areas/maalot" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מעלות</Link> ו<Link href="/leak-detection/service-areas/nof-hagalil" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נוף הגליל</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

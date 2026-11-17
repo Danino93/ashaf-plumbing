@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -731,6 +732,32 @@ id="faq"
           </motion.div>
         </motion.section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="migdal-haemek-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות במגדל העמק: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            מגדל העמק נבנתה בתחילת שנות החמישים על גבעה בשולי עמק יזרעאל. רוב השכונות הוותיקות הן שיכונים, ולצידן נבנו בשנים האחרונות שכונות של בתים צמודי קרקע ובניינים חדשים. כל סוג מביא בעיות אחרות:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שיכונים ותיקים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בשיכונים, צנרת המים והביוב המקורית בת עשרות שנים. נזילה ממנה מגיעה לרוב לקיר או לתקרה של השכנים. ריח או רטיבות סביב קו הביוב מצדיקים{' '}<Link href="/leak-detection/sewer-inspection" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">צילום קווי ביוב</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בתים צמודי קרקע</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבתים החדשים עם החצר, הנזילה יכולה להיות בקו המים שבאדמה או בקווי ההשקיה. כדי לא לחפור בכל החצר, קודם{' '}<Link href="/leak-detection/pipe-route" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">ממפים את תוואי הצנרת</Link>, ורק אז מאתרים את הנקודה.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ביישובים הסמוכים:{' '}<Link href="/leak-detection/service-areas/afula" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">עפולה</Link>,{' '}<Link href="/leak-detection/service-areas/nof-hagalil" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נוף הגליל</Link> ו<Link href="/leak-detection/service-areas/yokneam" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">יוקנעם</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

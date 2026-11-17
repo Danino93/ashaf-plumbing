@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -862,6 +863,32 @@ id="faq"
           </div>
         </motion.section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="shlomi-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בשלומי: מה מיוחד ביישוב</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            שלומי היא יישוב קטן בגליל המערבי, קרוב לגבול ולחוף. רוב המבנים בה הם בניינים נמוכים ובתים פרטיים, חלקם ותיקים מהשנים הראשונות של היישוב וחלקם בשכונות חדשות. כך זה משפיע על האיתור:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בתים פרטיים וצנרת בחצר</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבית פרטי, קו המים הראשי עובר מתחת לחצר עד הבית. כשהוא דולף, המים נבלעים באדמה וקשה לראות משהו. אם החשבון עולה והמונה זז גם כשהכול סגור, ממשיכים ל<Link href="/leak-detection/yard-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">איתור נזילה בחצר</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">גשמים ורוח</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בחורף, גשם ורוח מהים מכים בחזיתות ובגגות. רטיבות בקיר החיצוני או בתקרה העליונה היא לעיתים קרובות{' '}<Link href="/leak-detection/rain-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדירת מי גשמים</Link> דרך איטום שהתיישן, ולא נזילה מהצנרת.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ביישובים הסמוכים:{' '}<Link href="/leak-detection/service-areas/nahariya" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נהריה</Link> ו<Link href="/leak-detection/service-areas/maalot" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מעלות</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

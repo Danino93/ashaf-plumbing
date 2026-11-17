@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -661,6 +662,38 @@ id="faq" className="bg-white rounded-xl p-8 shadow-lg mb-8">
       ]}
     >
       {caesareaContent}
+      {/* תוכן מקומי */}
+      <section id="caesarea-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בקיסריה: מה מיוחד ביישוב</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            קיסריה היא יישוב של בתים פרטיים גדולים עם גינות, רבים מהם קרובים לים. בבית כזה יש הרבה יותר צנרת מאשר בדירה, וגם גימור יקר שלא רוצים לשבור:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">גימור יקר</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבית עם ריצוף, חיפויים ועבודות נגרות יקרים, שבירה במקום הלא נכון עולה ביוקר. לכן כאן במיוחד חשוב איתור{' '}<Link href="/leak-detection/non-destructive" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">ללא הרס</Link>: מצלמה תרמית ושיטות אקוסטיות מסמנים את הנקודה, ופותחים רק אותה.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">גינה, השקיה ובריכה</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבית עם גינה גדולה יש קווי השקיה ארוכים, ולפעמים גם צנרת לבריכה. כשהחשבון קופץ, קודם מבודדים כל מערכת בנפרד כדי לדעת איפה הנזילה. אם היא בקו הבית שבחצר, ממשיכים ל<Link href="/leak-detection/yard-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">איתור בחצר</Link> ול<Link href="/leak-detection/pipe-route" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מיפוי תוואי הצנרת</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">קרבה לים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                ליד החוף, האוויר המלוח מאכל צנרת חשופה, ברזים חיצוניים וחיבורים שעל הגג. כדאי לבדוק אותם מדי פעם, לפני שהם הופכים לנזילה.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ביישובים הסמוכים:{' '}<Link href="/leak-detection/service-areas/or-akiva" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">אור עקיבא</Link>,{' '}<Link href="/leak-detection/service-areas/binyamina" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בנימינה</Link> ו<Link href="/leak-detection/service-areas/hadera" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדרה</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

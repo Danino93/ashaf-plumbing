@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
@@ -514,6 +515,32 @@ export default function AtlitLeakDetectionPage() {
           </div>
         </section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="atlit-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בעתלית: מה מיוחד ביישוב</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            עתלית היא יישוב חוף מדרום לחיפה. רוב הבתים בו צמודי קרקע, ותיקים לצד שכונות חדשות. הקרבה לים והבתים הפרטיים קובעים איפה מחפשים:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">אוויר ים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                האוויר הלח והמלוח מאיץ חלודה בברזים חיצוניים, בצנרת חשופה ובחיבורים שעל הגג. בחורף הרוח דוחפת גשם אל הקירות, ולכן חלק מהרטיבות בבתים כאן היא{' '}<Link href="/leak-detection/rain-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדירת מי גשמים</Link>, ולא נזילה מהצנרת.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">קו המים בחצר</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבית פרטי, נזילה בקו הראשי שבחצר נבלעת באדמה החולית ולא משאירה סימן. הדרך לגלות אותה היא המונה: אם הוא זז כשהכול סגור, צריך{' '}<Link href="/leak-detection/yard-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">איתור נזילה בחצר</Link>.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ב<Link href="/leak-detection/service-areas/tirat-carmel" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">טירת הכרמל</Link>, ב<Link href="/leak-detection/service-areas/haifa" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חיפה</Link> וב<Link href="/leak-detection/service-areas/caesarea" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">קיסריה</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

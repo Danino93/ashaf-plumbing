@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -986,6 +987,32 @@ id="pricing"
             </div>
           </motion.div>
         </motion.article>
+      </section>
+      {/* תוכן מקומי */}
+      <section id="ramat-yishai-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות ברמת ישי: מה מיוחד ביישוב</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            רמת ישי היא יישוב של בתים צמודי קרקע עם גינות, בשולי עמק יזרעאל. ברוב הבתים יש יותר צנרת מתחת לאדמה מאשר בדירה, וזה מה שקובע איפה מחפשים:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">אדמה כבדה וצנרת בחצר</h3>
+              <p className="text-gray-700 leading-relaxed">
+                אדמת החרסית של העמק מתנפחת בחורף ומתכווצת בקיץ, וכך היא מעמיסה על צנרת שעוברת בה. קו המים שבין המונה לבית הוא המקום הנפוץ לנזילה, והיא נבלעת באדמה בלי סימן. כשהחשבון עולה, עוברים ל<Link href="/leak-detection/yard-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">איתור נזילה בחצר</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">צנרת מתחת לרצפת הבית</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבתים רבים צנרת המים עוברת בתוך הרצפה. נזילה שם מורגשת כאריח שמתרומם, כרצפה לחה ליד הקיר או כעובש בפינה. אחרי האיתור והתיקון, לפעמים צריך גם{' '}<Link href="/leak-detection/underfloor-drying" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">ייבוש תת-רצפתי</Link>.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ביישובים הסמוכים:{' '}<Link href="/leak-detection/service-areas/tivon" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">טבעון</Link>,{' '}<Link href="/leak-detection/service-areas/yokneam" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">יוקנעם</Link> ו<Link href="/leak-detection/service-areas/migdal-haemek" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מגדל העמק</Link>.
+          </p>
+        </div>
       </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
