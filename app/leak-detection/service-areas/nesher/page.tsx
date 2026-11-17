@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -474,6 +475,32 @@ export default function NesherLeakDetectionPage() {
           </div>
         </section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="nesher-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בנשר: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            נשר בנויה על המורדות המזרחיים של הכרמל, בין חיפה לקריות. יש בה שכונות ותיקות כמו תל חנן ובן דור, ושכונות חדשות יותר כמו רמות יצחק. שני דברים משפיעים כאן על הנזילות:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בנייה על מדרון</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבית או בבניין שבנוי על מדרון, מי הגשם זורמים אל הקיר שצמוד להר ואל הקומות התחתונות. לכן חלק מהרטיבות בנשר היא{' '}<Link href="/leak-detection/rain-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חדירת מי גשמים</Link> או{' '}<Link href="/leak-detection/sealing-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כשל באיטום</Link>, ולא נזילה מהצנרת. האבחנה בין השתיים חוסכת פתיחת קירות מיותרת.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שכונות ותיקות מול חדשות</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים הוותיקים נפוצה צנרת מתכת ישנה בתוך הקירות, שיוצרת{' '}<Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נזילות סמויות</Link>. בשכונות החדשות הנזילה נמצאת לרוב בחיבורים{' '}<Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link> ובאיטום חדרי הרחצה. בבניין רב-קומות, נזילה בדירה אחת מגיעה לא פעם לתקרה של השכן מלמטה.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            נשר קרובה מאוד אלינו: העסק נמצא בקריית אתא. אנחנו נותנים שירות גם ב<Link href="/leak-detection/service-areas/haifa" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חיפה</Link>, ב<Link href="/leak-detection/service-areas/krayot" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">קריות</Link> וב<Link href="/leak-detection/service-areas/tivon" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">טבעון</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

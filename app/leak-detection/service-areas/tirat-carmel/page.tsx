@@ -1,6 +1,7 @@
 "use client";
 
 import React, { ReactNode } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
@@ -505,6 +506,38 @@ export default function TiratCarmelLeakDetectionPage() {
           </div>
         </section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="tirat-carmel-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בטירת הכרמל: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            טירת הכרמל יושבת בין רכס הכרמל לים, מדרום לחיפה. לצד שיכונים ותיקים מהשנים הראשונות של העיר נבנו בה שכונות חדשות, ובכל אחת מהן מחפשים במקום אחר:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שיכונים ותיקים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים הוותיקים הצנרת ישנה, וחלק ממנה משותף לכל הבניין. נזילה בדירה אחת מגיעה לא פעם לתקרה של השכן מלמטה, וצריך לקבוע אם המקור בדירה, בצנרת המשותפת או באיטום. כשיש מחלוקת, מתעדים את הממצא{' '}<Link href="/leak-detection/court-report" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בדוח מקצועי</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שכונות חדשות</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבנייה החדשה הצנרת עצמה בדרך כלל תקינה, והבעיות מתרכזות בחיבורים{' '}<Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link>, ב<Link href="/plumbing/water-manifold" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מחלק המים (החנוכייה)</Link> ובאיטום המרפסות.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">רוח ולחות מהים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                הרוח המערבית מהים מביאה לחות, ובחורף גם גשם שמכה בחזיתות. לא כל כתם רטיבות הוא נזילה מהצנרת, ולכן לפני שפותחים קיר כדאי{' '}<Link href="/leak-detection/moisture" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">לאתר את מקור הרטיבות</Link>.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ב<Link href="/leak-detection/service-areas/haifa" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">חיפה</Link>, ב<Link href="/leak-detection/service-areas/nesher" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נשר</Link> וב<Link href="/leak-detection/service-areas/atlit" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">עתלית</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

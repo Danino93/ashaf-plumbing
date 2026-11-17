@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
@@ -767,6 +768,38 @@ export default function TivonLeakDetectionPage() {
           </motion.div>
         </div>
       </motion.section>
+      {/* תוכן מקומי */}
+      <section id="tivon-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בטבעון: מה מיוחד ביישוב</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            קריית טבעון היא יישוב ירוק, ורוב הבתים בו צמודי קרקע עם גינה ועצים גבוהים. הבנייה הזו מביאה איתה נזילות שבדירה כמעט לא קיימות:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שורשי עצים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                שורשים של עצים ותיקים מחפשים מים, ונכנסים לסדקים קטנים בצנרת ובקווי הביוב. עם השנים הם מרחיבים את הסדק עד לנזילה או לסתימה. כשיש סתימה שחוזרת או רטיבות בחצר ליד עץ, כדאי לבדוק{' '}<Link href="/plumbing/blockages/blockage-roots" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">סתימה משורשים</Link> ולעשות{' '}<Link href="/leak-detection/sewer-inspection" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">צילום קווי ביוב</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">קו המים בחצר</h3>
+              <p className="text-gray-700 leading-relaxed">
+                קו המים הראשי עובר מהמונה אל הבית מתחת לגינה. נזילה בו נבלעת באדמה ויכולה להימשך חודשים. הסימנים הם חשבון מים שקופץ, כתם רטוב קבוע בגינה, או מונה שממשיך להסתובב כשכל הברזים סגורים. אז צריך{' '}<Link href="/leak-detection/yard-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">איתור נזילה בחצר</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בתים ותיקים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבתים הוותיקים הצנרת עוברת לעיתים קרובות מתחת לרצפה. נזילה שם מורגשת כרצפה חמימה או כאריחים שמתרוממים, ואחרי התיקון לפעמים צריך גם{' '}<Link href="/leak-detection/underfloor-drying" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">ייבוש תת-רצפתי</Link>.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם ב<Link href="/leak-detection/service-areas/nesher" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נשר</Link>, ב<Link href="/leak-detection/service-areas/yokneam" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">יוקנעם</Link> וב<Link href="/leak-detection/service-areas/ramat-yishai" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">רמת ישי</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>
