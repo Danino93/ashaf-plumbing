@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
@@ -771,6 +772,38 @@ id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
           </div>
         </section>
       </div>
+      {/* תוכן מקומי */}
+      <section id="bnei-brak-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בבני ברק: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            בני ברק היא מהערים הצפופות בארץ. רוב התושבים גרים בבנייני מגורים ותיקים, ובהרבה מהם נוספו לאורך השנים חדרים, מרפסות וקומות. זה משפיע על הנזילות בשלוש דרכים:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">הרחבות ותוספות בנייה</h3>
+              <p className="text-gray-700 leading-relaxed">
+                כשמרחיבים דירה, מאריכים את צנרת המים והניקוז אל החלק החדש. נקודת החיבור בין הצנרת הישנה לחדשה, ואיטום התפר בין המבנה הישן לתוספת, הם מהמקומות הנפוצים לנזילה. לכן בדירה שהורחבה בודקים קודם את{' '}<Link href="/leak-detection/sealing-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">האיטום</Link> ואת החיבורים{' '}<Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">שמתחת לריצוף</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">צריכת מים גבוהה</h3>
+              <p className="text-gray-700 leading-relaxed">
+                במשפחה גדולה החשבון גבוה ממילא, ולכן קשה לזהות נזילה רק לפיו. בדיקה פשוטה: לסגור את כל הברזים בלילה, לרשום את קריאת המונה ולבדוק אותה שוב בבוקר. אם המונה זז, יש{' '}<Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נזילה סמויה</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בניינים צפופים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים צמודים, מים מנזילה בדירה אחת מגיעים מהר לשכנים מלמטה ומהצד. כשצריך לקבוע מאיפה הנזילה ומי אחראי לתיקון, מתעדים את הממצא{' '}<Link href="/leak-detection/court-report" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בדוח מקצועי</Link>.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/ramat-gan" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">רמת גן</Link>,{' '}<Link href="/leak-detection/service-areas/givatayim" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">גבעתיים</Link> ו<Link href="/leak-detection/service-areas/petah-tikva" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">פתח תקווה</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

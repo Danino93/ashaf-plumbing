@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -645,6 +646,38 @@ id="faq"
           </motion.div>
         </div>
       </motion.section>
+      {/* תוכן מקומי */}
+      <section id="kfar-saba-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בכפר סבא: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            כפר סבא היא עיר ירוקה. בשכונות הוותיקות יש הרבה בתים פרטיים ובניינים נמוכים עם גינות ועצים בוגרים, ובשכונות החדשות עומדים בנייני מגורים גבוהים. לכל סוג יש בעיות משלו:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">עצים בוגרים ליד הבית</h3>
+              <p className="text-gray-700 leading-relaxed">
+                שורשי עצים נמשכים ללחות, ונכנסים לכל סדק קטן בקו המים או בקו הביוב שעובר לידם. עם השנים השורש מרחיב את הסדק עד לנזילה או לסתימה שחוזרת. כשהבעיה חוזרת שוב ושוב, כדאי לעשות{' '}<Link href="/leak-detection/sewer-inspection" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">צילום של קו הביוב</Link> ולבדוק{' '}<Link href="/plumbing/blockages/blockage-roots" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">סתימה משורשים</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">צנרת מתחת לגינה</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבית עם חצר, נזילה בקו המים הראשי נבלעת באדמה ונראית לכל היותר כפינה ירוקה במיוחד בדשא. מאתרים אותה בשיטות אקוסטיות, ולעיתים קודם{' '}<Link href="/leak-detection/pipe-route" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">ממפים את תוואי הצנרת</Link>, כדי לחפור רק במקום אחד.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בניינים חדשים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים הגבוהים בשכונות החדשות, הנזילה נמצאת בדרך כלל ב<Link href="/plumbing/water-manifold" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מחלק המים (החנוכייה)</Link>, בחיבורים שמתחת לריצוף ובאיטום המרפסות.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/raanana" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">רעננה</Link>,{' '}<Link href="/leak-detection/service-areas/hod-hasharon" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">הוד השרון</Link> ו<Link href="/leak-detection/service-areas/herzliya" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">הרצליה</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

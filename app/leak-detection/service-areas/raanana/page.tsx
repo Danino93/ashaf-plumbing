@@ -1,6 +1,7 @@
 "use client";
 
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
+import Link from 'next/link';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import { metadata } from './metadata';
@@ -441,6 +442,38 @@ id="faq" className="mb-16">
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      {/* תוכן מקומי */}
+      <section id="raanana-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות ברעננה: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            ברעננה יש שילוב של בתים פרטיים וקוטג׳ים עם גינה, בנייני מגורים ותיקים במרכז העיר, ושכונות חדשות כמו נווה זמר. האיתור מתחיל במקום אחר בכל אחד מהם:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">קוטג׳ים ובתים פרטיים</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבית פרטי יש יותר צנרת שעוברת באדמה ומתחת לרצפה: קו המים מהמונה, קווי השקיה, ולעיתים גם צנרת לחימום או לבריכה. כשהחשבון עולה בלי סיבה, מתחילים בבדיקת המונה כשהכול סגור, וממשיכים ל<Link href="/leak-detection/yard-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">איתור בחצר</Link> או{' '}<Link href="/leak-detection/floor-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מתחת לריצוף</Link>.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">בניינים במרכז העיר</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבניינים הוותיקים נפוצה צנרת מתכת ישנה בתוך הקירות. נזילה בה מופיעה ככתם שמתרחב לאט או כרטיבות בתקרה של השכן. כאן מצלמה תרמית מוצאת את{' '}<Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">הנזילה הסמויה</Link> בלי לפתוח קיר שלם.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">שכונות חדשות</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבנייה החדשה, רוב הבעיות מגיעות מאיטום. מרפסות גדולות ומקלחות עם ריצוף רציף הן המקומות הראשונים לבדוק{' '}<Link href="/leak-detection/sealing-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כשל באיטום</Link>.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/kfar-saba" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">כפר סבא</Link>,{' '}<Link href="/leak-detection/service-areas/herzliya" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">הרצליה</Link> ו<Link href="/leak-detection/service-areas/hod-hasharon" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">הוד השרון</Link>.
+          </p>
         </div>
       </section>
       {/* מאמרים מקצועיים */}

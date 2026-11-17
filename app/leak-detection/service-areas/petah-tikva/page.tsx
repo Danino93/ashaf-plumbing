@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
@@ -858,6 +859,38 @@ export default function PetahTikvaLeakDetectionPage() {
           </div>
         </motion.section>
       </motion.div>
+      {/* תוכן מקומי */}
+      <section id="petah-tikva-local" className="my-10" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">איתור נזילות בפתח תקווה: מה מיוחד בעיר</h2>
+          <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            פתח תקווה, "אם המושבות", היא עיר גדולה עם מרכז ותיק, שכונות מגורים מכל התקופות, הרבה מגדלים חדשים ואזורי תעשייה ומסחר גדולים. לכל אזור יש סוג נזילות אחר:
+          </p>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">המרכז הוותיק</h3>
+              <p className="text-gray-700 leading-relaxed">
+                בבתים ובבניינים הוותיקים במרכז העיר, הצנרת המקורית עוברת בקירות ובריצוף. היא מתאכלת לאט, והנזילה מתגלה לרוב רק כשמופיע כתם או כשהחשבון קופץ. כאן מחפשים{' '}<Link href="/leak-detection/hidden-leak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">נזילה סמויה</Link> במצלמה תרמית.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">מגדלים ושכונות חדשות</h3>
+              <p className="text-gray-700 leading-relaxed">
+                במגדלים, נזילה בקומה אחת יכולה להתגלות כמה קומות למטה, ולכן קודם צריך לאתר את המקור ולא רק את הכתם. הנקודות הנפוצות הן{' '}<Link href="/plumbing/water-manifold" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">מחלק המים (החנוכייה)</Link>, החיבורים שמתחת לריצוף ואיטום המרפסות.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">עסקים ומבני מסחר</h3>
+              <p className="text-gray-700 leading-relaxed">
+                במשרדים, בחנויות ובמבני תעשייה, נזילה עוצרת עבודה ופוגעת בציוד ובמלאי. איתור{' '}<Link href="/leak-detection/non-destructive" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">ללא הרס</Link> מאפשר לטפל בלי לסגור את המקום לימים, ובמקרה של תביעה מחברת הביטוח מספקים{' '}<Link href="/leak-detection/court-report" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">דוח מקצועי</Link>.
+              </p>
+            </div>
+          </div>
+          <p className="text-gray-700 leading-relaxed mt-8">
+            אנחנו נותנים שירות גם בערים הסמוכות:{' '}<Link href="/leak-detection/service-areas/bnei-brak" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">בני ברק</Link>,{' '}<Link href="/leak-detection/service-areas/ramat-gan" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">רמת גן</Link> ו<Link href="/leak-detection/service-areas/hod-hasharon" className="text-blue-700 underline underline-offset-2 hover:text-blue-900">הוד השרון</Link>.
+          </p>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>
