@@ -21,10 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // ומאמרי הבלוג (גוף המאמר עבר לרינדור בצד השרת).
   const LEAK_UPDATED = new Date('2026-11-18');
   const BLOG_UPDATED = new Date('2026-11-18');
+  // 18.11.2026 (PR #9, #10): תוכן/קישורים חדשים בעמודים הכלליים האלה
+  const SITE_UPDATED = new Date('2026-11-18');
 
   // עמודים ראשיים
   const mainPages: MetadataRoute.Sitemap = [
-    { url: BASE_URL,                          changeFrequency: 'weekly',  priority: 1.0 },
+    { url: BASE_URL,                          changeFrequency: 'weekly',  priority: 1.0, lastModified: SITE_UPDATED },
     { url: `${BASE_URL}/contact`,             changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/pricing`,             changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/dvinchi-ai`,            changeFrequency: 'monthly', priority: 0.5 },
@@ -38,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // עמודי אודות
   const aboutPages: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/about`,                         changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/about`,                         changeFrequency: 'monthly', priority: 0.7, lastModified: SITE_UPDATED },
     { url: `${BASE_URL}/about/24hours`,                 changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/about/emergency`,               changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/about/expert`,                  changeFrequency: 'monthly', priority: 0.6 },
@@ -92,10 +94,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // ==========================================
 
   const plumbingPages: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/plumbing`,                                        changeFrequency: 'weekly',  priority: 0.9 },
+    { url: `${BASE_URL}/plumbing`,                                        changeFrequency: 'weekly',  priority: 0.9, lastModified: SITE_UPDATED },
     { url: `${BASE_URL}/plumbing/water-pipes`,                            changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/plumbing/blockages`,                              changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/plumbing/plumbing-problems`,                      changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/plumbing/blockages`,                              changeFrequency: 'monthly', priority: 0.8, lastModified: SITE_UPDATED },
+    { url: `${BASE_URL}/plumbing/plumbing-problems`,                      changeFrequency: 'monthly', priority: 0.8, lastModified: SITE_UPDATED },
     { url: `${BASE_URL}/plumbing/sewage-pipes`,                           changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/plumbing/shower-renovation`,                      changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/plumbing/roof-sealing`,                           changeFrequency: 'monthly', priority: 0.7 },
@@ -125,7 +127,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const plumbingAreasHub: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/plumbing/areas`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/plumbing/areas`, changeFrequency: 'monthly', priority: 0.8, lastModified: SITE_UPDATED },
   ];
 
   const plumbingCityPages: MetadataRoute.Sitemap = plumbingCities.map((city) => ({
@@ -157,7 +159,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // בלוג — תומך ב-SEO
   const blogPages: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/blog`,                                              changeFrequency: 'weekly',  priority: 0.7 },
+    { url: `${BASE_URL}/blog`,                                              changeFrequency: 'weekly',  priority: 0.7, lastModified: SITE_UPDATED },
     // leak-detection — הכי רלוונטי לתחום הליבה
     { url: `${BASE_URL}/blog/leak-detection/hidden-leaks`,                  changeFrequency: 'monthly', priority: 0.7, lastModified: BLOG_UPDATED },
     { url: `${BASE_URL}/blog/leak-detection/wall-leaks`,                    changeFrequency: 'monthly', priority: 0.7, lastModified: BLOG_UPDATED },
