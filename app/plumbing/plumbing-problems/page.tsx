@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import SiteChrome from '@/app/components/SiteChrome';
 
 export const metadata: Metadata = {
   title: 'בעיות אינסטלציה נפוצות | מדריכים ופתרונות | אשף האינסטלציה',
@@ -48,6 +49,7 @@ export default function PlumbingProblemsPage() {
   };
 
   return (
+    <SiteChrome>
     <main className="bg-white text-gray-900" dir="rtl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
@@ -100,5 +102,6 @@ export default function PlumbingProblemsPage() {
         </div>
       </section>
     </main>
+    </SiteChrome>
   );
 }

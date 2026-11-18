@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import SiteChrome from '@/app/components/SiteChrome';
 
 export const metadata: Metadata = {
   title: 'אזורי שירות אינסטלציה | אינסטלטור בחיפה והצפון | אשף האינסטלציה',
@@ -62,6 +63,7 @@ export default function PlumbingAreasPage() {
   };
 
   return (
+    <SiteChrome>
     <main className="bg-white text-gray-900" dir="rtl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
@@ -117,5 +119,6 @@ export default function PlumbingAreasPage() {
         </div>
       </section>
     </main>
+    </SiteChrome>
   );
 }

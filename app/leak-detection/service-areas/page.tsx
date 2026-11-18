@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import SiteChrome from '@/app/components/SiteChrome';
 
 export const metadata: Metadata = {
-  title: 'אזורי שירות איתור נזילות | 34 ערים בכל הארץ | אשף האינסטלציה',
-  description: 'איתור נזילות מקצועי עם מצלמה תרמית וציוד מתקדם ב-34 ערים: חיפה, הצפון, השרון וגוש דן. הגעה מהירה, דוח ממצאים ברור ומחירים הוגנים. שירות 24/7.',
+  title: 'אזורי שירות איתור נזילות | 35 ערים בכל הארץ | אשף האינסטלציה',
+  description: 'איתור נזילות מקצועי עם מצלמה תרמית וציוד מתקדם ב-35 ערים: חיפה, הצפון, השרון וגוש דן. הגעה מהירה, דוח ממצאים ברור ומחירים הוגנים. שירות 24/7.',
   alternates: { canonical: 'https://ashaf-d.com/leak-detection/service-areas' },
   openGraph: {
     title: 'אזורי שירות איתור נזילות | אשף האינסטלציה',
-    description: 'איתור נזילות עם מצלמה תרמית וציוד מתקדם ב-34 ערים ברחבי הארץ.',
+    description: 'איתור נזילות עם מצלמה תרמית וציוד מתקדם ב-35 ערים ברחבי הארץ.',
     url: 'https://ashaf-d.com/leak-detection/service-areas',
     type: 'website',
     locale: 'he_IL',
@@ -25,6 +26,7 @@ const cityGroups: CityGroup[] = [
     title: 'חיפה, הקריות וחוף הכרמל',
     cities: [
       { name: 'חיפה', href: '/leak-detection/service-areas/haifa', note: 'הדר, כרמל, נווה שאנן ובנייה ותיקה לצד תשתיות עירוניות' },
+      { name: 'קריית אתא', href: '/leak-detection/service-areas/kiryat-ata', note: 'עיר הבית של העסק (זבולון 8) — הגעה מהירה במיוחד' },
       { name: 'הקריות', href: '/leak-detection/service-areas/krayot', note: 'קריית ביאליק, מוצקין, ים ואתא — בנייה עירונית מגוונת' },
       { name: 'עתלית', href: '/leak-detection/service-areas/atlit', note: 'בתים פרטיים והרחבות קרובות לים בחוף הכרמל' },
       { name: 'נשר', href: '/leak-detection/service-areas/nesher', note: 'רכס הכרמל — בנייה מדורגת, שכונות ותיקות וחדשות' },
@@ -84,6 +86,15 @@ const cityGroups: CityGroup[] = [
 
 const allCities = cityGroups.flatMap((g) => g.cities);
 
+const relatedServices = [
+  { name: 'איתור נזילות סמויות', href: '/leak-detection/hidden-leak' },
+  { name: 'איתור נזילות בקירות', href: '/leak-detection/wall-leak' },
+  { name: 'איתור נזילות ברצפה', href: '/leak-detection/floor-leak' },
+  { name: 'איתור נזילות ללא הרס', href: '/leak-detection/non-destructive' },
+  { name: 'איתור נזילות במצלמה תרמית', href: '/leak-detection/thermal-camera' },
+  { name: 'מחיר איתור נזילות', href: '/leak-detection/pricing' },
+];
+
 export default function LeakDetectionServiceAreasPage() {
   const schema = {
     '@context': 'https://schema.org',
@@ -103,6 +114,7 @@ export default function LeakDetectionServiceAreasPage() {
   };
 
   return (
+    <SiteChrome>
     <main className="bg-white text-gray-900" dir="rtl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
@@ -119,7 +131,7 @@ export default function LeakDetectionServiceAreasPage() {
           <p className="mb-4 text-sm font-semibold text-blue-200">שירות 24/7 · מצלמה תרמית · לא מאתרים לא משלמים</p>
           <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">אזורי שירות איתור נזילות</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-blue-50">
-            איתור נזילות מקצועי ללא הרס מיותר, עם מצלמה תרמית וציוד אקוסטי מתקדם, ב-34 ערים ברחבי הארץ — חיפה והצפון, השרון וגוש דן.
+            איתור נזילות מקצועי ללא הרס מיותר, עם מצלמה תרמית וציוד אקוסטי מתקדם, ב-35 ערים ברחבי הארץ — חיפה והצפון, השרון וגוש דן.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="tel:+972524516082" className="rounded-lg bg-blue-500 px-6 py-3 font-bold text-white hover:bg-blue-600">התקשרו עכשיו</a>
@@ -175,6 +187,26 @@ export default function LeakDetectionServiceAreasPage() {
           </div>
         </div>
       </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <h2 className="text-3xl font-bold">שירותי איתור נזילות לפי סוג הבעיה</h2>
+        <p className="mt-3 max-w-3xl text-gray-600">
+          בכל אחת מהערים אפשר להזמין את כל סוגי הבדיקות. אם אתם יודעים איפה הבעיה — כאן תמצאו הסבר מפורט על כל שירות:
+        </p>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {relatedServices.map((service) => (
+            <li key={service.href}>
+              <Link href={service.href} className="block rounded-lg border border-gray-100 bg-white p-4 font-bold text-blue-800 shadow-sm hover:border-blue-300">
+                {service.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-gray-700">
+          לא מוצאים את העיר שלכם? התקשרו ל-<a href="tel:+972524516082" className="font-bold text-blue-700">052-4516082</a> ונבדוק הגעה לאזור.
+        </p>
+      </section>
     </main>
+    </SiteChrome>
   );
 }

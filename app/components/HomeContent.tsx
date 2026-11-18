@@ -1725,6 +1725,11 @@ export default function HomeContent() {
             <p className="text-xl text-blue-200/80 mt-8 max-w-2xl mx-auto">
               מספקים שירותי אינסטלציה מקצועיים בכל אזור חיפה והקריות
             </p>
+            <p className="text-lg text-blue-100 mt-4">
+              <a href="/leak-detection/service-areas" className="font-bold underline hover:text-white">כל אזורי השירות לאיתור נזילות</a>
+              {' · '}
+              <a href="/plumbing/areas" className="font-bold underline hover:text-white">כל אזורי השירות לאינסטלציה</a>
+            </p>
           </motion.div>
 
           {/* Interactive Map Layout */}
