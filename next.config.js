@@ -14,6 +14,9 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: false,
+  // next-mdx-remote מופיע ברשימת החבילות החיצוניות של Next בשרת, ואז הוא טוען עותק React אחר
+  // ("Invalid hook call"). בבנדל הוא משתמש באותו React — וכך גוף מאמרי הבלוג מרונדר בשרת.
+  transpilePackages: ['next-mdx-remote'],
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.pexels.com' },

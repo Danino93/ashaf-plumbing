@@ -16,7 +16,11 @@ const plumbingCities = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Omit lastModified until each page has a verified content update date.
+  // lastModified רק לעמודים שיש להם תאריך עדכון תוכן מאומת (מ-git). לשאר — לא מצהירים.
+  // 18.11.2026: כל עמודי איתור הנזילות (LeakDetectionLayout + FAQ מקומי + תוכן מקומי בערים),
+  // ומאמרי הבלוג (גוף המאמר עבר לרינדור בצד השרת).
+  const LEAK_UPDATED = new Date('2026-11-18');
+  const BLOG_UPDATED = new Date('2026-11-18');
 
   // עמודים ראשיים
   const mainPages: MetadataRoute.Sitemap = [
@@ -51,28 +55,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // עמוד ראשי + שירותים
   const leakDetectionPages: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/leak-detection/service-areas`, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/leak-detection`,                    changeFrequency: 'weekly',  priority: 1.0 },
-    { url: `${BASE_URL}/leak-detection/hidden-leak`,        changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/leak-detection/wall-leak`,          changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/leak-detection/floor-leak`,         changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/leak-detection/water-pipe`,         changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/leak-detection/yard-leak`,          changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/leak-detection/rain-leak`,          changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/leak-detection/thermal-camera`,     changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/leak-detection/thermographic`,      changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/leak-detection/non-destructive`,    changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/leak-detection/pre-purchase`,       changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/leak-detection/court-report`,       changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/leak-detection/pricing`,            changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/leak-detection/liquidity-certified`,changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/leak-detection/sewer-inspection`,   changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/leak-detection/fiber-optic`,        changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/leak-detection/gas-leak`,           changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/leak-detection/sealing-leak`,       changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/leak-detection/pipe-route`,         changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/leak-detection/moisture`,           changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/leak-detection/underfloor-drying`,  changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/leak-detection/service-areas`, changeFrequency: 'monthly', priority: 0.8, lastModified: new Date('2026-08-21') },
+    { url: `${BASE_URL}/leak-detection`,                    changeFrequency: 'weekly',  priority: 1.0, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/hidden-leak`,        changeFrequency: 'monthly', priority: 0.9, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/wall-leak`,          changeFrequency: 'monthly', priority: 0.9, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/floor-leak`,         changeFrequency: 'monthly', priority: 0.9, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/water-pipe`,         changeFrequency: 'monthly', priority: 0.9, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/yard-leak`,          changeFrequency: 'monthly', priority: 0.9, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/rain-leak`,          changeFrequency: 'monthly', priority: 0.9, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/thermal-camera`,     changeFrequency: 'monthly', priority: 0.9, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/thermographic`,      changeFrequency: 'monthly', priority: 0.9, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/non-destructive`,    changeFrequency: 'monthly', priority: 0.9, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/pre-purchase`,       changeFrequency: 'monthly', priority: 0.8, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/court-report`,       changeFrequency: 'monthly', priority: 0.8, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/pricing`,            changeFrequency: 'monthly', priority: 0.8, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/liquidity-certified`,changeFrequency: 'monthly', priority: 0.8, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/sewer-inspection`,   changeFrequency: 'monthly', priority: 0.8, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/fiber-optic`,        changeFrequency: 'monthly', priority: 0.8, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/gas-leak`,           changeFrequency: 'monthly', priority: 0.8, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/sealing-leak`,       changeFrequency: 'monthly', priority: 0.7, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/pipe-route`,         changeFrequency: 'monthly', priority: 0.7, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/moisture`,           changeFrequency: 'monthly', priority: 0.7, lastModified: LEAK_UPDATED },
+    { url: `${BASE_URL}/leak-detection/underfloor-drying`,  changeFrequency: 'monthly', priority: 0.7, lastModified: LEAK_UPDATED },
   ];
 
   // עמודי ערים — הכי חשובים! (מה שאנשים מחפשים: "איתור נזילות + עיר")
@@ -80,6 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${BASE_URL}/leak-detection/service-areas/${city}`,
     changeFrequency: 'weekly' as const,
     priority: 1.0,
+    lastModified: LEAK_UPDATED,
   }));
 
   // ==========================================
@@ -154,31 +159,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogPages: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/blog`,                                              changeFrequency: 'weekly',  priority: 0.7 },
     // leak-detection — הכי רלוונטי לתחום הליבה
-    { url: `${BASE_URL}/blog/leak-detection/hidden-leaks`,                  changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/blog/leak-detection/wall-leaks`,                    changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/blog/leak-detection/water-pipe-detection`,          changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/blog/leak-detection/thermal-camera-leak-detection`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/blog/leak-detection/under-floor-moisture`,          changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/blog/leak-detection/gas-leak-detection`,            changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/blog/leak-detection/water-bill-jump`,               changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/blog/leak-detection/hidden-leaks`,                  changeFrequency: 'monthly', priority: 0.7, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/leak-detection/wall-leaks`,                    changeFrequency: 'monthly', priority: 0.7, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/leak-detection/water-pipe-detection`,          changeFrequency: 'monthly', priority: 0.7, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/leak-detection/thermal-camera-leak-detection`, changeFrequency: 'monthly', priority: 0.7, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/leak-detection/under-floor-moisture`,          changeFrequency: 'monthly', priority: 0.7, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/leak-detection/gas-leak-detection`,            changeFrequency: 'monthly', priority: 0.7, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/leak-detection/water-bill-jump`,               changeFrequency: 'monthly', priority: 0.7, lastModified: BLOG_UPDATED },
     // plumbing
-    { url: `${BASE_URL}/blog/plumbing/fix-leaking-faucet`,                  changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE_URL}/blog/plumbing/no-water-at-home`,                    changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE_URL}/blog/plumbing/old-pipes-replacement`,               changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE_URL}/blog/plumbing/low-water-pressure`,                  changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE_URL}/blog/plumbing/hidden-toilet-leaks`,                 changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE_URL}/blog/plumbing/fix-leaking-faucet`,                  changeFrequency: 'monthly', priority: 0.6, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/plumbing/no-water-at-home`,                    changeFrequency: 'monthly', priority: 0.6, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/plumbing/old-pipes-replacement`,               changeFrequency: 'monthly', priority: 0.6, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/plumbing/low-water-pressure`,                  changeFrequency: 'monthly', priority: 0.6, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/plumbing/hidden-toilet-leaks`,                 changeFrequency: 'monthly', priority: 0.6, lastModified: BLOG_UPDATED },
     // renovations
-    { url: `${BASE_URL}/blog/renovations/balcony-waterproofing`,            changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE_URL}/blog/renovations/bathroom-renovation-haifa`,        changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE_URL}/blog/renovations/complete-apartment-renovation`,    changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE_URL}/blog/renovations/balcony-waterproofing`,            changeFrequency: 'monthly', priority: 0.6, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/renovations/bathroom-renovation-haifa`,        changeFrequency: 'monthly', priority: 0.6, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/renovations/complete-apartment-renovation`,    changeFrequency: 'monthly', priority: 0.6, lastModified: BLOG_UPDATED },
     // housekeeping
-    { url: `${BASE_URL}/blog/housekeeping/home-systems-maintenance`,        changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE_URL}/blog/housekeeping/wall-mounted-toilet-maintenance`, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE_URL}/blog/housekeeping/water-systems-maintenance`,       changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE_URL}/blog/housekeeping/home-systems-maintenance`,        changeFrequency: 'monthly', priority: 0.5, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/housekeeping/wall-mounted-toilet-maintenance`, changeFrequency: 'monthly', priority: 0.5, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/housekeeping/water-systems-maintenance`,       changeFrequency: 'monthly', priority: 0.5, lastModified: BLOG_UPDATED },
     // tips
-    { url: `${BASE_URL}/blog/tips/ac-maintenance-tips`,                     changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE_URL}/blog/tips/caustic-soda-dangers`,                    changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE_URL}/blog/tips/water-saving-tips`,                       changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE_URL}/blog/tips/ac-maintenance-tips`,                     changeFrequency: 'monthly', priority: 0.5, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/tips/caustic-soda-dangers`,                    changeFrequency: 'monthly', priority: 0.5, lastModified: BLOG_UPDATED },
+    { url: `${BASE_URL}/blog/tips/water-saving-tips`,                       changeFrequency: 'monthly', priority: 0.5, lastModified: BLOG_UPDATED },
   ];
 
   return [
