@@ -199,7 +199,7 @@ export default function DarkGradientLayout({
                       <span className="text-yellow-400 text-xl ml-2">★★★★★</span>
                       <span className="text-2xl text-gray-100 group-hover:text-cyan-200 transition duration-200">4.87</span>
                     </span>
-                    <span className="text-blue-400 group-hover:text-cyan-300 transition duration-200 pr-4 pl-4">דירוג בגוגל</span>
+                    <span className="text-blue-400 group-hover:text-cyan-300 transition duration-200 pr-4 pl-4">דירוג במקצוענים</span>
                   </div>
                 </motion.div>
               </div>

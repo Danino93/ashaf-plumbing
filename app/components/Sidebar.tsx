@@ -266,12 +266,12 @@ export default function Sidebar() {
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none">
                     <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                  דירוג מאומת 780
+                  דירוג מאומת 782
                 </div>
               </div>
               <div className="text-left text-sm">
                 <div>עודכן לאחרונה</div>
-                <div className="font-bold">21.08.2026</div>
+                <div className="font-bold">18.11.2026</div>
               </div>
             </div>
           </div>
@@ -280,7 +280,7 @@ export default function Sidebar() {
           <div className="p-4">
             <div className="flex items-center gap-4 border-b border-gray-200 pb-4">
               <div className="text-center">
-                <div className="text-3xl font-bold text-blue-600">780</div>
+                <div className="text-3xl font-bold text-blue-600">782</div>
                 <div className="flex gap-1 justify-center my-1">
                   {[...Array(5)].map((_, i) => (
                     <svg key={i} className="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">

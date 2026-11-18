@@ -1370,7 +1370,7 @@ export default function HomeContent() {
           {/* Reviews Stats */}
           <div className="flex justify-between items-center max-w-xl mx-auto mb-12 bg-blue-900/30 rounded-xl p-6">
             <div className="text-center">
-              <div className="text-4xl font-bold text-blue-100">780</div>
+              <div className="text-4xl font-bold text-blue-100">782</div>
               <div className="text-blue-200/80 text-sm">המלצות באתר המקצוענים</div>
               </div>
             <div className="text-center">

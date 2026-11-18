@@ -778,7 +778,7 @@ export default function KiryatAtaLeakDetectionPage() {
                   <div className="text-4xl mb-4">⭐</div>
                   <h3 className="text-xl font-bold text-gray-900 mb-2">ניסיון מוכח</h3>
                   <p className="text-gray-600">
-                    פעילים מאז 2018. דירוג 4.87 מתוך 780 ביקורות באתר המקצוענים (דנינו אינסטלציה). כל בעל הבית בקריית אתא מכיר אותנו.
+                    פעילים מאז 2018. דירוג 4.87 מתוך 782 ביקורות באתר המקצוענים (דנינו אינסטלציה). כל בעל הבית בקריית אתא מכיר אותנו.
                   </p>
                 </div>
               </div>

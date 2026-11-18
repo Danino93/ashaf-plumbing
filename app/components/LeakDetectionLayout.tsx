@@ -643,7 +643,7 @@ export default function LeakDetectionLayout({
     // Service Schema JSON-LD
     document.head.querySelector('script[data-schema="service"]')?.remove();
     // בלי aggregateRating: גוגל לא מקבל דירוג על Service ("סוג אובייקט לא חוקי").
-    // הדירוג (4.87 מ-780, המקצוענים) מוצהר על ה-LocalBusiness בסכמת הביקורות למטה.
+    // הדירוג (4.87 מ-782, המקצוענים) מוצהר על ה-LocalBusiness בסכמת הביקורות למטה.
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { aggregateRating: _rating, review: _review, ...serviceSchema } =
       ((seoData as { schema?: Record<string, unknown> }).schema || {}) as Record<string, unknown>;
@@ -664,7 +664,7 @@ export default function LeakDetectionLayout({
         aggregateRating: {
           '@type': 'AggregateRating',
           ratingValue: '4.87',
-          reviewCount: '780',
+          reviewCount: '782',
           bestRating: '5',
           worstRating: '1',
         },

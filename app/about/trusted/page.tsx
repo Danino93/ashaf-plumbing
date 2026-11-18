@@ -87,7 +87,7 @@ export default function TrustedPlumberPage() {
                   },
                   {
                     text: "99% שביעות רצון לקוחות מוכחת",
-                    subtext: "מעל 780 המלצות חמות בגוגל ורשתות חברתיות"
+                    subtext: "782 ביקורות מאומתות באתר המקצוענים"
                   }
                 ].map((item, index) => (
                   <motion.li

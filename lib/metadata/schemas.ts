@@ -32,7 +32,7 @@ export function createBusinessSchema(additionalData = {}) {
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: '4.87',
-      reviewCount: '780',
+      reviewCount: '782',
       bestRating: '5',
       worstRating: '1'
     },

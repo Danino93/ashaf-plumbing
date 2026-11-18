@@ -777,7 +777,7 @@ export default function FaucetLeakPage() {
                     <span className="text-2xl">⭐</span>
                     <div>
                       <h4 className="font-semibold text-gray-900">דירוג Google 4.87</h4>
-                      <p className="text-sm text-gray-600">מתוך למעלה מ-780 ביקורות</p>
+                      <p className="text-sm text-gray-600">מתוך למעלה מ-782 ביקורות</p>
                     </div>
                   </div>
                 </div>

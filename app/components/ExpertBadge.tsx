@@ -27,7 +27,7 @@ export default function ExpertBadge({ className = '' }: { className?: string }) 
           <span className="text-yellow-400 text-lg leading-none">★</span>
           <span className="font-bold text-gray-900">4.87</span>
           <span className="text-gray-500">·</span>
-          <span>780 ביקורות</span>
+          <span>782 ביקורות</span>
           <span className="text-gray-400 text-xs md:text-sm">(המקצוענים)</span>
         </div>
       </div>

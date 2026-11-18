@@ -266,7 +266,7 @@ export default function ScanPage() {
           {[
             { num: 500, suf: '+', label: 'נזילות שטופלו ע״י הצוות' },
             { num: 97, suf: '%', label: 'שביעות רצון (אינדיקציה)' },
-            { num: 780, suf: '', label: 'ביקורות בגוגל' },
+            { num: 782, suf: '', label: 'ביקורות במקצוענים' },
           ].map((s) => (
             <div key={s.label} className="text-center min-w-[7rem]">
               <div className="text-3xl md:text-4xl font-bold text-blue-100">
