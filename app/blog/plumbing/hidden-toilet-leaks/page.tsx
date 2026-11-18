@@ -65,7 +65,7 @@ export default async function ArticlePage() {
   const { data, content } = matter(source)
   const frontmatter = validateFrontmatter(data)
   
-  const mdxSource = await serialize(content)
+  const mdxSource = await serialize(content, { blockJS: false })
 
   const categoryPath = path.join(process.cwd(), 'app/blog/plumbing')
   const files = fs.readdirSync(categoryPath).filter(file => file.endsWith('.mdx'))

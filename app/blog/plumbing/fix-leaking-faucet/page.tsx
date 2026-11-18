@@ -69,6 +69,7 @@ export default async function ArticlePage() {
   
   // המרת התוכן ל-MDX
   const mdxSource = await serialize(content, {
+    blockJS: false,
     mdxOptions: {
       development: process.env.NODE_ENV === 'development',
     },
