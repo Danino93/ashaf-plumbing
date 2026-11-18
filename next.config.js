@@ -208,6 +208,77 @@ const nextConfig = {
         destination: '/plumbing/areas/nesher',
         permanent: true,
       },
+      // כתובות וורדפרס ישנות נוספות (דוח הסריקה 18.11, בעיה 10)
+      {
+        source: '/איתור-נזילות-בחיפה',
+        destination: '/leak-detection/service-areas/haifa',
+        permanent: true,
+      },
+      {
+        source: '/איתור נזילות',
+        destination: '/leak-detection',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור-בקריית-אתא',
+        destination: '/plumbing/areas/krayot',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור/אזור-שירות/אינסטלטור-בחיפה',
+        destination: '/plumbing/areas/haifa',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור/אזור-שירות/איתור-נזילות-בחיפה',
+        destination: '/leak-detection/service-areas/haifa',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור/אזור-שירות/אינסטלטור-בנהריה',
+        destination: '/plumbing/areas/nahariya',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור/אזור-שירות/איתור-נזילות-בנהריה',
+        destination: '/leak-detection/service-areas/nahariya',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור/אזור-שירות/אינסטלטור-בכרמיאל',
+        destination: '/plumbing/areas/karmiel',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור/אזור-שירות/איתור-נזילות-בכרמיאל',
+        destination: '/leak-detection/service-areas/karmiel',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור/אזור-שירות/אינסטלטור-בטבעון',
+        destination: '/plumbing/areas/tivon',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור/אזור-שירות/איתור-נזילות-בטבעון',
+        destination: '/leak-detection/service-areas/tivon',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור/אזור-שירות/אינסטלטור-בעכו',
+        destination: '/plumbing/areas/akko',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור/אזור-שירות/איתור-נזילות-בעכו',
+        destination: '/leak-detection/service-areas/akko',
+        permanent: true,
+      },
+      {
+        source: '/אינסטלטור/אזור-שירות/אינסטלטור-בנשר',
+        destination: '/plumbing/areas/nesher',
+        permanent: true,
+      },
       {
         source: '/אינסטלציה/פתיחת-סתימות',
         destination: '/plumbing/blockages',
