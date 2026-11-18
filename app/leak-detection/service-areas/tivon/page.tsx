@@ -8,6 +8,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { FaqJsonLd } from '@/app/components/JsonLd';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -345,6 +346,21 @@ export default function TivonLeakDetectionPage() {
             <h3 className="text-2xl md:text-3xl xl:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
               שאלות נפוצות על איתור נזילות בטבעון
             </h3>
+          {/* סכמת FAQPage: אותן שאלות ותשובות שמוצגות למטה. לשנות כאן יחד עם הטקסט. */}
+          <FaqJsonLd items={[
+            {
+              "q": "כמה עולה איתור נזילות בטבעון?",
+              "a": "עלות איתור נזילות בטבעון נעה בדרך כלל בין 1,200 ל-2,400 ש\"ח, בהתאם להיקף הבדיקה והטכנולוגיה הנדרשת (ראו מחירון מפורט בעמוד). המחיר הסופי תלוי בסוג הנזילה, מיקומה ומורכבות האיתור. אנו מציעים הצעת מחיר מדויקת לאחר הערכה ראשונית."
+            },
+            {
+              "q": "כמה זמן לוקח לאתר נזילה בטבעון?",
+              "a": "ברוב המקרים, איתור הנזילה אורך בין שעה לשעתיים. אנו מגיעים בחצי שעה-שעה לכל מקום בקרית טבעון."
+            },
+            {
+              "q": "האם אתם עובדים עם חברות ביטוח בטבעון?",
+              "a": "כן, אנחנו עובדים עם כל חברות הביטוח בטבעון ומספקים את כל המסמכים הנדרשים להגשת התביעה."
+            }
+          ]} />
             <div className="space-y-6">
               <div>
                 <h4 className="font-bold text-lg mb-2">כמה עולה איתור נזילות בטבעון?</h4>

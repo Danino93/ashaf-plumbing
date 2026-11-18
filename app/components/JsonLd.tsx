@@ -58,3 +58,16 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {
     })),
   };
 }
+
+/** FAQPage מתוך אותה רשימה שמוצגת בעמוד. מקבל q/a או question/answer. */
+export function FaqJsonLd({
+  items,
+}: {
+  items: ReadonlyArray<{ q?: string; a?: string; question?: string; answer?: string }>;
+}) {
+  const faqs = items
+    .map((f) => ({ question: f.question ?? f.q ?? "", answer: f.answer ?? f.a ?? "" }))
+    .filter((f) => f.question && f.answer);
+  if (faqs.length === 0) return null;
+  return <JsonLd data={faqPageSchema(faqs)} />;
+}

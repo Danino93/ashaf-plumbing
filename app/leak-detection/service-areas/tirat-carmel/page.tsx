@@ -8,6 +8,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { FaqJsonLd } from '@/app/components/JsonLd';
 
 const sectionHeaderClasses = "text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center mx-auto max-w-4xl md:max-w-3xl";
 
@@ -57,6 +58,14 @@ const cityInfo: CityInfo = {
   description: 'טירת הכרמל משלבת בנייה ותיקה, פרויקטים חדשים וקרבה גם לים וגם למורדות הכרמל, מה שמצריך אבחון מדויק בין נזילה, לחות ים וחדירת רטיבות מהמדרון.',
   coordinates: { latitude: 32.761, longitude: 34.971 },
 };
+
+// שאלות נפוצות מקומיות: מוצגות בעמוד ומשמשות גם לסכמת FAQPage (מה שבסכמה = מה שבעמוד)
+const LOCAL_FAQ = [
+                { q: 'איך מבדילים בין נזילה ללחות ים בבניין קרוב לחוף?', a: 'מצלמה תרמית מראה את דפוס הרטיבות. נזילת צנרת מציגה נקודת מקור ברורה, ואילו לחות מהאוויר הימי מתפזרת בצורה אחידה יותר לאורך הקיר הפונה לים.' },
+                { q: 'הבניין שלנו על מדרון ליד הכרמל, האם זה משנה את הבדיקה?', a: 'כן, בבניינים על מדרון אנחנו בודקים גם את קירות התמך ואת מערכת הניקוז החיצונית, כדי לא לבלבל בין רטיבות שמקורה בקרקע לנזילת צנרת אמיתית.' },
+                { q: 'מי אחראי על נזילה בצנרת ראשית בבניין משותף?', a: 'זה תלוי בתקנון הבית, אבל הדוח שלנו נותן תמונה עובדתית וברורה על מיקום הבעיה, מה שעוזר לוועד הבית להחליט בצורה מושכלת.' },
+                { q: 'האם אתם נותנים שירות גם בגלי כרמל ובאזור התעשייה?', a: 'כן, אנחנו נותנים שירות בכל שכונות טירת הכרמל — מהמרכז הוותיק ועד גלי כרמל, שכונת החותרים ואזור התעשייה.' },
+              ];
 
 export default function TiratCarmelLeakDetectionPage() {
   const seoData = {
@@ -457,12 +466,8 @@ export default function TiratCarmelLeakDetectionPage() {
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <h2 className={sectionHeaderClasses}>שאלות נפוצות - איתור נזילות בטירת הכרמל</h2>
             <div className="space-y-4 max-w-3xl mx-auto">
-              {[
-                { q: 'איך מבדילים בין נזילה ללחות ים בבניין קרוב לחוף?', a: 'מצלמה תרמית מראה את דפוס הרטיבות. נזילת צנרת מציגה נקודת מקור ברורה, ואילו לחות מהאוויר הימי מתפזרת בצורה אחידה יותר לאורך הקיר הפונה לים.' },
-                { q: 'הבניין שלנו על מדרון ליד הכרמל, האם זה משנה את הבדיקה?', a: 'כן, בבניינים על מדרון אנחנו בודקים גם את קירות התמך ואת מערכת הניקוז החיצונית, כדי לא לבלבל בין רטיבות שמקורה בקרקע לנזילת צנרת אמיתית.' },
-                { q: 'מי אחראי על נזילה בצנרת ראשית בבניין משותף?', a: 'זה תלוי בתקנון הבית, אבל הדוח שלנו נותן תמונה עובדתית וברורה על מיקום הבעיה, מה שעוזר לוועד הבית להחליט בצורה מושכלת.' },
-                { q: 'האם אתם נותנים שירות גם בגלי כרמל ובאזור התעשייה?', a: 'כן, אנחנו נותנים שירות בכל שכונות טירת הכרמל — מהמרכז הוותיק ועד גלי כרמל, שכונת החותרים ואזור התעשייה.' },
-              ].map((f, i) => (
+              <FaqJsonLd items={LOCAL_FAQ} />
+            {LOCAL_FAQ.map((f, i) => (
                 <div key={i} className="border-b border-gray-200 pb-4">
                   <h3 className="text-lg font-semibold text-gray-800 mb-2">{f.q}</h3>
                   <p className="text-gray-600">{f.a}</p>

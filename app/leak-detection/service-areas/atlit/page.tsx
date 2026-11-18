@@ -8,6 +8,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { FaqJsonLd } from '@/app/components/JsonLd';
 
 const sectionHeaderClasses = "text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center mx-auto max-w-4xl md:max-w-3xl";
 
@@ -58,6 +59,14 @@ const cityInfo: CityInfo = {
   description: 'עתלית היא יישוב חופי בחוף הכרמל, עם בתים פרטיים, הרחבות ובנייה קרובה לים שמצריכה אבחון רטיבות זהיר בין נזילה לחדירת מי ים ומי גשם.',
   coordinates: { latitude: 32.688, longitude: 34.940 },
 };
+
+// שאלות נפוצות מקומיות: מוצגות בעמוד ומשמשות גם לסכמת FAQPage (מה שבסכמה = מה שבעמוד)
+const LOCAL_FAQ = [
+                { q: 'איך יודעים אם מדובר בנזילה ולא ברטיבות מהים?', a: 'מצלמה תרמית מראה את דפוס הפיזור של הרטיבות — נזילת צנרת מציגה נקודת מקור ברורה, בעוד רטיבות מהאוויר הימי מתפזרת יותר לאורך הקיר. בדיקה משולבת עם מד לחות נותנת תשובה חד משמעית.' },
+                { q: 'האם הבדיקה מתאימה גם לבתים פרטיים עם גינה?', a: 'כן, אנחנו בודקים גם צנרת חיצונית ומערכות השקיה בגינה, שהן מקור נפוץ לנזילות בבתים פרטיים בעתלית.' },
+                { q: 'כמה זמן לוקחת בדיקת איתור נזילות?', a: 'בדיקה בסיסית אורכת כ-45-60 דקות, ובדיקה מקיפה עם מצלמה תרמית וגלאי רטיבות כשעה וחצי, בהתאם לגודל הבית.' },
+                { q: 'האם אתם מגיעים גם ליישובי הסביבה?', a: 'כן, אנחנו נותנים שירות בעתלית ובכל היישובים הסמוכים — עין כרמל, מגדים, מעגן מיכאל, ניר עציון וכפר סיטרין.' },
+              ];
 
 export default function AtlitLeakDetectionPage() {
   const seoData = {
@@ -466,12 +475,8 @@ export default function AtlitLeakDetectionPage() {
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <h2 className={sectionHeaderClasses}>שאלות נפוצות - איתור נזילות בעתלית</h2>
             <div className="space-y-4 max-w-3xl mx-auto">
-              {[
-                { q: 'איך יודעים אם מדובר בנזילה ולא ברטיבות מהים?', a: 'מצלמה תרמית מראה את דפוס הפיזור של הרטיבות — נזילת צנרת מציגה נקודת מקור ברורה, בעוד רטיבות מהאוויר הימי מתפזרת יותר לאורך הקיר. בדיקה משולבת עם מד לחות נותנת תשובה חד משמעית.' },
-                { q: 'האם הבדיקה מתאימה גם לבתים פרטיים עם גינה?', a: 'כן, אנחנו בודקים גם צנרת חיצונית ומערכות השקיה בגינה, שהן מקור נפוץ לנזילות בבתים פרטיים בעתלית.' },
-                { q: 'כמה זמן לוקחת בדיקת איתור נזילות?', a: 'בדיקה בסיסית אורכת כ-45-60 דקות, ובדיקה מקיפה עם מצלמה תרמית וגלאי רטיבות כשעה וחצי, בהתאם לגודל הבית.' },
-                { q: 'האם אתם מגיעים גם ליישובי הסביבה?', a: 'כן, אנחנו נותנים שירות בעתלית ובכל היישובים הסמוכים — עין כרמל, מגדים, מעגן מיכאל, ניר עציון וכפר סיטרין.' },
-              ].map((f, i) => (
+              <FaqJsonLd items={LOCAL_FAQ} />
+            {LOCAL_FAQ.map((f, i) => (
                 <div key={i} className="border-b border-gray-200 pb-4">
                   <h3 className="text-lg font-semibold text-gray-800 mb-2">{f.q}</h3>
                   <p className="text-gray-600">{f.a}</p>

@@ -13,7 +13,7 @@ export default function SitemapPage() {
     { id: "center", title: "איתור נזילות במרכז", icon: FaMapMarkerAlt, count: 15 },
     { id: "plumbing", title: "שירותי אינסטלציה", icon: FaWrench, count: 20 },
     { id: "heaters", title: "דודי שמש וחשמל", icon: FaSun, count: 14 },
-    { id: "detection", title: "שירותי איתור נזילות", icon: GiWaterDrop, count: 20 },
+    { id: "detection", title: "שירותי איתור נזילות", icon: GiWaterDrop, count: 19 },
     { id: "areas", title: "אזורי שירות אינסטלטור", icon: FaMapMarkerAlt, count: 14 },
     { id: "professional", title: "אינסטלטור מקצועי", icon: FaUserTie, count: 8 },
     { id: "problems", title: "בעיות אינסטלציה", icon: FaExclamationTriangle, count: 9 },
@@ -176,11 +176,11 @@ export default function SitemapPage() {
               <ul className="space-y-2" role="list" aria-label="רשימת שירותי אינסטלציה">
                 <li><Link href="/plumbing/water-pipes" className="hover:text-blue-400 transition-colors">תיקון/חידוש צנרת מים</Link></li>
                 <li><Link href="/plumbing/sewage-pipes" className="hover:text-blue-400 transition-colors">תיקון/חידוש צנרת ביוב</Link></li>
-                <li><Link href="/plumbing/bathroom" className="hover:text-blue-400 transition-colors">שיפוץ חדר מקלחת</Link></li>
+                <li><Link href="/plumbing/shower-renovation" className="hover:text-blue-400 transition-colors">שיפוץ חדר מקלחת</Link></li>
                 <li><Link href="/plumbing/water-pressure" className="hover:text-blue-400 transition-colors">הגברת לחץ מים</Link></li>
                 <li><Link href="/plumbing/interputz" className="hover:text-blue-400 transition-colors">התקנת אינטרפוץ</Link></li>
                 <li><Link href="/plumbing/faucets" className="hover:text-blue-400 transition-colors">החלפת ברזים</Link></li>
-                <li><Link href="/plumbing/sp-pipes" className="hover:text-blue-400 transition-colors">החלפת צנרת SP</Link></li>
+                <li><Link href="/plumbing/faucets-sp" className="hover:text-blue-400 transition-colors">החלפת צנרת SP</Link></li>
                 <li><Link href="/plumbing/toilet" className="hover:text-blue-400 transition-colors">התקנת אסלה</Link></li>
                 <li><Link href="/plumbing/water-filter" className="hover:text-blue-400 transition-colors">התקנת סנן מים</Link></li>
                 <li><Link href="/plumbing/water-manifold" className="hover:text-blue-400 transition-colors">חנוכיית מים</Link></li>
@@ -210,20 +210,20 @@ export default function SitemapPage() {
                 <span className="text-sm">({sections[3].count})</span>
               </h2>
               <ul className="space-y-2" role="list" aria-label="רשימת שירותי דודי שמש וחשמל">
-                <li><Link href="/water-heaters/solar" className="hover:text-blue-400 transition-colors">התקנת דוד שמש</Link></li>
-                <li><Link href="/water-heaters/electric" className="hover:text-blue-400 transition-colors">התקנת דוד חשמל</Link></li>
+                <li><Link href="/water-heaters/solar-installation" className="hover:text-blue-400 transition-colors">התקנת דוד שמש</Link></li>
+                <li><Link href="/water-heaters/electric-installation" className="hover:text-blue-400 transition-colors">התקנת דוד חשמל</Link></li>
                 <li><Link href="/water-heaters/repair" className="hover:text-blue-400 transition-colors">תיקון דודים</Link></li>
                 <li><Link href="/water-heaters/problems" className="hover:text-blue-400 transition-colors">בעיות דודי שמש</Link></li>
                 <li><Link href="/water-heaters/smart-switch" className="hover:text-blue-400 transition-colors">מפסק חכם לדוד</Link></li>
-                <li><Link href="/water-heaters/flange" className="hover:text-blue-400 transition-colors">החלפת פלאנץ</Link></li>
+                <li><Link href="/water-heaters/flange-replacement" className="hover:text-blue-400 transition-colors">החלפת פלאנץ</Link></li>
                 <li><Link href="/water-heaters/heating-element" className="hover:text-blue-400 transition-colors">גוף חימום לדוד</Link></li>
                 <li><Link href="/water-heaters/heat-accelerator" className="hover:text-blue-400 transition-colors">מאיץ חום לדוד</Link></li>
-                <li><Link href="/water-heaters/pressure-release" className="hover:text-blue-400 transition-colors">פורק לחץ בדוד</Link></li>
+                <li><Link href="/water-heaters/pressure-relief" className="hover:text-blue-400 transition-colors">פורק לחץ בדוד</Link></li>
                 <li><Link href="/water-heaters/thermostat" className="hover:text-blue-400 transition-colors">טרמוסטט לדוד</Link></li>
                 <li><Link href="/water-heaters/smart-solar" className="hover:text-blue-400 transition-colors">דוד שמש חכם</Link></li>
-                <li><Link href="/water-heaters/timer" className="hover:text-blue-400 transition-colors">שעון לדוד חשמל</Link></li>
+                <li><Link href="/water-heaters/electric-timer" className="hover:text-blue-400 transition-colors">שעון לדוד חשמל</Link></li>
                 <li><Link href="/water-heaters/quick-heater" className="hover:text-blue-400 transition-colors">חמם מהיר לדוד</Link></li>
-                <li><Link href="/water-heaters/collector" className="hover:text-blue-400 transition-colors">קולט שמש</Link></li>
+                <li><Link href="/water-heaters/solar-collector" className="hover:text-blue-400 transition-colors">קולט שמש</Link></li>
               </ul>
             </motion.div>
 
@@ -243,20 +243,19 @@ export default function SitemapPage() {
                 <li><Link href="/leak-detection/court-report" className="hover:text-blue-400 transition-colors">דו"ח בתי משפט</Link></li>
                 <li><Link href="/leak-detection/thermal-camera" className="hover:text-blue-400 transition-colors">איתור נזילות במצלמה טרמית</Link></li>
                 <li><Link href="/leak-detection/fiber-optic" className="hover:text-blue-400 transition-colors">איתור נזילות סיב אופטי</Link></li>
-                <li><Link href="/leak-detection/gas" className="hover:text-blue-400 transition-colors">איתור נזילות בגז</Link></li>
+                <li><Link href="/leak-detection/gas-leak" className="hover:text-blue-400 transition-colors">איתור נזילות בגז</Link></li>
                 <li><Link href="/leak-detection/non-destructive" className="hover:text-blue-400 transition-colors">איתור נזילות ללא הרס</Link></li>
                 <li><Link href="/leak-detection/moisture" className="hover:text-blue-400 transition-colors">איתור רטיבות</Link></li>
                 <li><Link href="/leak-detection/thermographic" className="hover:text-blue-400 transition-colors">סקירה טרמוגרפית</Link></li>
-                <li><Link href="/leak-detection/under-floor" className="hover:text-blue-400 transition-colors">ייבוש תת ריצפתי</Link></li>
-                <li><Link href="/leak-detection/water-pipes" className="hover:text-blue-400 transition-colors">איתור נזילות בצנרת מים</Link></li>
-                <li><Link href="/leak-detection/yard" className="hover:text-blue-400 transition-colors">איתור נזילות בחצר</Link></li>
+                <li><Link href="/leak-detection/underfloor-drying" className="hover:text-blue-400 transition-colors">ייבוש תת ריצפתי</Link></li>
+                <li><Link href="/leak-detection/water-pipe" className="hover:text-blue-400 transition-colors">איתור נזילות בצנרת מים</Link></li>
+                <li><Link href="/leak-detection/yard-leak" className="hover:text-blue-400 transition-colors">איתור נזילות בחצר</Link></li>
                 <li><Link href="/leak-detection/pipe-route" className="hover:text-blue-400 transition-colors">איתור תוואי צנרות</Link></li>
-                <li><Link href="/leak-detection/sealing" className="hover:text-blue-400 transition-colors">איתור נזילות איטום</Link></li>
-                <li><Link href="/leak-detection/rain" className="hover:text-blue-400 transition-colors">איתור חדירת מי גשמים</Link></li>
+                <li><Link href="/leak-detection/rain-leak" className="hover:text-blue-400 transition-colors">איתור חדירת מי גשמים</Link></li>
                 <li><Link href="/leak-detection/pre-purchase" className="hover:text-blue-400 transition-colors">בדיקת צנרת לפני קנייה</Link></li>
                 <li><Link href="/leak-detection/sealing-leak" className="hover:text-blue-400 transition-colors">איתור נזילות באיטום</Link></li>
                 <li><Link href="/leak-detection/sewer-inspection" className="hover:text-blue-400 transition-colors">צילום וידאו לביוב</Link></li>
-                <li><Link href="/leak-detection/wall-leaks" className="hover:text-blue-400 transition-colors">איתור נזילות בקירות</Link></li>
+                <li><Link href="/leak-detection/wall-leak" className="hover:text-blue-400 transition-colors">איתור נזילות בקירות</Link></li>
                 <li><Link href="/leak-detection/liquidity-certified" className="hover:text-blue-400 transition-colors">מאתר נזילות מוסמך</Link></li>
                 <li><Link href="/leak-detection/hidden-leak" className="hover:text-blue-400 transition-colors">איתור נזילה סמויה</Link></li>
                 <li><Link href="/leak-detection/floor-leak" className="hover:text-blue-400 transition-colors">איתור נזילות מתחת לריצוף</Link></li>

@@ -7,6 +7,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { FaqJsonLd } from '@/app/components/JsonLd';
 
 const fadeInUp = {
   initial: { opacity: 1, y: 40 },
@@ -25,6 +26,15 @@ const fadeInScale = {
 };
 
 const sectionHeaderClasses = "text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center mx-auto max-w-4xl md:max-w-3xl";
+
+// שאלות נפוצות מקומיות: מוצגות בעמוד ומשמשות גם לסכמת FAQPage (מה שבסכמה = מה שבעמוד)
+const LOCAL_FAQ = [
+              { q: 'האם אתם באמת מגיעים לפתח תקווה, או רק לחיפה והצפון?', a: 'כן, אנחנו נותנים שירות איתור נזילות בפריסה ארצית, כולל פתח תקווה וכל אזור גוש דן. יש לנו צוות ייעודי הפועל באזור המרכז, עם אותו ציוד ואותה מדיניות שירות כמו בשאר הארץ.' },
+              { q: 'כמה עולה איתור נזילות בפתח תקווה?', a: 'המחיר משתנה בהתאם לסוג הנזילה והטכנולוגיה הנדרשת. אנו מציעים הצעת מחיר מדויקת לאחר הערכה ראשונית, החל מ-350 ₪ לבדיקה בסיסית.' },
+              { q: 'כמה זמן לוקח לאתר נזילה במגדל מגורים?', a: 'בדיקה במגדל מגורים אורכת בדרך כלל שעה עד שעתיים, בהתאם למספר הדירות שצריך לבדוק ולמורכבות מיקום הנזילה.' },
+              { q: 'האם יש נזק לקירות בזמן האיתור?', a: 'אנו משתמשים בטכנולוגיות לא הרסניות — מצלמה תרמית, ציוד אקוסטי וסיב אופטי — כדי לאתר את הנזילה במדויק לפני כל פתיחה או תיקון.' },
+              { q: 'מי אחראי על נזילה בין דירות בבניין משותף?', a: 'זה תלוי בתקנון הבית ובמיקום המדויק של הנזילה, אבל הדוח שלנו נותן תמונה עובדתית וברורה שעוזרת לוועד הבית ולדיירים להחליט בצורה מושכלת.' },
+            ];
 
 export default function PetahTikvaLeakDetectionPage() {
   const serviceInfo: ServiceInfo = {
@@ -811,13 +821,8 @@ export default function PetahTikvaLeakDetectionPage() {
         <motion.section id="faq" className="bg-white rounded-2xl p-8 shadow-lg" variants={fadeInUp}>
           <h2 className={sectionHeaderClasses}>שאלות נפוצות - איתור נזילות בפתח תקווה</h2>
           <div className="grid gap-6 max-w-3xl mx-auto">
-            {[
-              { q: 'האם אתם באמת מגיעים לפתח תקווה, או רק לחיפה והצפון?', a: 'כן, אנחנו נותנים שירות איתור נזילות בפריסה ארצית, כולל פתח תקווה וכל אזור גוש דן. יש לנו צוות ייעודי הפועל באזור המרכז, עם אותו ציוד ואותה מדיניות שירות כמו בשאר הארץ.' },
-              { q: 'כמה עולה איתור נזילות בפתח תקווה?', a: 'המחיר משתנה בהתאם לסוג הנזילה והטכנולוגיה הנדרשת. אנו מציעים הצעת מחיר מדויקת לאחר הערכה ראשונית, החל מ-350 ₪ לבדיקה בסיסית.' },
-              { q: 'כמה זמן לוקח לאתר נזילה במגדל מגורים?', a: 'בדיקה במגדל מגורים אורכת בדרך כלל שעה עד שעתיים, בהתאם למספר הדירות שצריך לבדוק ולמורכבות מיקום הנזילה.' },
-              { q: 'האם יש נזק לקירות בזמן האיתור?', a: 'אנו משתמשים בטכנולוגיות לא הרסניות — מצלמה תרמית, ציוד אקוסטי וסיב אופטי — כדי לאתר את הנזילה במדויק לפני כל פתיחה או תיקון.' },
-              { q: 'מי אחראי על נזילה בין דירות בבניין משותף?', a: 'זה תלוי בתקנון הבית ובמיקום המדויק של הנזילה, אבל הדוח שלנו נותן תמונה עובדתית וברורה שעוזרת לוועד הבית ולדיירים להחליט בצורה מושכלת.' },
-            ].map((f, i) => (
+            <FaqJsonLd items={LOCAL_FAQ} />
+            {LOCAL_FAQ.map((f, i) => (
               <div key={i} className="p-6 bg-gray-50 rounded-xl">
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{f.q}</h3>
                 <p className="text-gray-600">{f.a}</p>

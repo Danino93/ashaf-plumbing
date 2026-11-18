@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { FaqJsonLd } from '@/app/components/JsonLd';
 
 // אנימציות בסיסיות לשימוש חוזר
 const fadeInUp = {
@@ -28,6 +29,22 @@ const staggerChildren = {
     }
   }
 };
+
+// שאלות נפוצות מקומיות: מוצגות בעמוד ומשמשות גם לסכמת FAQPage (מה שבסכמה = מה שבעמוד)
+const LOCAL_FAQ = [
+            {
+              question: 'כמה עולה איתור נזילה בקיסריה?',
+              answer: 'עלות איתור נזילה בקיסריה נעה בדרך כלל בין 1,200 ל-2,400 ₪, בהתאם להיקף הבדיקה והטכנולוגיה הנדרשת (ראו מחירון מפורט בעמוד). אנו מציעים הצעת מחיר מדויקת לאחר הבנת פרטי המקרה.'
+            },
+            {
+              question: 'כמה זמן לוקח לאתר נזילה בקיסריה?',
+              answer: 'ברוב המקרים, איתור נזילה בקיסריה אורך בין שעה לשעתיים. אנו מגיעים בחצי שעה-שעה לכל מקום בקיסריה ומתחילים מיד בעבודה.'
+            },
+            {
+              question: 'האם אתם מכסים את כל אזורי קיסריה?',
+              answer: 'כן, אנו מספקים שירות איתור נזילות בכל אזורי קיסריה כולל שכונת אור ים, שכונת גולף, המרינה, קיסריה העתיקה ושאר השכונות.'
+            }
+          ];
 
 export default function CaesareaLeakDetectionPage() {
   const serviceInfo: ServiceInfo = {
@@ -314,20 +331,8 @@ id="faq" className="bg-white rounded-xl p-8 shadow-lg mb-8">
           שאלות נפוצות - איתור נזילות בקיסריה
         </h2>
         <div className="space-y-6">
-          {[
-            {
-              question: 'כמה עולה איתור נזילה בקיסריה?',
-              answer: 'עלות איתור נזילה בקיסריה נעה בדרך כלל בין 1,200 ל-2,400 ₪, בהתאם להיקף הבדיקה והטכנולוגיה הנדרשת (ראו מחירון מפורט בעמוד). אנו מציעים הצעת מחיר מדויקת לאחר הבנת פרטי המקרה.'
-            },
-            {
-              question: 'כמה זמן לוקח לאתר נזילה בקיסריה?',
-              answer: 'ברוב המקרים, איתור נזילה בקיסריה אורך בין שעה לשעתיים. אנו מגיעים בחצי שעה-שעה לכל מקום בקיסריה ומתחילים מיד בעבודה.'
-            },
-            {
-              question: 'האם אתם מכסים את כל אזורי קיסריה?',
-              answer: 'כן, אנו מספקים שירות איתור נזילות בכל אזורי קיסריה כולל שכונת אור ים, שכונת גולף, המרינה, קיסריה העתיקה ושאר השכונות.'
-            }
-          ].map((faq, index) => (
+          <FaqJsonLd items={LOCAL_FAQ} />
+            {LOCAL_FAQ.map((faq, index) => (
             <div key={index} className="border-b border-gray-200 pb-6">
               <h3 className="text-xl font-bold text-gray-900 mb-2">{faq.question}</h3>
               <p className="text-gray-600">{faq.answer}</p>

@@ -58,9 +58,9 @@ export default function EmergencyPlumberPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-red-500 via-orange-400 to-yellow-500">
+          <p className="block text-5xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-red-500 via-orange-400 to-yellow-500">
             שירותי אינסטלציה בחירום 24/7
-          </h1>
+          </p>
           <p className="text-xl text-blue-200 mb-8">
             צוות מקצועי זמין 24 שעות ביממה לכל קריאת חירום
             <br />

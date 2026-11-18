@@ -7,6 +7,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { FaqJsonLd } from '@/app/components/JsonLd';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -43,6 +44,20 @@ const slideFromLeft = {
 
 // עדכון סגנון הכותרות בכל הסקשנים
 const sectionHeaderClasses = "text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center";
+
+// שאלות נפוצות מקומיות: מוצגות בעמוד ומשמשות גם לסכמת FAQPage (מה שבסכמה = מה שבעמוד)
+const LOCAL_FAQ = [
+            {
+              question: "האם הטופוגרפיה של טבריה משפיעה על נזילות?",
+              answer: "כן, המבנה ההררי של טבריה יוצר לחצי מים שונים באזורים שונים בעיר, מה שיכול להשפיע על הופעת נזילות."
+            },
+            {
+              question: "איך מזהים נזילה בצנרת תת-קרקעית בטבריה?",
+              answer: "אנו משתמשים במצלמה תרמית מתקדמת ומכשור אקוסטי לאיתור מדויק של נזילות תת-קרקעיות."
+            },
+            { question: "יש רטיבות בקיר בזלת בבית ישן בעיר התחתית. אפשר לאתר בלי לשבור?", answer: "כן. בקירות בזלת עבים המים נודדים רחוק לפני שהם נראים, ולכן עובדים במצלמה תרמית ובמכשור אקוסטי, ופותחים רק בנקודה אחת אם בכלל." },
+            { question: "יש כתם בתקרה של הקומה העליונה בקיץ. מה הסיבה?", answer: "בחום של טבריה המים בדוד ובצנרת שעל הגג מתחממים מאוד, והחיבורים נשחקים מהר. ברוב המקרים מתחילים בבדיקה של דוד השמש והחיבורים שעל הגג." }
+          ];
 
 export default function TiberiasLeakDetectionPage() {
   // Service Info
@@ -507,18 +522,8 @@ id="faq"
           שאלות ותשובות נפוצות - איתור נזילות בטבריה
         </motion.h2>
         <motion.div variants={fadeInUp} className="space-y-4">
-          {[
-            {
-              question: "האם הטופוגרפיה של טבריה משפיעה על נזילות?",
-              answer: "כן, המבנה ההררי של טבריה יוצר לחצי מים שונים באזורים שונים בעיר, מה שיכול להשפיע על הופעת נזילות."
-            },
-            {
-              question: "איך מזהים נזילה בצנרת תת-קרקעית בטבריה?",
-              answer: "אנו משתמשים במצלמה תרמית מתקדמת ומכשור אקוסטי לאיתור מדויק של נזילות תת-קרקעיות."
-            },
-            { question: "יש רטיבות בקיר בזלת בבית ישן בעיר התחתית. אפשר לאתר בלי לשבור?", answer: "כן. בקירות בזלת עבים המים נודדים רחוק לפני שהם נראים, ולכן עובדים במצלמה תרמית ובמכשור אקוסטי, ופותחים רק בנקודה אחת אם בכלל." },
-            { question: "יש כתם בתקרה של הקומה העליונה בקיץ. מה הסיבה?", answer: "בחום של טבריה המים בדוד ובצנרת שעל הגג מתחממים מאוד, והחיבורים נשחקים מהר. ברוב המקרים מתחילים בבדיקה של דוד השמש והחיבורים שעל הגג." }
-          ].map((item, index) => (
+          <FaqJsonLd items={LOCAL_FAQ} />
+            {LOCAL_FAQ.map((item, index) => (
             <motion.div
               key={index}
               variants={{

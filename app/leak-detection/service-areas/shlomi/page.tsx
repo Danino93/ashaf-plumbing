@@ -7,6 +7,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { FaqJsonLd } from '@/app/components/JsonLd';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -22,6 +23,16 @@ const staggerChildren = {
     }
   }
 };
+
+// שאלות נפוצות מקומיות: מוצגות בעמוד ומשמשות גם לסכמת FAQPage (מה שבסכמה = מה שבעמוד)
+const LOCAL_FAQ = [
+              { question: "חשבון המים עלה, אבל בבית לא רואים כלום. מה בודקים?", answer: "בבתים פרטיים בשלומי קו המים הראשי עובר מתחת לחצר, ונזילה בו נבלעת באדמה. סוגרים את כל הברזים ובודקים אם המונה זז. אם כן, מאתרים את הנזילה בקו שבחצר בציוד אקוסטי." },
+              { question: "אחרי סערה יש רטיבות בקיר החיצוני. זו נזילה?", answer: "לרוב לא. בשלומי הגשם והרוח מהים מכים בחזיתות, ורטיבות בקיר החיצוני או בתקרה העליונה היא לעיתים קרובות חדירת מי גשמים דרך איטום ישן. בודקים את זה לפני שמחפשים בצנרת." },
+              {
+                question: 'האם צריך לשבור את הקיר/רצפה לאיתור נזילה?',
+                answer: 'לא בהכרח. אנו משתמשים בטכנולוגיה מתקדמת כמו מצלמה תרמית שמאפשרת לאתר נזילות ללא הרס.'
+              }
+            ];
 
 export default function LeakDetectionShlomiPage() {
   // Service Info
@@ -679,14 +690,8 @@ id="faq"
             שאלות ותשובות נפוצות
           </h2>
           <div className="space-y-6">
-            {[
-              { question: "חשבון המים עלה, אבל בבית לא רואים כלום. מה בודקים?", answer: "בבתים פרטיים בשלומי קו המים הראשי עובר מתחת לחצר, ונזילה בו נבלעת באדמה. סוגרים את כל הברזים ובודקים אם המונה זז. אם כן, מאתרים את הנזילה בקו שבחצר בציוד אקוסטי." },
-              { question: "אחרי סערה יש רטיבות בקיר החיצוני. זו נזילה?", answer: "לרוב לא. בשלומי הגשם והרוח מהים מכים בחזיתות, ורטיבות בקיר החיצוני או בתקרה העליונה היא לעיתים קרובות חדירת מי גשמים דרך איטום ישן. בודקים את זה לפני שמחפשים בצנרת." },
-              {
-                question: 'האם צריך לשבור את הקיר/רצפה לאיתור נזילה?',
-                answer: 'לא בהכרח. אנו משתמשים בטכנולוגיה מתקדמת כמו מצלמה תרמית שמאפשרת לאתר נזילות ללא הרס.'
-              }
-            ].map((item, index) => (
+            <FaqJsonLd items={LOCAL_FAQ} />
+            {LOCAL_FAQ.map((item, index) => (
               <div key={index} className="bg-gray-50 rounded-xl p-6">
                 <h3 className="text-xl font-bold text-gray-900 mb-3">{item.question}</h3>
                 <p className="text-gray-600">{item.answer}</p>

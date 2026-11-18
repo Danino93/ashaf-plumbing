@@ -69,7 +69,7 @@ export default function ThermalCameraLeakDetection() {
     openGraph: {
       title: 'איתור נזילות במצלמה תרמית מ-1,200 ₪ ✔️ 24/7 | אשף האינסטלציה',
       description: 'נזילה בקיר, ברצפה או בצנרת? מאתרים במדויק עם מצלמה תרמית מתקדמת וללא הרס. מ-1,200 ₪, הגעה בחצי שעה-שעה, שירות 24/7.',
-      url: 'https://ashaf-inst.co.il/leak-detection/thermal-camera',
+      url: 'https://ashaf-d.com/leak-detection/thermal-camera',
       type: 'website',
       locale: 'he_IL',
       site_name: 'אשף האינסטלציה',

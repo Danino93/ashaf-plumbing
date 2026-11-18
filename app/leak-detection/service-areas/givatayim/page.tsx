@@ -7,6 +7,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { FaqJsonLd } from '@/app/components/JsonLd';
 
 export default function GivatayimLeakDetection() {
   const serviceInfo: ServiceInfo = {
@@ -610,6 +611,25 @@ export default function GivatayimLeakDetection() {
         <section
 id="faq" className="bg-white rounded-2xl p-8 shadow-lg">
           <h2 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">שאלות נפוצות לאיתור נזילות בגבעתיים</h2>
+          {/* סכמת FAQPage: אותן שאלות ותשובות שמוצגות למטה. לשנות כאן יחד עם הטקסט. */}
+          <FaqJsonLd items={[
+            {
+              "q": "איך מטפלים בנזילות בבניינים משותפים בגבעתיים?",
+              "a": "גבעתיים מלאה בבניינים משותפים בני 4-5 קומות. אנו מתמחים באיתור נזילות בצנרת משותפת ובהפרדה בין נזילות פרטיות למשותפות. הדוח שלנו מסייע לוועד הבית לקבוע אחריות ולתאם תיקון. המחיר: 1,200-1,800 ₪ (לא כולל מע״מ)."
+            },
+            {
+              "q": "נזילה בדירה בשכונת בורוכוב/גבעת רמב\"ם - מה לעשות?",
+              "a": "בשכונות הותיקות של גבעתיים הצנרת לעיתים בת עשרות שנים. אנו מבצעים איתור מדויק ללא פגיעה במבנה, באמצעות מצלמה תרמית ואקוסטיקה. השירות כולל המלצות למניעת נזילות עתידיות וייעוץ לגבי חידוש צנרת. זמן הגעה: בין חצי שעה לשעה."
+            },
+            {
+              "q": "האם אתם זמינים בשבתות וחגים בגבעתיים?",
+              "a": "כן, אנו זמינים 24/7 כולל שבתות וחגים. בשעות אלו ישנה תוספת של 50% עד 200% בהתאם ליום ולשעה. אנו מכסים את כל רחבי גבעתיים והסביבה, עם זמן תגובה מהיר במיוחד בשל הקרבה הגיאוגרפית."
+            },
+            {
+              "q": "האם חברות הביטוח מקבלות את הדוחות שלכם?",
+              "a": "כן, הדוחות שלנו מקובלים על כל חברות הביטוח בישראל. אנו מספקים דוח מפורט הכולל תיעוד מצלמה תרמית, תמונות ממוקדות, מיקום מדויק של הנזילה והמלצות לתיקון. הדוח עומד בכל התקנים הנדרשים לתביעת ביטוח."
+            }
+          ]} />
           <div className="space-y-4">
             <div className="border-b border-gray-200 pb-4">
               <h3 className="text-xl font-bold text-gray-900 mb-2">איך מטפלים בנזילות בבניינים משותפים בגבעתיים?</h3>

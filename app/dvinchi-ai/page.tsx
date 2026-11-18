@@ -200,7 +200,7 @@ export default function ScanPage() {
       {/* Hero */}
       <section className="relative z-10 pt-24 pb-10 md:pt-28 md:pb-14 text-center px-4 max-w-4xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 1, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="relative"
@@ -237,7 +237,7 @@ export default function ScanPage() {
 
         <motion.div
           className="bg-blue-900/35 backdrop-blur-md rounded-2xl border border-blue-500/20 p-6 md:p-8 mt-10 max-w-3xl mx-auto shadow-[0_0_40px_rgba(59,130,246,0.12)]"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 1, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25 }}
         >
@@ -258,7 +258,7 @@ export default function ScanPage() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 1, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45, duration: 0.5 }}
           className="flex flex-wrap justify-center gap-8 md:gap-14 mt-10"
@@ -278,7 +278,7 @@ export default function ScanPage() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 1, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.55 }}
           className="mt-10 max-w-2xl mx-auto"
@@ -297,7 +297,7 @@ export default function ScanPage() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.65 }}
           className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
@@ -325,7 +325,7 @@ export default function ScanPage() {
             {TESTIMONIALS.map((t, i) => (
               <motion.div
                 key={t.quote}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 1, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
@@ -372,7 +372,7 @@ export default function ScanPage() {
           {HOW_IT_WORKS.map((step, index) => (
             <motion.div
               key={step.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 1, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.12 }}
@@ -397,7 +397,7 @@ export default function ScanPage() {
           {WHY_DVINCHI.map((item, index) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              initial={{ opacity: 1, y: 24, scale: 0.98 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.15, type: 'spring', stiffness: 100, damping: 16 }}
@@ -430,7 +430,7 @@ export default function ScanPage() {
           </p>
         </div>
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 1, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
           className="grid lg:grid-cols-[1fr_1.1fr] gap-6"
@@ -842,7 +842,7 @@ export default function ScanPage() {
             {SITE_EXPLORE.map((card, index) => (
               <motion.div
                 key={card.href}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ delay: index * 0.05 }}
@@ -917,7 +917,7 @@ export default function ScanPage() {
 
         {/* Bottom CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
           className="mt-8 relative overflow-hidden rounded-2xl border border-blue-500/20 bg-gradient-to-l from-blue-950/40 to-black/40 backdrop-blur-sm p-7 text-center"
@@ -948,7 +948,7 @@ export default function ScanPage() {
         </motion.div>
 
         <motion.section
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 1, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mt-12 rounded-2xl border border-blue-500/25 bg-blue-950/30 backdrop-blur-md p-6 md:p-8 text-center"
@@ -985,7 +985,7 @@ export default function ScanPage() {
             ].map((item) => (
               <motion.div
                 key={item.q}
-                initial={{ opacity: 0, x: -8 }}
+                initial={{ opacity: 1, x: -8 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 className="rounded-xl border border-white/10 bg-gray-900/50 backdrop-blur-sm px-4 py-3 text-right"

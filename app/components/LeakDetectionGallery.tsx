@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Script from 'next/script';
 import dynamic from 'next/dynamic';
+import BlogStaticLinks from './BlogStaticLinks';
 
 // Swiper-based gallery — heavy, below the fold. Load on the client only.
 const BlogComponent = dynamic(() => import('./blog/blogcompon-in'), {
@@ -456,6 +457,7 @@ export default function LeakDetectionGallery() {
         defaultCategory="leak-detection"
         showAllButton={true}
       />
+      <BlogStaticLinks category="leak-detection" />
     </>
   );
 } 
