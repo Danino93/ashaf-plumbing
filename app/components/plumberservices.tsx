@@ -212,7 +212,7 @@ export const defaultServices: Service[] = [
   {
     title: "חידוש אמבטיה",
     description: "חידוש וציפוי אמבטיות, כולל תיקוני סדקים ונזקים. שיפוץ מקצועי ואיכותי.",
-    href: "/plumbing/bathroom-renovation",
+    href: "/plumbing/shower-renovation",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10M9 21h6" />

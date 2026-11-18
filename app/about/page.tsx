@@ -109,6 +109,29 @@ export default function About() {
           <ExpertBadge />
         </div>
 
+        {/* קישורים לתתי-עמודי אודות — עד עכשיו רק /sitemap קישר אליהם */}
+        <nav aria-label="עוד על אשף האינסטלציה" className="container mx-auto px-4 pt-10">
+          <h2 className="text-2xl font-bold text-blue-100 mb-4 text-center">עוד על העסק</h2>
+          <ul className="flex flex-wrap justify-center gap-3">
+            {[
+              { href: '/about/expert', text: 'המומחיות שלנו' },
+              { href: '/about/professionals', text: 'הצוות המקצועי' },
+              { href: '/about/certified', text: 'אינסטלטור מוסמך' },
+              { href: '/about/trusted', text: 'אמינות ושקיפות' },
+              { href: '/about/recommended', text: 'לקוחות ממליצים' },
+              { href: '/about/24hours', text: 'זמינות 24/7' },
+              { href: '/about/emergency', text: 'קריאת חירום' },
+              { href: '/about/plumbing-consultant', text: 'ייעוץ אינסטלציה' },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="inline-block rounded-full border border-blue-300/40 bg-white/10 px-4 py-2 text-blue-50 hover:bg-white/20">
+                  {item.text}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         {/* Our Story Section */}
         <section className="py-20 relative overflow-hidden">
           <div className="container mx-auto px-4">
