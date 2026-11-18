@@ -725,6 +725,10 @@ export default function PlumbingPage() {
 
             <div className="bg-gray-50 rounded-xl p-6">
               <h3 className="text-xl font-bold mb-4">זיהוי ואבחון בעיות נפוצות</h3>
+              <p className="mb-4 text-gray-700">
+                מדריכים מפורטים לכל תקלה (לחץ מים נמוך, ריח ביוב, ברז מטפטף ועוד) מרוכזים ב
+                <a href="/plumbing/plumbing-problems" className="font-bold text-blue-700 hover:underline">מרכז בעיות האינסטלציה הנפוצות</a>.
+              </p>
               <div className="space-y-6">
                 <div>
                   <h4 className="font-semibold text-red-800 mb-2">סימני אזהרה מיידיים</h4>

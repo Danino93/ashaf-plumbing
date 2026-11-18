@@ -539,17 +539,50 @@ export default function LeakDetectionLayout({
   const lastCrumbHref = heroData.breadcrumbs[heroData.breadcrumbs.length - 1]?.href || '';
   const isCityPage = lastCrumbHref.includes('/service-areas/');
   const pageSlug = lastCrumbHref.split('/').pop() || '';
+  // עמודי תת-שירות (/leak-detection/<service>): הבלוקים המשותפים (מחשבון, גריד שירותים,
+  // גריד אזורים, סיפורי הצלחה) היו כ-68% מהטקסט בכל 20 העמודים. מקוצרים כמו בעמודי הערים.
+  const isSubServicePage =
+    !isCityPage && lastCrumbHref.startsWith('/leak-detection/') && lastCrumbHref !== '/leak-detection/service-areas';
+  const compactBlocks = isCityPage || isSubServicePage;
 
   // שם העיר: קודם מרשימת הערים לפי ה-slug. רק אם אין התאמה — חילוץ מה-title
   // (titles כמו "איתור נזילות בקריות ✓ 4.87★" או "איתור נזילות ברעננה מ-1,200 ₪" שברו את החילוץ).
+  // בעמודי שירות אין עיר: החילוץ מה-title החזיר "קירות מ", "מים", "ללא הרס" — ונכנס לכותרות ול-FAQ.
   const cityNameHebrew = (() => {
+    if (!isCityPage) return '';
     const known = ALL_LEAK_DETECTION_CITIES.find((c) => c.slug === pageSlug);
-    if (isCityPage && known) return known.name;
+    if (known) return known.name;
     const firstPart = seoData.title.split(' | ')[0] || '';
     const match = firstPart.match(/איתור נזילות ב([֐-׿][֐-׿\s'"]*)/);
     return match ? match[1].trim() : '';
   })();
   const showGenericFaq = !(isCityPage && CITIES_WITH_OWN_FAQ.has(pageSlug));
+  const genericFaqItems: Array<{ q: string; a: string }> = [
+    {
+      q: `כמה עולה איתור נזילות${cityNameHebrew ? ` ב${cityNameHebrew}` : ''}?`,
+      a: `עלות איתור נזילות${cityNameHebrew ? ` ב${cityNameHebrew}` : ''} נעה בדרך כלל בין 1,200 ל-2,400 ש"ח, תלוי בהיקף הבדיקה והטכנולוגיה הנדרשת (ראו מחירון מפורט בעמוד). הצעת מחיר סופית ניתנת לפני תחילת העבודה ללא הפתעות.`,
+    },
+    {
+      q: 'האם צריך לשבור קיר כדי לאתר נזילה?',
+      a: 'לא. עם מצלמה תרמית וגלאי אקוסטי מתקדם מאתרים את מיקום הנזילה המדויק ללא הרס. רק לאחר האיתור מחליטים על שיטת התיקון המינימלית.',
+    },
+    {
+      q: `כמה זמן לוקח לאתר נזילה${cityNameHebrew ? ` ב${cityNameHebrew}` : ''}?`,
+      a: `ברוב המקרים, איתור נזילה לוקח 30–60 דקות עם ציוד מתקדם. נזילות מורכבות בצנרת ישנה עשויות להימשך עד שעה וחצי.`,
+    },
+    {
+      q: 'האם ביטוח הבית מכסה נזילה?',
+      a: 'רוב פוליסות ביטוח הבית מכסות נזק מים בגין נזילה פתאומית. חשוב לדווח לביטוח תוך 72 שעות ולשמור תיעוד. אנו מספקים דוח מקצועי לביטוח.',
+    },
+    {
+      q: `האם אתם זמינים 24/7${cityNameHebrew ? ` ב${cityNameHebrew}` : ''}?`,
+      a: `כן, אנו זמינים 24 שעות ביממה, 7 ימים בשבוע${cityNameHebrew ? ` ב${cityNameHebrew} וסביבתה` : ''}, כולל שישי, שבת וחגים. הגעה תוך 30–45 דקות מהשיחה.`,
+    },
+    {
+      q: 'מה ההבדל בין מאתר נזילות לאינסטלטור?',
+      a: 'מאתר נזילות הוא מומחה עם ציוד תרמי ואקוסטי לאיתור נזילות סמויות ללא הרס. אינסטלטור מטפל בתיקון הצנרת לאחר האיתור. לעיתים אחד מבצע את שניהם.',
+    },
+  ];
 
   useEffect(() => {
     // Set a small delay to ensure smooth animation
@@ -685,52 +718,15 @@ export default function LeakDetectionLayout({
 
     // FAQ Schema — שאלות נפוצות דינמיות לפי עיר
     document.head.querySelector('script[data-schema="faq"]')?.remove();
-    const cityLabel = cityNameHebrew || 'ישראל';
+    // נבנה מאותה רשימה שמוצגת בעמוד — מה שבסכמה = מה שבעמוד
     const faqSchema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: `כמה עולה איתור נזילות ב${cityLabel}?`,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: `עלות איתור נזילות ב${cityLabel} נעה בדרך כלל בין 1,200 ל-2,400 ש"ח, תלוי בהיקף הבדיקה והטכנולוגיה הנדרשת (ראו מחירון מפורט בעמוד). הצעת מחיר סופית ניתנת לפני תחילת העבודה ללא הפתעות.`,
-          },
-        },
-        {
-          '@type': 'Question',
-          name: `כמה זמן לוקח לאתר נזילה ב${cityLabel}?`,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: `ברוב המקרים ב${cityLabel}, איתור נזילה לוקח 30–60 דקות עם ציוד מתקדם. נזילות מורכבות בצנרת ישנה עשויות להימשך עד שעה וחצי.`,
-          },
-        },
-        {
-          '@type': 'Question',
-          name: `האם צריך לשבור קיר כדי לאתר נזילה?`,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'לא. עם מצלמה תרמית וגלאי אקוסטי מתקדם מאתרים את מיקום הנזילה המדויק ללא הרס. רק לאחר האיתור מחליטים על שיטת התיקון המינימלית.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: `האם ביטוח הבית מכסה נזילה ב${cityLabel}?`,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'רוב פוליסות ביטוח הבית מכסות נזק מים בגין נזילה פתאומית. חשוב לדווח לביטוח תוך 72 שעות ולשמור תיעוד. אנו מספקים דוח מקצועי לביטוח.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: `האם אתם זמינים 24/7 ב${cityLabel}?`,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: `כן, אנו זמינים 24 שעות ביממה, 7 ימים בשבוע ב${cityLabel} וסביבתה, כולל שישי, שבת וחגים. הגעה תוך 30–45 דקות מהשיחה.`,
-          },
-        },
-      ],
+      mainEntity: genericFaqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
     };
     const faqScript = document.createElement('script');
     faqScript.type = 'application/ld+json';
@@ -1350,17 +1346,22 @@ export default function LeakDetectionLayout({
 
                 {/* Price Section */}
                 <article id="pricing" className="w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-4 md:px-0">
-                  <PriceSection compact={isCityPage} />
+                  {/* המחשבון נשאר בעמוד המחירון — שם הוא התוכן עצמו */}
+                  <PriceSection compact={compactBlocks && pageSlug !== 'pricing'} />
                 </article>
 
                 {/* Service Areas Section */}
                 <article id="service-areas" className="w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-4 md:px-0">
-                  <ServiceAreasSection compact={isCityPage} />
+                  {isSubServicePage ? (
+                    <ServiceCitiesSection breadcrumbs={heroData.breadcrumbs} serviceName={heroData.title} />
+                  ) : (
+                    <ServiceAreasSection compact={isCityPage} />
+                  )}
                 </article>
 
                 {/* Services Section */}
                 <article id="services" className="w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-4 md:px-0">
-                  <ServicesSection compact={isCityPage} />
+                  <ServicesSection compact={compactBlocks} />
                 </article>
               </div>
 
@@ -1403,32 +1404,7 @@ export default function LeakDetectionLayout({
               <p className="text-gray-500 text-lg">כל מה שרצית לדעת לפני שמזמינים שירות</p>
             </div>
             <div className="space-y-4">
-              {[
-                {
-                  q: `כמה עולה איתור נזילות${cityNameHebrew ? ` ב${cityNameHebrew}` : ''}?`,
-                  a: `עלות איתור נזילות${cityNameHebrew ? ` ב${cityNameHebrew}` : ''} נעה בדרך כלל בין 1,200 ל-2,400 ש"ח, תלוי בהיקף הבדיקה והטכנולוגיה הנדרשת (ראו מחירון מפורט בעמוד). הצעת מחיר סופית ניתנת לפני תחילת העבודה ללא הפתעות.`,
-                },
-                {
-                  q: 'האם צריך לשבור קיר כדי לאתר נזילה?',
-                  a: 'לא. עם מצלמה תרמית וגלאי אקוסטי מתקדם מאתרים את מיקום הנזילה המדויק ללא הרס. רק לאחר האיתור מחליטים על שיטת התיקון המינימלית.',
-                },
-                {
-                  q: `כמה זמן לוקח לאתר נזילה${cityNameHebrew ? ` ב${cityNameHebrew}` : ''}?`,
-                  a: `ברוב המקרים, איתור נזילה לוקח 30–60 דקות עם ציוד מתקדם. נזילות מורכבות בצנרת ישנה עשויות להימשך עד שעה וחצי.`,
-                },
-                {
-                  q: 'האם ביטוח הבית מכסה נזילה?',
-                  a: 'רוב פוליסות ביטוח הבית מכסות נזק מים בגין נזילה פתאומית. חשוב לדווח לביטוח תוך 72 שעות ולשמור תיעוד. אנו מספקים דוח מקצועי לביטוח.',
-                },
-                {
-                  q: `האם אתם זמינים 24/7${cityNameHebrew ? ` ב${cityNameHebrew}` : ''}?`,
-                  a: `כן, אנו זמינים 24 שעות ביממה, 7 ימים בשבוע${cityNameHebrew ? ` ב${cityNameHebrew}` : ''} וסביבתה, כולל שישי, שבת וחגים. הגעה תוך 30–45 דקות מהשיחה.`,
-                },
-                {
-                  q: 'מה ההבדל בין מאתר נזילות לאינסטלטור?',
-                  a: 'מאתר נזילות הוא מומחה עם ציוד תרמי ואקוסטי לאיתור נזילות סמויות ללא הרס. אינסטלטור מטפל בתיקון הצנרת לאחר האיתור. לעיתים אחד מבצע את שניהם.',
-                },
-              ].map((item, i) => (
+              {genericFaqItems.map((item, i) => (
                 <details key={i} className="group bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden">
                   <summary className="flex justify-between items-center p-5 cursor-pointer font-semibold text-gray-800 text-lg list-none hover:bg-blue-50 transition-colors">
                     <span>{item.q}</span>
@@ -1478,14 +1454,8 @@ export default function LeakDetectionLayout({
           </section>
         )}
 
-        {/* Success Stories Section */}
-        <LeakDetectionGallery />
-
-        {/* Service Cities Section (sub-service pages only) */}
-        <ServiceCitiesSection
-          breadcrumbs={heroData.breadcrumbs}
-          serviceName={heroData.title}
-        />
+        {/* Success Stories Section — לא בעמודי תת-שירות (אותם 3 סיפורים חזרו בכל 20 העמודים) */}
+        {!isSubServicePage && <LeakDetectionGallery />}
 
         {/* Related Services Section */}
         <RelatedServicesSection cityName={cityNameHebrew} />

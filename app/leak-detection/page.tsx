@@ -825,6 +825,11 @@ export default function LeakDetectionPage() {
             </div>
           </div>
 
+          <p className="mb-8 text-center text-gray-700">
+            הרשימה המלאה, מחולקת לפי אזורים:{' '}
+            <a href="/leak-detection/service-areas" className="font-bold text-blue-700 hover:underline">כל אזורי השירות לאיתור נזילות (35 ערים)</a>
+          </p>
+
           <div className="bg-white p-6 rounded-xl">
             <h3 className="text-xl font-bold mb-4 text-gray-900">שיטות וטכנולוגיות איתור</h3>
             <div className="grid md:grid-cols-3 gap-3">
