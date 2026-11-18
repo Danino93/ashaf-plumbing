@@ -17,7 +17,7 @@ export default async function ArticlePage() {
   const { data: frontmatter, content } = matter(source)
   
   // Serialize the MDX content
-  const mdxSource = await serialize(content)
+  const mdxSource = await serialize(content, { blockJS: false })
 
   // Get navigation data
   const categoryPath = path.join(process.cwd(), 'app/blog/plumbing')

@@ -71,7 +71,7 @@ export default async function ArticlePage() {
   const frontmatter = validateFrontmatter(data)
   
   // המרת תוכן ל-MDX
-  const mdxSource = await serialize(content)
+  const mdxSource = await serialize(content, { blockJS: false })
 
   // קריאת כל המאמרים בקטגוריה לצורך ניווט
   const categoryPath = path.join(process.cwd(), 'app/blog/housekeeping')
