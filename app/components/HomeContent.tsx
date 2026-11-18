@@ -115,7 +115,7 @@ export default function HomeContent() {
               <span className="relative bg-clip-text text-transparent bg-gradient-to-r from-blue-100 via-blue-200 to-blue-100 drop-shadow-lg">
                 אשף האינסטלציה
               </span>
-            </span>
+            </span>{' '}
             <span className="block text-2xl md:text-4xl font-semibold text-blue-100 mt-4">
               אינסטלטור ואיתור נזילות בחיפה והצפון
             </span>

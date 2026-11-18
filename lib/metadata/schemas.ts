@@ -8,7 +8,7 @@ export function createBusinessSchema(additionalData = {}) {
     name: BUSINESS_INFO.name,
     legalName: BUSINESS_INFO.legalName,
     image: BUSINESS_INFO.images[0].url,
-    '@id': BASE_URL,
+    '@id': 'https://ashaf-d.com/#organization',
     url: BASE_URL,
     telephone: BUSINESS_INFO.telephone,
     email: BUSINESS_INFO.email,

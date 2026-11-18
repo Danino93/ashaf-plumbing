@@ -7,6 +7,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { FaqJsonLd } from '@/app/components/JsonLd';
 
 export default function OrAkivaLeakDetectionPage() {
   // Animation variants
@@ -587,6 +588,21 @@ id="faq" className="my-8">
           <h3 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
             שאלות נפוצות - איתור נזילות באור עקיבא
           </h3>
+          {/* סכמת FAQPage: אותן שאלות ותשובות שמוצגות למטה. לשנות כאן יחד עם הטקסט. */}
+          <FaqJsonLd items={[
+            {
+              "q": "נזילה מהדירה שמעליי בבניין ותיק. איך יודעים מאיפה היא מגיעה?",
+              "a": "קודם צריך לדעת אם המים מגיעים מהדירה של השכן, מהצנרת המשותפת או מהאיטום. בשיכונים הוותיקים באור עקיבא כל אחת מהאפשרויות נפוצה. אנחנו מאתרים את המקור ונותנים דוח שאפשר להציג לשכן, לוועד הבית או לחברת הביטוח."
+            },
+            {
+              "q": "כתם על הקיר בחורף. זו נזילה או לחות?",
+              "a": "קרוב לים הלחות גבוהה, ולא כל כתם הוא נזילה. מצלמה תרמית ומד לחות מראים אם יש מקור נקודתי בצנרת, או שמדובר בעיבוי או בחדירת מים מבחוץ."
+            },
+            {
+              "q": "האם יש צורך לשבור קירות לצורך איתור הנזילה?",
+              "a": "בזכות השימוש במצלמה תרמית וציוד מתקדם, ברוב המקרים אין צורך בהרס כלל. אנחנו מאתרים את הנזילה בשיטות לא הרסניות."
+            }
+          ]} />
           <div className="space-y-4">
             <div className="bg-white rounded-xl p-6 shadow-md">
               <h4 className="font-bold text-lg mb-2">נזילה מהדירה שמעליי בבניין ותיק. איך יודעים מאיפה היא מגיעה?</h4>

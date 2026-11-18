@@ -1071,7 +1071,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
             </Link>
             <motion.div 
               className="hidden md:block"
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 1, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
             >

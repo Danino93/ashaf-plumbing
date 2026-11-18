@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  // ילדי המסלול מגדירים canonical משלהם, ולכן הערך הזה לא "דולף" אליהם.
+  alternates: { canonical: 'https://ashaf-d.com/about' },
   title: "אודות אשף האינסטלציה | מומחי אינסטלציה ואיתור נזילות 15+ שנה בחיפה והצפון",
   description: "אשף האינסטלציה — צוות מומחים עם 15+ שנות ניסיון באינסטלציה ואיתור נזילות בחיפה, הקריות והצפון. מוסמכים, מורשים, זמינות 24/7 ואחריות מלאה. ☎ 052-4516082",
   openGraph: {

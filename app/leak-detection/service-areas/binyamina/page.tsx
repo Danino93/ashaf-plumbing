@@ -7,6 +7,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { FaqJsonLd } from '@/app/components/JsonLd';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -28,6 +29,17 @@ const listItem = {
   animate: { opacity: 1, x: 0 },
   transition: { duration: 0.3 }
 };
+
+// שאלות נפוצות מקומיות: מוצגות בעמוד ומשמשות גם לסכמת FAQPage (מה שבסכמה = מה שבעמוד)
+const LOCAL_FAQ = [
+              {
+                question: "כמה זמן לוקח להגיע לבנימינה?",
+                answer: "אנחנו מגיעים בחצי שעה-שעה מרגע הקריאה."
+              },
+              { question: "המונה ממשיך להסתובב, אבל בבית הכול יבש. איפה הנזילה?", answer: "בבתים עם חצר בבנימינה ובגבעת עדה זה סימן מוכר לנזילה בקו המים שעובר מתחת לגינה. קודם סוגרים את ברז ההשקיה ובודקים שוב את המונה. אם הוא עדיין זז, מאתרים את הקו בציוד אקוסטי ובמיפוי של תוואי הצנרת." },
+              { question: "האריחים בבית ישן מתרוממים והרצפה חמימה. זו נזילה?", answer: "זה סימן נפוץ לנזילה בצנרת המים החמים שעוברת מתחת לרצפה. מצלמה תרמית מראה איפה החום מתפשט, ואחרי התיקון לפעמים צריך גם ייבוש תת-רצפתי." },
+              { question: "אתם נותנים שירות גם בגבעת עדה?", answer: "כן, אנחנו נותנים שירות בבנימינה ובגבעת עדה, גם במושבות הוותיקות וגם בשכונות החדשות." }
+            ];
 
 export default function BinyaminaLeakDetectionPage() {
   const serviceInfo: ServiceInfo = {
@@ -358,15 +370,8 @@ id="pricing"
             שאלות נפוצות - איתור נזילות בבנימינה
           </h3>
           <motion.div variants={staggerChildren} className="space-y-6">
-            {[
-              {
-                question: "כמה זמן לוקח להגיע לבנימינה?",
-                answer: "אנחנו מגיעים בחצי שעה-שעה מרגע הקריאה."
-              },
-              { question: "המונה ממשיך להסתובב, אבל בבית הכול יבש. איפה הנזילה?", answer: "בבתים עם חצר בבנימינה ובגבעת עדה זה סימן מוכר לנזילה בקו המים שעובר מתחת לגינה. קודם סוגרים את ברז ההשקיה ובודקים שוב את המונה. אם הוא עדיין זז, מאתרים את הקו בציוד אקוסטי ובמיפוי של תוואי הצנרת." },
-              { question: "האריחים בבית ישן מתרוממים והרצפה חמימה. זו נזילה?", answer: "זה סימן נפוץ לנזילה בצנרת המים החמים שעוברת מתחת לרצפה. מצלמה תרמית מראה איפה החום מתפשט, ואחרי התיקון לפעמים צריך גם ייבוש תת-רצפתי." },
-              { question: "אתם נותנים שירות גם בגבעת עדה?", answer: "כן, אנחנו נותנים שירות בבנימינה ובגבעת עדה, גם במושבות הוותיקות וגם בשכונות החדשות." }
-            ].map((item, index) => (
+            <FaqJsonLd items={LOCAL_FAQ} />
+            {LOCAL_FAQ.map((item, index) => (
               <motion.div 
                 key={index}
                 variants={listItem}

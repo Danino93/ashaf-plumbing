@@ -7,11 +7,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'קצת עלינו - אשף האינסטלציה',
     description: 'הכירו את הצוות המקצועי של אשף האינסטלציה - המומחים שלכם לכל בעיות האינסטלציה',
-    url: 'https://ashaf-inst.co.il/about',
+    url: 'https://ashaf-d.com/about',
     siteName: 'אשף האינסטלציה',
     images: [
       {
-        url: 'https://ashaf-inst.co.il/images/og-image.jpg',
+        url: 'https://ashaf-d.com/images/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'אשף האינסטלציה - שירותי אינסטלציה מקצועיים',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
   alternates: {
-    canonical: 'https://ashaf-inst.co.il/about',
+    canonical: 'https://ashaf-d.com/about',
   },
   robots: {
     index: true,

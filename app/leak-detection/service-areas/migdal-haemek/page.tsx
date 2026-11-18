@@ -7,6 +7,7 @@ import LeakDetectionLayout from '@/app/components/LeakDetectionLayout';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, CityInfo } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { FaqJsonLd } from '@/app/components/JsonLd';
 
 // אנימציות בסיסיות
 const fadeInUp = {
@@ -526,6 +527,25 @@ id="faq"
           <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
             שאלות נפוצות על איתור נזילות במגדל העמק
           </motion.h2>
+          {/* סכמת FAQPage: אותן שאלות ותשובות שמוצגות למטה. לשנות כאן יחד עם הטקסט. */}
+          <FaqJsonLd items={[
+            {
+              "q": "מה העלות של איתור נזילה במגדל העמק?",
+              "a": "העלות נעה בדרך כלל בין 1,200 ל-2,400 ₪, בהתאם להיקף הבדיקה והטכנולוגיה הנדרשת (ראו מחירון מפורט בעמוד). אנו מציעים הצעת מחיר מדויקת לאחר הבנת פרטי המקרה."
+            },
+            {
+              "q": "כמה זמן לוקח לאתר נזילה?",
+              "a": "ברוב המקרים, איתור הנזילה אורך בין שעה לשעתיים. אנו מגיעים בחצי שעה-שעה לכל מקום במגדל העמק."
+            },
+            {
+              "q": "האם יש צורך לשבור קירות או רצפה?",
+              "a": "בזכות הטכנולוגיה המתקדמת שלנו, ברוב המקרים אין צורך בהרס. אנו מאתרים את הנזילה באופן לא הרסני."
+            },
+            {
+              "q": "האם אתם נותנים אחריות על האיתור?",
+              "a": "כן, אנו מעניקים אחריות מלאה על דיוק האיתור. במקרה נדיר של טעות, נחזור ונאתר מחדש ללא עלות נוספת."
+            }
+          ]} />
           <motion.div variants={staggerChildren} className="space-y-4">
             <motion.details variants={slideIn} className="bg-gray-50 rounded-xl p-6 hover:bg-gray-100 transition-colors">
               <summary className="text-xl font-bold text-gray-900 cursor-pointer">מה העלות של איתור נזילה במגדל העמק?</summary>

@@ -584,6 +584,66 @@ export default function LeakDetectionLayout({
     },
   ];
 
+  // ── Structured data ─────────────────────────────────────────────
+  // נבנה בזמן הרינדור (ולא ב-useEffect) כדי שיגיע ב-HTML מהשרת.
+  // כל אזכור של העסק מצביע על הישות הגלובלית (#organization ב-app/layout.tsx) —
+  // בלי LocalBusiness כפולים.
+  const ORG_REF = { '@id': 'https://ashaf-d.com/#organization' };
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: heroData.breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.label,
+      item: `https://ashaf-d.com${crumb.href}`,
+    })),
+  };
+  // בלי aggregateRating על Service: גוגל לא מקבל דירוג על Service ("סוג אובייקט לא חוקי").
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { aggregateRating: _rating, review: _review, provider: _provider, ...serviceRest } =
+    ((seoData as { schema?: Record<string, unknown> }).schema || {}) as Record<string, unknown>;
+  const serviceSchema = serviceRest['@type'] ? { ...serviceRest, provider: ORG_REF } : null;
+  // הדירוג (4.87 מ-782, המקצוענים) והביקורות — על העסק עצמו, באותו @id של הישות הגלובלית.
+  const reviewSchema =
+    reviews && reviews.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'LocalBusiness',
+          ...ORG_REF,
+          name: 'אשף האינסטלציה',
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: '4.87',
+            reviewCount: '782',
+            bestRating: '5',
+            worstRating: '1',
+          },
+          review: reviews.map((r) => ({
+            '@type': 'Review',
+            author: { '@type': 'Person', name: r.name },
+            reviewRating: { '@type': 'Rating', ratingValue: String(r.rating), bestRating: '5' },
+            reviewBody: r.text,
+            locationCreated: { '@type': 'Place', name: r.location },
+          })),
+        }
+      : null;
+  // נבנה מאותה רשימה שמוצגת בעמוד — מה שבסכמה = מה שבעמוד
+  // ב-hub (/leak-detection) יש FAQPage משלו בתוך העמוד — לא מוסיפים שני FAQPage לאותו עמוד.
+  const faqSchema = showGenericFaq && lastCrumbHref !== '/leak-detection'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: genericFaqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      }
+    : null;
+  // HowTo הוסר: השלבים שלו לא הופיעו בעמוד, וגוגל הפסיק להציג תוצאות HowTo.
+  const structuredData = [breadcrumbSchema, serviceSchema, reviewSchema, faqSchema].filter(Boolean);
+
   useEffect(() => {
     // Set a small delay to ensure smooth animation
     const timer = setTimeout(() => {
@@ -655,106 +715,6 @@ export default function LeakDetectionLayout({
       });
     }
 
-    // BreadcrumbList Schema JSON-LD
-    document.head.querySelector('script[data-schema="breadcrumb"]')?.remove();
-    const breadcrumbSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: heroData.breadcrumbs.map((crumb, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: crumb.label,
-        item: `https://ashaf-d.com${crumb.href}`,
-      })),
-    };
-    const breadcrumbScript = document.createElement('script');
-    breadcrumbScript.type = 'application/ld+json';
-    breadcrumbScript.setAttribute('data-schema', 'breadcrumb');
-    breadcrumbScript.text = JSON.stringify(breadcrumbSchema);
-    document.head.appendChild(breadcrumbScript);
-
-    // Service Schema JSON-LD
-    document.head.querySelector('script[data-schema="service"]')?.remove();
-    // בלי aggregateRating: גוגל לא מקבל דירוג על Service ("סוג אובייקט לא חוקי").
-    // הדירוג (4.87 מ-782, המקצוענים) מוצהר על ה-LocalBusiness בסכמת הביקורות למטה.
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { aggregateRating: _rating, review: _review, ...serviceSchema } =
-      ((seoData as { schema?: Record<string, unknown> }).schema || {}) as Record<string, unknown>;
-    const serviceScript = document.createElement('script');
-    serviceScript.type = 'application/ld+json';
-    serviceScript.setAttribute('data-schema', 'service');
-    serviceScript.text = JSON.stringify(serviceSchema);
-    document.head.appendChild(serviceScript);
-
-    // Review Schema JSON-LD (אם הועברו ביקורות)
-    document.head.querySelector('script[data-schema="reviews"]')?.remove();
-    if (reviews && reviews.length > 0) {
-      const reviewSchema = {
-        '@context': 'https://schema.org',
-        '@type': 'LocalBusiness',
-        name: 'אשף האינסטלציה',
-        // אותו דירוג שמוצג בעמוד (המקצוענים) — לא ממוצע של הביקורות שבעמוד בלבד
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.87',
-          reviewCount: '782',
-          bestRating: '5',
-          worstRating: '1',
-        },
-        review: reviews.map((r) => ({
-          '@type': 'Review',
-          author: { '@type': 'Person', name: r.name },
-          reviewRating: { '@type': 'Rating', ratingValue: String(r.rating), bestRating: '5' },
-          reviewBody: r.text,
-          locationCreated: { '@type': 'Place', name: r.location },
-        })),
-      };
-      const reviewScript = document.createElement('script');
-      reviewScript.type = 'application/ld+json';
-      reviewScript.setAttribute('data-schema', 'reviews');
-      reviewScript.text = JSON.stringify(reviewSchema);
-      document.head.appendChild(reviewScript);
-    }
-
-    // FAQ Schema — שאלות נפוצות דינמיות לפי עיר
-    document.head.querySelector('script[data-schema="faq"]')?.remove();
-    // נבנה מאותה רשימה שמוצגת בעמוד — מה שבסכמה = מה שבעמוד
-    const faqSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: genericFaqItems.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: { '@type': 'Answer', text: item.a },
-      })),
-    };
-    const faqScript = document.createElement('script');
-    faqScript.type = 'application/ld+json';
-    faqScript.setAttribute('data-schema', 'faq');
-    faqScript.text = JSON.stringify(faqSchema);
-    if (showGenericFaq) document.head.appendChild(faqScript);
-
-    // HowTo Schema
-    document.head.querySelector('script[data-schema="howto"]')?.remove();
-    const howToSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      name: 'כיצד לאתר נזילה בבית — מדריך שלב אחר שלב',
-      description: 'מדריך מקצועי לזיהוי נזילות מים בבית, קירות ורצפה',
-      step: [
-        { '@type': 'HowToStep', position: 1, name: 'בדיקת מד המים', text: 'סגרו את כל ברזי הבית ובדקו אם מד המים ממשיך לזוז. תנועה כלשהי כשכל הברזים סגורים — סימן לנזילה.' },
-        { '@type': 'HowToStep', position: 2, name: 'בדיקת לחץ המים', text: 'בדקו אם לחץ המים בברזים ירד לאחרונה. לחץ נמוך עלול להעיד על נזילה בצנרת הראשית.' },
-        { '@type': 'HowToStep', position: 3, name: 'חיפוש סימני רטיבות', text: 'בדקו כתמי רטיבות בקירות, תקרות ורצפה. ריח עובש מתמשך הוא סימן קלאסי לנזילה כרונית.' },
-        { '@type': 'HowToStep', position: 4, name: 'בדיקת חשבון המים', text: 'השוו את חשבון המים לחודשים קודמים. עלייה של 30% ומעלה ללא שינוי בצריכה מעידה על נזילה נסתרת.' },
-        { '@type': 'HowToStep', position: 5, name: 'פנייה לאיתור נזילות מקצועי', text: 'אם זיהיתם אחד או יותר מהסימנים, פנו למומחה עם ציוד תרמי ואקוסטי לאבחון מדויק ללא הרס.' },
-      ],
-    };
-    const howToScript = document.createElement('script');
-    howToScript.type = 'application/ld+json';
-    howToScript.setAttribute('data-schema', 'howto');
-    howToScript.text = JSON.stringify(howToSchema);
-    document.head.appendChild(howToScript);
-
     if (!useServerMetadata) {
       // Canonical Tag
       const canonicalUrl = (seoData as { other?: { canonicalUrl?: string } }).other?.canonicalUrl;
@@ -771,18 +731,21 @@ export default function LeakDetectionLayout({
 
     return () => {
       document.head.querySelectorAll('meta[data-dynamic="true"]').forEach(tag => tag.remove());
-      document.head.querySelector('script[data-schema="breadcrumb"]')?.remove();
-      document.head.querySelector('script[data-schema="service"]')?.remove();
-      document.head.querySelector('script[data-schema="reviews"]')?.remove();
-      document.head.querySelector('script[data-schema="faq"]')?.remove();
-      document.head.querySelector('script[data-schema="howto"]')?.remove();
       if (!useServerMetadata) document.head.querySelector('link[rel="canonical"]')?.remove();
     };
-  }, [seoData, heroData.breadcrumbs, reviews, useServerMetadata]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seoData, useServerMetadata]);
 
   return (
     <ErrorBoundary>
       <div className="min-h-screen bg-gradient-to-b from-white to-blue-50 md:overflow-x-visible overflow-x-hidden">
+        {structuredData.map((data, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
+          />
+        ))}
         <Header isScrolled={isScrolled} />
 
         {/* Hero Section */}

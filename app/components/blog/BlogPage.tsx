@@ -40,7 +40,7 @@ interface BlogPost {
 }
 
 const ShareButtons = ({ post }: { post: BlogPost }) => {
-  const shareUrl = `https://ashaf-plumbing.com/blog/${post.slug}`;
+  const shareUrl = `https://ashaf-d.com/blog/${post.slug}`;
   
   const copyLink = () => {
     navigator.clipboard.writeText(shareUrl);
