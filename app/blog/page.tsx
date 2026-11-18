@@ -48,57 +48,35 @@ const sortOptions = [
 ];
 
 // מאמרים לדוגמה
+// שני המאמרים המובילים — מאמרים אמיתיים מהבלוג (בעבר: פוסטים לדוגמה עם כותבים, צפיות ולייקים
+// מומצאים, תמונות שלא קיימות וקישורים ל-/blog/1 ו-/blog/2 שהחזירו 404).
 const blogPosts = [
   {
     id: 1,
-    title: "איך לזהות נזילות נסתרות בבית",
-    description:
-      "מדריך מקיף לזיהוי נזילות נסתרות בבית שלכם, כולל טיפים מקצועיים ופתרונות",
-    category: "leaks",
-    image: "/blog/leak-detection.jpg",
+    href: "/blog/leak-detection/hidden-leaks",
+    title: "איתור נזילות נסתרות: מדריך מקיף לזיהוי וטיפול",
+    category: "איתור נזילות",
+    image: "/images/real-work/איתור נזילות מכשירים/איתור נזילות מכשירים/20240310_102050.jpg",
     date: "2026-04-08",
-    readTime: "5 דקות",
-    author: "יוסי כהן",
-    authorImage: "/team/yossi.jpg",
+    author: "אשף האינסטלציה",
     isPopular: true,
-    views: 1250,
-    likes: 45,
-    tags: ["נזילות", "תחזוקת בית", "איתור נזילות"],
     content: {
       excerpt:
-        "גילוי נזילות מים נסתרות בבית הוא אתגר משמעותי שדורש תשומת לב מיוחדת...",
-      sections: [
-        {
-          title: "סימנים לנזילות נסתרות",
-          content: "ישנם מספר סימנים שיכולים להעיד על נזילות נסתרות בבית...",
-        },
-      ],
+        "סימנים מחשידים לנזילה נסתרת, בדיקות שאפשר לעשות לבד בבית, ומתי צריך איתור מקצועי עם ציוד תרמי ואקוסטי.",
     },
   },
   {
     id: 2,
-    title: "מדריך לתחזוקת מערכת האינסטלציה",
-    description:
-      "כל מה שצריך לדעת על תחזוקה שוטפת של מערכת האינסטלציה הביתית",
-    category: "plumbing",
-    image: "/blog/plumbing-maintenance.jpg",
+    href: "/blog/housekeeping/home-systems-maintenance",
+    title: "תחזוקת מערכות הבית: מדריך מקיף לבעלי בתים",
+    category: "תחזוקת בית",
+    image: "/images/real-work/סתימות/סתימות/tempFileForShare_20240709-184229.jpg",
     date: "2026-04-08",
-    readTime: "7 דקות",
-    author: "דוד לוי",
-    authorImage: "/team/david.jpg",
+    author: "אשף האינסטלציה",
     isPopular: true,
-    views: 980,
-    likes: 38,
-    tags: ["אינסטלציה", "תחזוקה", "טיפים"],
     content: {
       excerpt:
-        "תחזוקה נכונה של מערכת האינסטלציה יכולה למנוע בעיות רבות...",
-      sections: [
-        {
-          title: "בדיקות תקופתיות",
-          content: "מומלץ לבצע בדיקות תקופתיות למערכת האינסטלציה...",
-        },
-      ],
+        "בדיקות תקופתיות לאינסטלציה, לדוד ולמערכות הבית שעוזרות למנוע תקלות ונזקי מים.",
     },
   },
 ];
@@ -237,22 +215,11 @@ export default function Blog() {
                           <span className="bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-sm border border-blue-500/40">
                             {post.category}
                           </span>
-                          <span className="text-gray-300 text-sm">
-                            {post.readTime} קריאה
-                          </span>
                         </div>
                       </div>
                     </div>
                     <div className="p-8">
                       <div className="flex items-center gap-4 mb-4">
-                        <div className="relative w-10 h-10 rounded-full overflow-hidden">
-                          <Image
-                            src={post.authorImage}
-                            alt={post.author}
-                            layout="fill"
-                            objectFit="cover"
-                          />
-                        </div>
                         <div>
                           <div className="font-medium text-gray-100">
                             {post.author}
@@ -268,18 +235,8 @@ export default function Blog() {
                       <p className="text-gray-400 mb-6 line-clamp-3">
                         {post.content.excerpt}
                       </p>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-4 text-gray-400">
-                          <span className="flex items-center gap-1">
-                            <span>👁️</span>
-                            {post.views.toLocaleString()} צפיות
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <span>❤️</span>
-                            {post.likes} לייקים
-                          </span>
-                        </div>
-                        <Link href={`/blog/${post.id}`}>
+                      <div className="flex items-center justify-end">
+                        <Link href={post.href}>
                           <motion.button
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}

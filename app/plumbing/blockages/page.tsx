@@ -270,6 +270,26 @@ export default function BlockagesPage() {
           </div>
         </div>
 
+        {/* קישורים לעמודי הסתימות לפי מקום — עד עכשיו רק /sitemap קישר אליהם */}
+        <section id="blockage-types" className="bg-white rounded-2xl p-6 md:p-8 shadow-lg">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-6">פתיחת סתימות לפי מקום הסתימה</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { href: '/plumbing/blockages/sink', title: 'סתימה בכיור', text: 'כיור מטבח או אמבטיה שמתנקז לאט או לא מתנקז בכלל.' },
+              { href: '/plumbing/blockages/toilet', title: 'סתימה באסלה', text: 'אסלה שעולה או לא מורידה מים כמו שצריך.' },
+              { href: '/plumbing/blockages/shower', title: 'סתימה במקלחת', text: 'מים שעומדים ברצפת המקלחת, בדרך כלל משיער וסבון.' },
+              { href: '/plumbing/blockages/bath', title: 'סתימה באמבטיה', text: 'ניקוז איטי באמבטיה וריח מהסיפון.' },
+              { href: '/plumbing/blockages/sewage', title: 'סתימת ביוב', text: 'סתימה בקו הביוב או בשוחה — כמה נקודות בבית נסתמות יחד.' },
+              { href: '/plumbing/blockages/blockage-roots', title: 'סתימת שורשים', text: 'שורשי עצים שחדרו לצנרת הביוב בחצר.' },
+            ].map((item) => (
+              <a key={item.href} href={item.href} className="block rounded-xl border border-blue-100 bg-blue-50 p-5 hover:border-blue-300 hover:bg-white transition-colors">
+                <h3 className="text-xl font-bold text-blue-900">{item.title}</h3>
+                <p className="mt-2 text-gray-700">{item.text}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* סקשן חדש: מדריך מניעה */}
         <section id="prevention" className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 md:p-8 shadow-lg">
           <h2 className="text-3xl md:text-4xl font-bold text-center bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6">מדריך למניעת סתימות</h2>

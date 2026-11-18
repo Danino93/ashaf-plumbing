@@ -829,6 +829,11 @@ export default function LeakDetectionPage() {
             הרשימה המלאה, מחולקת לפי אזורים:{' '}
             <a href="/leak-detection/service-areas" className="font-bold text-blue-700 hover:underline">כל אזורי השירות לאיתור נזילות (35 ערים)</a>
           </p>
+          <p className="mb-8 text-center text-gray-700">
+            יש לכם תמונה של כתם רטיבות? אפשר לקבל אבחון ראשוני ב
+            <a href="/dvinchi-ai" className="font-bold text-blue-700 hover:underline">כלי האבחון החכם DvinChi-AI</a>
+            {' '}לפני שמזמינים בדיקה.
+          </p>
 
           <div className="bg-white p-6 rounded-xl">
             <h3 className="text-xl font-bold mb-4 text-gray-900">שיטות וטכנולוגיות איתור</h3>

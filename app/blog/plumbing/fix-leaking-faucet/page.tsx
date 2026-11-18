@@ -75,8 +75,8 @@ export default async function ArticlePage() {
   })
 
   const navigation = {
-    prev: prev ? { slug: prev.slug, title: prev.title } : undefined,
-    next: next ? { slug: next.slug, title: next.title } : undefined
+    prev: prev ? { slug: prev.slug, title: prev.title, category } : undefined,
+    next: next ? { slug: next.slug, title: next.title, category } : undefined
   }
 
   return (
