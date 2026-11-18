@@ -642,16 +642,11 @@ export default function LeakDetectionLayout({
 
     // Service Schema JSON-LD
     document.head.querySelector('script[data-schema="service"]')?.remove();
-    const serviceSchema = {
-      ...(seoData as { schema?: object }).schema,
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.87',
-        reviewCount: '780',
-        bestRating: '5',
-        worstRating: '1',
-      },
-    };
+    // בלי aggregateRating: גוגל לא מקבל דירוג על Service ("סוג אובייקט לא חוקי").
+    // הדירוג (4.87 מ-780, המקצוענים) מוצהר על ה-LocalBusiness בסכמת הביקורות למטה.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { aggregateRating: _rating, review: _review, ...serviceSchema } =
+      ((seoData as { schema?: Record<string, unknown> }).schema || {}) as Record<string, unknown>;
     const serviceScript = document.createElement('script');
     serviceScript.type = 'application/ld+json';
     serviceScript.setAttribute('data-schema', 'service');
@@ -665,10 +660,11 @@ export default function LeakDetectionLayout({
         '@context': 'https://schema.org',
         '@type': 'LocalBusiness',
         name: 'אשף האינסטלציה',
+        // אותו דירוג שמוצג בעמוד (המקצוענים) — לא ממוצע של הביקורות שבעמוד בלבד
         aggregateRating: {
           '@type': 'AggregateRating',
-          ratingValue: String((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)),
-          reviewCount: String(reviews.length),
+          ratingValue: '4.87',
+          reviewCount: '780',
           bestRating: '5',
           worstRating: '1',
         },
