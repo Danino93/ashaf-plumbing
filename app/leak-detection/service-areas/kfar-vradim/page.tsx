@@ -818,6 +818,25 @@ id="technology" className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p
           </p>
         </div>
       </section>
+
+      {/* שאלות נפוצות מקומיות */}
+      <section id="faq" className="my-10 scroll-mt-32" dir="rtl">
+        <div className="bg-white rounded-2xl shadow-lg p-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">שאלות נפוצות - איתור נזילות בכפר ורדים</h2>
+          <div className="space-y-6">
+            {[
+              { q: "הבית בנוי על שיפוע והקומה התחתונה רטובה. איפה מתחילים?", a: "בבית על מדרון רטיבות בקומה התחתונה מגיעה לעיתים קרובות מכשל באיטום של הקיר התומך או של המרתף, ולא מהצנרת. בודקים את שתי האפשרויות: מצלמה תרמית מראה אם יש מקור נקודתי בצנרת, ובדיקת האיטום מראה אם המים חודרים מבחוץ." },
+              { q: "חשבון המים גבוה ויש לנו גינה גדולה. זו ההשקיה?", a: "אולי. סוגרים את ברז ההשקיה הראשי ובודקים את המונה. אם הוא נעצר, הבעיה במערכת ההשקיה. אם הוא עדיין זז, הנזילה בקו של הבית, ומאתרים אותה בחצר בציוד אקוסטי." },
+              { q: "אחרי לילה קר הצנרת של הדוד דולפת. מה עושים?", a: "בכפר ורדים לילות החורף קרים, וצנרת חשופה שאינה מבודדת, בעיקר של דוד השמש, יכולה להיסדק מקור. סוגרים את המים לדוד ומזמינים בדיקה. אחרי התיקון כדאי לבודד את הצנרת החשופה." }
+            ].map((f) => (
+              <div key={f.q} className="border-b border-gray-200 pb-4">
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{f.q}</h3>
+                <p className="text-gray-700 leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       {/* מאמרים מקצועיים */}
       <section className="my-10 rounded-xl bg-blue-50 border border-blue-100 p-6" dir="rtl">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">מדריכים מקצועיים לאיתור נזילות</h2>

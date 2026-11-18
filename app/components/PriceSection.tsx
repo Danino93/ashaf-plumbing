@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import { useDynamicPhone } from '@/app/lib/useDynamicPhone';
 
-export default function PriceSection() {
+export default function PriceSection({ compact = false }: { compact?: boolean }) {
   const phone = useDynamicPhone();
   const particles = useRef(Array.from({ length: 30 }).map(() => ({
     top: Math.random() * 100,
@@ -270,7 +270,8 @@ export default function PriceSection() {
             ))}
           </div>
 
-          {/* 2. מחשבון עלויות */}
+          {/* 2. מחשבון עלויות (מוסתר בעמודי ערים) */}
+          {!compact && (
           <section className="mt-16">
             <div className="max-w-5xl mx-auto">
               <motion.div
@@ -494,6 +495,7 @@ export default function PriceSection() {
               </div>
             </div>
           </section>
+          )}
 
           {/* 3. שירותים נוספים */}
           <section className="mt-16">

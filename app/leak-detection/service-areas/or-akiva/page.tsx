@@ -589,9 +589,15 @@ id="faq" className="my-8">
           </h3>
           <div className="space-y-4">
             <div className="bg-white rounded-xl p-6 shadow-md">
-              <h4 className="font-bold text-lg mb-2">כמה זמן לוקח לאתר נזילה באור עקיבא?</h4>
+              <h4 className="font-bold text-lg mb-2">נזילה מהדירה שמעליי בבניין ותיק. איך יודעים מאיפה היא מגיעה?</h4>
               <p className="text-gray-600">
-                ברוב המקרים, איתור נזילה באור עקיבא לוקח בין שעה לשעתיים. זמן האיתור תלוי במורכבות הנזילה ובמיקומה.
+                קודם צריך לדעת אם המים מגיעים מהדירה של השכן, מהצנרת המשותפת או מהאיטום. בשיכונים הוותיקים באור עקיבא כל אחת מהאפשרויות נפוצה. אנחנו מאתרים את המקור ונותנים דוח שאפשר להציג לשכן, לוועד הבית או לחברת הביטוח.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl p-6 shadow-md">
+              <h4 className="font-bold text-lg mb-2">כתם על הקיר בחורף. זו נזילה או לחות?</h4>
+              <p className="text-gray-600">
+                קרוב לים הלחות גבוהה, ולא כל כתם הוא נזילה. מצלמה תרמית ומד לחות מראים אם יש מקור נקודתי בצנרת, או שמדובר בעיבוי או בחדירת מים מבחוץ.
               </p>
             </div>
             <div className="bg-white rounded-xl p-6 shadow-md">

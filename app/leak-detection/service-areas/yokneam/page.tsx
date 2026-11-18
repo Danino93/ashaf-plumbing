@@ -747,7 +747,7 @@ id="faq"
 
       {/* שאלות נפוצות */}
       <motion.section
-        id="faq"
+        id="faq-more"
         className="mb-16"
         initial="initial"
         whileInView="animate"

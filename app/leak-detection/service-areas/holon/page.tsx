@@ -610,9 +610,9 @@ id="faq"
           whileInView="animate"
           viewport={{ once: true }}
         >
-          <h3 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
-            שאלות ותשובות נפוצות בנושא נזילות
-          </h3>
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 text-center">
+            שאלות ותשובות נפוצות - איתור נזילות בחולון
+          </h2>
           <div className="space-y-4">
             <motion.details 
               className="bg-gray-50 rounded-xl p-4 transition-all duration-300 hover:bg-gray-100"

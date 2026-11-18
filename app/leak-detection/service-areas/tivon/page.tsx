@@ -701,7 +701,7 @@ export default function TivonLeakDetectionPage() {
 
       {/* שאלות נפוצות */}
       <motion.section
-        id="faq"
+        id="faq-more"
         className="mb-16"
         initial="hidden"
         whileInView="visible"

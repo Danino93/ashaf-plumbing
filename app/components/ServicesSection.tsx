@@ -26,6 +26,7 @@ interface ServicesSectionProps {
   services?: Service[];
   serviceCategories?: ServiceCategories;
   className?: string;
+  compact?: boolean;
 }
 
 // Define default service categories
@@ -143,7 +144,7 @@ export const defaultServices: Service[] = [
   {
     title: "איתור נזילות בגג",
     description: "איתור נזילות בגג באמצעות ציוד מתקדם וטכנולוגיות חדישות.",
-    href: "/leak-detection/roof-leak",
+    href: "/leak-detection/rain-leak",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10M9 21h6" />
@@ -238,7 +239,7 @@ export const defaultServices: Service[] = [
   {
     title: "מאתר נזילות מוסמך",
     description: "שירותי איתור נזילות על ידי מומחה מוסמך עם ניסיון רב.",
-    href: "/leak-detection/certified",
+    href: "/leak-detection/liquidity-certified",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
@@ -328,7 +329,7 @@ export const defaultServices: Service[] = [
   }
 ];
 
-export default function ServicesSection({ services = defaultServices, serviceCategories = defaultServiceCategories, className = '' }: ServicesSectionProps) {
+export default function ServicesSection({ services = defaultServices, serviceCategories = defaultServiceCategories, className = '', compact = false }: ServicesSectionProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('איתור נזילות');
   const [sortBy, setSortBy] = useState<'default' | 'az' | 'za'>('default');
@@ -355,6 +356,27 @@ export default function ServicesSection({ services = defaultServices, serviceCat
 
     return filtered;
   }, [services, searchQuery, selectedCategory, serviceCategories, sortBy]);
+
+  if (compact) {
+    return (
+      <section className={`py-12 ${className}`}>
+        <div className="container mx-auto px-4 max-w-7xl">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center">כל שירותי איתור הנזילות</h2>
+          <div className="flex flex-wrap justify-center gap-3">
+            {services.filter((s, i, arr) => arr.findIndex((x) => x.href === s.href) === i).map((service) => (
+              <Link
+                key={service.href}
+                href={service.href}
+                className="px-4 py-2 bg-white border border-blue-100 rounded-full text-blue-700 hover:bg-blue-50 hover:border-blue-300 transition-colors"
+              >
+                {service.title}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-24 relative">

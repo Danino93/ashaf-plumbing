@@ -235,6 +235,8 @@ const CITIES_WITH_OWN_FAQ = new Set([
   'hod-hasharon', 'kfar-saba', 'kiryat-ata', 'krayot', 'migdal-haemek', 'nahariya',
   'nesher', 'nof-hagalil', 'petah-tikva', 'raanana', 'ramat-gan', 'ramat-yishai',
   'tirat-carmel', 'tivon', 'yokneam',
+  'afula', 'akko', 'binyamina', 'haifa', 'holon', 'karmiel', 'kfar-vradim', 'maalot',
+  'netanya', 'or-akiva', 'shlomi', 'tel-aviv', 'tiberias',
 ]);
 
 // כל ערי האיתור נזילות — לשימוש בעמודי תתי-שירות
@@ -1352,7 +1354,7 @@ export default function LeakDetectionLayout({
 
                 {/* Price Section */}
                 <article id="pricing" className="w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-4 md:px-0">
-                  <PriceSection />
+                  <PriceSection compact={isCityPage} />
                 </article>
 
                 {/* Service Areas Section */}
@@ -1362,7 +1364,7 @@ export default function LeakDetectionLayout({
 
                 {/* Services Section */}
                 <article id="services" className="w-full max-w-[100vw] md:max-w-none overflow-x-hidden md:overflow-x-visible px-4 md:px-0">
-                  <ServicesSection />
+                  <ServicesSection compact={isCityPage} />
                 </article>
               </div>
 
