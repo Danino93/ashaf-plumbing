@@ -279,6 +279,77 @@ const nextConfig = {
         destination: '/plumbing/areas/nesher',
         permanent: true,
       },
+      // אותן כתובות בקידוד URL — בפרודקשן הנתיב מגיע מקודד
+      {
+        source: '/%D7%90%D7%99%D7%AA%D7%95%D7%A8-%D7%A0%D7%96%D7%99%D7%9C%D7%95%D7%AA-%D7%91%D7%97%D7%99%D7%A4%D7%94',
+        destination: '/leak-detection/service-areas/haifa',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%AA%D7%95%D7%A8%20%D7%A0%D7%96%D7%99%D7%9C%D7%95%D7%AA',
+        destination: '/leak-detection',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8-%D7%91%D7%A7%D7%A8%D7%99%D7%99%D7%AA-%D7%90%D7%AA%D7%90',
+        destination: '/plumbing/areas/krayot',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8/%D7%90%D7%96%D7%95%D7%A8-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8-%D7%91%D7%97%D7%99%D7%A4%D7%94',
+        destination: '/plumbing/areas/haifa',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8/%D7%90%D7%96%D7%95%D7%A8-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/%D7%90%D7%99%D7%AA%D7%95%D7%A8-%D7%A0%D7%96%D7%99%D7%9C%D7%95%D7%AA-%D7%91%D7%97%D7%99%D7%A4%D7%94',
+        destination: '/leak-detection/service-areas/haifa',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8/%D7%90%D7%96%D7%95%D7%A8-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8-%D7%91%D7%A0%D7%94%D7%A8%D7%99%D7%94',
+        destination: '/plumbing/areas/nahariya',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8/%D7%90%D7%96%D7%95%D7%A8-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/%D7%90%D7%99%D7%AA%D7%95%D7%A8-%D7%A0%D7%96%D7%99%D7%9C%D7%95%D7%AA-%D7%91%D7%A0%D7%94%D7%A8%D7%99%D7%94',
+        destination: '/leak-detection/service-areas/nahariya',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8/%D7%90%D7%96%D7%95%D7%A8-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8-%D7%91%D7%9B%D7%A8%D7%9E%D7%99%D7%90%D7%9C',
+        destination: '/plumbing/areas/karmiel',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8/%D7%90%D7%96%D7%95%D7%A8-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/%D7%90%D7%99%D7%AA%D7%95%D7%A8-%D7%A0%D7%96%D7%99%D7%9C%D7%95%D7%AA-%D7%91%D7%9B%D7%A8%D7%9E%D7%99%D7%90%D7%9C',
+        destination: '/leak-detection/service-areas/karmiel',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8/%D7%90%D7%96%D7%95%D7%A8-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8-%D7%91%D7%98%D7%91%D7%A2%D7%95%D7%9F',
+        destination: '/plumbing/areas/tivon',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8/%D7%90%D7%96%D7%95%D7%A8-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/%D7%90%D7%99%D7%AA%D7%95%D7%A8-%D7%A0%D7%96%D7%99%D7%9C%D7%95%D7%AA-%D7%91%D7%98%D7%91%D7%A2%D7%95%D7%9F',
+        destination: '/leak-detection/service-areas/tivon',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8/%D7%90%D7%96%D7%95%D7%A8-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8-%D7%91%D7%A2%D7%9B%D7%95',
+        destination: '/plumbing/areas/akko',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8/%D7%90%D7%96%D7%95%D7%A8-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/%D7%90%D7%99%D7%AA%D7%95%D7%A8-%D7%A0%D7%96%D7%99%D7%9C%D7%95%D7%AA-%D7%91%D7%A2%D7%9B%D7%95',
+        destination: '/leak-detection/service-areas/akko',
+        permanent: true,
+      },
+      {
+        source: '/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8/%D7%90%D7%96%D7%95%D7%A8-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%98%D7%95%D7%A8-%D7%91%D7%A0%D7%A9%D7%A8',
+        destination: '/plumbing/areas/nesher',
+        permanent: true,
+      },
       {
         source: '/אינסטלציה/פתיחת-סתימות',
         destination: '/plumbing/blockages',
