@@ -30,8 +30,7 @@ const businessSchema = {
   priceRange: '₪₪-₪₪₪',
   description: 'שירותי אינסטלציה מקצועיים באזור חיפה והצפון. מומחים באיתור נזילות, פתיחת סתימות, תיקוני צנרת והתקנות. זמינות 24/7 לקריאות חירום.',
   sameAs: [
-    'https://www.facebook.com/ashaf.danino',
-    'https://www.instagram.com/ashaf.danino'
+    'https://www.facebook.com/ashaf.danino'
   ]
 };
 

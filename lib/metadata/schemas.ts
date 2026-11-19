@@ -37,8 +37,7 @@ export function createBusinessSchema(additionalData = {}) {
       worstRating: '1'
     },
     sameAs: [
-      BUSINESS_INFO.socialMedia.facebook,
-      BUSINESS_INFO.socialMedia.instagram
+      BUSINESS_INFO.socialMedia.facebook
     ],
     ...additionalData
   };
@@ -72,7 +71,6 @@ export function createPersonSchema() {
     },
     sameAs: [
       'https://www.facebook.com/ashaf.danino',
-      'https://www.instagram.com/ashaf.danino',
     ],
   };
 }

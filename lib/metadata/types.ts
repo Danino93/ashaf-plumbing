@@ -100,7 +100,6 @@ export interface BusinessInfo {
   };
   socialMedia: {
     facebook: string;
-    instagram: string;
   };
   openingHours: {
     days: string[];
