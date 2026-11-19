@@ -604,7 +604,7 @@ export default function LeakDetectionLayout({
   const { aggregateRating: _rating, review: _review, provider: _provider, ...serviceRest } =
     ((seoData as { schema?: Record<string, unknown> }).schema || {}) as Record<string, unknown>;
   const serviceSchema = serviceRest['@type'] ? { ...serviceRest, provider: ORG_REF } : null;
-  // הדירוג (4.87 מ-782, המקצוענים) והביקורות — על העסק עצמו, באותו @id של הישות הגלובלית.
+  // הביקורות — על העסק עצמו, באותו @id של הישות הגלובלית (שם גם הדירוג 4.87 מ-782, המקצוענים).
   const reviewSchema =
     reviews && reviews.length > 0
       ? {
@@ -612,13 +612,8 @@ export default function LeakDetectionLayout({
           '@type': 'LocalBusiness',
           ...ORG_REF,
           name: 'אשף האינסטלציה',
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.87',
-            reviewCount: '782',
-            bestRating: '5',
-            worstRating: '1',
-          },
+          // בלי aggregateRating כאן: הדירוג (4.87 מ-782) כבר נמצא על הישות הגלובלית ב-app/layout.tsx
+          // עם אותו @id. שני דירוגים לאותה ישות = "לביקורת יש כמה דירוגים מצטברים" ב-GSC.
           review: reviews.map((r) => ({
             '@type': 'Review',
             author: { '@type': 'Person', name: r.name },

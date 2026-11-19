@@ -273,11 +273,28 @@ export default function LeakDetectionPageTemplate({
       existingScript.remove();
     }
 
-    const scriptTag = document.createElement('script');
-    scriptTag.type = 'application/ld+json';
-    scriptTag.setAttribute('data-schema', 'plumber-page');
-    scriptTag.text = JSON.stringify(seoData);
-    document.head.appendChild(scriptTag);
+    // רק ה-schema של העמוד (לא כל seoData), בלי aggregateRating/review: הדירוג (4.87 מ-782)
+    // נמצא פעם אחת על הישות הגלובלית ב-app/layout.tsx. עותק נוסף עם אותו @id גרם ב-GSC
+    // ל"לביקורת יש כמה דירוגים מצטברים".
+    const stripRatings = (node: unknown): unknown => {
+      if (Array.isArray(node)) return node.map(stripRatings);
+      if (node && typeof node === 'object') {
+        return Object.fromEntries(
+          Object.entries(node as Record<string, unknown>)
+            .filter(([key]) => key !== 'aggregateRating' && key !== 'review')
+            .map(([key, value]) => [key, stripRatings(value)])
+        );
+      }
+      return node;
+    };
+    const pageSchema = (seoData as { schema?: unknown }).schema;
+    if (pageSchema && typeof pageSchema === 'object') {
+      const scriptTag = document.createElement('script');
+      scriptTag.type = 'application/ld+json';
+      scriptTag.setAttribute('data-schema', 'plumber-page');
+      scriptTag.text = JSON.stringify(stripRatings(pageSchema));
+      document.head.appendChild(scriptTag);
+    }
 
     // Canonical Tag
     const canonicalUrl = (seoData as { other?: { canonicalUrl?: string } }).other?.canonicalUrl;
