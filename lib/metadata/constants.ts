@@ -17,8 +17,7 @@ export const BUSINESS_INFO: BusinessInfo = {
     addressCountry: 'IL'
   },
   socialMedia: {
-    facebook: 'https://www.facebook.com/ashaf.danino',
-    instagram: 'https://www.instagram.com/ashaf.danino'
+    facebook: 'https://www.facebook.com/ashaf.danino'
   },
   openingHours: {
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
