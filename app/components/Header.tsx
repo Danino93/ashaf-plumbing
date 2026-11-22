@@ -1085,6 +1085,7 @@ export default function Header({ isScrolled, isDarkMode = false }: HeaderProps) 
                 </motion.span>
                 <motion.a
                   href={`tel:${phone.tel}`}
+                  data-cta="header"
                   className="text-lg font-bold text-blue-600"
                   whileHover={{ scale: 1.05 }}
                 >
