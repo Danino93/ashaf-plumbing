@@ -1,4 +1,5 @@
 "use client";
+import { handleInlineLeadSubmit } from '@/app/lib/inlineLeadForm';
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
@@ -832,13 +833,14 @@ export default function BlockagesPage() {
               </div>
             </div>
             <div className="bg-white/10 p-6 rounded-xl backdrop-blur-sm">
-              <form className="space-y-4">
+              <form onSubmit={handleInlineLeadSubmit} className="space-y-4">
                 <input type="text" placeholder="שם מלא" className="w-full p-3 rounded-lg bg-white/20 placeholder-white/70" />
                 <input type="tel" placeholder="טלפון" className="w-full p-3 rounded-lg bg-white/20 placeholder-white/70" />
                 <textarea placeholder="תיאור הבעיה" className="w-full p-3 rounded-lg bg-white/20 placeholder-white/70 h-32"></textarea>
                 <button type="submit" className="w-full bg-white text-blue-600 font-bold py-3 rounded-lg hover:bg-blue-50 transition-colors">
                   שליחה
                 </button>
+                <p data-lead-status role="status" aria-live="polite" hidden className="text-center font-bold"></p>
               </form>
             </div>
           </div>

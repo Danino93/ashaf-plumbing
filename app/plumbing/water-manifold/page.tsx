@@ -1,4 +1,5 @@
 "use client";
+import { handleInlineLeadSubmit } from '@/app/lib/inlineLeadForm';
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
@@ -1023,7 +1024,7 @@ export default function WaterManifoldPage() {
               </div>
             </div>
             <div className="bg-white/10 p-6 rounded-xl backdrop-blur-sm">
-              <form className="space-y-4" role="form" aria-label="טופס יצירת קשר">
+              <form onSubmit={handleInlineLeadSubmit} className="space-y-4" role="form" aria-label="טופס יצירת קשר">
                 <div>
                   <label htmlFor="fullname" className="sr-only">שם מלא</label>
                   <input 
@@ -1061,6 +1062,7 @@ export default function WaterManifoldPage() {
                 >
                   שלח
                 </button>
+                <p data-lead-status role="status" aria-live="polite" hidden className="text-center font-bold"></p>
               </form>
             </div>
           </div>
