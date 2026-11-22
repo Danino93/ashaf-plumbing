@@ -5,6 +5,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { useChat } from '@ai-sdk/react';
+import { trackChatMessage } from './ConversionTracking';
 import { priceList, terms, Message, PriceItem, Term, QuickResponse } from '../lib/chatbot-data';
 
 const ChatBot: React.FC = () => {
@@ -12,7 +13,11 @@ const ChatBot: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
-  const { messages: aiMessages, status, sendMessage, error } = useChat();
+  const { messages: aiMessages, status, sendMessage: sendChatMessage, error } = useChat();
+  const sendMessage: typeof sendChatMessage = (...args) => {
+    trackChatMessage();
+    return sendChatMessage(...args);
+  };
   const isLoading = status === 'submitted' || status === 'streaming';
 
   const WELCOME: Message = {

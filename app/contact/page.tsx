@@ -10,6 +10,7 @@ import Head from 'next/head';
 import CountUp from 'react-countup';
 import { fireLeadConversion } from '../components/ConversionTracking';
 import { getStoredGclid } from '../components/AnalyticsEnhancements';
+import { leadSourceText } from '../lib/leadSource';
 import { JsonLd, faqPageSchema } from '../components/JsonLd';
 import { useDynamicPhone } from '../lib/useDynamicPhone';
 
@@ -119,6 +120,7 @@ export default function Contact() {
           "כתובת": formData.address,
           "סוג שירות": serviceHe,
           "פרטי הפנייה": formData.message,
+          "מקור הגעה": leadSourceText(),
           leadId,
           page,
           gclid: getStoredGclid() || "",

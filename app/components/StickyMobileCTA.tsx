@@ -12,6 +12,7 @@ export default function StickyMobileCTA() {
       <div className="flex border-t border-gray-200 shadow-2xl">
         <a
           href={`tel:${phone.tel}`}
+          data-cta="sticky_mobile"
           className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white py-4 font-bold text-base active:bg-blue-700"
           aria-label="התקשר לאינסטלטור עכשיו"
         >
@@ -24,6 +25,7 @@ export default function StickyMobileCTA() {
           href="https://wa.me/972524516082?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%96%D7%A7%D7%95%D7%A7%20%D7%9C%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%20%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%A6%D7%99%D7%94"
           target="_blank"
           rel="noopener noreferrer"
+          data-cta="sticky_mobile"
           className="flex-1 flex items-center justify-center gap-2 bg-green-500 text-white py-4 font-bold text-base active:bg-green-600"
           aria-label="שלח הודעת WhatsApp לאינסטלטור"
         >
