@@ -278,7 +278,7 @@ export default function PersistentShell({
               x: isMobileMenuOpen || isChatOpen || isDictionaryOpen ? 100 : 0,
             }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-8 left-8 z-50 group md:!translate-x-0 md:!opacity-100"
+            className="fixed bottom-36 left-5 md:bottom-8 md:left-8 z-50 group md:!translate-x-0 md:!opacity-100"
           >
             <div className="relative w-16 h-16 md:w-24 md:h-24">
               <motion.div 
