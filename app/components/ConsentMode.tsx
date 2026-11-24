@@ -90,7 +90,7 @@ export function CookieConsentBanner() {
       dir="rtl"
       role="dialog"
       aria-label="הגדרות פרטיות וקובצי Cookie"
-      className="fixed bottom-0 inset-x-0 z-[9999] p-3 sm:p-4"
+      className="fixed bottom-14 md:bottom-0 inset-x-0 z-[9999] p-3 sm:p-4"
     >
       <div className="mx-auto max-w-3xl bg-white border border-gray-200 shadow-2xl rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
         <div className="flex items-start gap-3 flex-1">
