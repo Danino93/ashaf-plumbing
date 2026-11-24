@@ -8,7 +8,8 @@ import Image from "next/image";
 import Footer from '../components/Footer';
 import Head from 'next/head';
 import CountUp from 'react-countup';
-import { fireLeadConversion } from '../components/ConversionTracking';
+import { fireLeadConversion, trackLeadFormError } from '../components/ConversionTracking';
+import { deliverLead, FAILED_LEAD_TEXT, FAILED_LEAD_WHATSAPP } from '../lib/deliverLead';
 import { getStoredGclid } from '../components/AnalyticsEnhancements';
 import { leadSourceText } from '../lib/leadSource';
 import { JsonLd, faqPageSchema } from '../components/JsonLd';
@@ -29,8 +30,6 @@ const GOOGLE_REVIEW_URL =
   process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ||
   "https://www.google.com/maps/search/?api=1&query=%D7%90%D7%A9%D7%A3%20%D7%94%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%A6%D7%99%D7%94";
 
-// Web3Forms - מפתח ציבורי לשליחת לידים למייל (חייב לרוץ מצד הלקוח)
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "6122eaf5-46f9-4dbd-b577-66f040ce60ce";
 const SERVICE_LABELS: Record<string, string> = {
   plumbing: "אינסטלציה כללית",
   leaks: "איתור נזילות",
@@ -78,7 +77,6 @@ export default function Contact() {
     address: ""
   });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
   
   const heroRef = useRef(null);
   const { scrollY } = useScroll();
@@ -98,64 +96,43 @@ export default function Contact() {
     e.preventDefault();
     if (status === "submitting") return;
     setStatus("submitting");
-    setErrorMsg("");
 
     const leadId = `lead_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const page = typeof window !== "undefined" ? window.location.pathname : "/contact";
     const serviceHe = SERVICE_LABELS[formData.service] || formData.service || "—";
     const leadValue = SERVICE_VALUES[formData.service] ?? 3;
 
-    try {
-      // 1) שליחת הליד למייל דרך Web3Forms (מצד הלקוח)
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `🔔 ליד חדש מהאתר: ${formData.name} (${serviceHe})`,
-          from_name: "אתר אשף האינסטלציה",
-          name: formData.name,
-          phone: formData.phone,
-          email: formData.email || undefined,
-          "כתובת": formData.address,
-          "סוג שירות": serviceHe,
-          "פרטי הפנייה": formData.message,
-          "מקור הגעה": leadSourceText(),
-          leadId,
-          page,
-          gclid: getStoredGclid() || "",
-        }),
-      });
-      const data = await res.json().catch(() => ({} as { success?: boolean }));
-      if (!data?.success) {
-        console.warn("web3forms delivery issue:", data);
-      }
-
-      // 2) לוג שרת לגיבוי (fire-and-forget)
-      fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, page }),
-      }).catch(() => {});
-
-      // 3) ✅ ההמרה המשופרת עם המידע האישי של הליד
-      fireLeadConversion(
-        { name: formData.name, email: formData.email, phone: formData.phone, address: formData.address },
+    const delivered = await deliverLead(
+      {
+        subject: `🔔 ליד חדש מהאתר: ${formData.name} (${serviceHe})`,
+        from_name: "אתר אשף האינסטלציה",
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email || undefined,
+        "כתובת": formData.address,
+        "סוג שירות": serviceHe,
+        "פרטי הפנייה": formData.message,
+        "מקור הגעה": leadSourceText(),
         leadId,
-        leadValue
-      );
+        page,
+        gclid: getStoredGclid() || "",
+      },
+      { ...formData, page }
+    );
 
-      setStatus("success");
-    } catch (err) {
-      console.error("lead submit failed:", err);
-      // עדיין יורים המרה ומציגים תודה - הפנייה התקבלה גם אם המייל נכשל
-      fireLeadConversion(
-        { name: formData.name, email: formData.email, phone: formData.phone, address: formData.address },
-        leadId,
-        leadValue
-      );
-      setStatus("success");
+    // בלי אישור מסירה: אין "תודה" ואין המרה. הפרטים נשארים בטופס.
+    if (!delivered) {
+      trackLeadFormError();
+      setStatus("error");
+      return;
     }
+
+    fireLeadConversion(
+      { name: formData.name, email: formData.email, phone: formData.phone, address: formData.address },
+      leadId,
+      leadValue
+    );
+    setStatus("success");
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -607,8 +584,24 @@ export default function Contact() {
                     </motion.div>
 
                     {status === "error" && (
-                      <div className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3 text-center">
-                        {errorMsg}
+                      <div
+                        role="alert"
+                        className="text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-4 text-center font-medium"
+                      >
+                        <p>{FAILED_LEAD_TEXT}</p>
+                        <div data-cta="form_error" className="mt-4 flex flex-wrap gap-3 justify-center">
+                          <a href={`tel:${phone.tel}`} className="px-6 py-3 rounded-xl bg-blue-600 text-white font-bold">
+                            חייגו עכשיו
+                          </a>
+                          <a
+                            href={FAILED_LEAD_WHATSAPP}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-6 py-3 rounded-xl bg-green-600 text-white font-bold"
+                          >
+                            WhatsApp
+                          </a>
+                        </div>
                       </div>
                     )}
 

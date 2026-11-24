@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { createServiceSchema } from '@/lib/metadata/schemas';
 import { ServiceInfo, PageMetadata, HeroData, ExpertData, NavigationItem, MainTitleData } from '@/lib/metadata/types';
 import MidPageCTA from '@/app/components/MidPageCTA';
+import { handleInlineLeadSubmit } from '@/app/lib/inlineLeadForm';
 
 export default function PipeBurstPage() {
   // Service Info
@@ -717,6 +718,7 @@ export default function PipeBurstPage() {
               variants={fadeInUp}
             >
               <motion.form 
+                onSubmit={handleInlineLeadSubmit}
                 className="space-y-4"
                 variants={staggerChildren}
               >
@@ -740,6 +742,7 @@ export default function PipeBurstPage() {
                 >
                   שליחה
                 </motion.button>
+                <p data-lead-status role="status" aria-live="polite" hidden className="text-center font-bold"></p>
               </motion.form>
             </motion.div>
           </motion.div>

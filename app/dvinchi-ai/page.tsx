@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { useChat } from '@ai-sdk/react';
+import { FAILED_LEAD_WHATSAPP } from '../lib/deliverLead';
 import { DefaultChatTransport } from 'ai';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -82,6 +83,7 @@ export default function ScanPage() {
   const [leadName, setLeadName] = useState('');
   const [leadPhone, setLeadPhone] = useState('');
   const [leadSent, setLeadSent] = useState(false);
+  const [leadBlocked, setLeadBlocked] = useState(false);
   const [scanProgress, setScanProgress] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -167,7 +169,10 @@ export default function ScanPage() {
     const lastAi = messages.filter(m => m.role === 'assistant').slice(-1)[0];
     const summary = ((lastAi?.parts as any[])?.find((p: any) => p.type === 'text')?.text ?? 'ניתוח AI').slice(0, 200);
     const text = encodeURIComponent(`היי אלירן!\nשם: ${leadName || 'לא צוין'}\nטלפון: ${leadPhone}\n\nאבחון AI:\n${summary}...\n\nרוצה לתאם בדיקה עם ציוד טרמי.`);
-    window.open(`https://wa.me/972524516082?text=${text}`, '_blank');
+    const opened = window.open(`https://wa.me/972524516082?text=${text}`, '_blank');
+    // הדפדפן חסם את החלון: לא מציגים "נפתח וואטסאפ", הפרטים נשארים בטופס
+    if (!opened) { setLeadBlocked(true); return; }
+    setLeadBlocked(false);
     setLeadSent(true); setShowLeadForm(false);
   };
 
@@ -789,6 +794,15 @@ export default function ScanPage() {
                       </motion.button>
                       <button onClick={() => setShowLeadForm(false)} className="text-gray-600 hover:text-gray-400 text-xs px-3 transition-colors">✕</button>
                     </div>
+                    {leadBlocked && (
+                      <div role="alert" data-cta="form_error" className="mt-3 text-center text-sm text-red-300">
+                        <p>וואטסאפ לא נפתח. הפרטים נשארו בטופס. אפשר לפנות אלינו ישירות:</p>
+                        <div className="mt-2 flex justify-center gap-3">
+                          <a href="tel:+972524516082" className="rounded-lg bg-blue-600 px-4 py-2 font-bold text-white">חייגו עכשיו</a>
+                          <a href={FAILED_LEAD_WHATSAPP} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-green-600 px-4 py-2 font-bold text-white">WhatsApp</a>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               )}

@@ -50,7 +50,7 @@ type LeadUserData = {
 /**
  * ההמרה החשובה: שליחת טופס ליד עם מידע אישי (Enhanced Conversions).
  * gtag מנרמל ומצפין (SHA-256) בצד הלקוח אוטומטית כשהמרות משופרות פעילות בחשבון.
- * נקרא מעמוד /contact אחרי שהשרת אישר את קליטת הליד.
+ * נקרא רק אחרי אישור שהליד נמסר (ראו app/lib/deliverLead.ts).
  */
 export function fireLeadConversion(data: LeadUserData, leadId?: string, value?: number) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") return;
@@ -102,6 +102,15 @@ export function fireLeadConversion(data: LeadUserData, leadId?: string, value?: 
     page_path: window.location.pathname,
     ...src,
   });
+}
+
+/** טופס ליד שלא נמסר: אירוע למדידת תקלות בלבד, לא המרה ולא generate_lead */
+export function trackLeadFormError() {
+  if (typeof window === "undefined") return;
+  const params = { page_path: window.location.pathname, ...leadSourceParams() };
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "lead_form_error", ...params });
+  if (typeof window.gtag === "function") window.gtag("event", "lead_form_error", params);
 }
 
 /**
