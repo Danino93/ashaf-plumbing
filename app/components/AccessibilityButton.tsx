@@ -335,7 +335,7 @@ const AccessibilityButton = () => {
       <button
         onClick={toggleMenu}
         onKeyDown={handleKeyPress}
-        className="fixed bottom-4 left-4 z-50 bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white p-3.5 rounded-full shadow-lg shadow-blue-500/20 backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:shadow-blue-500/30 group focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:ring-offset-2"
+        className="fixed bottom-20 md:bottom-4 left-4 z-50 bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white p-3.5 rounded-full shadow-lg shadow-blue-500/20 backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:shadow-blue-500/30 group focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:ring-offset-2"
         aria-label="פתח תפריט נגישות"
         aria-expanded={isOpen}
         aria-controls="accessibility-menu"

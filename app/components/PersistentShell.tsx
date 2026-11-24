@@ -104,9 +104,9 @@ export default function PersistentShell({
 
       {children}
 
-      {/* Floating Action Button */}
+      {/* Floating Action Button — דסקטופ בלבד; בנייד יש את StickyMobileCTA */}
       <motion.div
-        className="fixed bottom-8 right-8 z-[9999] md:!translate-x-0 md:!opacity-100"
+        className="hidden md:block fixed bottom-8 right-8 z-[9999] md:!translate-x-0 md:!opacity-100"
         initial={{ scale: 0, rotate: -180 }}
         animate={{ 
           scale: 1, 
@@ -141,6 +141,7 @@ export default function PersistentShell({
         {/* Main Button */}
         <motion.a
           href={`tel:${phone.tel}`}
+          data-cta="floating_desktop"
           className="relative flex items-center gap-3 bg-gradient-to-br from-blue-700/95 via-blue-600/95 to-blue-700/95 text-white p-4 md:p-4 p-3 rounded-full shadow-lg hover:shadow-blue-600/50 transition-shadow backdrop-blur-sm border border-white/10"
           style={{
             boxShadow: '0 0 25px rgba(29, 78, 216, 0.6)',
