@@ -153,7 +153,7 @@ export default function LeakDetectionHadera() {
       alt: 'מומחה איתור נזילות בחדרה'
     },
     features: [
-      'מצלמה טרמית לאיתור נזילות נסתרות',
+      'מצלמה תרמית לאיתור נזילות נסתרות',
       'סיב אופטי לצילום צנרת מתקדם'
     ],
     benefits: [
@@ -205,7 +205,7 @@ export default function LeakDetectionHadera() {
                   המומחיות שלנו
                 </h3>
                 <p className="text-gray-700 leading-relaxed">
-                  צוות המומחים שלנו מתמחה באיתור וטיפול בנזילות מים, ופעיל מאז 2018. אנחנו משלבים ניסיון מעשי עם טכנולוגיה מתקדמת כדי לספק את הפתרון המדויק והיעיל ביותר עבור כל סוג של נזילה.
+                  צוות המומחים שלנו מתמחה באיתור וטיפול בנזילות מים, עם 15+ שנות ניסיון. אנחנו משלבים ניסיון מעשי עם טכנולוגיה מתקדמת כדי לספק את הפתרון המדויק והיעיל ביותר עבור כל סוג של נזילה.
                 </p>
               </div>
 
@@ -314,9 +314,9 @@ export default function LeakDetectionHadera() {
               {
                 icon: "🔍",
                 title: "איתור נזילות מתקדם",
-                description: "שימוש במצלמה טרמית וציוד מתקדם לאיתור מדויק של נזילות",
+                description: "שימוש במצלמה תרמית וציוד מתקדם לאיתור מדויק של נזילות",
                 features: [
-                  "מצלמה טרמית חדישה",
+                  "מצלמה תרמית חדישה",
                   "גלאי לחות דיגיטליים",
                   "מערכת סיב אופטי",
                   "דיוק של 98%"
@@ -716,8 +716,8 @@ export default function LeakDetectionHadera() {
           <h2 className="text-4xl font-bold text-center mb-12 bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900">הטכנולוגיה המתקדמת שלנו</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div>
-              <h3 className="text-2xl font-bold mb-4">מצלמה טרמית מתקדמת</h3>
-              <p className="mb-6">איתור נזילות באמצעות טכנולוגיית הדמיה טרמית מתקדמת המאפשרת לזהות נזילות נסתרות</p>
+              <h3 className="text-2xl font-bold mb-4">מצלמה תרמית מתקדמת</h3>
+              <p className="mb-6">איתור נזילות באמצעות טכנולוגיית הדמיה תרמית מתקדמת המאפשרת לזהות נזילות נסתרות</p>
               <ul className="list-disc list-inside space-y-2">
                 <li>זיהוי מדויק של מיקום הנזילה</li>
                 <li>ללא צורך בהריסת קירות מיותרת</li>

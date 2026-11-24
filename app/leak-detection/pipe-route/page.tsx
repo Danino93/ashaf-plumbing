@@ -767,7 +767,7 @@ export default function PipeRoutePage() {
   const mainTitleData = {
     title: 'איתור תוואי צנרת מים',
     subtitle: 'מיפוי מדויק של צנרת מים וביוב',
-    description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים בבית ובחצר. צוות מומחים עם ניסיון עשיר מאז 2018, ציוד מתקדם ודיוק מרבי.',
+    description: 'שירות מקצועי לאיתור ומיפוי תוואי צנרת מים בבית ובחצר. 15+ שנות ניסיון, ציוד מתקדם ודיוק מרבי.',
     mainImage: {
       src: '/images/pipe-route-detection.jpg',
       alt: 'איתור תוואי צנרת מים מקצועי'

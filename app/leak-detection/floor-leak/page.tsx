@@ -289,7 +289,7 @@ export default function FloorLeakDetectionPage() {
             {[
               {
                 title: "מקצועיות",
-                description: "ניסיון עשיר מאז 2018 באיתור נזילות",
+                description: "15+ שנות ניסיון באיתור נזילות",
                 icon: "🏆"
               },
               {
