@@ -2,12 +2,12 @@
 
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { useChat } from '@ai-sdk/react';
-import AiFallback from '../components/AiFallback';
 import { DefaultChatTransport } from 'ai';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import Header from '../components/Header';
 import HomeLayout from '../components/layouts/HomeLayout';
+import AiFallback from '../components/AiFallback';
 
 const HOW_IT_WORKS = [
   { icon: '📷', title: 'מצלמים', text: 'צילום ברור של כתם רטיבות, קיר רטוב או נזק — בלי פלאש עיוות.' },
