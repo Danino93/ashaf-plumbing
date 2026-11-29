@@ -1,18 +1,16 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { fireLeadConversion } from "../components/ConversionTracking";
+import { fireLeadConversion, trackLeadFormError } from "../components/ConversionTracking";
 import { getStoredGclid } from "../components/AnalyticsEnhancements";
+import { deliverLead, FAILED_LEAD_TEXT, FAILED_LEAD_WHATSAPP } from "./deliverLead";
+import { getPhone } from "./dynamicPhone";
 import { leadSourceText } from "./leadSource";
-
-// אותו מפתח Web3Forms כמו בעמוד /contact — הלידים מגיעים לאותה תיבה
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "6122eaf5-46f9-4dbd-b577-66f040ce60ce";
 
 /**
  * טופס "השאירו פרטים" קצר בתוך עמודי שירות (שם / טלפון / הודעה).
- * עד עכשיו לטפסים האלה לא היה onSubmit — לחיצה על "שליחה" רק רעננה את העמוד
- * והפנייה אבדה. ה-handler הזה שולח אותם לאותו צינור של /contact:
- * מייל דרך Web3Forms + לוג שרת + המרת ליד.
+ * שולח לאותו צינור של /contact. "תודה" והמרה רק אחרי אישור מסירה;
+ * בכישלון הפרטים נשארים בטופס ומוצגים כפתורי חיוג ו-WhatsApp.
  *
  * הסטטוס מוצג באלמנט [data-lead-status] שבתוך הטופס.
  */
@@ -22,11 +20,33 @@ export async function handleInlineLeadSubmit(e: FormEvent<HTMLFormElement>) {
   if (form.dataset.sending === "1" || form.dataset.sent === "1") return;
 
   const status = form.querySelector<HTMLElement>("[data-lead-status]");
-  const say = (text: string, ok: boolean) => {
+  const say = (text: string) => {
     if (!status) return;
+    status.className = "text-center font-bold";
     status.textContent = text;
     status.hidden = false;
-    status.style.color = ok ? "" : "#fecaca";
+  };
+  const sayError = (text: string, withContact = false) => {
+    if (!status) return;
+    say(text);
+    status.className = "text-center font-bold rounded-lg border border-red-200 bg-red-50 p-3 text-red-700";
+    if (!withContact) return;
+    const link = (href: string, label: string, color: string) => {
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = label;
+      a.className = `rounded-lg px-5 py-3 font-bold text-white ${color}`;
+      return a;
+    };
+    const wa = link(FAILED_LEAD_WHATSAPP, "WhatsApp", "bg-green-600");
+    wa.target = "_blank";
+    wa.rel = "noopener noreferrer";
+    const row = document.createElement("span");
+    row.className = "mt-3 flex flex-wrap justify-center gap-3";
+    row.dataset.cta = "form_error";
+    row.append(link(`tel:${getPhone().tel}`, "חייגו עכשיו", "bg-blue-600"), wa);
+    status.append(row);
+    status.scrollIntoView({ block: "center", behavior: "smooth" });
   };
 
   const name = (form.querySelector<HTMLInputElement>('input[type="text"]')?.value || "").trim();
@@ -34,46 +54,41 @@ export async function handleInlineLeadSubmit(e: FormEvent<HTMLFormElement>) {
   const message = (form.querySelector<HTMLTextAreaElement>("textarea")?.value || "").trim();
 
   if (phone.replace(/\D/g, "").length < 9) {
-    say("נא להזין מספר טלפון תקין", false);
+    sayError("נא להזין מספר טלפון תקין");
     form.querySelector<HTMLInputElement>('input[type="tel"]')?.focus();
     return;
   }
 
   form.dataset.sending = "1";
+  say("שולח...");
   const leadId = `lead_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   const page = window.location.pathname;
 
-  try {
-    await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_KEY,
-        subject: `🔔 ליד חדש מהאתר: ${name || phone} (טופס קצר ${page})`,
-        from_name: "אתר אשף האינסטלציה",
-        name: name || "—",
-        phone,
-        "פרטי הפנייה": message || "—",
-        "מקור הגעה": leadSourceText(),
-        leadId,
-        page,
-        gclid: getStoredGclid() || "",
-      }),
-    });
-  } catch (err) {
-    console.warn("inline lead delivery issue:", err);
-  }
-
-  fetch("/api/leads", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: name || "לא צוין", phone, message, page }),
-  }).catch(() => {});
-
-  fireLeadConversion({ name, phone }, leadId);
+  const delivered = await deliverLead(
+    {
+      subject: `🔔 ליד חדש מהאתר: ${name || phone} (טופס קצר ${page})`,
+      from_name: "אתר אשף האינסטלציה",
+      name: name || "—",
+      phone,
+      "פרטי הפנייה": message || "—",
+      "מקור הגעה": leadSourceText(),
+      leadId,
+      page,
+      gclid: getStoredGclid() || "",
+    },
+    { name: name.length >= 2 ? name : "לא צוין", phone, message, page }
+  );
 
   form.dataset.sending = "";
+
+  if (!delivered) {
+    trackLeadFormError();
+    sayError(FAILED_LEAD_TEXT, true);
+    return;
+  }
+
+  fireLeadConversion({ name, phone }, leadId);
   form.dataset.sent = "1";
   form.reset();
-  say("תודה! קיבלנו את הפרטים ונחזור אליך בהקדם.", true);
+  say("תודה! קיבלנו את הפרטים ונחזור אליך בהקדם.");
 }
