@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { captureLeadSource } from "../lib/leadSource";
 
 const GADS_ID = process.env.NEXT_PUBLIC_GADS_ID || "AW-621305810";
 // פעולת המרה משנית "הגשת בקשה להצעת מחיר" (Secondary) בחשבון Google Ads
@@ -51,6 +52,9 @@ export default function AnalyticsEnhancements() {
         localStorage.setItem("ashaf_gclid", JSON.stringify({ gclid, t: Date.now() }));
       }
     } catch {}
+
+    // 0.5) מקור ההגעה (Ads / GBP / אורגני / ישיר...) — מצורף לכל אירוע פנייה
+    captureLeadSource();
 
     // 1) Core Web Vitals → GA4 (LCP / INP / CLS / FCP / TTFB)
     let cancelled = false;

@@ -1,4 +1,5 @@
 "use client";
+import { handleInlineLeadSubmit } from '@/app/lib/inlineLeadForm';
 
 import React from 'react';
 import Link from 'next/link';
@@ -575,7 +576,7 @@ export default function NahariyaPlumberPage() {
             </div>
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
               <h3 className="text-2xl font-bold mb-4">השאירו פרטים ונחזור אליכם</h3>
-              <form className="space-y-4">
+              <form onSubmit={handleInlineLeadSubmit} className="space-y-4">
                 <input
                   type="text"
                   placeholder="שם מלא"
@@ -597,6 +598,7 @@ export default function NahariyaPlumberPage() {
                 >
                   שליחה
                 </button>
+                <p data-lead-status role="status" aria-live="polite" hidden className="text-center font-bold"></p>
               </form>
             </div>
           </div>

@@ -1,4 +1,5 @@
 "use client";
+import { handleInlineLeadSubmit } from '@/app/lib/inlineLeadForm';
 
 import React from 'react';
 import PlumberLayout from '@/app/components/plumberlayout';
@@ -797,7 +798,7 @@ export default function WaterPipesPage() {
 
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 md:p-8">
               <h3 className="text-2xl font-bold mb-6">השאירו פרטים ונחזור אליכם</h3>
-              <form className="space-y-4">
+              <form onSubmit={handleInlineLeadSubmit} className="space-y-4">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-blue-100 mb-1">שם מלא</label>
                   <input
@@ -834,6 +835,7 @@ export default function WaterPipesPage() {
                 >
                   שלח הודעה
                 </button>
+                <p data-lead-status role="status" aria-live="polite" hidden className="text-center font-bold"></p>
               </form>
             </div>
           </div>

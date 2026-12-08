@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect } from "react";
 import { DEFAULT_PHONE, setPhone } from "../lib/dynamicPhone";
+import { leadSourceParams } from "../lib/leadSource";
 
 const GADS_ID = process.env.NEXT_PUBLIC_GADS_ID || "AW-621305810";
 const PHONE_LABEL = process.env.NEXT_PUBLIC_GADS_PHONE_LABEL || "sbemCMv01qocENK_oagC";
@@ -49,7 +50,7 @@ type LeadUserData = {
 /**
  * ההמרה החשובה: שליחת טופס ליד עם מידע אישי (Enhanced Conversions).
  * gtag מנרמל ומצפין (SHA-256) בצד הלקוח אוטומטית כשהמרות משופרות פעילות בחשבון.
- * נקרא מעמוד /contact אחרי שהשרת אישר את קליטת הליד.
+ * נקרא רק אחרי אישור שהליד נמסר (ראו app/lib/deliverLead.ts).
  */
 export function fireLeadConversion(data: LeadUserData, leadId?: string, value?: number) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") return;
@@ -74,12 +75,14 @@ export function fireLeadConversion(data: LeadUserData, leadId?: string, value?: 
     },
   });
 
+  const src = leadSourceParams();
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({
     event: "lead_form_submit",
     lead_channel: "form",
     transaction_id,
     page_path: window.location.pathname,
+    ...src,
   });
 
   if (GADS_ID && FORM_LABEL) {
@@ -96,7 +99,45 @@ export function fireLeadConversion(data: LeadUserData, leadId?: string, value?: 
     value: convValue,
     currency: CONVERSION_CURRENCY,
     transaction_id,
+    page_path: window.location.pathname,
+    ...src,
   });
+}
+
+/** טופס ליד שלא נמסר: אירוע למדידת תקלות בלבד, לא המרה ולא generate_lead */
+export function trackLeadFormError() {
+  if (typeof window === "undefined") return;
+  const params = { page_path: window.location.pathname, ...leadSourceParams() };
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "lead_form_error", ...params });
+  if (typeof window.gtag === "function") window.gtag("event", "lead_form_error", params);
+}
+
+/**
+ * צ'אט באתר: נספר כ"פנייה בצ'אט" בהודעה הראשונה שהגולש שולח (פעם אחת לסשן).
+ * לא יורה המרת Google Ads — זה אות מעורבות, לא ליד מאומת.
+ */
+export function trackChatMessage() {
+  if (typeof window === "undefined") return;
+  try {
+    if (sessionStorage.getItem("ashaf_chat_msg")) return;
+    sessionStorage.setItem("ashaf_chat_msg", "1");
+  } catch {}
+  const src = leadSourceParams();
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: "chat_message",
+    lead_channel: "chat",
+    page_path: window.location.pathname,
+    ...src,
+  });
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "chat_message", {
+      lead_channel: "chat",
+      page_path: window.location.pathname,
+      ...src,
+    });
+  }
 }
 
 export default function ConversionTracking() {
@@ -114,14 +155,19 @@ export default function ConversionTracking() {
       const isWhatsApp = /wa\.me|whatsapp\.com/.test(href);
       const channel = isPhone ? "phone" : isWhatsApp ? "whatsapp" : "other";
       const transaction_id = newTransactionId(channel);
+      const src = leadSourceParams();
+      // מאיפה בעמוד נלחץ: כפתור צף בנייד / הדר / גוף העמוד
+      const placement = target.closest("[data-cta]")?.getAttribute("data-cta") || "inline";
 
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: "lead_click",
         lead_channel: channel,
         lead_target: href,
+        lead_placement: placement,
         transaction_id,
         page_path: window.location.pathname,
+        ...src,
       });
 
       if (typeof window.gtag === "function" && GADS_ID) {
@@ -150,7 +196,9 @@ export default function ConversionTracking() {
         window.gtag("event", "generate_lead", {
           method: channel,
           page_path: window.location.pathname,
+          lead_placement: placement,
           transaction_id,
+          ...src,
         });
       }
     };
