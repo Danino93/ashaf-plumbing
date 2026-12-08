@@ -746,7 +746,7 @@ export default function About() {
               {[
                 {
                   title: "רישיון קבלן רשום",
-                  description: "קבלן רשום בפנקס הקבלנים - רישיון מספר 141618",
+                  description: "קבלן רשום בפנקס הקבלנים, סיווג 191",
                   icon: "📜",
                 },
                 {
