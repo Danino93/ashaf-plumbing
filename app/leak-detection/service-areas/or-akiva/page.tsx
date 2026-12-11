@@ -133,7 +133,7 @@ export default function OrAkivaLeakDetectionPage() {
       'איתור נזילות בקירות ומתחת לריצוף',
       'שירות מקצועי 24/7',
       'הגעה מהירה בחצי שעה-שעה',
-      'צוות מומחים עם ניסיון עשיר מאז 2018',
+      '15+ שנות ניסיון',
       'מחירים הוגנים וללא הפתעות'
     ],
     benefits: [
@@ -205,7 +205,7 @@ export default function OrAkivaLeakDetectionPage() {
               <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
-              <span>צוות מקצועי עם ניסיון עשיר מאז 2018 באור עקיבא והסביבה</span>
+              <span>15+ שנות ניסיון באור עקיבא והסביבה</span>
             </li>
             <li className="flex items-center gap-3">
               <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

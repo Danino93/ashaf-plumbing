@@ -160,8 +160,8 @@ export default function TivonLeakDetectionPage() {
   // Expert Section Data
   const expertData = {
     title: 'השירות המקצועי ביותר לאיתור נזילות בטבעון',
-    subtitle: 'מומחים באיתור נזילות בקרית טבעון למעלה מ-15 שנה',
-    description: 'אנו מספקים שירות מקצועי לאיתור נזילות בטבעון והסביבה, תוך שימוש בטכנולוגיה המתקדמת ביותר. הצוות שלנו מצויד במצלמה תרמית FLIR, מכשור מתקדם לאיתור נזילות וציוד מקצועי נוסף לשירות מושלם בקרית טבעון.',
+    subtitle: 'מומחים באיתור נזילות בקריית טבעון למעלה מ-15 שנה',
+    description: 'אנו מספקים שירות מקצועי לאיתור נזילות בטבעון והסביבה, תוך שימוש בטכנולוגיה המתקדמת ביותר. הצוות שלנו מצויד במצלמה תרמית FLIR, מכשור מתקדם לאיתור נזילות וציוד מקצועי נוסף לשירות מושלם בקריית טבעון.',
     image: {
       src: '/images/tivon-expert.jpg',
       alt: 'מומחה לאיתור נזילות בטבעון'
@@ -202,13 +202,13 @@ export default function TivonLeakDetectionPage() {
           className="text-center"
         >
           <h2 className="text-3xl md:text-4xl xl:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 mb-6 mx-auto">
-            איתור נזילות מקצועי בקרית טבעון והסביבה
+            איתור נזילות מקצועי בקריית טבעון והסביבה
           </h2>
           <p className="text-gray-700 leading-relaxed mb-4">
-            אנו מתמחים באיתור נזילות מים בטבעון והסביבה, עם דגש מיוחד על שימוש בטכנולוגיה מתקדמת ושיטות עבודה חדשניות. הצוות המקצועי שלנו מצויד במיטב הכלים והציוד לאיתור מדויק של נזילות בכל מקום - בקירות, מתחת לריצוף, בצנרת התת-קרקעית ובמערכות האינסטלציה בקרית טבעון.
+            אנו מתמחים באיתור נזילות מים בטבעון והסביבה, עם דגש מיוחד על שימוש בטכנולוגיה מתקדמת ושיטות עבודה חדשניות. הצוות המקצועי שלנו מצויד במיטב הכלים והציוד לאיתור מדויק של נזילות בכל מקום - בקירות, מתחת לריצוף, בצנרת התת-קרקעית ובמערכות האינסטלציה בקריית טבעון.
           </p>
           <p className="text-gray-700 leading-relaxed mb-4">
-            בקרית טבעון, עם המבנים הייחודיים והתשתיות הוותיקות, נדרשת מומחיות מיוחדת באיתור נזילות. אנו מכירים היטב את מאפייני האזור ומספקים פתרונות מותאמים אישית לכל בעיה. השירות שלנו מכסה את כל שכונות קרית טבעון והיישובים הסמוכים.
+            בקריית טבעון, עם המבנים הייחודיים והתשתיות הוותיקות, נדרשת מומחיות מיוחדת באיתור נזילות. אנו מכירים היטב את מאפייני האזור ומספקים פתרונות מותאמים אישית לכל בעיה. השירות שלנו מכסה את כל שכונות קריית טבעון והיישובים הסמוכים.
           </p>
 
           <div className="grid md:grid-cols-2 gap-6 my-8" id="advantages">
@@ -262,26 +262,26 @@ export default function TivonLeakDetectionPage() {
 
           {/* אזורי שירות בטבעון */}
           <div className="bg-gray-50 rounded-xl p-6 mb-8" id="areas">
-            <h3 className="text-xl font-semibold text-gray-900 mb-4">אזורי שירות בקרית טבעון והסביבה:</h3>
+            <h3 className="text-xl font-semibold text-gray-900 mb-4">אזורי שירות בקריית טבעון והסביבה:</h3>
             <div className="grid md:grid-cols-3 gap-4">
               <ul className="space-y-2">
                 <li className="flex items-center gap-2">
                   <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span>קרית טבעון מרכז</span>
+                  <span>קריית טבעון מרכז</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span>קרית עמל</span>
+                  <span>קריית עמל</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span>קרית חרושת</span>
+                  <span>קריית חרושת</span>
                 </li>
               </ul>
               <ul className="space-y-2">
@@ -354,7 +354,7 @@ export default function TivonLeakDetectionPage() {
             },
             {
               "q": "כמה זמן לוקח לאתר נזילה בטבעון?",
-              "a": "ברוב המקרים, איתור הנזילה אורך בין שעה לשעתיים. אנו מגיעים בחצי שעה-שעה לכל מקום בקרית טבעון."
+              "a": "ברוב המקרים, איתור הנזילה אורך בין שעה לשעתיים. אנו מגיעים בחצי שעה-שעה לכל מקום בקריית טבעון."
             },
             {
               "q": "האם אתם עובדים עם חברות ביטוח בטבעון?",
@@ -368,7 +368,7 @@ export default function TivonLeakDetectionPage() {
               </div>
               <div>
                 <h4 className="font-bold text-lg mb-2">כמה זמן לוקח לאתר נזילה בטבעון?</h4>
-                <p className="text-gray-700">ברוב המקרים, איתור הנזילה אורך בין שעה לשעתיים. אנו מגיעים בחצי שעה-שעה לכל מקום בקרית טבעון.</p>
+                <p className="text-gray-700">ברוב המקרים, איתור הנזילה אורך בין שעה לשעתיים. אנו מגיעים בחצי שעה-שעה לכל מקום בקריית טבעון.</p>
               </div>
               <div>
                 <h4 className="font-bold text-lg mb-2">האם אתם עובדים עם חברות ביטוח בטבעון?</h4>
@@ -560,9 +560,9 @@ export default function TivonLeakDetectionPage() {
                 <h4 className="font-bold text-lg mb-4">זמני תגובה לפי אזורים:</h4>
                 <motion.ul variants={staggerChildren} className="space-y-3">
                   {[
-                    { area: "קרית טבעון מרכז", time: "15-20 דקות" },
-                    { area: "קרית עמל", time: "20-25 דקות" },
-                    { area: "קרית חרושת", time: "25-30 דקות" }
+                    { area: "קריית טבעון מרכז", time: "15-20 דקות" },
+                    { area: "קריית עמל", time: "20-25 דקות" },
+                    { area: "קריית חרושת", time: "25-30 דקות" }
                   ].map((item, index) => (
                     <motion.li
                       key={index}
@@ -701,7 +701,7 @@ export default function TivonLeakDetectionPage() {
           <motion.div variants={staggerChildren} className="grid md:grid-cols-4 gap-6 text-center">
             {[
               { step: '01', title: 'שיחת טלפון', desc: 'תיאור הבעיה וקביעת עדיפות. הטכנאי שלנו מייעץ מרחוק.' },
-              { step: '02', title: 'הגעה לטבעון', desc: 'הגעה תוך 30–45 דקות לכל נקודה בקריית טבעון ובסביבה.' },
+              { step: '02', title: 'הגעה לטבעון', desc: 'הגעה בחצי שעה-שעה לכל נקודה בקריית טבעון ובסביבה.' },
               { step: '03', title: 'בדיקה מקיפה', desc: 'מצלמה תרמית, גלאי אקוסטי ומד לחץ — איתור ללא הרס.' },
               { step: '04', title: 'תיקון ואחריות', desc: 'הצעת מחיר שקופה, תיקון מיידי ואחריות בכתב על העבודה.' },
             ].map((item, i) => (

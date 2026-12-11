@@ -154,7 +154,7 @@ export default function SealingLeakPage() {
               </h2>
               <p className="text-lg text-gray-600">
                 אנו מתמחים באיתור נזילות ואיטום מקצועי, תוך שימוש בטכנולוגיות המתקדמות ביותר בשוק.
-                הצוות המקצועי שלנו מביא איתו ניסיון עשיר מאז 2018 בתחום.
+                הצוות המקצועי שלנו מביא איתו 15+ שנות ניסיון בתחום.
               </p>
             </div>
 
@@ -168,7 +168,7 @@ export default function SealingLeakPage() {
                     <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>ניסיון עשיר מאז 2018 בתחום</span>
+                    <span>15+ שנות ניסיון בתחום</span>
                   </li>
                   <li className="flex items-center gap-3">
                     <svg className="w-6 h-6 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

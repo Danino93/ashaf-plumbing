@@ -248,7 +248,7 @@ export default function ThermographicPage() {
               },
               {
                 step: "2",
-                title: "סקירה טרמית",
+                title: "סקירה תרמית",
                 description: "ביצוע סקירה מקיפה עם מצלמה תרמית מתקדמת"
               },
               {
