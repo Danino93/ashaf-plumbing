@@ -1,5 +1,5 @@
 import { google } from '@ai-sdk/google';
-import { streamText, convertToModelMessages } from 'ai';
+import { generateText, convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse } from 'ai';
 
 export const maxDuration = 60;
 
@@ -22,25 +22,54 @@ const SCAN_SYSTEM_PROMPT = `אתה "DvinChi-AI" — מערכת AI מתקדמת �
 
 אתה לא עונה על שאלות שאינן קשורות לנזילות, רטיבות ואינסטלציה.`;
 
-export async function POST(req: Request) {
-  try {
-    const body = await req.json();
-    const { messages } = body;
+// gemini-1.5-flash הוסר מה-API, ו-2.5-flash-lite כבר לא נפתח למשתמשים חדשים (נבדק 29.11.2026).
+// שני מודלי Flash-Lite (הדרגה הזולה), שניהם מקבלים תמונות. כאגורה לסריקה.
+// 3.5-flash-lite: יציב, בלי תאריך כיבוי, $0.30/$2.50 למיליון טוקנים.
+// 3.1-flash-lite: גיבוי, $0.25/$1.50, כיבוי מוקדם ביותר 7.5.2027.
+const SCAN_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'] as const;
 
-    const result = streamText({
-      model: google('gemini-1.5-flash'),
-      system: SCAN_SYSTEM_PROMPT,
-      messages: await convertToModelMessages(messages),
-      temperature: 0.4,
-    });
-
-    return result.toUIMessageStreamResponse();
-  } catch (error) {
-    const msg = error instanceof Error ? error.message : String(error);
-    console.error('Scan API error:', msg);
-    return new Response(
-      JSON.stringify({ error: 'שגיאה בניתוח. נסה שוב.' }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } }
-    );
+// גוגל מחזיר 503 ("high demand") בערך לשליש מהבקשות (נמדד 29.11.2026).
+// בזרם (streamText) ה-503 מגיע באמצע התשובה וה-SDK מסיים בשקט עם חצי טקסט.
+// לכן generateText: ה-503 מגיע כסטטוס HTTP, ה-SDK מנסה שוב (maxRetries), ואם נכשל עוברים למודל הגיבוי.
+// תשובה לוקחת כ-2 שניות, והעמוד מציג אנימציית סריקה בזמן הזה.
+async function analyze(messages: Parameters<typeof convertToModelMessages>[0]) {
+  const modelMessages = await convertToModelMessages(messages);
+  let lastError: unknown;
+  for (const modelId of SCAN_MODELS) {
+    try {
+      const { text, finishReason } = await generateText({
+        model: google(modelId),
+        system: SCAN_SYSTEM_PROMPT,
+        messages: modelMessages,
+        temperature: 0.4,
+        maxRetries: 2,
+      });
+      if (text.trim() && (finishReason === 'stop' || finishReason === 'length')) return text;
+      lastError = new Error(`${modelId}: empty or incomplete answer (${finishReason})`);
+    } catch (error) {
+      lastError = error;
+      console.error(`Scan API ${modelId} failed:`, error instanceof Error ? error.message : String(error));
+    }
   }
+  throw lastError;
+}
+
+export async function POST(req: Request) {
+  const { messages } = await req.json();
+
+  const stream = createUIMessageStream({
+    execute: async ({ writer }) => {
+      const text = await analyze(messages);
+      writer.write({ type: 'text-start', id: 'scan' });
+      writer.write({ type: 'text-delta', id: 'scan', delta: text });
+      writer.write({ type: 'text-end', id: 'scan' });
+    },
+    // הלקוח מציג הודעת גיבוי עם חיוג ו-WhatsApp; לא חושפים פרטי שגיאה טכניים
+    onError: (error) => {
+      console.error('Scan API error:', error instanceof Error ? error.message : String(error));
+      return 'AI_UNAVAILABLE';
+    },
+  });
+
+  return createUIMessageStreamResponse({ stream });
 }

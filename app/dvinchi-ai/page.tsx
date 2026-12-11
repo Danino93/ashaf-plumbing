@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import Header from '../components/Header';
 import HomeLayout from '../components/layouts/HomeLayout';
+import AiFallback from '../components/AiFallback';
 
 const HOW_IT_WORKS = [
   { icon: '📷', title: 'מצלמים', text: 'צילום ברור של כתם רטיבות, קיר רטוב או נזק — בלי פלאש עיוות.' },
@@ -90,10 +91,13 @@ export default function ScanPage() {
   const chatPanelRef = useRef<HTMLDivElement>(null);
 
   const [input, setInput] = useState('');
-  const { messages, status, sendMessage, setMessages } = useChat({
+  const { messages, status, sendMessage, setMessages, error } = useChat({
     transport: new DefaultChatTransport({ api: '/api/dvinchi-ai' }),
-    onFinish: () => {
+    onError: () => setIsAnalyzing(false),
+    onFinish: ({ isError }) => {
       setIsAnalyzing(false);
+      // בשגיאה מוצג AiFallback עם חיוג ו-WhatsApp, אין טעם בטופס "דוח מפורט"
+      if (isError) return;
       setTimeout(() => setShowLeadForm(true), 1500);
     },
   });
@@ -675,7 +679,7 @@ export default function ScanPage() {
               </div>
               <div>
                 <p className="font-semibold text-white text-sm">DvinChi-AI</p>
-                <p className="text-xs text-gray-500">Gemini 1.5 Flash Vision</p>
+                <p className="text-xs text-gray-500">Gemini Vision</p>
               </div>
               <div className="mr-auto flex items-center gap-2">
                 {isLoading ? (
@@ -764,6 +768,7 @@ export default function ScanPage() {
                   </motion.div>
                 )}
               </AnimatePresence>
+              {error && !isLoading && <AiFallback tone="dark" />}
               <div ref={messagesEndRef} />
             </div>
 

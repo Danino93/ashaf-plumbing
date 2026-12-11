@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { useChat } from '@ai-sdk/react';
 import { trackChatMessage } from './ConversionTracking';
+import AiFallback from './AiFallback';
 import { priceList, terms, Message, PriceItem, Term, QuickResponse } from '../lib/chatbot-data';
 
 const ChatBot: React.FC = () => {
@@ -211,10 +212,10 @@ const ChatBot: React.FC = () => {
   };
 
   useEffect(() => {
-    if (aiMessages.length > 0) {
+    if (aiMessages.length > 0 || error) {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [aiMessages]);
+  }, [aiMessages, error]);
 
   const handleCopyMessage = (text: string) => {
     navigator.clipboard.writeText(text);
@@ -953,9 +954,7 @@ const ChatBot: React.FC = () => {
                       )}
                     </motion.div>
               ))}
-              {error && (
-                <div className="text-center text-xs text-red-400 py-2">שגיאה: {error.message}</div>
-              )}
+              {error && <AiFallback />}
               <div ref={messagesEndRef} />
             </div>
 
